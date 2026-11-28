@@ -22,9 +22,14 @@ import {
   Zap,
   Target,
   Settings,
+  PauseCircle,
+  PlayCircle,
+  Star,
+  FileEdit,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import StudyTimerModal from '@/components/bank-ad/StudyTimerModal';
+import { formatDhakaCalendarDate, getDhakaDateStr } from '@/lib/bank-ad/schedule';
 
 function decodeHtml(str?: string) {
   if (!str) return '';
@@ -45,8 +50,14 @@ interface OverviewData {
     startDate: string;
     targetPreliNetScore: number;
     status: string;
+    dayOffDates?: string[];
   };
   currentDay: number;
+  isTodayDayOff?: boolean;
+  todayDate?: string;
+  endDate?: string;
+  dayOffDates?: string[];
+  totalDayOffs?: number;
   stats: {
     totalBlocks: number;
     completedBlocks: number;
@@ -98,6 +109,7 @@ export default function BankAdDashboardPage() {
   const [targetScoreInput, setTargetScoreInput] = useState(70);
   const [savingConfig, setSavingConfig] = useState(false);
   const [showConfigModal, setShowConfigModal] = useState(false);
+  const [togglingDayOff, setTogglingDayOff] = useState(false);
 
   // Timer modal state
   const [timerModalOpen, setTimerModalOpen] = useState(false);
@@ -105,11 +117,11 @@ export default function BankAdDashboardPage() {
 
   const fetchData = async () => {
     try {
-      const res = await fetch('/api/bank-ad/overview');
+      const res = await fetch('/api/bank-ad/overview', { cache: 'no-store' });
       const json = await res.json();
       if (json && json.stats) {
         setData(json);
-        setStartDateInput(json.enrollment?.startDate || new Date().toISOString().slice(0, 10));
+        setStartDateInput(json.enrollment?.startDate || getDhakaDateStr());
         setTargetScoreInput(json.enrollment?.targetPreliNetScore || 70);
       }
     } catch (err) {
@@ -139,7 +151,8 @@ export default function BankAdDashboardPage() {
       if (res.ok) {
         toast.success('প্ল্যান কনফিগারেশন সংরক্ষিত হয়েছে!');
         setShowConfigModal(false);
-        fetchData();
+        await fetchData();
+        window.dispatchEvent(new Event('bank-ad-updated'));
       } else {
         toast.error(resData.error || 'সংরক্ষণ ব্যর্থ হয়েছে');
       }
@@ -150,9 +163,56 @@ export default function BankAdDashboardPage() {
     }
   };
 
-  const handleToggleBlockStatus = async (blockId: string, currentStatus: string) => {
-    const nextStatus = currentStatus === 'Done' ? 'Not Started' : 'Done';
+  const handleToggleDayOff = async () => {
+    setTogglingDayOff(true);
     try {
+      const res = await fetch('/api/bank-ad/day-off', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'toggle' }),
+      });
+      const json = await res.json();
+      if (res.ok) {
+        toast.success(
+          json.isTodayDayOff
+            ? 'আজকের দিনটি Day Off হিসেবে বিরতি নেওয়া হয়েছে। রুটিন ১ দিন পিছিয়ে দেওয়া হয়েছে!'
+            : 'বিরতি বাতিল করে আজকের রুটিন পুনরায় চালু করা হয়েছে!'
+        );
+        await fetchData();
+        window.dispatchEvent(new Event('bank-ad-updated'));
+      } else {
+        toast.error(json.error || 'Day Off আপডেট করতে ব্যর্থ হয়েছে');
+      }
+    } catch {
+      toast.error('Day Off আপডেট করতে ব্যর্থ হয়েছে');
+    } finally {
+      setTogglingDayOff(false);
+    }
+  };
+
+  const handleUpdateBlockStatus = async (blockId: string, nextStatus: 'Done' | 'In Progress' | 'Not Started') => {
+    try {
+      setData((prev) =>
+        prev
+          ? {
+              ...prev,
+              todayBlocks: prev.todayBlocks.map((b) =>
+                b._id === blockId
+                  ? {
+                      ...b,
+                      progress: {
+                        status: nextStatus,
+                        actualMinutes: b.progress?.actualMinutes || 0,
+                        confidence: b.progress?.confidence || 0,
+                        notes: b.progress?.notes || '',
+                      },
+                    }
+                  : b
+              ),
+            }
+          : prev
+      );
+
       const res = await fetch('/api/bank-ad/blocks/progress', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
@@ -162,14 +222,23 @@ export default function BankAdDashboardPage() {
         }),
       });
       if (res.ok) {
-        toast.success(nextStatus === 'Done' ? '🎉 ব্লক সম্পন্ন হয়েছে!' : 'ব্লক স্ট্যাটাস পরিবর্তন হয়েছে');
-        fetchData();
+        toast.success(
+          nextStatus === 'Done'
+            ? '🎉 ব্লক সম্পন্ন হয়েছে!'
+            : nextStatus === 'In Progress'
+            ? 'ব্লক চলমান হিসেবে চিহ্নিত হয়েছে'
+            : 'ব্লক স্ট্যাটাস পেন্ডিং করা হয়েছে'
+        );
+        await fetchData();
+        window.dispatchEvent(new Event('bank-ad-updated'));
       } else {
         const err = await res.json();
         toast.error(err.error || 'আপডেট করতে ব্যর্থ হয়েছে');
+        fetchData();
       }
     } catch {
       toast.error('আপডেট করতে ব্যর্থ হয়েছে');
+      fetchData();
     }
   };
 
@@ -185,7 +254,8 @@ export default function BankAdDashboardPage() {
           actualMinutes: minutes,
         }),
       });
-      fetchData();
+      await fetchData();
+      window.dispatchEvent(new Event('bank-ad-updated'));
     } catch {}
   };
 
@@ -199,9 +269,10 @@ export default function BankAdDashboardPage() {
   }
 
   const currentDay = data?.currentDay || 1;
-  const startDateObj = data?.enrollment?.startDate ? new Date(data.enrollment.startDate) : new Date();
-  const endDateObj = new Date(startDateObj);
-  endDateObj.setDate(startDateObj.getDate() + 59);
+  const isTodayDayOff = Boolean(data?.isTodayDayOff);
+  const startDateStr = data?.enrollment?.startDate || getDhakaDateStr();
+  const endDateStr = data?.endDate || startDateStr;
+  const totalDayOffs = data?.totalDayOffs || 0;
 
   return (
     <div className="space-y-6 sm:space-y-8 animate-in fade-in">
@@ -242,11 +313,33 @@ export default function BankAdDashboardPage() {
           {/* Quick Date & Target Actions */}
           <div className="flex flex-wrap items-center gap-3">
             <button
+              onClick={handleToggleDayOff}
+              disabled={togglingDayOff}
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl font-semibold text-xs border transition disabled:opacity-50 ${
+                isTodayDayOff
+                  ? 'bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-500 shadow-lg shadow-emerald-600/20'
+                  : 'bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border-rose-500/30'
+              }`}
+            >
+              {isTodayDayOff ? (
+                <>
+                  <PlayCircle className="w-4 h-4" />
+                  <span>{togglingDayOff ? 'আপডেট হচ্ছে…' : 'বিরতি বাতিল (Resume)'}</span>
+                </>
+              ) : (
+                <>
+                  <PauseCircle className="w-4 h-4" />
+                  <span>{togglingDayOff ? 'আপডেট হচ্ছে…' : 'আজ Day Off নিন'}</span>
+                </>
+              )}
+            </button>
+
+            <button
               onClick={() => setShowConfigModal(true)}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs border border-slate-700 transition"
             >
               <Settings className="w-3.5 h-3.5 text-slate-400" />
-              <span>প্ল্যান তারিখ পরিবর্তন ({startDateObj.toLocaleDateString('bn-BD', { day: 'numeric', month: 'short' })})</span>
+              <span>প্ল্যান তারিখ পরিবর্তন ({formatDhakaCalendarDate(startDateStr, { day: 'numeric', month: 'short' })})</span>
             </button>
 
             <Link
@@ -261,15 +354,20 @@ export default function BankAdDashboardPage() {
 
         {/* Schedule Timeline summary */}
         <div className="mt-5 pt-5 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Calendar className="w-3.5 h-3.5 text-slate-500" />
             <span>
-              শুরু: <strong className="text-white">{startDateObj.toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric' })}</strong>
+              শুরু: <strong className="text-white">{formatDhakaCalendarDate(startDateStr, { day: 'numeric', month: 'short', year: 'numeric' })}</strong>
             </span>
             <span>•</span>
             <span>
-              সমাপ্তি: <strong className="text-white">{endDateObj.toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric' })}</strong>
+              সমাপ্তি: <strong className="text-white">{formatDhakaCalendarDate(endDateStr, { day: 'numeric', month: 'short', year: 'numeric' })}</strong>
             </span>
+            {totalDayOffs > 0 && (
+              <span className="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 text-[10px] font-semibold">
+                {totalDayOffs} দিন Day Off
+              </span>
+            )}
           </div>
 
           <div className="flex items-center gap-2">
@@ -280,6 +378,30 @@ export default function BankAdDashboardPage() {
           </div>
         </div>
       </div>
+
+      {/* Day Off Active Banner */}
+      {isTodayDayOff && (
+        <div className="p-4 sm:p-5 rounded-2xl bg-rose-950/40 border border-rose-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-rose-100">
+          <div className="flex items-start sm:items-center gap-3">
+            <PauseCircle className="w-5 h-5 text-rose-400 flex-shrink-0 mt-0.5 sm:mt-0" />
+            <div className="space-y-0.5">
+              <p className="text-xs sm:text-sm font-bold text-white">
+                আজকের দিনটি Day Off (বিরতি) হিসেবে চিহ্নিত আছে
+              </p>
+              <p className="text-[11px] sm:text-xs text-rose-200/80">
+                আপনার রুটিন আজ থেকে ১ দিন পিছিয়ে দেওয়া হয়েছে — আগামীকাল থেকে Day {Math.min(60, currentDay + 1)} শুরু হবে।
+              </p>
+            </div>
+          </div>
+          <button
+            onClick={handleToggleDayOff}
+            disabled={togglingDayOff}
+            className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs whitespace-nowrap self-start sm:self-auto transition disabled:opacity-50"
+          >
+            বিরতি বাতিল করুন
+          </button>
+        </div>
+      )}
 
       {/* Doc 1 Insight: 80/20 High-Yield Strategy Banner */}
       <div className="bg-gradient-to-r from-amber-950/30 via-slate-900 to-indigo-950/30 border border-amber-500/30 rounded-3xl p-5 sm:p-6 space-y-3">
@@ -402,13 +524,21 @@ export default function BankAdDashboardPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {data?.todayBlocks && data.todayBlocks.length > 0 ? (
             data.todayBlocks.map((block) => {
-              const isDone = block.progress?.status === 'Done';
+              const status = block.progress?.status || 'Not Started';
+              const isDone = status === 'Done';
+              const actualMinutes = block.progress?.actualMinutes || 0;
+              const confidence = block.progress?.confidence || 0;
+              const hasNotes = Boolean(block.progress?.notes);
               return (
                 <div
                   key={block._id}
                   className={`p-4 sm:p-5 rounded-2xl border transition-all duration-200 flex flex-col justify-between gap-3.5 ${
                     isDone
                       ? 'bg-emerald-950/20 border-emerald-800/50'
+                      : status === 'In Progress'
+                      ? 'bg-blue-950/20 border-blue-800/50'
+                      : status === 'Needs Revision'
+                      ? 'bg-amber-950/20 border-amber-800/50'
                       : 'bg-slate-950/70 border-slate-800 hover:border-slate-700'
                   }`}
                 >
@@ -417,9 +547,27 @@ export default function BankAdDashboardPage() {
                       <span className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-700">
                         {block.timeBlock}
                       </span>
-                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                        {decodeHtml(block.subject)}
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        {actualMinutes > 0 && (
+                          <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">
+                            {actualMinutes}মি
+                          </span>
+                        )}
+                        {confidence > 0 && (
+                          <span className="inline-flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">
+                            <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
+                            {confidence}
+                          </span>
+                        )}
+                        {hasNotes && (
+                          <span className="inline-flex items-center text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300" title="নোট সংরক্ষিত আছে">
+                            <FileEdit className="w-2.5 h-2.5" />
+                          </span>
+                        )}
+                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                          {decodeHtml(block.subject)}
+                        </span>
+                      </div>
                     </div>
 
                     <h4 className="text-sm font-semibold text-white leading-relaxed">
@@ -427,18 +575,26 @@ export default function BankAdDashboardPage() {
                     </h4>
                   </div>
 
-                  <div className="flex items-center justify-between pt-3 border-t border-slate-800/80">
-                    <button
-                      onClick={() => handleToggleBlockStatus(block._id, block.progress?.status || 'Not Started')}
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition ${
-                        isDone
-                          ? 'bg-emerald-500 text-white'
-                          : 'bg-slate-800 hover:bg-slate-700 text-slate-300'
-                      }`}
-                    >
-                      <CheckCircle2 className="w-4 h-4" />
-                      <span>{isDone ? 'সম্পন্ন ✓' : 'ডান করুন'}</span>
-                    </button>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-800/80">
+                    <div className="inline-flex rounded-xl bg-slate-900 p-0.5 border border-slate-800">
+                      {(['Done', 'In Progress', 'Not Started'] as const).map((s) => (
+                        <button
+                          key={s}
+                          onClick={() => handleUpdateBlockStatus(block._id, s)}
+                          className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${
+                            status === s
+                              ? s === 'Done'
+                                ? 'bg-emerald-500 text-white'
+                                : s === 'In Progress'
+                                ? 'bg-blue-600 text-white'
+                                : 'bg-slate-700 text-white'
+                              : 'text-slate-400 hover:text-white'
+                          }`}
+                        >
+                          {s === 'Done' ? 'সম্পন্ন' : s === 'In Progress' ? 'চলমান' : 'পেন্ডিং'}
+                        </button>
+                      ))}
+                    </div>
 
                     <button
                       onClick={() => {
@@ -449,7 +605,7 @@ export default function BankAdDashboardPage() {
                         });
                         setTimerModalOpen(true);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 transition"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 transition"
                       title="টাইমার চালু করুন"
                     >
                       <Play className="w-3.5 h-3.5 fill-indigo-300" />

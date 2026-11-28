@@ -5,6 +5,7 @@ export interface IBankAdEnrollment extends Document {
   startDate: string;
   targetPreliNetScore: number;
   status: 'active' | 'paused' | 'completed';
+  dayOffDates: string[];
 }
 
 const BankAdEnrollmentSchema = new Schema<IBankAdEnrollment>(
@@ -13,6 +14,7 @@ const BankAdEnrollmentSchema = new Schema<IBankAdEnrollment>(
     startDate: { type: String, required: true },
     targetPreliNetScore: { type: Number, default: 70 },
     status: { type: String, enum: ['active', 'paused', 'completed'], default: 'active' },
+    dayOffDates: { type: [String], default: [] },
   },
   { timestamps: true }
 );

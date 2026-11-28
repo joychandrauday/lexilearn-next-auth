@@ -16,9 +16,12 @@ import {
   Check,
   RotateCcw,
   Sparkles,
+  PauseCircle,
+  PlayCircle,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import StudyTimerModal from '@/components/bank-ad/StudyTimerModal';
+import { computeBankAdSchedule, formatDhakaCalendarDate, getDhakaDateStr } from '@/lib/bank-ad/schedule';
 
 function decodeHtml(str?: string) {
   if (!str) return '';
@@ -55,6 +58,9 @@ export default function BankAdRoutinePage() {
   const [blocks, setBlocks] = useState<PlanBlock[]>([]);
   const [loading, setLoading] = useState(true);
   const [startDate, setStartDate] = useState<string>('');
+  const [dayOffDates, setDayOffDates] = useState<string[]>([]);
+  const [isTodayDayOff, setIsTodayDayOff] = useState<boolean>(false);
+  const [togglingDayOff, setTogglingDayOff] = useState<boolean>(false);
   const [currentDay, setCurrentDay] = useState<number>(1);
 
   // Filters
@@ -76,14 +82,16 @@ export default function BankAdRoutinePage() {
   const fetchBlocks = async () => {
     try {
       const [blocksRes, overviewRes] = await Promise.all([
-        fetch('/api/bank-ad/blocks'),
-        fetch('/api/bank-ad/overview'),
+        fetch('/api/bank-ad/blocks', { cache: 'no-store' }),
+        fetch('/api/bank-ad/overview', { cache: 'no-store' }),
       ]);
       const blocksData = await blocksRes.json();
       const overviewData = await overviewRes.json();
 
       setBlocks(blocksData.blocks || []);
-      setStartDate(overviewData?.enrollment?.startDate || new Date().toISOString().slice(0, 10));
+      setStartDate(overviewData?.enrollment?.startDate || getDhakaDateStr());
+      setDayOffDates(Array.isArray(overviewData?.dayOffDates) ? overviewData.dayOffDates : []);
+      setIsTodayDayOff(Boolean(overviewData?.isTodayDayOff));
       setCurrentDay(overviewData?.currentDay || 1);
     } catch {
       toast.error('রুটিন লোড করতে ব্যর্থ হয়েছে');
@@ -95,6 +103,33 @@ export default function BankAdRoutinePage() {
   useEffect(() => {
     fetchBlocks();
   }, []);
+
+  const handleToggleDayOff = async () => {
+    setTogglingDayOff(true);
+    try {
+      const res = await fetch('/api/bank-ad/day-off', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'toggle' }),
+      });
+      const json = await res.json();
+      if (res.ok) {
+        toast.success(
+          json.isTodayDayOff
+            ? 'আজকের দিনটি Day Off হিসেবে বিরতি নেওয়া হয়েছে। রুটিন ১ দিন পিছিয়ে দেওয়া হয়েছে!'
+            : 'বিরতি বাতিল করে আজকের রুটিন পুনরায় চালু করা হয়েছে!'
+        );
+        await fetchBlocks();
+        window.dispatchEvent(new Event('bank-ad-updated'));
+      } else {
+        toast.error(json.error || 'Day Off আপডেট করতে ব্যর্থ হয়েছে');
+      }
+    } catch {
+      toast.error('Day Off আপডেট করতে ব্যর্থ হয়েছে');
+    } finally {
+      setTogglingDayOff(false);
+    }
+  };
 
   const handleUpdateProgress = async (
     blockId: string,
@@ -132,6 +167,8 @@ export default function BankAdRoutinePage() {
       if (!res.ok) {
         toast.error('অগ্রগতি সংরক্ষণ ব্যর্থ হয়েছে');
         fetchBlocks();
+      } else {
+        window.dispatchEvent(new Event('bank-ad-updated'));
       }
     } catch {
       toast.error('সার্ভারে যোগাযোগ করা যায়নি');
@@ -182,11 +219,16 @@ export default function BankAdRoutinePage() {
     return Array.from(map.entries()).sort((a, b) => a[0] - b[0]);
   }, [filteredBlocks]);
 
+  const schedule = useMemo(() => {
+    if (!startDate) return null;
+    return computeBankAdSchedule(startDate, dayOffDates);
+  }, [startDate, dayOffDates]);
+
   const getCalendarDate = (dayNum: number) => {
-    if (!startDate) return '';
-    const base = new Date(startDate);
-    base.setDate(base.getDate() + (dayNum - 1));
-    return base.toLocaleDateString('bn-BD', { weekday: 'short', month: 'short', day: 'numeric' });
+    if (!schedule) return '';
+    const dateStr = schedule.dayCalendarDates[dayNum];
+    if (!dateStr) return '';
+    return formatDhakaCalendarDate(dateStr, { weekday: 'short', month: 'short', day: 'numeric' });
   };
 
   if (loading) {
@@ -215,7 +257,29 @@ export default function BankAdRoutinePage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2 self-start md:self-auto">
+          <div className="flex flex-wrap items-center gap-2 self-start md:self-auto">
+            <button
+              onClick={handleToggleDayOff}
+              disabled={togglingDayOff}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-xs border transition disabled:opacity-50 ${
+                isTodayDayOff
+                  ? 'bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-500'
+                  : 'bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border-rose-500/30'
+              }`}
+            >
+              {isTodayDayOff ? (
+                <>
+                  <PlayCircle className="w-4 h-4" />
+                  <span>{togglingDayOff ? 'আপডেট…' : 'বিরতি বাতিল (Resume)'}</span>
+                </>
+              ) : (
+                <>
+                  <PauseCircle className="w-4 h-4" />
+                  <span>{togglingDayOff ? 'আপডেট…' : 'আজ Day Off নিন'}</span>
+                </>
+              )}
+            </button>
+
             <button
               onClick={() => setSelectedDayNumber(currentDay)}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs transition shadow-md shadow-amber-500/20"
@@ -234,6 +298,24 @@ export default function BankAdRoutinePage() {
             )}
           </div>
         </div>
+
+        {isTodayDayOff && (
+          <div className="p-3.5 rounded-2xl bg-rose-950/40 border border-rose-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-rose-200">
+            <div className="flex items-center gap-2">
+              <PauseCircle className="w-4 h-4 text-rose-400 flex-shrink-0" />
+              <span>
+                আজকের দিনটি <strong className="text-white">Day Off</strong> হিসেবে বিরতি নেওয়া আছে। পরবর্তী সকল দিনের তারিখ ১ দিন পিছিয়ে দেওয়া হয়েছে।
+              </span>
+            </div>
+            <button
+              onClick={handleToggleDayOff}
+              disabled={togglingDayOff}
+              className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] self-start sm:self-auto transition disabled:opacity-50"
+            >
+              বিরতি বাতিল করুন
+            </button>
+          </div>
+        )}
 
         {/* Swipeable Day Chips Scroller (Mobile-First) */}
         <div className="pt-2 border-t border-slate-800/80">
@@ -479,6 +561,7 @@ export default function BankAdRoutinePage() {
 
                               <div className="flex items-center gap-1 bg-slate-900 px-2 py-0.5 rounded-lg border border-slate-800 text-[11px]">
                                 <input
+                                  key={`${block._id}-${block.progress?.actualMinutes ?? 0}`}
                                   type="number"
                                   min="0"
                                   max="300"

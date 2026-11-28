@@ -11,9 +11,44 @@ export async function PATCH(req: Request) {
   const body = await req.json();
   const { blockId, status, actualMinutes, confidence, notes } = body || {};
   if (!blockId) return NextResponse.json({ error: 'blockId required' }, { status: 400 });
+
+  const setFields: Record<string, unknown> = {};
+  const setOnInsertFields: Record<string, unknown> = {
+    userEmail: email,
+    blockId,
+  };
+
+  if (status !== undefined) {
+    setFields.status = status;
+  } else {
+    setOnInsertFields.status = 'Not Started';
+  }
+
+  if (actualMinutes !== undefined) {
+    setFields.actualMinutes = actualMinutes;
+  } else {
+    setOnInsertFields.actualMinutes = 0;
+  }
+
+  if (confidence !== undefined) {
+    setFields.confidence = confidence;
+  } else {
+    setOnInsertFields.confidence = 0;
+  }
+
+  if (notes !== undefined) {
+    setFields.notes = notes;
+  } else {
+    setOnInsertFields.notes = '';
+  }
+
+  const update: Record<string, unknown> = {};
+  if (Object.keys(setFields).length > 0) update.$set = setFields;
+  if (Object.keys(setOnInsertFields).length > 0) update.$setOnInsert = setOnInsertFields;
+
   const doc = await BankAdBlockProgress.findOneAndUpdate(
     { userEmail: email, blockId },
-    { $set: { status: status || 'Not Started', actualMinutes: actualMinutes ?? 0, confidence: confidence ?? 0, notes: notes || '' } },
+    update,
     { upsert: true, new: true }
   );
   return NextResponse.json({ progress: doc });

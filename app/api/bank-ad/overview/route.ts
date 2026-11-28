@@ -8,28 +8,58 @@ import BankAdSyllabusTopic from '@/lib/models/BankAdSyllabusTopic';
 import BankAdTopicProgress from '@/lib/models/BankAdTopicProgress';
 import BankAdMockTest from '@/lib/models/BankAdMockTest';
 import BankAdErrorLog from '@/lib/models/BankAdErrorLog';
+import { computeBankAdSchedule, getDhakaDateStr } from '@/lib/bank-ad/schedule';
+
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
   await connectDb();
   const session = await auth();
   const email = session?.user?.email?.toLowerCase().trim();
+  const todayDhaka = getDhakaDateStr();
 
-  // 1. Enrollment
+  // 1. Enrollment (auto-create & backfill startDate from earliest progress if missing)
   let enrollment: any = email ? await BankAdEnrollment.findOne({ userEmail: email }).lean() : null;
+  if (email && !enrollment) {
+    const earliestProgress: any = await BankAdBlockProgress.findOne({ userEmail: email })
+      .sort({ createdAt: 1 })
+      .lean();
+    const inferredStartDate = earliestProgress?.createdAt
+      ? getDhakaDateStr(new Date(earliestProgress.createdAt))
+      : todayDhaka;
+
+    enrollment = await BankAdEnrollment.findOneAndUpdate(
+      { userEmail: email },
+      {
+        $setOnInsert: {
+          userEmail: email,
+          startDate: inferredStartDate,
+          targetPreliNetScore: 70,
+          status: 'active',
+          dayOffDates: [],
+        },
+      },
+      { upsert: true, new: true }
+    ).lean();
+  }
+
   if (!enrollment) {
     enrollment = {
       userEmail: email || 'guest',
-      startDate: new Date().toISOString().slice(0, 10),
+      startDate: todayDhaka,
       targetPreliNetScore: 70,
       status: 'active',
+      dayOffDates: [],
     };
   }
 
-  // Calculate day index from start date
-  const start = new Date(enrollment.startDate);
-  const now = new Date();
-  const diffDays = Math.floor((now.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1;
-  const currentDay = Math.max(1, Math.min(60, isNaN(diffDays) ? 1 : diffDays));
+  // Calculate day index and Day Off schedule in Asia/Dhaka
+  const schedule = computeBankAdSchedule(
+    enrollment.startDate,
+    Array.isArray(enrollment.dayOffDates) ? enrollment.dayOffDates : [],
+    todayDhaka
+  );
+  const currentDay = schedule.currentDay;
 
   // 2. Blocks & Progress
   const totalBlocks = 240;
@@ -129,6 +159,11 @@ export async function GET() {
   return NextResponse.json({
     enrollment,
     currentDay,
+    isTodayDayOff: schedule.isTodayDayOff,
+    todayDate: schedule.todayDate,
+    endDate: schedule.endDate,
+    dayOffDates: schedule.dayOffDates,
+    totalDayOffs: schedule.totalDayOffs,
     stats: {
       totalBlocks,
       completedBlocks,

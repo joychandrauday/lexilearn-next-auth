@@ -18,6 +18,7 @@ import {
 
 interface OverviewStats {
   currentDay: number;
+  isTodayDayOff: boolean;
   startDate: string;
   targetPreliNetScore: number;
   routineProgressPercent: number;
@@ -31,22 +32,29 @@ export default function BankAdNav() {
   const [stats, setStats] = useState<OverviewStats | null>(null);
 
   useEffect(() => {
-    fetch('/api/bank-ad/overview')
-      .then((r) => r.json())
-      .then((data) => {
-        if (data?.stats) {
-          setStats({
-            currentDay: data.currentDay || 1,
-            startDate: data.enrollment?.startDate || '',
-            targetPreliNetScore: data.enrollment?.targetPreliNetScore || 70,
-            routineProgressPercent: data.stats.routineProgressPercent || 0,
-            completedBlocks: data.stats.completedBlocks || 0,
-            totalBlocks: data.stats.totalBlocks || 240,
-            isGuest: data.isGuest,
-          });
-        }
-      })
-      .catch(() => {});
+    const loadOverview = () => {
+      fetch('/api/bank-ad/overview', { cache: 'no-store' })
+        .then((r) => r.json())
+        .then((data) => {
+          if (data?.stats) {
+            setStats({
+              currentDay: data.currentDay || 1,
+              isTodayDayOff: Boolean(data.isTodayDayOff),
+              startDate: data.enrollment?.startDate || '',
+              targetPreliNetScore: data.enrollment?.targetPreliNetScore || 70,
+              routineProgressPercent: data.stats.routineProgressPercent || 0,
+              completedBlocks: data.stats.completedBlocks || 0,
+              totalBlocks: data.stats.totalBlocks || 240,
+              isGuest: data.isGuest,
+            });
+          }
+        })
+        .catch(() => {});
+    };
+
+    loadOverview();
+    window.addEventListener('bank-ad-updated', loadOverview);
+    return () => window.removeEventListener('bank-ad-updated', loadOverview);
   }, [pathname]);
 
   const navItems = [
@@ -132,7 +140,13 @@ export default function BankAdNav() {
               <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 font-bold text-amber-400">
                 <Flame className="w-3.5 h-3.5 fill-amber-400" />
                 <span>Day {currentDay}</span>
-                <span className="text-slate-500 hidden sm:inline">({daysRemaining} দিন বাকি)</span>
+                {stats?.isTodayDayOff ? (
+                  <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[10px] font-bold">
+                    Day Off
+                  </span>
+                ) : (
+                  <span className="text-slate-500 hidden sm:inline">({daysRemaining} দিন বাকি)</span>
+                )}
               </div>
 
               <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
