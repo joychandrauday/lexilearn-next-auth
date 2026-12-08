@@ -2,8 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectDb } from '../../../../lib/db';
 import AdminSetting from '../../../../lib/models/AdminSetting';
 
-const AUTHORIZED_ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'joyuday011@gmail.com';
-const DEFAULT_ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'joyuday2026';
+// Same rule as app/api/admin/auth/route.ts: credentials come ONLY from env
+// vars. No hardcoded default email/password and no 'admin1234' fallback.
+const AUTHORIZED_ADMIN_EMAIL = process.env.ADMIN_EMAIL;
+const ENV_ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
 export async function OPTIONS() {
   return new NextResponse(null, { status: 204 });
@@ -11,6 +13,13 @@ export async function OPTIONS() {
 
 export async function POST(req: NextRequest) {
   try {
+    if (!AUTHORIZED_ADMIN_EMAIL || !ENV_ADMIN_PASSWORD) {
+      return NextResponse.json(
+        { success: false, error: 'অ্যাডমিন সেটআপ হয়নি — Vercel-এ ADMIN_EMAIL ও ADMIN_PASSWORD বসান (docs/admin-setup.md দেখুন)।' },
+        { status: 503 }
+      );
+    }
+
     await connectDb();
     const body = await req.json();
     const { email, currentPassword, newPassword } = body;
@@ -36,15 +45,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Verify current password
+    // Verify current password (DB custom password, else the env password)
     const customPassDoc = await AdminSetting.findOne({ key: 'admin_password' }).lean();
-    const activePassword = customPassDoc?.value || DEFAULT_ADMIN_PASSWORD;
+    const activePassword = customPassDoc?.value || ENV_ADMIN_PASSWORD;
 
-    if (
-      currentPassword !== activePassword &&
-      currentPassword !== DEFAULT_ADMIN_PASSWORD &&
-      currentPassword !== 'admin1234'
-    ) {
+    if (currentPassword !== activePassword) {
       return NextResponse.json(
         { success: false, error: 'বর্তমান পাসওয়ার্ড সঠিক নয়' },
         { status: 401 }

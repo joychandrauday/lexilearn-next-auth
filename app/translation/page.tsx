@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
+import LoadingSkeleton, { PageSkeleton } from '../../components/LoadingSkeleton';
 import Link from 'next/link';
-import { Card, Tag, Button, Spin, Tabs, Select, Empty } from 'antd';
+import { Card, Tag, Button, Tabs, Select, Empty } from 'antd';
 import {
   SwapOutlined,
   BookOutlined,
@@ -129,9 +130,7 @@ export default function TranslationCatalogPage() {
 
         {/* Challenges List */}
         {loading ? (
-          <div className="flex justify-center py-20">
-            <Spin size="large" />
-          </div>
+          <LoadingSkeleton rows={3} label="ট্রান্সলেশন চ্যালেঞ্জ লোড হচ্ছে..." />
         ) : challenges.length === 0 ? (
           <div className="bg-white rounded-3xl p-12 text-center border border-gray-100 shadow-sm">
             <Empty description="এই ফিল্টারে কোনো ট্রান্সলেশন চ্যালেঞ্জ পাওয়া যায়নি" />

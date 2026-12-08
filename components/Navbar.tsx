@@ -198,6 +198,15 @@ export default function Navbar() {
       ),
     },
     {
+      key: 'mock-test',
+      icon: <TrophyOutlined className="text-emerald-600 text-sm" />,
+      label: (
+        <Link href="/mock-test" className="font-semibold text-gray-700 text-xs py-1 block">
+          ৫০ প্রশ্নের প্র্যাকটিস মক
+        </Link>
+      ),
+    },
+    {
       key: 'flashcards',
       icon: <FireOutlined className="text-purple-600 text-sm" />,
       label: (
@@ -340,6 +349,7 @@ export default function Navbar() {
       links: [
         { key: 'battle', label: '১‑vs‑১ কুইজ ডুয়েল', href: '/battle', icon: <ThunderboltFilled /> },
         { key: 'quiz', label: 'মডেল টেস্ট', href: '/quiz', icon: <TrophyOutlined /> },
+        { key: 'mock-test', label: '৫০ প্রশ্নের প্র্যাকটিস মক', href: '/mock-test', icon: <TrophyOutlined /> },
         { key: 'flashcards', label: 'রিভিশন ফ্ল্যাশকার্ড', href: '/flashcards', icon: <FireOutlined /> },
         { key: 'cloze', label: 'ক্লজ টেস্ট', href: '/cloze', icon: <ReadOutlined /> },
         { key: 'spelling', label: 'বানান শুদ্ধিকরণ', href: '/spelling', icon: <CheckCircleFilled /> },
@@ -440,7 +450,7 @@ export default function Navbar() {
         <NavbarTicker isTransparent={isTransparent} />
 
         {/* Desktop Navbar Row */}
-        <div className="hidden md:flex max-w-7xl mx-auto px-4 h-16 items-center justify-between">
+        <div className="flex max-w-7xl mx-auto px-4 h-16 items-center justify-between">
           {/* Left: Mobile hamburger & Brand */}
           <div className="flex items-center gap-3">
             <Button
@@ -510,7 +520,7 @@ export default function Navbar() {
             </Link>
 
             {/* Preparation Modules Dropdown */}
-            <Dropdown menu={{ items: prepDropdownItems }} placement="bottom" trigger={['hover', 'click']}>
+            <Dropdown menu={{ items: prepDropdownItems }} placement="bottom" trigger={['hover', 'click']} getPopupContainer={(triggerNode) => triggerNode.parentElement ?? document.body} overlayStyle={{ zIndex: 1100 }}>
               <button
                 type="button"
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border-none bg-transparent ${
@@ -547,7 +557,7 @@ export default function Navbar() {
             </Link>
 
             {/* Practice & Tests Dropdown */}
-            <Dropdown menu={{ items: practiceDropdownItems }} placement="bottom" trigger={['hover', 'click']}>
+            <Dropdown menu={{ items: practiceDropdownItems }} placement="bottom" trigger={['hover', 'click']} getPopupContainer={(triggerNode) => triggerNode.parentElement ?? document.body} overlayStyle={{ zIndex: 1100 }}>
               <button
                 type="button"
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border-none bg-transparent ${
@@ -567,7 +577,7 @@ export default function Navbar() {
             </Dropdown>
 
             {/* Tools & Resources Dropdown */}
-            <Dropdown menu={{ items: resourceDropdownItems }} placement="bottom" trigger={['hover', 'click']}>
+            <Dropdown menu={{ items: resourceDropdownItems }} placement="bottom" trigger={['hover', 'click']} getPopupContainer={(triggerNode) => triggerNode.parentElement ?? document.body} overlayStyle={{ zIndex: 1100 }}>
               <button
                 type="button"
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border-none bg-transparent ${
@@ -620,7 +630,7 @@ export default function Navbar() {
 
             {/* Auth Dropdown or Login Button */}
             {session?.user ? (
-              <Dropdown menu={{ items: userMenuItems }} placement="bottomRight" arrow>
+              <Dropdown menu={{ items: userMenuItems }} placement="bottomRight" arrow getPopupContainer={(triggerNode) => triggerNode.parentElement ?? document.body}>
                 <div className="cursor-pointer p-0.5 rounded-full hover:ring-2 hover:ring-emerald-500 transition">
                   {session.user.image ? (
                     <img

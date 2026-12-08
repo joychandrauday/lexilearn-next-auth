@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import LoadingSkeleton, { PageSkeleton } from '../../components/LoadingSkeleton';
 import Link from 'next/link';
-import { Card, Tag, Button, Spin, Tabs, Select, Input, Empty, Progress, Tooltip, message } from 'antd';
+import { Card, Tag, Button, Tabs, Select, Input, Empty, Progress, Tooltip, message } from 'antd';
 import {
   BankOutlined,
   BookOutlined,
@@ -325,10 +326,7 @@ export default function FocusWritingCatalogPage() {
 
         {/* Catalog Grid */}
         {loading ? (
-          <div className="py-20 flex flex-col items-center justify-center">
-            <Spin size="large" />
-            <p className="mt-4 text-sm font-medium text-gray-500">ফোকাস রাইটিং লোড হচ্ছে...</p>
-          </div>
+          <LoadingSkeleton rows={4} label="ফোকাস রাইটিং লোড হচ্ছে..." />
         ) : displayedTopics.length === 0 ? (
           <Card className="rounded-2xl border-dashed border-gray-300 py-12 text-center">
             <Empty

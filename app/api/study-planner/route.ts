@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { todayDhaka } from '../../../lib/date-dhaka';
 import { connectDb } from '../../../lib/db';
 import StudyRoutine, { IStudyRoutine } from '../../../lib/models/StudyRoutine';
 import UserProfile from '../../../lib/models/UserProfile';
@@ -77,7 +78,7 @@ export async function GET(req: NextRequest) {
     await connectDb();
     const { searchParams } = new URL(req.url);
 
-    const todayStr = new Date().toISOString().split('T')[0];
+    const todayStr = todayDhaka();
     const date = searchParams.get('date') || todayStr;
     const userEmail = (searchParams.get('userEmail') || 'community@lexilearn.com')
       .toLowerCase()
@@ -168,7 +169,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'User login required' }, { status: 401 });
     }
 
-    const todayStr = date || new Date().toISOString().split('T')[0];
+    const todayStr = date || todayDhaka();
     let routine = await StudyRoutine.findOne({ userEmail: cleanEmail, date: todayStr });
 
     if (!routine) {

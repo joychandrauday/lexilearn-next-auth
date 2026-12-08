@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import LoadingSkeleton, { PageSkeleton } from '../../components/LoadingSkeleton';
 import Link from 'next/link';
-import { Card, Progress, Button, Spin, Tag } from 'antd';
+import { Card, Progress, Button, Tag } from 'antd';
 import {
   FireFilled,
   TrophyFilled,
@@ -48,11 +49,7 @@ export default function StudentDashboardPage() {
   }, []);
 
   if (loading) {
-    return (
-      <div className="flex min-h-[70vh] items-center justify-center">
-        <Spin size="large" />
-      </div>
-    );
+    return <PageSkeleton label="ড্যাশবোর্ড লোড হচ্ছে..." />;
   }
 
   const hfPercent =

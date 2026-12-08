@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { todayDhaka } from '../../../lib/date-dhaka';
 import { connectDb } from '../../../lib/db';
 import FocusSession from '../../../lib/models/FocusSession';
 import StudyRoutine from '../../../lib/models/StudyRoutine';
@@ -15,7 +16,7 @@ export async function GET(req: NextRequest) {
     const daysCount = parseInt(searchParams.get('days') || '14', 10);
 
     const today = new Date();
-    const todayStr = today.toISOString().split('T')[0];
+    const todayStr = todayDhaka(today);
 
     // Compute past dates
     const dateList: string[] = [];
@@ -97,7 +98,7 @@ export async function POST(req: NextRequest) {
       durationSeconds = 0,
       durationMinutes = 0,
       mode = 'pomodoro',
-      date = new Date().toISOString().split('T')[0],
+      date = todayDhaka(),
       completed = true,
       notes = '',
       userEmail: rawEmail,

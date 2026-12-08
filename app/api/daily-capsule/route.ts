@@ -5,6 +5,7 @@ import UserProfile from '../../../lib/models/UserProfile';
 import AspirantItem from '../../../lib/models/AspirantItem';
 import Word from '../../../lib/models/Word';
 import { getOrCreateDailyCapsule } from '../../../lib/daily-capsule-generator';
+import { todayDhaka } from '../../../lib/date-dhaka';
 
 const TARGET_EXAM_COUNTDOWNS = [
   {
@@ -33,7 +34,7 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
 
     // Default to today's date in YYYY-MM-DD
-    const todayStr = new Date().toISOString().split('T')[0];
+    const todayStr = todayDhaka();
     const requestedDate = searchParams.get('date') || todayStr;
     const userEmail = (searchParams.get('userEmail') || '').toLowerCase().trim();
 
@@ -97,7 +98,7 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'User login required' }, { status: 401 });
       }
 
-      const targetDate = date || new Date().toISOString().split('T')[0];
+      const targetDate = date || todayDhaka();
       const capsule = await DailyCapsule.findOne({ date: targetDate });
 
       if (!capsule) {
