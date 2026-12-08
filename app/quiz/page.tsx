@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useEffect, useState, useRef, useCallback } from 'react';
+import LoadingSkeleton, { PageSkeleton } from '../../components/LoadingSkeleton';
 import axios from 'axios';
-import { Button, Progress, Spin, Select, Switch } from 'antd';
+import { Button, Progress, Select, Switch } from 'antd';
 import {
   SoundOutlined,
   ReloadOutlined,
@@ -288,9 +289,7 @@ export default function QuizPage() {
       </div>
 
       {loading ? (
-        <div className="py-20 flex justify-center items-center">
-          <Spin size="large" />
-        </div>
+        <LoadingSkeleton rows={3} label="কুইজ লোড হচ্ছে..." />
       ) : !quizStarted ? (
         /* Pre-quiz Start Card */
         <div className="bg-white rounded-3xl p-8 text-center shadow-md border border-gray-100 max-w-md mx-auto">

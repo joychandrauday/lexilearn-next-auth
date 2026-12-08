@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import LoadingSkeleton, { PageSkeleton } from '../../components/LoadingSkeleton';
+import { todayDhaka } from '../../lib/date-dhaka';
 import Link from 'next/link';
 import axios from 'axios';
 import { useSession } from 'next-auth/react';
@@ -362,7 +364,7 @@ export default function DailyCapsulePage() {
               </span>
               <span className="text-slate-400 text-xs flex items-center gap-1 bg-white/5 border border-white/10 px-3 py-1 rounded-full">
                 <CalendarOutlined className="text-emerald-400" />
-                {capsule?.date || new Date().toISOString().split('T')[0]}
+                {capsule?.date || todayDhaka()}
               </span>
             </div>
 
@@ -555,8 +557,8 @@ export default function DailyCapsulePage() {
 
         {/* CONTENT BODY */}
         {loading ? (
-          <div className="py-24 text-center bg-white rounded-3xl border border-slate-200 shadow-xs">
-            <Spin size="large" tip="আজকের হাই-ইল্ড ক্যাপসুল লোড হচ্ছে..." />
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-xs p-6">
+            <LoadingSkeleton rows={4} label="আজকের হাই-ইল্ড ক্যাপসুল লোড হচ্ছে..." />
           </div>
         ) : (
           <div className="space-y-6">

@@ -29,7 +29,7 @@ interface IMistakeItem {
 }
 
 export default function MistakeVaultPage() {
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
   const [mistakes, setMistakes] = useState<IMistakeItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'unresolved' | 'resolved'>('unresolved');
@@ -131,7 +131,11 @@ export default function MistakeVaultPage() {
         </button>
       </div>
 
-      {!session?.user ? (
+      {status === 'loading' ? (
+        <div className="py-20 flex justify-center items-center">
+          <Spin size="large" />
+        </div>
+      ) : !session?.user ? (
         <div className="bg-white rounded-3xl p-10 text-center border border-gray-100 shadow-sm">
           <SafetyCertificateOutlined className="text-5xl text-rose-500 mb-3" />
           <h3 className="text-2xl font-black text-gray-800 mb-2">লগইন প্রয়োজন</h3>

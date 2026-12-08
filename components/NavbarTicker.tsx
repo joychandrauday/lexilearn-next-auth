@@ -192,7 +192,7 @@ export default function NavbarTicker({ isTransparent = false }: NavbarTickerProp
         <button
           type="button"
           onClick={handleClick}
-          title="বিস্তারিত পড়তে ক্লিক করুন"
+          title={`${current.title}: ${current.detail}`}
           className={`flex-1 flex items-center gap-2 overflow-hidden text-left bg-transparent border-none p-0 cursor-pointer group transition-opacity duration-200 ${
             animating ? 'opacity-0 translate-y-1' : 'opacity-100 translate-y-0'
           }`}

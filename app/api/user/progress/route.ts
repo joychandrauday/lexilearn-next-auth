@@ -2,17 +2,15 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectDb } from '../../../../lib/db';
 import UserProgress from '../../../../lib/models/UserProgress';
 import UserProfile from '../../../../lib/models/UserProfile';
+import { todayDhaka, yesterdayDhaka } from '../../../../lib/date-dhaka';
 import Word from '../../../../lib/models/Word';
 
 function getTodayString(): string {
-  const now = new Date();
-  return now.toISOString().split('T')[0];
+  return todayDhaka();
 }
 
 function getYesterdayString(): string {
-  const d = new Date();
-  d.setDate(d.getDate() - 1);
-  return d.toISOString().split('T')[0];
+  return yesterdayDhaka();
 }
 
 export async function GET(req: NextRequest) {

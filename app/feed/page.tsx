@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Button, Spin, Empty, Tag, Tooltip } from 'antd';
+import LoadingSkeleton, { PageSkeleton } from '../../components/LoadingSkeleton';
+import { Button, Empty, Tag, Tooltip } from 'antd';
 import {
   PlusOutlined,
   ReloadOutlined,
@@ -298,9 +299,8 @@ export default function FeedPage() {
       {/* Main Single-Stroke Reel Feed Area */}
       <div className="flex-1 relative w-full flex items-center justify-center overflow-hidden bg-slate-100/60">
         {loading ? (
-          <div className="flex flex-col items-center justify-center py-20 text-center">
-            <Spin size="large" />
-            <p className="mt-3 text-gray-400 font-bold text-xs">প্রস্তুতি ক্যাপসুল লোড হচ্ছে...</p>
+          <div className="w-full max-w-md px-4">
+            <LoadingSkeleton rows={3} label="প্রস্তুতি ক্যাপসুল লোড হচ্ছে..." />
           </div>
         ) : posts.length === 0 ? (
           <div className="bg-white rounded-3xl border border-gray-200 p-8 text-center max-w-sm mx-4 shadow-sm">

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import LoadingSkeleton, { PageSkeleton } from '../../components/LoadingSkeleton';
 import Link from 'next/link';
 import axios from 'axios';
 import { useSession, signIn } from 'next-auth/react';
@@ -23,7 +24,7 @@ import {
   CheckOutlined,
   SettingOutlined,
 } from '@ant-design/icons';
-import { Button, Tag, Spin, Modal, Form, Input, Select, Progress } from 'antd';
+import { Button, Tag, Modal, Form, Input, Select, Progress } from 'antd';
 
 const { Option } = Select;
 const { TextArea } = Input;
@@ -55,6 +56,16 @@ export default function StudyPlannerPage() {
   const [weeklyHistory, setWeeklyHistory] = useState<any[]>([]);
   const [countdowns, setCountdowns] = useState<any[]>([]);
   const [totalFocusMinutes, setTotalFocusMinutes] = useState(0);
+  // Today's snapshot (single source: /api/user/progress — same as streak)
+  const [dueCount, setDueCount] = useState<number | null>(null);
+  const [todayStreak, setTodayStreak] = useState<number | null>(null);
+  const todayLabel = new Intl.DateTimeFormat('bn-BD', {
+    timeZone: 'Asia/Dhaka',
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(new Date());
 
   // Filters
   const [selectedSlot, setSelectedSlot] = useState<string>('all');
@@ -101,6 +112,22 @@ export default function StudyPlannerPage() {
     if (activeEmail) {
       fetchPlanner();
     }
+  }, [activeEmail]);
+
+  // Today's capsule / SM-2 due / streak — one source (/api/user/progress)
+  useEffect(() => {
+    if (!activeEmail) return;
+    axios
+      .get('/api/user/progress', { params: { user: activeEmail } })
+      .then((res) => {
+        if (res.data?.success) {
+          setDueCount(typeof res.data.dueCount === 'number' ? res.data.dueCount : null);
+          setTodayStreak(
+            typeof res.data.progress?.streak === 'number' ? res.data.progress.streak : null,
+          );
+        }
+      })
+      .catch(() => {});
   }, [activeEmail]);
 
   // Pomodoro Timer Countdown Effect
@@ -353,8 +380,51 @@ export default function StudyPlannerPage() {
         </div>
       </section>
 
+      {/* Today's Plan — capsule + SM-2 due + quiz + pomodoro + mock (Phase 1) */}
+      <section className="max-w-6xl mx-auto px-4 -mt-6 relative z-10">
+        <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-base sm:text-lg font-black text-slate-900 m-0">
+              আজকের প্ল্যান — {todayLabel}
+            </h2>
+            {todayStreak !== null && (
+              <span className="bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold px-3 py-1 rounded-full">
+                স্ট্রিক: {todayStreak} দিন
+              </span>
+            )}
+          </div>
+          <p className="text-xs text-slate-500 mt-1">
+            আজকের ক্যাপসুল, রিভিশন আর কুইজ — এক জায়গায়। স্ট্রিকের একমাত্র উৎস /api/user/progress।
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-4">
+            <Link href="/daily-capsule" className="block rounded-2xl border border-slate-200 bg-slate-50 p-3 hover:border-teal-400 hover:bg-teal-50 transition">
+              <span className="block text-sm font-black text-slate-900">আজকের ক্যাপসুল</span>
+              <span className="block text-[11px] text-slate-500 mt-0.5">৫ ভোকাব + ৫ কুইজ + ৫ পয়েন্ট</span>
+            </Link>
+            <Link href="/flashcards" className="block rounded-2xl border border-slate-200 bg-slate-50 p-3 hover:border-teal-400 hover:bg-teal-50 transition">
+              <span className="block text-sm font-black text-slate-900">ফ্ল্যাশকার্ড রিভিশন</span>
+              <span className="block text-[11px] text-slate-500 mt-0.5">
+                {dueCount !== null ? `আজ ডিউ: ${dueCount}টি` : 'আজকের ডিউ দেখুন'}
+              </span>
+            </Link>
+            <Link href="/quiz" className="block rounded-2xl border border-slate-200 bg-slate-50 p-3 hover:border-teal-400 hover:bg-teal-50 transition">
+              <span className="block text-sm font-black text-slate-900">কুইজ</span>
+              <span className="block text-[11px] text-slate-500 mt-0.5">টপিকভিত্তিক মডেল টেস্ট</span>
+            </Link>
+            <Link href="/pomodoro" className="block rounded-2xl border border-slate-200 bg-slate-50 p-3 hover:border-teal-400 hover:bg-teal-50 transition">
+              <span className="block text-sm font-black text-slate-900">পোমোডোরো</span>
+              <span className="block text-[11px] text-slate-500 mt-0.5">আজকের ফোকাস: {routine?.focusMinutes || 0} মিনিট</span>
+            </Link>
+            <Link href="/mock-test" className="block rounded-2xl border border-teal-200 bg-teal-50 p-3 hover:border-teal-400 transition">
+              <span className="block text-sm font-black text-teal-900">৫০ প্রশ্নের প্র্যাকটিস মক</span>
+              <span className="block text-[11px] text-teal-700 mt-0.5">৫০ মিনিট · −০.২৫ নেগেটিভ মার্কিং</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Main Container */}
-      <main className="max-w-6xl mx-auto px-4 -mt-6 space-y-6">
+      <main className="max-w-6xl mx-auto px-4 mt-6 space-y-6">
         {/* Guest Mode Notice */}
         {!session?.user?.email && (
           <div className="bg-amber-50/90 border border-amber-200 text-amber-900 px-4 py-3 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
@@ -459,8 +529,8 @@ export default function StudyPlannerPage() {
 
             {/* Task List */}
             {loading ? (
-              <div className="py-20 text-center bg-white rounded-3xl border border-slate-200">
-                <Spin size="large" tip="রুটিন লোড হচ্ছে..." />
+              <div className="bg-white rounded-3xl border border-slate-200 p-6">
+                <LoadingSkeleton rows={3} label="রুটিন লোড হচ্ছে..." />
               </div>
             ) : filteredTasks.length === 0 ? (
               <div className="py-16 text-center bg-white rounded-3xl border border-slate-200 space-y-2">

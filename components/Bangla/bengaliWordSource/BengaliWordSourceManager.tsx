@@ -16,6 +16,7 @@ import {
   InfoCircleOutlined,
 } from '@ant-design/icons';
 import { useSession } from 'next-auth/react';
+import { isAdminEmail } from '../../../lib/config/admin';
 import WordByLanguageModal from './WordByLanguageModal';
 import { toast } from 'sonner';
 
@@ -259,10 +260,15 @@ const WordSourceManager = () => {
       key: 'action',
       width: 100,
       render: (_: any, record: any) => {
+        // Community records may only be edited/deleted by an admin.
+        // Previously every signed-in visitor counted as "owner" of community
+        // records, so edit/delete showed for everyone. Admin emails come
+        // from NEXT_PUBLIC_ADMIN_EMAILS (empty until Joy provides the list).
         const isOwner =
-          !record.userEmail ||
-          record.userEmail === 'community@lexilearn.com' ||
-          session?.user?.email === record.userEmail;
+          isAdminEmail(session?.user?.email) ||
+          (!!record.userEmail &&
+            record.userEmail !== 'community@lexilearn.com' &&
+            session?.user?.email === record.userEmail);
 
         return (
           <Space size="small">

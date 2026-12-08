@@ -341,6 +341,45 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* FREE TOOLS — discoverability (Phase 0): Pomodoro, Panic Sheet, Capsule,
+          Planner and the practice mock were buried in dropdowns/footer. */}
+      <section className="py-10 md:py-14 bg-slate-50 border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 m-0">ফ্রি টুলস — আজই ব্যবহার করুন</h2>
+              <p className="text-sm text-slate-500 mt-1 m-0">প্রতিদিনের প্রস্তুতির সব টুল এক জায়গায় — সম্পূর্ণ ফ্রি।</p>
+            </div>
+            <Link href="/planner" className="text-sm font-bold text-teal-700 hover:text-teal-800 inline-flex items-center gap-1">
+              প্ল্যানার খুলুন <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+            {[
+              { href: '/daily-capsule', title: 'ডেইলি ক্যাপসুল', sub: '৫ ভোকাব + ৫ কুইজ' },
+              { href: '/pomodoro', title: 'পোমোডোরো', sub: 'ফোকাস টাইমার' },
+              { href: '/panic-sheet', title: 'প্যানিক শিট', sub: 'শেষ মুহূর্তের ৫০ শব্দ' },
+              { href: '/planner', title: 'প্ল্যানার', sub: 'দৈনিক রুটিন ও স্ট্রিক' },
+              { href: '/mock-test', title: 'প্র্যাকটিস মক', sub: '৫০ প্রশ্ন · ৫০ মিনিট' },
+              { href: '/campaign', title: 'BCS সারভাইভার', sub: '৫ ধাপ · ১৫ স্টার' },
+              { href: '/focus-writing', title: 'ফোকাস রাইটিং', sub: '৩৮ টপিক · ব্যাংক রিটেন' },
+            ].map((t) => (
+              <Link
+                key={t.href}
+                href={t.href}
+                className="block bg-white rounded-2xl border border-gray-200 p-4 shadow-xs hover:border-teal-400 hover:shadow-md transition"
+              >
+                <span className="block text-sm font-black text-slate-900">{t.title}</span>
+                <span className="block text-xs text-slate-500 mt-1">{t.sub}</span>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-teal-700">
+                  খুলুন <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 2. OUR GOAL & ASPIRANT INNER PSYCHOLOGY (আমাদের লক্ষ্য ও অঙ্গীকার) */}
       <section className="py-16 md:py-24 bg-white border-b border-gray-200">
         <div className="max-w-5xl mx-auto px-4">
