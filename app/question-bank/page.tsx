@@ -199,7 +199,7 @@ export default function QuestionBankPage() {
             </span>
 
             {/* Session Performance Stats */}
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <div className="bg-slate-50 border border-slate-200 px-3 py-1 rounded-full text-xs font-bold text-slate-600">
                 উত্তর দিয়েছ: <span className="text-amber-600">{toBnDigits(sessionStats.solved)}</span>
               </div>
