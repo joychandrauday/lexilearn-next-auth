@@ -24,6 +24,7 @@ import { getFocusWritingStats } from '../../actions/focus-writing.actions';
 import { getCurrentStudent } from '../../actions/auth.actions';
 import { ExamSyllabusMatrix } from '@/components/dashboard/ExamSyllabusMatrix';
 import WeaknessCard from '../../components/WeaknessCard';
+import DashboardPrepareCard from '../../components/prepare/DashboardPrepareCard';
 
 export default function StudentDashboardPage() {
   const [loading, setLoading] = useState(true);
@@ -103,6 +104,9 @@ export default function StudentDashboardPage() {
 
         {/* Weakness diagnosis + due revision (unified Attempt history) */}
         <WeaknessCard />
+
+        {/* Prepare mastery summary (weakest topics, due revision, mock trend) */}
+        <DashboardPrepareCard />
 
         {/* Two Primary Learning Engines */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

@@ -31,6 +31,11 @@ export interface IUserProfile extends Document {
   duelLosses?: number;
   duelDraws?: number;
   duelRating?: number;
+  /** First-touch acquisition (Facebook funnel etc.), set once. */
+  firstTouchSource?: string;
+  firstTouchMedium?: string;
+  firstTouchCampaign?: string;
+  firstTouchAt?: Date;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -166,6 +171,10 @@ const userProfileSchema = new Schema<IUserProfile>(
       type: Number,
       default: 1200,
     },
+    firstTouchSource: { type: String, default: '' },
+    firstTouchMedium: { type: String, default: '' },
+    firstTouchCampaign: { type: String, default: '' },
+    firstTouchAt: { type: Date, default: null },
   },
   { timestamps: true }
 );

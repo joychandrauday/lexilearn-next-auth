@@ -7,6 +7,7 @@ import PwaRegister from '../components/PwaRegister';
 import AIChatBot from '../components/AIChatBot';
 import SmartAuthPrompt from '../components/Auth/SmartAuthPrompt';
 import TodayBanner from '../components/Today/TodayBanner';
+import FunnelCapture from '../components/prepare/FunnelCapture';
 import { Hind_Siliguri } from 'next/font/google';
 import { Toaster } from 'sonner';
 import type { Metadata } from 'next';
@@ -161,6 +162,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <TodayBanner />
           <BottomNav />
           <Toaster richColors expand={true} position="top-center" />
+          <FunnelCapture />
           <Analytics />
         </Providers>
       </body>

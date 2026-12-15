@@ -41,6 +41,19 @@ export interface IQuestionBankItem extends Document {
   topicCanonical: string;
   topicLabelBn: string;
   topicRaw: string;
+  /** Taxonomy tag confidence from the bank topic map: high | medium | low. */
+  confidence?: string;
+  /** When a human verified a low-confidence tag in the editorial queue. */
+  confidenceReviewedAt?: Date | null;
+  confidenceReviewedBy?: string;
+
+  // --- Practice questions (Phase 5 editorial queue) ---
+  /** True for newly authored practice questions; they never carry an exam tag. */
+  isPractice: boolean;
+  /** Bangla explanation (backfilled over time); falls back to `explanation`. */
+  explanationBn: string;
+  /** Editorial review gate for practice questions. PY items are 'published'. */
+  reviewStatus: 'draft' | 'reviewed' | 'published';
 
   // --- Today / date events (PR-2 links sourceIds here) ---
   dateEventIds: string[];
@@ -94,6 +107,18 @@ const QuestionBankItemSchema = new Schema<IQuestionBankItem>(
     topicCanonical: { type: String, default: '' },
     topicLabelBn: { type: String, default: '' },
     topicRaw: { type: String, default: '' },
+    confidence: { type: String, default: '', index: true },
+    confidenceReviewedAt: { type: Date, default: null },
+    confidenceReviewedBy: { type: String, default: '' },
+
+    isPractice: { type: Boolean, default: false, index: true },
+    explanationBn: { type: String, default: '' },
+    reviewStatus: {
+      type: String,
+      enum: ['draft', 'reviewed', 'published'],
+      default: 'published',
+      index: true,
+    },
 
     dateEventIds: [{ type: String }],
 
