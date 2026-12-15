@@ -1464,6 +1464,11 @@ export default function LandingPage() {
                   আমার প্রোফাইল সেট করুন
                 </Button>
               </Link>
+              <div className="w-full text-center">
+                <Link href="/prepare" className="text-sm font-bold text-emerald-200 hover:text-white underline underline-offset-4">
+                  সব পরীক্ষার এক জায়গায় প্রস্তুতি দেখো →
+                </Link>
+              </div>
             </div>
           </div>
         </div>
