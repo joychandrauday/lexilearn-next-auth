@@ -202,7 +202,7 @@ export default function NavbarTicker({ isTransparent = false }: NavbarTickerProp
           <span
             className={`shrink-0 text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-md border transition-transform group-hover:scale-105 ${badgeStyle.bg} ${badgeStyle.text} ${badgeStyle.border}`}
           >
-            {current.badge}
+            {current.badge.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').trim()}
           </span>
 
           {/* Main Text Content */}
