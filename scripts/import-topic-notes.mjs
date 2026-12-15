@@ -72,10 +72,17 @@ const NOTES = [
   { n: '52', file: 'owlprep-note-52-data-interpretation-sufficiency-draft-2026-12-16.md', topicKey: 'series-sequences-data-interpretation' },
   { n: '53', file: 'owlprep-note-53-ict-database-programming-draft-2026-12-16.md', topicKey: 'data-database-programming' },
   { n: '58', file: 'owlprep-note-58-gk-sports-awards-draft-2026-12-16.md', topicKey: 'sports-awards-books-personalities-general-knowledge' },
+  { n: '33', file: 'owlprep-note-33-global-politics-diplomacy-draft-2026-12-16.md', topicKey: 'global-politics-diplomacy' },
+  { n: '34', file: 'owlprep-note-34-science-physics-draft-2026-12-16.md', topicKey: 'physics' },
+  { n: '36', file: 'owlprep-note-36-ict-software-os-programming-draft-2026-12-16.md', topicKey: 'software-operating-system-applications' },
+  { n: '38', file: 'owlprep-note-38-analytical-number-series-coding-draft-2026-12-16.md', topicKey: 'number-letter-series' },
+  { n: '41', file: 'owlprep-note-41-science-biology-draft-2026-12-16.md', topicKey: 'biology-human-body-health' },
+  { n: '54', file: 'owlprep-note-54-mental-ability-syllogism-ranking-draft-2026-12-16.md', topicKey: 'syllogism-logical-deduction' },
+  { n: '55', file: 'owlprep-note-55-world-geography-draft-2026-12-16.md', topicKey: 'world-geography' },
   // 56 NO-TOPIC (LCM/HCF/divisibility): NOT imported until Joy decides new
   // topic vs cross-link. 59/60 MULTI-TOPIC: also NOT imported (see report).
 ];
-const PUBLISH = new Set(['01', '03', '04', '05', '06', '09', '10', '11', '13', '15', '19', '20', '42', '43', '45', '46', '51', '53']);
+const PUBLISH = new Set(['01', '03', '04', '05', '06', '09', '10', '11', '13', '15', '19', '20', '42', '43', '45', '46', '51', '53', '33', '34', '36', '38', '41', '54', '55', '44', '47', '52', '58']);
 
 const TYPO_FIXES = [
   ['discussed about the mater.', 'discussed about the matter.'],
@@ -161,7 +168,10 @@ function parseDraft(text) {
 
   let noteBn = bodyParts.join('\n\n');
   for (const [from, to] of TYPO_FIXES) noteBn = noteBn.split(from).join(to);
-  return { title, noteBn, traps, tricks };
+  // Drop any remaining lines containing U+FFFD glitch chars (broken-letter meta lines).
+  const deglitch = (arr) => arr.map((s) => s.split('\n').filter((l) => !l.includes('\uFFFD')).join('\n'));
+  noteBn = deglitch([noteBn])[0];
+  return { title, noteBn, traps: traps.filter((t) => !t.includes('\uFFFD')), tricks: tricks.filter((t) => !t.includes('\uFFFD')) };
 }
 
 function loadEnvLocal() {
@@ -213,6 +223,19 @@ if (!process.env.MONGODB_URI) {
 }
 await mongoose.connect(process.env.MONGODB_URI);
 console.log(`Connected: ${mongoose.connection.name}`);
+
+// Single-importer lock: refuse to run against a fresh foreign lock.
+{
+  const lock = await mongoose.connection.db.collection('adminsettings').findOne({ key: 'topicnote_import_lock' });
+  const raw = String(lock?.value || '');
+  const ts = Date.parse(raw.split(':').pop() || '');
+  if (raw && !raw.startsWith('opencode-batch5-publish') && Number.isFinite(ts) && Date.now() - ts < 15 * 60 * 1000) {
+    console.error(`ABORT: fresh importer lock held by ${raw} — pause the parallel importer first (or wait 15 min).`);
+    await mongoose.disconnect();
+    process.exit(2);
+  }
+  console.log(`Importer lock: ${raw || 'none'} (proceeding as lock holder).`);
+}
 
 const TopicNote = mongoose.models.TopicNote ||
   mongoose.model('TopicNote', new mongoose.Schema({
