@@ -359,8 +359,8 @@ export default function DailyCapsulePage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-black px-3.5 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
-                <span>🦉</span>
-                <span>{siteConfig.name} DAILY CAPSULE</span>
+                <img src="/iconflat.png" alt="" className="w-4 h-4 object-contain" />
+                <span>দৈনিক ক্যাপসুল</span>
               </span>
               <span className="text-slate-400 text-xs flex items-center gap-1 bg-white/5 border border-white/10 px-3 py-1 rounded-full">
                 <CalendarOutlined className="text-emerald-400" />
@@ -1255,7 +1255,7 @@ export default function DailyCapsulePage() {
       <Modal
         title={
           <div className="flex items-center gap-2 text-base font-black text-slate-900">
-            <span>🦉</span>
+            <img src="/iconflat.png" alt="" className="w-6 h-6 object-contain" />
             <span>আজকের ক্যাপসুল বন্ধুদের সাথে শেয়ার করুন</span>
           </div>
         }

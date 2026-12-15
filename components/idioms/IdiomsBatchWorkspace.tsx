@@ -411,7 +411,7 @@ export default function IdiomsBatchWorkspace({
       >
         <div className="py-6 px-2 text-center">
           <div className="w-20 h-20 bg-amber-50 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl shadow-inner animate-bounce">
-            🏆
+            <TrophyFilled />
           </div>
           <h2 className="text-2xl font-black text-gray-900 mb-1">
             ব্যাচ সম্পন্ন হয়েছে!

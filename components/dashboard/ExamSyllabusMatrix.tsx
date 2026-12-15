@@ -34,7 +34,10 @@ import {
   ChevronRight,
   Filter,
   Search,
-  BookMarked
+  BookMarked,
+  Target,
+  PenLine,
+  Mic,
 } from 'lucide-react';
 import { 
   EXAM_SYLLABUS_CONFIG, 
@@ -77,10 +80,10 @@ const EXAM_TABS: { id: ExamId; label: string; sublabel: string; icon: React.Elem
   { id: 'primary', label: 'Primary & NTRCA', sublabel: 'Teacher Recruitment', icon: GraduationCap },
 ];
 
-const STAGE_TABS: { id: StageId; label: string; iconEmoji: string }[] = [
-  { id: 'preli', label: 'Preliminary', iconEmoji: '🎯' },
-  { id: 'written', label: 'Written', iconEmoji: '✍️' },
-  { id: 'viva', label: 'Viva Voce', iconEmoji: '🎙️' },
+const STAGE_TABS: { id: StageId; label: string; icon: React.ReactNode }[] = [
+  { id: 'preli', label: 'প্রিলিমিনারি', icon: <Target className="w-4 h-4" /> },
+  { id: 'written', label: 'লিখিত', icon: <PenLine className="w-4 h-4" /> },
+  { id: 'viva', label: 'ভাইভা', icon: <Mic className="w-4 h-4" /> },
 ];
 
 export function ExamSyllabusMatrix() {
@@ -230,7 +233,7 @@ export function ExamSyllabusMatrix() {
                       : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
                   }`}
                 >
-                  <span className="text-sm">{stage.iconEmoji}</span>
+                  <span className="flex">{stage.icon}</span>
                   <span>{stage.label}</span>
                 </button>
               );

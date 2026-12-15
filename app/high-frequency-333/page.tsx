@@ -55,7 +55,7 @@ export default function HighFrequency333Page() {
       <div className="max-w-2xl mx-auto py-12 px-4 text-center">
         <div className="bg-white p-8 sm:p-12 rounded-3xl border border-gray-100 shadow-xl">
           <div className="w-24 h-24 bg-amber-100 text-amber-500 rounded-full flex items-center justify-center mx-auto text-5xl mb-6 shadow-md animate-bounce">
-            🏆
+            <TrophyFilled />
           </div>
           <h1 className="text-3xl font-black text-gray-900 mb-2">
             অভিনন্দন! আপনি সমগ্র Barron's 333 সম্পন্ন করেছেন!

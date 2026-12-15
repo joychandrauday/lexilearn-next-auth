@@ -174,7 +174,7 @@ export default function PanicSheetPage() {
                     <span className="text-xs text-gray-400 ml-1.5 italic">({w.partOfSpeech || 'n.'})</span>
                     {w.mnemonic && (
                       <p className="text-[11px] text-amber-700 font-bold m-0 mt-0.5">
-                        💡 {w.mnemonic}
+                        {w.mnemonic}
                       </p>
                     )}
                   </div>

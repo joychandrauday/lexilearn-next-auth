@@ -122,7 +122,7 @@ export default function FlipCard({ word, isFlipped, onFlipToggle }: FlipCardProp
             {word.mnemonic && (
               <div className="mb-4 bg-amber-500/10 border border-amber-500/30 p-3.5 rounded-2xl">
                 <div className="text-[11px] font-black uppercase text-amber-400 flex items-center gap-1 mb-1">
-                  💡 মনে রাখার টেকনিক
+                  মনে রাখার টেকনিক
                 </div>
                 <p className="text-xs text-amber-100 font-medium leading-relaxed">
                   {word.mnemonic}

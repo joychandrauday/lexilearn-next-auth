@@ -279,7 +279,7 @@ export default function BankAdResourcesPage() {
 
                 {item.notes && (
                   <p className="text-xs text-slate-400 leading-relaxed bg-slate-950/60 p-3 rounded-xl border border-slate-800/80">
-                    💡 {item.notes}
+                    {item.notes}
                   </p>
                 )}
               </div>

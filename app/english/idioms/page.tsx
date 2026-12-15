@@ -114,7 +114,7 @@ export default function EnglishIdiomsPage() {
       <div className="max-w-2xl mx-auto py-12 px-4 text-center">
         <div className="bg-white p-8 sm:p-12 rounded-3xl border border-gray-100 shadow-xl">
           <div className="w-24 h-24 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto text-5xl mb-6 shadow-md animate-bounce">
-            🏆
+            <TrophyOutlined />
           </div>
           <h1 className="text-3xl font-black text-gray-900 mb-2">
             অভিনন্দন! আপনি সমগ্র English Idioms & Phrases সম্পন্ন করেছেন!
@@ -215,7 +215,7 @@ export default function EnglishIdiomsPage() {
           ) : quizCompleted ? (
             <div className="text-center py-6">
               <div className="w-16 h-16 bg-amber-50 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-3 text-3xl">
-                🏆
+                <TrophyOutlined />
               </div>
               <h3 className="text-2xl font-black text-gray-900 mb-2">মডেল টেস্ট সম্পন্ন!</h3>
               <p className="text-gray-500 text-sm mb-4">
@@ -301,7 +301,7 @@ export default function EnglishIdiomsPage() {
                   }}
                   className="bg-blue-600 rounded-xl font-bold"
                 >
-                  {quizIndex < quizQuestions.length - 1 ? 'পরবর্তী প্রশ্ন →' : 'ফলাফল দেখুন 🏆'}
+                  {quizIndex < quizQuestions.length - 1 ? 'পরবর্তী প্রশ্ন →' : 'ফলাফল দেখুন'}
                 </Button>
               </div>
             </div>

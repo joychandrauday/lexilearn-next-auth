@@ -280,7 +280,7 @@ export default function NewsArchivePage() {
             </Link>
             <div className="flex items-center gap-2">
               <span className="bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 text-xs font-black px-3.5 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
-                <span>🦉</span>
+                <img src="/iconflat.png" alt="" className="w-4 h-4 object-contain" />
                 <span>{siteConfig.parentBrand}</span>
               </span>
               <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold px-3 py-1 rounded-full hidden sm:inline-block">
@@ -573,8 +573,7 @@ export default function NewsArchivePage() {
                     {item.focusWritingPoint && (
                       <div className="bg-blue-50/80 border border-blue-200/70 rounded-xl p-3 space-y-1">
                         <div className="flex items-center gap-1.5 text-xs font-black text-blue-900">
-                          <span>✍️</span>
-                          <span>ফোকাস রাইটিং ও লিখিত পরীক্ষার পয়েন্ট:</span>
+                          <span>ফোকাস রাইটিং ও লিখিত পরীক্ষার পয়েন্ট:</span>
                         </div>
                         <p className="text-xs sm:text-sm text-blue-950 font-medium leading-relaxed m-0">
                           {item.focusWritingPoint}
@@ -689,7 +688,7 @@ export default function NewsArchivePage() {
         <section className="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-6 sm:p-8 border border-indigo-900/50 shadow-md">
           <div className="max-w-3xl space-y-3">
             <div className="inline-flex items-center gap-2 text-xs font-bold text-amber-300 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-300/20">
-              <span>🦉</span> চাকরির পরীক্ষার পত্রিকা পড়ার কৌশল
+              চাকরির পরীক্ষার পত্রিকা পড়ার কৌশল
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-white">
               দৈনিক পত্রিকা থেকে কীভাবে বিসিএস ও ব্যাংক প্রস্তুতি নেবেন?

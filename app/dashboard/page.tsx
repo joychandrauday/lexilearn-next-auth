@@ -246,7 +246,7 @@ export default function StudentDashboardPage() {
               </div>
 
               <div className="bg-indigo-50/70 border border-indigo-200/70 rounded-2xl p-4 my-4 text-xs text-indigo-900 leading-relaxed font-medium">
-                💡 <strong>প্রস্তুতি পরামর্শ:</strong> বিসিএস লিখিত ও বাংলাদেশ ব্যাংক এডি পরীক্ষায় প্রতিদিন অন্তত ১টি বাক্য ড্রিল এবং সপ্তাহে ২টি সম্পাদকীয় অনুচ্ছেদ অনুবাদ অনুশীলন করুন।
+                <strong>প্রস্তুতি পরামর্শ:</strong> বিসিএস লিখিত ও বাংলাদেশ ব্যাংক এডি পরীক্ষায় প্রতিদিন অন্তত ১টি বাক্য ড্রিল এবং সপ্তাহে ২টি সম্পাদকীয় অনুচ্ছেদ অনুবাদ অনুশীলন করুন।
               </div>
             </div>
 

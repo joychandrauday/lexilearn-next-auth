@@ -65,7 +65,7 @@ export async function GET(
               marginBottom: 34 * k,
             }}
           >
-            🦉 OWLPREP · GROW WITH OWL
+            OWLPREP · GROW WITH OWL
           </div>
 
           <div

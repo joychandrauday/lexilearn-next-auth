@@ -389,7 +389,7 @@ export default function HF333HistoryPage() {
                         )}
                         {w.mnemonic && (
                           <div className="bg-amber-50/60 border border-amber-200/50 p-2.5 rounded-xl text-xs text-amber-900 mt-1">
-                            <strong className="text-amber-700">💡 নিমোনিক: </strong>
+                            <strong className="text-amber-700">মনে রাখার কৌশল: </strong>
                             {w.mnemonic}
                           </div>
                         )}

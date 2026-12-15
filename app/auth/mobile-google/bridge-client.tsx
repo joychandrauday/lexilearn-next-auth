@@ -46,7 +46,7 @@ export default function MobileGoogleBridgeClient({
         fontSize: '32px',
         marginBottom: '16px',
       }}>
-        🦉
+        <img src="/iconflat.png" alt="" style={{ width: '40px', height: '40px', objectFit: 'contain' }} />
       </div>
       <h2 style={{ fontSize: '20px', fontWeight: '700', color: '#0f172a', marginBottom: '8px' }}>
         {targetUrl ? 'PrepOwl অ্যাপে ফিরে যাওয়া হচ্ছে...' : 'Google দিয়ে কানেক্ট করা হচ্ছে...'}

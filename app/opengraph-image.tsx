@@ -37,7 +37,7 @@ export default async function Image() {
               marginBottom: '24px',
             }}
           >
-            🦉 {siteConfig.parentBrand.toUpperCase()}
+            {siteConfig.parentBrand.toUpperCase()}
           </div>
           <div
             style={{
