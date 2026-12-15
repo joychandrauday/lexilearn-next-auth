@@ -92,7 +92,7 @@ async function main() {
 
   // 6. Taxonomy integrity
   check('12 subjects', PREPARE_SUBJECTS.length === 12);
-  check('104 topics (subject×topic pairs)', PREPARE_TOPICS.length === 104, String(PREPARE_TOPICS.length));
+  check('105 topics (104 bank pairs + new LCM/HCF topic)', PREPARE_TOPICS.length === 105, String(PREPARE_TOPICS.length));
   check('every topic has a Bangla label', PREPARE_TOPICS.every((t) => /[\u0980-\u09FF]/.test(t.labelBn)));
   check('topic keys unique', new Set(PREPARE_TOPICS.map((t) => t.key)).size === PREPARE_TOPICS.length);
   check('Other resolves per subject', topicKeyForBankRow('Bangla', 'Other') === 'other-bangla' && topicKeyForBankRow('English', 'Other') === 'other-english');
