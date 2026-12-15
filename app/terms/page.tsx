@@ -155,7 +155,7 @@ export default function TermsPage() {
             <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
               <span className="font-bold text-emerald-900 text-sm block">যা আপনি পান</span>
               <p className="text-gray-600 m-0 leading-relaxed">
-                ব্যক্তিগত প্রস্তুতি, শব্দভাণ্ডার, রিভিশন কার্ড, প্রশ্নব্যাংক, প্ল্যানার ও এআই মেন্টর—নিজের শেখার জন্য।
+                ব্যক্তিগত প্রস্তুতি, শব্দভাণ্ডার, রিভিশন কার্ড, প্রশ্নব্যাংক, প্ল্যানার ও Owl AI—নিজের শেখার জন্য।
               </p>
             </div>
             <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-1.5">
@@ -270,14 +270,14 @@ export default function TermsPage() {
               <p className="text-xs sm:text-sm text-gray-600 leading-relaxed m-0">
                 OwlPrep বাংলাদেশের প্রতিযোগিতামূলক চাকরি ও ভর্তি পরীক্ষার প্রস্তুতির জন্য একটি ডিজিটাল শেখার
                 প্ল্যাটফর্ম। এর মধ্যে রয়েছে শব্দভাণ্ডার, বাগধারা, ফ্ল্যাশকার্ড ও SM-2 রিভিশন, প্রশ্নব্যাংক, মডেল টেস্ট,
-                কুইজ ডুয়েল, স্টাডি প্ল্যানার, দৈনিক ক্যাপসুল, নোটবুক, ভুলের খাতা, প্রস্তুতি ফিড এবং Owl AI মেন্টর।
+                কুইজ ডুয়েল, স্টাডি প্ল্যানার, দৈনিক ক্যাপসুল, নোটবুক, ভুলের খাতা, প্রস্তুতি ফিড এবং Owl AI।
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
                   'প্রস্তুতি ও রিভিশনের ব্যক্তিগত টুলস',
                   'স্ট্রিক, XP ও কুইজ ডুয়েলের গেমিফায়েড অভিজ্ঞতা',
-                  'এআই মেন্টরের সহায়তা ও ব্যাখ্যা',
+                  'Owl AI-এর সহায়তা ও ব্যাখ্যা',
                   'বাংলা একাডেমি-ভিত্তিক ভাষা ও বানান সহায়িকা',
                 ].map((item) => (
                   <div

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRightOutlined, FireOutlined, ReadOutlined, TrophyOutlined } from '@ant-design/icons';
+import { ArrowRightOutlined, ReadOutlined, TrophyOutlined } from '@ant-design/icons';
 import { connectDb } from '../../../lib/db';
 import Pack from '../../../lib/models/Pack';
 import QuestionBankItem from '../../../lib/models/QuestionBank';
@@ -82,9 +82,6 @@ export default async function PackDetailPage({
       <section className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 text-white pt-8 pb-14 px-4">
         <div className="max-w-3xl mx-auto space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider bg-white/10 border border-white/20 rounded-full px-3 py-1 text-emerald-200">
-              <FireOutlined /> রিপিট রাডার
-            </span>
             <span className="text-[10px] font-bold text-emerald-300">
               {toBnDigits(questions.length)}টা প্রশ্ন
             </span>

@@ -196,7 +196,7 @@ export default function AIChatBot() {
       return;
     }
     const textContent =
-      `# ${siteConfig.name} AI Mentor Study Notes\n` +
+      `# ${siteConfig.name} — Owl AI-কে জিজ্ঞেস করুন\n` +
       `তারিখ: ${new Date().toLocaleDateString('bn-BD')}\n` +
       `ফোকাস: ${examFocus}\n\n` +
       messages
@@ -257,7 +257,7 @@ export default function AIChatBot() {
 
       const lines = msg.content.split('\n').filter((l) => l.trim().length > 0);
       const firstLine = (lines[0] || '').replace(/^[#\*\s\-]+/, '').trim();
-      const title = firstLine.slice(0, 50) || 'এআই মেন্টর নোট';
+      const title = firstLine.slice(0, 50) || 'Owl AI নোট';
 
       const lower = msg.content.toLowerCase();
       let detectedSubject: 'english' | 'bangla' | 'gk' | 'math' | 'science_it' = 'gk';
@@ -618,7 +618,7 @@ export default function AIChatBot() {
                               : 'bg-gradient-to-tr from-slate-800 to-slate-900 text-emerald-400'
                           }`}
                         >
-                          {isUser ? <UserOutlined /> : <span>🦉</span>}
+                          {isUser ? <UserOutlined /> : <img src="/iconflat.png" alt="" className="w-full h-full object-contain" />}
                         </div>
 
                         <div className={`max-w-[88%] space-y-1.5 ${isUser ? 'items-end' : ''}`}>

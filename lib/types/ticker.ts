@@ -64,7 +64,7 @@ export const FALLBACK_TICKER_ITEMS: TickerItem[] = [
   {
     id: 'fb-bullet-2',
     type: 'bullet',
-    badge: '⚖️ প্রশাসন ও গভর্নেন্স',
+    badge: 'প্রশাসন ও গভর্নেন্স',
     badgeColor: 'purple',
     title: 'সংবিধান অনুচ্ছেদ ১৩৭',
     detail: 'সংবিধানের ১৩৭ অনুচ্ছেদ অনুযায়ী বাংলাদেশ সরকারি কর্ম কমিশন (BPSC) প্রতিষ্ঠিত।',

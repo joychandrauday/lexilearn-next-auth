@@ -29,7 +29,7 @@ export default function TodayQuestions({ date, dateLabelBn, questions, topUpIds 
   const copyShare = () => {
     const text = `আজকের দিন · ${dateLabelBn}
 ━━━━━━━━━━━━━━
-${answered}টার মধ্যে ${correct}টা ঠিক ✅
+মোট ${toBnDigits(questions.length)} টির মধ্যে ${toBnDigits(correct)} টা ঠিক
 বিগত বছরের প্রশ্নসহ প্রতিদিনের সেট:
 https://growwithowl.com/today/${date}
 #OwlPrep #BCS #ব্যাংক_জব`;

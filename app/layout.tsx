@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: '%s | OwlPrep (Grow With Owl)',
   },
   description:
-    'Gamified Spaced Repetition, 1-Minute Micro-Capsules, Smart Question Bank & AI Mentor for BCS, Bank & Career Exams. Created by Joy Chandra Uday.',
+    'বিসিএস ও ব্যাংক পরীক্ষার প্রস্তুতি — বিগত বছরের যাচাই করা প্রশ্ন, ছোট ছোট রিভিশন কার্ড আর Owl AI-কে জিজ্ঞেস করুন।',
   keywords: [
     'OwlPrep',
     'Grow With Owl',
@@ -28,10 +28,10 @@ export const metadata: Metadata = {
     'Bank Job Preparation',
     'বিসিএস প্রস্তুতি',
     'ব্যাংক জব প্রস্তুতি',
-    'Spaced Repetition',
-    'SM-2 Algorithm',
-    'Question Bank',
-    'AI Mentor',
+    'রিভিশন কার্ড',
+    'ভুলের খাতা',
+    'প্রশ্নব্যাংক',
+    'Owl AI-কে জিজ্ঞেস করুন',
     'G2G Digital',
   ],
   authors: [{ name: 'Joy Chandra Uday', url: 'https://joychandrauday-nexus.vercel.app/' }],
@@ -42,9 +42,9 @@ export const metadata: Metadata = {
   },
   manifest: '/manifest.json',
   openGraph: {
-    title: 'OwlPrep — রাতজাগা প্রার্থীদের স্মার্ট চাকরি প্রস্তুতি | Grow With Owl',
+    title: 'OwlPrep — বিসিএস ও ব্যাংক চাকরি প্রস্তুতি | Grow With Owl',
     description:
-      '১ মিনিটের ছোট রিভিশন, বিগত বছরের যাচাই করা প্রশ্নব্যাংক — Owl AI-কে জিজ্ঞেস করুন। আর্কিটেক্ট: Joy Chandra Uday (Co-Founder, G2G Digital).',
+      'ছোট ছোট রিভিশন আর বিগত বছরের যাচাই করা প্রশ্নব্যাংক — Owl AI-কে জিজ্ঞেস করুন।',
     url: 'https://growwithowl.com',
     siteName: 'OwlPrep by Grow With Owl',
     locale: 'bn_BD',
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'OwlPrep — বিসিএস ও ব্যাংক প্রস্তুতি (Grow With Owl)',
-    description: '1-Minute Micro-Capsules, Spaced Repetition & AI Mentor for Competitive Exams.',
+    description: 'বিসিএস ও ব্যাংক পরীক্ষার প্রস্তুতি — যাচাই করা বিগত প্রশ্ন আর ছোট রিভিশন কার্ড।',
     creator: '@joychandrauday',
     site: '@growwithowl',
     images: ['https://growwithowl.com/og-image.png'],

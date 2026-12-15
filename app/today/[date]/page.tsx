@@ -179,7 +179,7 @@ export default async function TodayDatePage({
             />
             {payload.topUpIds.length > 0 ? (
               <p className="text-[11px] text-gray-500 leading-relaxed m-0 bg-amber-50 border border-amber-100 rounded-xl px-3 py-2">
-                ⚠️ কিছু প্রশ্ন এই তারিখের সঙ্গে সরাসরি যুক্ত নয় — কিন্তু পরীক্ষায় বারবার
+                কিছু প্রশ্ন এই তারিখের সঙ্গে সরাসরি যুক্ত নয় — কিন্তু পরীক্ষায় বারবার
                 এসেছে, তাই সেগুলোও রাখা হয়েছে।
               </p>
             ) : null}
@@ -205,7 +205,7 @@ export default async function TodayDatePage({
                 ) : null}
                 {payload.extras.word.meaning ? (
                   <p className="text-xs text-gray-600 m-0 mt-1">
-                    <span className="text-gray-400 font-bold">English:</span>{' '}
+                    <span className="text-gray-400 font-bold">ইংরেজি অর্থ:</span>{' '}
                     {payload.extras.word.meaning}
                   </p>
                 ) : null}
@@ -239,7 +239,7 @@ export default async function TodayDatePage({
               <ThunderboltOutlined className="text-amber-500" /> আরও বিগত বছরের প্রশ্ন চাও?
             </p>
             <p className="text-[11px] text-gray-600 m-0 mt-1">
-              ৫,৪০০+ যাচাই করা প্রশ্ন আছে — টপিক, পরীক্ষা ও বছর অনুযায়ী ফিল্টার করে প্র্যাকটিস করো।
+              ৫,৩১৮টি অনন্য যাচাই করা প্রশ্ন আছে — টপিক, পরীক্ষা ও বছর অনুযায়ী ফিল্টার করে প্র্যাকটিস করো।
             </p>
           </div>
           <Link

@@ -290,7 +290,7 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
               <span className="font-black text-xs text-gray-900">{post.author.name}</span>
               {post.author.role === 'lexibot' && (
                 <span className="bg-indigo-100 text-indigo-800 text-[9px] font-black px-1.5 py-0.2 rounded">
-                  AI Mentor
+                  Owl AI
                 </span>
               )}
             </div>
@@ -322,7 +322,7 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
               : post.type === 'exam_mcq'
               ? 'MCQ কুইজ'
               : post.type === 'micro_lesson'
-              ? '১ মিনিটের রুল'
+              ? 'ছোট লেসন'
               : post.type === 'user_progress'
               ? 'মাইলস্টোন'
               : 'সম্পাদকীয়'}
@@ -366,7 +366,7 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
 
             {post.vocabData.meaning && (
               <div className="text-xs text-gray-700 leading-relaxed font-medium">
-                <span className="font-bold text-gray-500 text-[11px] block">English Meaning:</span>
+                <span className="font-bold text-gray-500 text-[11px] block">ইংরেজি অর্থ:</span>
                 {post.vocabData.meaning}
               </div>
             )}

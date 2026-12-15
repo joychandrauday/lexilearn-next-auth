@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BookOutlined, FireOutlined, TrophyOutlined } from '@ant-design/icons';
+import { BookOutlined, TrophyOutlined } from '@ant-design/icons';
 import { connectDb } from '../../lib/db';
 import Pack from '../../lib/models/Pack';
 import QuestionBankItem from '../../lib/models/QuestionBank';
@@ -44,9 +44,6 @@ export default async function PacksPage() {
     <div className="min-h-screen bg-gray-50 pb-20">
       <section className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 text-white pt-8 pb-14 px-4">
         <div className="max-w-4xl mx-auto space-y-3">
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider bg-white/10 border border-white/20 rounded-full px-3 py-1 text-emerald-200">
-            <FireOutlined /> রিপিট রাডার
-          </span>
           <h1 className="text-2xl sm:text-4xl font-black m-0 tracking-tight">
             রিপিট রাডার প্যাক
           </h1>

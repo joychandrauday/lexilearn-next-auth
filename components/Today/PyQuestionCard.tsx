@@ -98,7 +98,7 @@ export default function PyQuestionCard({ question, index, isTopUp, onResult, att
             <FireOutlined /> রিপিট: {toBnDigits(question.repeatCount)} বার
           </span>
         ) : null}
-        {!isTopUp && question.repeatKind === 'variant' ? (
+        {!isTopUp && question.repeatCount <= 1 && question.repeatKind === 'variant' ? (
           <span className="text-[10px] font-bold text-violet-700 bg-violet-50 border border-violet-200 rounded-full px-2 py-0.5">
             ভিন্নভাবে এসেছে
           </span>

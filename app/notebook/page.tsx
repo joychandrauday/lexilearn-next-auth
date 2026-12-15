@@ -672,7 +672,7 @@ export default function NotebookPage() {
                         />
                       </Tooltip>
 
-                      <Tooltip title="Owl AI মেন্টর দিয়ে এই বিষয়টি বিস্তারিত বুঝুন">
+                      <Tooltip title="Owl AI-কে জিজ্ঞেস করে এই বিষয়টি বিস্তারিত বুঝুন">
                         <Button
                           size="small"
                           icon={<RobotOutlined />}

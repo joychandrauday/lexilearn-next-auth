@@ -31,7 +31,6 @@ import {
   ChevronRight,
   Send,
   Users,
-  Code2,
   ExternalLink,
   Globe,
 } from 'lucide-react';
@@ -53,12 +52,13 @@ import axios from 'axios';
 import Footer from '../components/Footer';
 import DynamicExamTeaser from '../components/DynamicExamTeaser';
 import { siteConfig } from '../lib/config/site';
+import { toBnDigits } from '../lib/bn-digits';
 
 // Sample Live Interactive Demos
 const DEMO_TABS = [
-  { id: 'reel', label: '১ মিনিটের রিলস ক্যাপসুল', icon: Play },
+  { id: 'reel', label: 'ছোট শব্দ কার্ড', icon: Play },
   { id: 'mcq', label: 'বিসিএস MCQ চ্যালেঞ্জ', icon: Target },
-  { id: 'ai', label: 'Owl AI মেন্টর (লাইভ)', icon: Bot },
+  { id: 'ai', label: 'Owl AI-কে জিজ্ঞেস করুন', icon: Bot },
   { id: 'notebook', label: 'স্টাডি বাইন্ডার ও শিট', icon: BookOpen },
 ];
 
@@ -193,14 +193,14 @@ export default function LandingPage() {
       window.dispatchEvent(
         new CustomEvent(siteConfig.bot.eventTrigger, {
           detail: {
-            prompt: 'বিসিএস ও ব্যাংক প্রিলিমিনারি প্রস্তুতির জন্য একটি সার্বিক রিভিশন রূপরেখা দিন।',
+            prompt: 'বিসিএস ও ব্যাংক প্রিলিমিনারি প্রস্তুতির জন্য একটি রিভিশন পরিকল্পনা দিন।',
           },
         })
       );
       window.dispatchEvent(
         new CustomEvent(siteConfig.bot.legacyEventTrigger, {
           detail: {
-            prompt: 'বিসিএস ও ব্যাংক প্রিলিমিনারি প্রস্তুতির জন্য একটি সার্বিক রিভিশন রূপরেখা দিন।',
+            prompt: 'বিসিএস ও ব্যাংক প্রিলিমিনারি প্রস্তুতির জন্য একটি রিভিশন পরিকল্পনা দিন।',
           },
         })
       );
@@ -275,7 +275,7 @@ export default function LandingPage() {
                     icon={<ThunderboltFilled className="text-amber-400 text-base" />}
                     className="bg-amber-500/20 hover:!bg-amber-500/30 !text-amber-200 font-bold rounded-2xl h-14 px-7 text-sm sm:text-base border-amber-400/40 backdrop-blur-md flex items-center gap-2"
                   >
-                    গণিত শর্টকাট ও ফর্মুলা ভল্ট
+                    গণিত শর্টকাট ও সূত্র
                   </Button>
                 </motion.div>
               </Link>
@@ -308,7 +308,7 @@ export default function LandingPage() {
               { icon: ShieldCheck, text: '৪৪-৪৬তম বিসিএস প্যাটার্ন' },
               { icon: Award, text: 'বাংলাদেশ ব্যাংক ও কম্বাইন্ড ৮ ব্যাংক' },
               { icon: BookmarkCheck, text: '৫ সেকেন্ডের অপশন টেস্ট শর্টকাট' },
-              { icon: Brain, text: 'SM-2 স্পেসড রিভিশন মেমোরি' },
+              { icon: Brain, text: 'বিগত বছরের প্রশ্ন দিয়ে প্র্যাকটিস' },
             ].map((item, idx) => {
               const IconComp = item.icon;
               return (
@@ -483,10 +483,7 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="text-center max-w-2xl mx-auto mb-10"
           >
-            <span className="text-xs font-black uppercase tracking-widest text-emerald-700 bg-emerald-50 border border-emerald-200 px-3.5 py-1 rounded-full">
-              লাইভ প্রোডাক্ট অভিজ্ঞতা
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-slate-900 mt-3 mb-2 tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-black text-slate-900 mb-2 tracking-tight">
               এখনই সাইটটির মূল ফিচারগুলো চালিয়ে দেখুন
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 font-medium">
@@ -536,7 +533,7 @@ export default function LandingPage() {
                       </div>
                       <div>
                         <span className="font-black text-xs text-gray-900 block">{siteConfig.bot.name} রিলস ক্যাপসুল</span>
-                        <span className="text-[10px] text-gray-400">ক্যাপসুল {reelIndex + 1} / {REEL_DEMOS.length}</span>
+                        <span className="text-[10px] text-gray-400">ক্যাপসুল {toBnDigits(reelIndex + 1)} / {toBnDigits(REEL_DEMOS.length)}</span>
                       </div>
                     </div>
                     <Tag color="cyan" className="font-bold text-[10px] m-0 border-0 rounded-md">
@@ -570,7 +567,7 @@ export default function LandingPage() {
                       </div>
 
                       <div className="text-xs text-gray-600 font-medium">
-                        <span className="font-bold text-gray-500 block text-[11px]">English Meaning:</span>
+                        <span className="font-bold text-gray-500 block text-[11px]">ইংরেজি অর্থ:</span>
                         {activeReel.meaning}
                       </div>
 
@@ -673,7 +670,7 @@ export default function LandingPage() {
 
                           {answered && (
                             <div className="relative z-10 flex items-center gap-1.5 text-xs font-bold">
-                              <span>{opt.percent}%</span>
+                              <span>{toBnDigits(opt.percent)}%</span>
                               {opt.correct ? (
                                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                               ) : isSelected ? (
@@ -715,7 +712,7 @@ export default function LandingPage() {
                       }}
                       className="text-emerald-700 font-bold hover:underline cursor-pointer"
                     >
-                      অন্য প্রশ্ন ট্রাই করুন ({mcqIndex + 1}/{MCQ_DEMOS.length}) &rarr;
+                      অন্য প্রশ্ন ট্রাই করুন ({toBnDigits(mcqIndex + 1)}/{toBnDigits(MCQ_DEMOS.length)}) &rarr;
                     </button>
                     {selectedOption !== null && (
                       <button
@@ -745,8 +742,8 @@ export default function LandingPage() {
                         <Bot className="w-4 h-4" />
                       </div>
                       <div>
-                        <span className="font-black text-xs text-gray-900 block">{siteConfig.bot.name} লাইভ এআই পরীক্ষক</span>
-                        <span className="text-[10px] text-emerald-600 font-medium">সরাসরি প্রশ্ন করুন • রিয়েল-টাইম ইঞ্জিন</span>
+                        <span className="font-black text-xs text-gray-900 block">{siteConfig.bot.name}-কে জিজ্ঞেস করুন</span>
+                        <span className="text-[10px] text-emerald-600 font-medium">নিচে প্রশ্ন লিখুন, সরাসরি উত্তর পাবেন</span>
                       </div>
                     </div>
                     <Tag color="purple" className="text-[10px] font-bold rounded-md m-0 border-0">
@@ -909,7 +906,7 @@ export default function LandingPage() {
             className="max-w-2xl mb-10"
           >
             <h2 className="text-2xl sm:text-4xl font-black text-slate-900 mt-3 mb-2 tracking-tight">
-              প্রচলিত ক্লান্তিকর পথ বনাম {siteConfig.nameBn} স্মার্ট প্রস্তুতি
+              প্রচলিত ক্লান্তিকর পথ বনাম {siteConfig.nameBn}-এর প্রস্তুতি
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 font-medium">
               একই সময় ব্যয় করে যেটা ভুলছ, সেটা আবার সামনে আসে।
@@ -962,17 +959,17 @@ export default function LandingPage() {
                 <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
-                <h3 className="font-black text-lg text-emerald-950 m-0">{siteConfig.nameBn} স্মার্ট প্রিপারেশন</h3>
+                <h3 className="font-black text-lg text-emerald-950 m-0">{siteConfig.nameBn} প্রস্তুতি</h3>
               </div>
 
               <ul className="space-y-3.5 text-xs sm:text-sm text-emerald-950 leading-relaxed pl-1 font-medium">
                 <li className="flex items-start gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 shrink-0" />
-                  <span>স্মার্টফোনে ১ মিনিটের রিলস স্টাইল ক্যাপসুলে সক্রিয় পড়ালেখা ও লাইভ ভোট।</span>
+                  <span>স্মার্টফোনে ছোট ছোট কার্ডে পড়া আর সঙ্গে সঙ্গে উত্তর মিলিয়ে দেখা।</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 shrink-0" />
-                  <span>সোশ্যাল মিডিয়ার সময়কে সরাসরি ১টি করে বিসিএস ও ব্যাংক মার্কসে রূপান্তর।</span>
+                  <span>ফোন স্ক্রলের সময়টা বিগত বছরের প্রশ্ন প্র্যাকটিসে কাজে লাগে।</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 shrink-0" />
@@ -980,7 +977,7 @@ export default function LandingPage() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 shrink-0" />
-                  <span>নিজস্ব ডিজিটাল স্টাডি নোটবুক ও পরীক্ষার আগের রাতে ১ ক্লিকে প্রিন্ট শিট।</span>
+                  <span>বিগত বছরের প্রশ্নব্যাংক — অধ্যায় ধরে আসল পরীক্ষার প্রশ্ন প্র্যাকটিস করা যায়।</span>
                 </li>
               </ul>
             </motion.div>
@@ -997,14 +994,11 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="text-center max-w-2xl mx-auto mb-10"
           >
-            <span className="text-xs font-black uppercase tracking-widest text-emerald-300 bg-emerald-950/80 border border-emerald-400/30 px-3.5 py-1 rounded-full">
-              দৈনিক দিনলিপি ও লক্ষ্য ক্যালকুলেটর
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-white mt-3 mb-2 tracking-tight">
-              দিনে মাত্র ৫ মিনিটের অভ্যাস, ক্যাডার হওয়ার স্বপ্ন পূরণ
+            <h2 className="text-2xl sm:text-4xl font-black text-white mb-2 tracking-tight">
+              সকাল, দুপুর, রাত — তিন ধাপে ছোট রিভিশন
             </h2>
             <p className="text-xs sm:text-sm text-emerald-100/70 font-normal">
-              আপনার লক্ষ্যভিত্তিক পরীক্ষা সিলেক্ট করে দেখুন আপনার প্রতিদিনের কাস্টমাইজড দিনলিপি।
+              পরীক্ষা বেছে নিলে নিচের তিন ধাপের কাজ বদলে যাবে।
             </p>
           </motion.div>
 
@@ -1113,10 +1107,7 @@ export default function LandingPage() {
           viewport={{ once: true }}
           className="text-center max-w-2xl mx-auto mb-14"
         >
-          <span className="text-xs font-black uppercase tracking-widest text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
-            প্ল্যাটফর্মের মূল ফিচারসমূহ
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 mt-3 mb-2 tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 mb-2 tracking-tight">
             প্রস্তুতির প্রতিটি ধাপের জন্য আধুনিক টুলস
           </h2>
         </motion.div>
@@ -1133,7 +1124,7 @@ export default function LandingPage() {
               </div>
               <h3 className="font-black text-lg text-slate-900 mb-2">প্রস্তুতি ক্যাপসুল ফিড</h3>
               <p className="text-xs text-gray-600 leading-relaxed font-normal">
-                সিঙ্গেল স্ট্রোকের বদলে ছোট ছোট সাধারণ কার্ড। সম্পাদকীয় শব্দ, বিসিএস ব্যাকরণের ট্র্যাপ আর প্রতিদিনের কুইজ।
+                একটানা স্ক্রলের বদলে ছোট ছোট সাধারণ কার্ড। সম্পাদকীয় শব্দ, বিসিএস ব্যাকরণের ট্র্যাপ আর প্রতিদিনের কুইজ।
               </p>
             </div>
             <Link href="/feed" className="mt-5 block">
@@ -1336,11 +1327,6 @@ export default function LandingPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
               {/* Left Column: Founder Bio & Philosophy */}
               <div className="lg:col-span-7 space-y-4">
-                <div className="inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full">
-                  <Code2 className="w-3.5 h-3.5 text-amber-300" />
-                  <span>নির্মাতা ও সিস্টেম আর্কিটেক্ট</span>
-                </div>
-
                 <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight m-0">
                   জয় চন্দ্র উদয় (Joy Chandra Uday)
                 </h2>

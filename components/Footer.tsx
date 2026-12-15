@@ -138,7 +138,7 @@ export default function Footer() {
             <div className="pt-2 space-y-1.5 text-[11px] text-slate-400 font-semibold">
               <div className="flex items-center gap-1.5 text-emerald-400">
                 <CheckCircleFilled />
-                <span>৫,৪০০+ যাচাই করা বিগত প্রশ্ন</span>
+                <span>৫,৩১৮টি অনন্য যাচাই করা বিগত প্রশ্ন</span>
               </div>
               <div className="flex items-center gap-1.5 text-emerald-400">
                 <CheckCircleFilled />

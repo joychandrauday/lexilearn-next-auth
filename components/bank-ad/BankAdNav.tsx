@@ -116,7 +116,7 @@ export default function BankAdNav() {
               <Link
                 href="/dashboard"
                 className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition"
-                title="Back to PrepOwl Dashboard"
+                title="মূল ড্যাশবোর্ডে ফিরুন"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">মূল ড্যাশবোর্ড</span>

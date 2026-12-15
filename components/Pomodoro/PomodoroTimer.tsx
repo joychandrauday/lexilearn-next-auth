@@ -662,7 +662,7 @@ export default function PomodoroTimer() {
       </header>
 
       {/* Main Center Area: Minimalist Timer Display */}
-      <main className="flex-1 flex flex-col items-center justify-center px-4 max-w-xl mx-auto w-full text-center">
+      <div className="flex-1 flex flex-col items-center justify-center px-4 max-w-xl mx-auto w-full text-center">
         {/* Preset Duration Pills (hidden or dimmed while running) */}
         <div
           className={`flex flex-wrap items-center justify-center gap-2 mb-8 sm:mb-12 transition-opacity duration-300 ${
@@ -777,9 +777,9 @@ export default function PomodoroTimer() {
             <RotateCcw className="w-5 h-5" />
           </button>
         </div>
-      </main>
+      </div>
 
-      {/* Subtle Zen Footer (fades out when running) */}
+      {/* Subtle footer (fades out when running) */}
       <footer
         className={`w-full max-w-5xl mx-auto px-4 sm:px-8 py-4 sm:py-6 flex flex-col sm:flex-row items-center justify-between text-[11px] sm:text-xs gap-2 transition-opacity duration-300 ${
           isRunning ? 'opacity-20 hover:opacity-100' : 'opacity-80'

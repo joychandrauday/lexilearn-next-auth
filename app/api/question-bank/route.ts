@@ -110,7 +110,7 @@ export async function GET(req: NextRequest) {
           { $sort: sortSpec },
         ]
       : [];
-    const [total, rawQuestions, stats] = await Promise.all([
+    const [total, rawQuestions, stats, sourceRows] = await Promise.all([
       dedupe
         ? QuestionBankItem.aggregate([
             { $match: query },
@@ -156,10 +156,13 @@ export async function GET(req: NextRequest) {
             _id: null,
             totalItems: { $sum: 1 },
             superHigh: { $sum: { $cond: [{ $gte: ['$_dc', 5] }, 1, 0] } },
-            frequent: { $sum: { $cond: [{ $gte: ['$_dc', 3] }, 1, 0] } },
+            frequent: { $sum: { $cond: [{ $and: [{ $gte: ['$_dc', 3] }, { $lt: ['$_dc', 5] }] }, 1, 0] } },
           },
         },
       ]),
+      // Rows before dedupe — the counting-rule sentence on /question-bank
+      // explains sourceRows -> totalItems (unique) -> pages, in one place.
+      QuestionBankItem.countDocuments({ isPublished: true, verified: 'cross-checked', stale: { $ne: true } }),
     ]);
 
     const questions = rawQuestions.map((q) => {
@@ -175,7 +178,7 @@ export async function GET(req: NextRequest) {
     const topicLabels: Record<string, string> = {};
     for (const key of topicKeys) topicLabels[key] = getTopicLabelBn(key);
 
-    const summary = stats[0] || { totalItems: total, superHigh: 0, frequent: 0 };
+    const summary = { ...(stats[0] || { totalItems: total, superHigh: 0, frequent: 0 }), sourceRows };
 
     return NextResponse.json({
       success: true,
@@ -296,7 +299,7 @@ export async function POST(req: NextRequest) {
 
       return NextResponse.json({
         success: true,
-        message: 'প্রশ্নটি সফলভাবে আপনার ভুলের খাতায় (Mistake Vault) যুক্ত হয়েছে!',
+        message: 'প্রশ্নটি সফলভাবে আপনার ভুলের খাতায় যুক্ত হয়েছে!',
       });
     }
 

@@ -251,7 +251,7 @@ https://growwithowl.com/daily-10
           </div>
         </section>
 
-        <main className="max-w-2xl mx-auto px-4 -mt-10 space-y-4">
+        <div className="max-w-2xl mx-auto px-4 -mt-10 space-y-4">
           {/* score card */}
           <div className="bg-white rounded-3xl border border-emerald-200 shadow-xl p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -408,7 +408,7 @@ https://growwithowl.com/daily-10
               পেজ রিফ্রেশ
             </Link>
           </div>
-        </main>
+        </div>
       </div>
     );
   }
@@ -456,7 +456,7 @@ https://growwithowl.com/daily-10
         </div>
       </section>
 
-      <main className="max-w-2xl mx-auto px-4 -mt-8 space-y-4">
+      <div className="max-w-2xl mx-auto px-4 -mt-8 space-y-4">
         <article className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 shadow-sm space-y-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="w-6 h-6 rounded-lg bg-emerald-700 text-white flex items-center justify-center font-bold text-[11px]">
@@ -562,7 +562,7 @@ https://growwithowl.com/daily-10
             এটা {dateLabel} তারিখের সেট।
           </p>
         ) : null}
-      </main>
+      </div>
     </div>
   );
 }

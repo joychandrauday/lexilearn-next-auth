@@ -214,7 +214,7 @@ export default function FeedPage() {
   const handleAskAI = (prompt: string) => {
     const isAuthed = !!(session?.user?.email || getStoredUserEmail());
     if (!isAuthed) {
-      toast.error('AI মেন্টর ব্যবহার করতে অনুগ্রহ করে সাইন ইন বা রেজিস্টার করুন');
+      toast.error('Owl AI-কে জিজ্ঞেস করতে অনুগ্রহ করে সাইন ইন বা রেজিস্টার করুন');
       triggerAuthRequest();
       return;
     }

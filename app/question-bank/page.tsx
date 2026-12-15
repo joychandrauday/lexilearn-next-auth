@@ -93,7 +93,6 @@ export default function QuestionBankPage() {
       }
     } catch {
       toast.error('প্রশ্নব্যাংক লোড করা যায়নি');
-      setSummary((prev) => prev || { totalItems: 0, superHigh: 0, frequent: 0 });
     } finally {
       setLoading(false);
     }
@@ -134,7 +133,7 @@ export default function QuestionBankPage() {
   // Sync wrong answer to Mistake Vault
   const handleSaveToMistakes = async (question: any, wrongOption: string) => {
     if (!userEmail) {
-      toast.error('Please login to save to Mistake Vault');
+      toast.error('লগইন করো আগে, তারপর ভুলের খাতায় রাখা যাবে');
       return;
     }
 
@@ -151,7 +150,7 @@ export default function QuestionBankPage() {
         setSavedMistakes((prev) => ({ ...prev, [question._id]: true }));
       }
     } catch {
-      toast.error('Failed to sync to Mistake Vault');
+      toast.error('ভুলের খাতায় যোগ করা যায়নি');
     } finally {
       setActionLoading(null);
     }
@@ -160,7 +159,7 @@ export default function QuestionBankPage() {
   // 1-Click Save to Notebook
   const handleSaveToNotebook = async (question: any) => {
     if (!userEmail) {
-      toast.error('Please login to save to your personal notebook');
+      toast.error('লগইন করো আগে, তারপর নোটবুকে রাখা যাবে');
       return;
     }
 
@@ -176,7 +175,7 @@ export default function QuestionBankPage() {
         setSavedNotebook((prev) => ({ ...prev, [question._id]: true }));
       }
     } catch {
-      toast.error('Failed to save to notebook');
+      toast.error('নোটবুকে রাখা যায়নি');
     } finally {
       setActionLoading(null);
     }
@@ -205,7 +204,7 @@ export default function QuestionBankPage() {
                 উত্তর দিয়েছ: <span className="text-amber-600">{toBnDigits(sessionStats.solved)}</span>
               </div>
               <div className="bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full text-xs font-bold text-emerald-800">
-                নির্ভুলতা: <span className="text-emerald-600">{toBnDigits(accuracyPercent)}%</span>
+                নির্ভুলতা: <span className="text-emerald-600">{sessionStats.solved > 0 ? `${toBnDigits(accuracyPercent)}%` : '—'}</span>
               </div>
             </div>
           </div>
@@ -263,7 +262,9 @@ export default function QuestionBankPage() {
             </div>
           </div>
           <p className="text-[10px] text-slate-400 m-0">
-            গণনা: শুধু দুটি সূত্রে মিলিয়ে দেখা (cross-checked) প্রশ্ন; একই প্রশ্নের রিপিট ভার্সন একবারই গোনা হয়।
+            গণনা: দুটি সূত্রে মিলিয়ে দেখা {summary ? toBnDigits(summary.sourceRows ?? summary.totalItems) : '—'}টি
+            সারি থেকে একই প্রশ্নের রিপিট ভার্সন বাদ দিলে {summary ? toBnDigits(summary.totalItems) : '—'}টি অনন্য
+            প্রশ্ন থাকে (প্রতি পেজে ১২টি করে {summary ? toBnDigits(Math.ceil(summary.totalItems / 12)) : '—'} পেজ)।
           </p>
         </div>
       </section>

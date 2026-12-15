@@ -71,6 +71,15 @@ const SOLID_BADGE_COLOR_MAP: Record<string, { bg: string; text: string; border: 
   },
 };
 
+/** Bangla numerals + ordinals (46th → ৪৬তম), emoji stripped. */
+const bnText = (s: string) =>
+  toBnDigits(
+    s
+      .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '')
+      .replace(/\b(\d+)(st|nd|rd|th)\b/gi, '$1তম')
+      .trim(),
+  );
+
 export default function NavbarTicker({ isTransparent = false }: NavbarTickerProps) {
   const router = useRouter();
   const [items, setItems] = useState<TickerItem[]>(FALLBACK_TICKER_ITEMS);
@@ -202,7 +211,7 @@ export default function NavbarTicker({ isTransparent = false }: NavbarTickerProp
           <span
             className={`shrink-0 text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-md border transition-transform group-hover:scale-105 ${badgeStyle.bg} ${badgeStyle.text} ${badgeStyle.border}`}
           >
-            {current.badge.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').trim()}
+            {bnText(current.badge)}
           </span>
 
           {/* Main Text Content */}
@@ -212,14 +221,14 @@ export default function NavbarTicker({ isTransparent = false }: NavbarTickerProp
                 isTransparent ? 'text-white' : 'text-slate-900'
               } group-hover:underline`}
             >
-              {`${toBnDigits(current.title)}:`}
+              {`${bnText(current.title)}:`}
             </span>
             <span
               className={`truncate font-medium text-[11px] sm:text-xs ${
                 isTransparent ? 'text-slate-200/90' : 'text-slate-600'
               }`}
             >
-              {toBnDigits(current.detail)}
+              {bnText(current.detail)}
             </span>
           </div>
 
@@ -232,7 +241,7 @@ export default function NavbarTicker({ isTransparent = false }: NavbarTickerProp
                   : 'text-slate-600 border-slate-300'
               }`}
             >
-              {`#${toBnDigits(current.secondaryInfo)}`}
+              {`#${bnText(current.secondaryInfo)}`}
             </span>
           )}
 
