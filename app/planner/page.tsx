@@ -424,7 +424,7 @@ export default function StudyPlannerPage() {
       </section>
 
       {/* Main Container */}
-      <main className="max-w-6xl mx-auto px-4 mt-6 space-y-6">
+      <div className="max-w-6xl mx-auto px-4 mt-6 space-y-6">
         {/* Guest Mode Notice */}
         {!session?.user?.email && (
           <div className="bg-amber-50/90 border border-amber-200 text-amber-900 px-4 py-3 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
@@ -773,7 +773,7 @@ export default function StudyPlannerPage() {
             </div>
           </div>
         </div>
-      </main>
+      </div>
 
       {/* Add Task Modal */}
       <Modal

@@ -339,9 +339,9 @@ export default function DailyCapsulePage() {
   );
 
   const copyShareLink = () => {
-    const text = `🦉 [${siteConfig.fullName}] আজকের ডেইলি ক্যাপসুল রিভিশন সম্পন্ন করলাম!\n` +
-      `🔥 স্টাডি স্ট্রিক: ${capsuleStreak} দিন\n` +
-      `🎯 আজকের MCQ স্কোর: ${correctCount}/${capsule?.currentAffairs?.length || 5}\n` +
+    const text = `[${siteConfig.fullName}] আজকের ডেইলি ক্যাপসুল রিভিশন সম্পন্ন করলাম!\n` +
+      `স্টাডি স্ট্রিক: ${capsuleStreak} দিন\n` +
+      `আজকের MCQ স্কোর: ${correctCount}/${capsule?.currentAffairs?.length || 5}\n` +
       `বিনামূল্যে প্রস্তুতি নিন: ${siteConfig.links.url}/daily-capsule`;
     navigator.clipboard.writeText(text);
     toast.success('শেয়ারিং টেক্সট কপি হয়েছে!');
@@ -463,7 +463,7 @@ export default function DailyCapsulePage() {
       </section>
 
       {/* MAIN CONTAINER */}
-      <main className="max-w-5xl mx-auto px-4 -mt-6 relative z-20">
+      <div className="max-w-5xl mx-auto px-4 -mt-6 relative z-20">
         {/* Navigation Tabs Bar */}
         <div className="bg-white rounded-2xl p-1.5 border border-slate-200 shadow-md mb-6 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1 sm:gap-2">
@@ -1016,7 +1016,7 @@ export default function DailyCapsulePage() {
                     onClick={handleTriggerScraper}
                     className="bg-purple-600 hover:!bg-purple-500 !text-white font-black rounded-2xl h-10 px-5 border-none text-xs shadow-md shrink-0 cursor-pointer"
                   >
-                    {scrapingNew ? 'স্ক্র্যাপিং চলছে...' : '⚡ নতুন বুলেট স্ক্র্যাপ করুন'}
+                    {scrapingNew ? 'স্ক্র্যাপিং চলছে...' : 'নতুন বুলেট স্ক্র্যাপ করুন'}
                   </Button>
                 </div>
 
@@ -1223,7 +1223,7 @@ export default function DailyCapsulePage() {
                     : 'আজকের ক্যাপসুল রিভিশন সম্পন্ন করে +২৫ XP সংগ্রহ করুন'}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 max-w-xl m-0 leading-relaxed font-normal">
-                  প্রতিদিনের ১০ মিনিটের মাইক্রো-ক্যাপসুল পড়ার অভ্যাস দীর্ঘমেয়াদী স্মৃতিতে তথ্যকে স্থায়ী করে এবং লিডারবোর্ডে র‍্যাঙ্ক এগিয়ে রাখে।
+                  প্রতিদিন ১০ মিনিট করে পড়ার অভ্যাস পড়াটা মনে রাখতে সাহায্য করে, আর লিডারবোর্ডে তোমার অবস্থান দেখা যায়।
                 </p>
               </div>
 
@@ -1249,7 +1249,7 @@ export default function DailyCapsulePage() {
             </div>
           </div>
         )}
-      </main>
+      </div>
 
       {/* SHARE MODAL */}
       <Modal
@@ -1268,7 +1268,7 @@ export default function DailyCapsulePage() {
           <div className="bg-slate-50 border border-slate-200 p-4 rounded-2xl text-xs text-slate-700 space-y-2">
             <span className="font-bold text-slate-900 block">শেয়ারিং প্রিভিউ কার্ড:</span>
             <p className="m-0 italic text-slate-600">
-              &ldquo;🦉 [OwlPrep] আজকের ডেইলি ক্যাপসুল রিভিশন সম্পন্ন করলাম! 🔥 স্টাডি স্ট্রিক: {capsuleStreak} দিন • 🎯 MCQ স্কোর: {correctCount}/{capsule?.currentAffairs?.length || 5}&rdquo;
+              &ldquo;[OwlPrep] আজকের ডেইলি ক্যাপসুল রিভিশন সম্পন্ন করলাম! স্টাডি স্ট্রিক: {capsuleStreak} দিন • MCQ স্কোর: {correctCount}/{capsule?.currentAffairs?.length || 5}&rdquo;
             </p>
           </div>
 
@@ -1284,7 +1284,7 @@ export default function DailyCapsulePage() {
             <Button
               onClick={() => {
                 const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(
-                  `🦉 [OwlPrep] আজকের ডেইলি ক্যাপসুল সম্পন্ন করলাম! লিঙ্ক: ${siteConfig.links.url}/daily-capsule`
+                  `[OwlPrep] আজকের ডেইলি ক্যাপসুল সম্পন্ন করলাম! লিঙ্ক: ${siteConfig.links.url}/daily-capsule`
                 )}`;
                 window.open(url, '_blank');
               }}

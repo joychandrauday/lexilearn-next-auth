@@ -211,7 +211,7 @@ export default function FlashCards() {
             </div>
             <div className="flex justify-between items-center">
               <span className="text-sm font-bold text-emerald-900">ধারাবাহিকতা:</span>
-              <span className="text-sm font-bold text-emerald-800">আজকের টার্গেট পূর্ণ 🔥</span>
+              <span className="text-sm font-bold text-emerald-800">আজকের টার্গেট পূর্ণ</span>
             </div>
           </div>
 

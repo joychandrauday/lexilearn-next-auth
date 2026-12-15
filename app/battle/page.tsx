@@ -529,16 +529,16 @@ export default function BattleArenaPage() {
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-400">
                 <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-                  <div className="text-white font-semibold mb-1">⏱️ 15s Per Question</div>
-                  Speed matters! Faster answers earn up to +5 speed bonus points on top of the 10 base points.
+                  <div className="text-white font-semibold mb-1">প্রতি প্রশ্নে ১৫ সেকেন্ড</div>
+                  দ্রুত উত্তর দিলে মূল ১০ পয়েন্টের ওপর সর্বোচ্চ ৫ পয়েন্ট বোনাস মেলে।
                 </div>
                 <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-                  <div className="text-white font-semibold mb-1">⚡ +30 XP & Rating Boost</div>
-                  Winners receive +30 contribution XP and increase their arena rating. Runners-up still receive +10 XP.
+                  <div className="text-white font-semibold mb-1">জয়ে +৩০ XP ও রেটিং</div>
+                  জিতলে +৩০ XP আর রেটিং বাড়ে। হেরে গেলেও +১০ XP থাকে।
                 </div>
                 <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-                  <div className="text-white font-semibold mb-1">📘 1-Click Mistake Vault</div>
-                  Every missed question can be saved immediately to your personal Mistake Vault for revision.
+                  <div className="text-white font-semibold mb-1">ভুলের খাতায় সেভ</div>
+                  প্রতিটি ভুল উত্তর সঙ্গে সঙ্গে তোমার ভুলের খাতায় যোগ করা যায়।
                 </div>
               </div>
             </div>
@@ -835,7 +835,7 @@ export default function BattleArenaPage() {
                     </div>
 
                     <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
-                      {won ? '🏆 VICTORY!' : draw ? '⚔️ TIE GAME / DRAW!' : '🛡️ VALIANT EFFORT!'}
+                      {won ? 'জয়ী হয়েছ!' : draw ? 'ম্যাচ ড্র হয়েছে!' : 'ভালো চেষ্টা করেছ!'}
                     </h2>
                     <p className="mt-2 text-sm text-slate-300">
                       {won

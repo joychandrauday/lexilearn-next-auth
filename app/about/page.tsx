@@ -32,7 +32,7 @@ export default function AboutPage() {
         {/* Header Hero */}
         <div className="text-center space-y-4">
           <div className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-black uppercase tracking-wider px-4 py-1 rounded-full">
-            <span>🦉 আমাদের লক্ষ্য ও দর্শন</span>
+            <span>আমাদের লক্ষ্য ও দর্শন</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
@@ -57,7 +57,7 @@ export default function AboutPage() {
             <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
               <span className="font-bold text-emerald-900 text-sm block">১. রাতজাগা অভ্যাসের সঠিক ব্যবহার</span>
               <p className="text-gray-600 m-0 leading-relaxed">
-                প্রতিটি চাকরিপ্রার্থী গভীর রাত পর্যন্ত পড়াশোনা করে। সোশ্যাল মিডিয়ায় অনিচ্ছাকৃত সময় নষ্ট বন্ধ করে ১ মিনিটের মাইক্রো-ক্যাপসুলে সক্রিয় পড়াশোনা নিশ্চিত করা।
+                প্রতিটি চাকরিপ্রার্থী গভীর রাত পর্যন্ত পড়াশোনা করে। সোশ্যাল মিডিয়ায় অনিচ্ছাকৃত সময় নষ্ট বন্ধ করে ছোট ছোট প্রতিদিনের রিভিশনে সক্রিয় পড়াশোনা করা।
               </p>
             </div>
 
@@ -69,7 +69,7 @@ export default function AboutPage() {
             </div>
 
             <div className="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2">
-              <span className="font-bold text-indigo-900 text-sm block">৩. ২৪/৭ পার্সোনাল এআই মেন্টর</span>
+              <span className="font-bold text-indigo-900 text-sm block">৩. Owl AI-কে জিজ্ঞেস করুন</span>
               <p className="text-gray-600 m-0 leading-relaxed">
                 সংবিধানের অনুচ্ছেদ, ইংরেজির ট্র্যাপ বা গণিত শর্টকাটে খটকা লাগলে মুহূর্তেই টু-দ্য-পয়েন্ট সমাধান বুঝিয়ে দেওয়া।
               </p>
@@ -104,12 +104,8 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <blockquote className="border-l-2 border-emerald-400 pl-4 py-1 italic text-xs sm:text-sm text-slate-300">
-              &ldquo;Systems before heroics. Learn why before how. Understand systems instead of memorizing tools. See what others scroll past.&rdquo;
-            </blockquote>
-
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-              জয় চন্দ্র উদয় একজন সফটওয়্যার ইঞ্জিনিয়ার ও সিস্টেম আর্কিটেক্ট। তিনি <strong>G2G Digital</strong>-এর কো-ফাউন্ডার (Co-Founder), যেখানে মধ্যম ও বৃহৎ আকারের ডিজিটাল প্ল্যাটফর্মের জন্য এক্সিকিউশন ও গ্রোথ ইনফ্রাস্ট্রাকচার তৈরি করা হয়। শিক্ষাক্ষেত্রে মুখস্থবিদ্যার অচলায়তন ভেঙে প্রযুক্তির শক্তিতে প্রতিটি প্রার্থীর মেধা ও স্মৃতিশক্তিকে সর্বোচ্চ পর্যায়ে নিয়ে যাওয়ার লক্ষ্যেই তিনি <strong>{siteConfig.fullName}</strong> গড়ে তুলেছেন।
+              জয় চন্দ্র উদয় একজন সফটওয়্যার ইঞ্জিনিয়ার। তিনি <strong>G2G Digital</strong>-এর কো-ফাউন্ডার। মুখস্থবিদ্যার বদলে বিগত বছরের প্রশ্ন দিয়ে প্র্যাকটিস করানোই <strong>{siteConfig.fullName}</strong> বানানোর কারণ।
             </p>
 
             {/* Do-follow Backlinks Card */}

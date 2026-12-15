@@ -143,7 +143,7 @@ export default function MathCard({
               key={idx}
               className="text-[11px] font-medium px-2 py-0.5 rounded bg-gray-800 text-amber-300 border border-amber-500/20"
             >
-              🎯 {tag}
+              {tag}
             </span>
           ))}
         </div>

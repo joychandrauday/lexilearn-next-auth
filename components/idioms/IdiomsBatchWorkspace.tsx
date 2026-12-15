@@ -426,7 +426,7 @@ export default function IdiomsBatchWorkspace({
               <div className="text-[11px] text-blue-600 font-bold uppercase">মোট আয়ত্ত</div>
             </div>
             <div className="bg-amber-50 p-3 rounded-2xl border border-amber-100">
-              <div className="text-2xl font-black text-amber-600">{celebrationData.streak} 🔥</div>
+              <div className="text-2xl font-black text-amber-600">{celebrationData.streak}</div>
               <div className="text-[11px] text-amber-600 font-bold uppercase">দিনের স্ট্রিক</div>
             </div>
           </div>

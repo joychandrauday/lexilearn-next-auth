@@ -277,7 +277,7 @@ export default function PomodoroTimer() {
             window.dispatchEvent(new Event('study-progress-updated'));
 
             const streakText = data.streak
-              ? (lang === 'bn' ? `, স্ট্রিক: ${toBnDigits(data.streak)} দিন 🔥` : `, Streak: ${data.streak}d 🔥`)
+              ? (lang === 'bn' ? `, স্ট্রিক: ${toBnDigits(data.streak)} দিন` : `, Streak: ${data.streak}d`)
               : '';
             const xpText = data.xpEarned ? ` (+${data.xpEarned} XP${streakText})` : '';
 

@@ -222,9 +222,9 @@ export default function NewsArchivePage() {
 
   // Copy takeaway to clipboard
   const handleCopy = (item: NewsItem) => {
-    const text = `📰 [${item.source}] ${item.title} (${item.date})\n\n💡 সারসংক্ষেপ: ${item.summary}\n\n🎯 পরীক্ষার মূল পয়েন্ট: ${item.examTakeaway}${
-      item.focusWritingPoint ? `\n\n✍️ ফোকাস রাইটিং পয়েন্ট: ${item.focusWritingPoint}` : ''
-    }${item.sourceUrl ? `\n\n🔗 মূল খবর: ${item.sourceUrl}` : ''}\n\n— OwlPrep (https://growwithowl.com/news-archive)`;
+    const text = `[${item.source}] ${item.title} (${item.date})\n\nসারসংক্ষেপ: ${item.summary}\n\nপরীক্ষার মূল পয়েন্ট: ${item.examTakeaway}${
+      item.focusWritingPoint ? `\n\nফোকাস রাইটিং পয়েন্ট: ${item.focusWritingPoint}` : ''
+    }${item.sourceUrl ? `\n\nমূল খবর: ${item.sourceUrl}` : ''}\n\n— OwlPrep (https://growwithowl.com/news-archive)`;
     navigator.clipboard.writeText(text);
     setCopiedId(item._id);
     toast.success('খবরের পয়েন্ট ক্লিপবোর্ডে কপি হয়েছে!');
@@ -241,7 +241,7 @@ export default function NewsArchivePage() {
           detail: { prompt },
         })
       );
-      toast.success('🦉 Owl AI ড্রয়ারে বিশ্লেষণ ওপেন হয়েছে!');
+      toast.success('Owl AI ড্রয়ারে বিশ্লেষণ ওপেন হয়েছে!');
     }
   };
 
@@ -364,7 +364,7 @@ export default function NewsArchivePage() {
       </section>
 
       {/* MAIN CONTENT AREA */}
-      <main className="max-w-6xl mx-auto px-4 -mt-4 relative z-20 space-y-5">
+      <div className="max-w-6xl mx-auto px-4 -mt-4 relative z-20 space-y-5">
         {/* 7:00 AM BD Time Morning Notice Banner */}
         {isPendingTodayUpdate && (
           <div className="bg-gradient-to-r from-amber-500/10 via-amber-400/15 to-orange-500/10 border border-amber-300/60 rounded-2xl p-4 text-slate-800 flex items-start gap-3 shadow-xs">
@@ -715,7 +715,7 @@ export default function NewsArchivePage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

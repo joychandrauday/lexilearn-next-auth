@@ -153,7 +153,7 @@ export default function StudentDashboardPage() {
                 <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 my-4 flex items-center justify-between">
                   <div>
                     <span className="text-xs font-extrabold text-emerald-800 block">
-                      ⚡ চলমান ব্যাচ লকড রয়েছে
+                      চলমান ব্যাচ লকড রয়েছে
                     </span>
                     <span className="text-[12px] text-emerald-700">
                       {hfStats.activeBatch.reviewedCount} of {hfStats.activeBatch.totalInBatch} শব্দ পর্যালোচিত
@@ -285,10 +285,10 @@ export default function StudentDashboardPage() {
                   📚 ৩৮টি টপিক ({focusStats?.completedTopics || 0} সম্পন্ন)
                 </span>
                 <span className="bg-white/10 px-3.5 py-1.5 rounded-xl border border-white/15">
-                  🏆 গড় স্কোর: {focusStats?.averageScore > 0 ? `${focusStats.averageScore}/25` : 'N/A'}
+                  গড় স্কোর: {focusStats?.averageScore > 0 ? `${focusStats.averageScore}/25` : 'N/A'}
                 </span>
                 <span className="bg-white/10 px-3.5 py-1.5 rounded-xl border border-white/15">
-                  ⚡ ব্যাংক রেডিনেস: {focusStats?.bankReadiness || 0}%
+                  ব্যাংক রেডিনেস: {focusStats?.bankReadiness || 0}%
                 </span>
               </div>
             </div>

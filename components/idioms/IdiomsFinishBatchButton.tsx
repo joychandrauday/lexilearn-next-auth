@@ -39,7 +39,7 @@ export default function IdiomsFinishBatchButton({
               : 'bg-gray-200 text-gray-400 border-0 cursor-not-allowed'
           }`}
         >
-          {isReady ? 'ব্যাচ সম্পন্ন করুন (Finish Batch) 🏆' : `বাকি ${totalCount - flippedCount}টি উল্টান`}
+          {isReady ? 'ব্যাচ সম্পন্ন করুন' : `বাকি ${totalCount - flippedCount}টি উল্টান`}
         </Button>
       </div>
     </Tooltip>

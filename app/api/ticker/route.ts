@@ -77,7 +77,7 @@ export async function GET() {
         tickerItems.push({
           id: `vocab-${w._id}`,
           type: 'vocab',
-          badge: '🔥 গুরুত্বপূর্ণ শব্দ',
+          badge: 'গুরুত্বপূর্ণ শব্দ',
           badgeColor: 'emerald',
           title: `${w.word} (${w.partOfSpeech || 'word'})`,
           detail: cleanBangla || w.meaning?.slice(0, 120) || 'গুরুত্বপূর্ণ ভোকাবুলারি',

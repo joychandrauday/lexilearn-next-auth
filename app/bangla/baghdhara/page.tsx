@@ -781,13 +781,13 @@ export default function BaghdharaPage() {
                 </div>
                 <p className="text-sm text-emerald-800 font-semibold">
                   {score >= 8
-                    ? 'অসাধারণ প্রস্তুতি! আপনি বস 🔥'
+                    ? 'অসাধারণ প্রস্তুতি! আপনি বস'
                     : score >= 5
-                    ? 'ভালো হয়েছে! নিয়মিত চর্চা চালিয়ে যান 👍'
-                    : 'আরও একটু রিভিশন প্রয়োজন! 💪'}
+                    ? 'ভালো হয়েছে! নিয়মিত চর্চা চালিয়ে যান'
+                    : 'আরও একটু রিভিশন প্রয়োজন!'}
                 </p>
                 <div className="mt-3 flex justify-center gap-4 text-xs font-bold text-gray-600">
-                  <span>সর্বোচ্চ স্ট্রিক: 🔥 {bestStreak}</span>
+                  <span>সর্বোচ্চ স্ট্রিক: {bestStreak}</span>
                 </div>
               </div>
 
