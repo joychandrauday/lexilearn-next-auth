@@ -375,10 +375,10 @@ export default function FlashCards() {
                     {/* English Meaning */}
                     <div>
                       <span className="text-xs font-bold text-gray-400 block mb-1 uppercase tracking-wider">
-                        ইংরেজি সংজ্ঞা (Definition):
+                        ইংরেজি অর্থ:
                       </span>
                       <p className="text-sm font-semibold text-gray-700 leading-snug m-0">
-                        {currentWord.meaning || 'No definition available'}
+                        {currentWord.meaning || 'ইংরেজি অর্থ পাওয়া যায়নি'}
                       </p>
                     </div>
 
@@ -388,7 +388,7 @@ export default function FlashCards() {
                         <BulbOutlined className="text-amber-500 mt-0.5 text-base" />
                         <div>
                           <span className="text-[11px] font-bold text-amber-800 block">
-                            মনে রাখার ট্রিক (Mnemonic):
+                            মনে রাখার ট্রিক:
                           </span>
                           <span className="text-xs font-bold text-amber-950">
                             {currentWord.mnemonic}

@@ -149,13 +149,17 @@ for (const [key, items] of Object.entries(byGroup)) {
     chunks[chunks.length - 1].push(...tail);
   }
 
-  const label = GROUPS[key]?.label || 'সাধারণ জ্ঞান';
-  for (let n = 0; n < chunks.length; n++) {
-    const chunk = chunks[n];
-    const number = n + 1;
-    const slug = `repeat-${key}-${number}`;
-    const titleBn = `রিপিট রাডার: ${label} #${number}`;
-    const doc = {
+    const label = GROUPS[key]?.label || 'সাধারণ জ্ঞান';
+    const bn = (n) => String(n).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+    for (let n = 0; n < chunks.length; n++) {
+      const chunk = chunks[n];
+      const number = n + 1;
+      const slug = `repeat-${key}-${number}`;
+      const titleBn =
+        number === 1
+          ? `${label} — বারবার আসা প্রশ্ন`
+          : `${label} — বারবার আসা প্রশ্ন (${bn(number)})`;
+      const doc = {
       slug,
       titleBn,
       titleEn: `Repeat Radar: ${key} #${number}`,

@@ -555,7 +555,7 @@ export default function PomodoroTimer() {
               } catch {}
             }}
             className={`p-2 sm:px-3 sm:py-1.5 rounded-xl text-xs font-medium border transition-all ${btnBase}`}
-            aria-label="Toggle bell sound"
+            aria-label="ঘণ্টা ধ্বনি চালু/বন্ধ করুন"
             title={lang === 'bn' ? 'ঘণ্টার শব্দ চালু/বন্ধ' : 'Toggle sound'}
           >
             {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4 text-rose-400" />}
@@ -772,7 +772,7 @@ export default function PomodoroTimer() {
             onClick={handleReset}
             className={`p-3.5 sm:p-4 rounded-2xl border transition-all active:scale-95 ${btnBase}`}
             title={lang === 'bn' ? 'টাইমার রিসেট করুন' : 'Reset Timer'}
-            aria-label="Reset Timer"
+            aria-label="টাইমার রিসেট করুন"
           >
             <RotateCcw className="w-5 h-5" />
           </button>

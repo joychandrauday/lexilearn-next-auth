@@ -114,7 +114,7 @@ export default function FlipCard({ word, isFlipped, onFlipToggle }: FlipCardProp
             {/* English Meaning */}
             {word.meaningEn && (
               <div className="mb-4 text-xs text-slate-300 bg-slate-800/80 p-3 rounded-xl border border-slate-700/60 leading-relaxed">
-                <strong className="text-slate-100">Def: </strong>{word.meaningEn}
+                <strong className="text-slate-100">ইংরেজি অর্থ: </strong>{word.meaningEn}
               </div>
             )}
 
@@ -122,7 +122,7 @@ export default function FlipCard({ word, isFlipped, onFlipToggle }: FlipCardProp
             {word.mnemonic && (
               <div className="mb-4 bg-amber-500/10 border border-amber-500/30 p-3.5 rounded-2xl">
                 <div className="text-[11px] font-black uppercase text-amber-400 flex items-center gap-1 mb-1">
-                  💡 মনে রাখার টেকনিক (Mnemonic)
+                  💡 মনে রাখার টেকনিক
                 </div>
                 <p className="text-xs text-amber-100 font-medium leading-relaxed">
                   {word.mnemonic}

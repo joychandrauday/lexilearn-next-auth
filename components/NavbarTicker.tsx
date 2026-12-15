@@ -9,6 +9,7 @@ import {
   ThunderboltFilled,
 } from '@ant-design/icons';
 import { TickerItem, FALLBACK_TICKER_ITEMS } from '../lib/types/ticker';
+import { toBnDigits } from '../lib/bn-digits';
 
 interface NavbarTickerProps {
   isTransparent?: boolean;
@@ -160,7 +161,7 @@ export default function NavbarTicker({ isTransparent = false }: NavbarTickerProp
   return (
     <div
       role="region"
-      aria-label="Exam News Ticker"
+      aria-label="পরীক্ষা সংবাদ টিকার"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
@@ -211,14 +212,14 @@ export default function NavbarTicker({ isTransparent = false }: NavbarTickerProp
                 isTransparent ? 'text-white' : 'text-slate-900'
               } group-hover:underline`}
             >
-              {current.title}:
+              {`${toBnDigits(current.title)}:`}
             </span>
             <span
               className={`truncate font-medium text-[11px] sm:text-xs ${
                 isTransparent ? 'text-slate-200/90' : 'text-slate-600'
               }`}
             >
-              {current.detail}
+              {toBnDigits(current.detail)}
             </span>
           </div>
 
@@ -231,7 +232,7 @@ export default function NavbarTicker({ isTransparent = false }: NavbarTickerProp
                   : 'text-slate-600 border-slate-300'
               }`}
             >
-              #{current.secondaryInfo}
+              {`#${toBnDigits(current.secondaryInfo)}`}
             </span>
           )}
 
@@ -252,12 +253,12 @@ export default function NavbarTicker({ isTransparent = false }: NavbarTickerProp
               isTransparent ? 'text-slate-400' : 'text-slate-500'
             }`}
           >
-            {currentIndex + 1}/{items.length}
+            {`${toBnDigits(currentIndex + 1)}/${toBnDigits(items.length)}`}
           </span>
           <button
             type="button"
             onClick={triggerPrev}
-            aria-label="Previous item"
+            aria-label="আগের খবর"
             className={`w-5 h-5 flex items-center justify-center rounded-md border-none bg-transparent cursor-pointer transition ${
               isTransparent
                 ? 'text-slate-400 hover:text-white'
@@ -269,7 +270,7 @@ export default function NavbarTicker({ isTransparent = false }: NavbarTickerProp
           <button
             type="button"
             onClick={triggerNext}
-            aria-label="Next item"
+            aria-label="পরের খবর"
             className={`w-5 h-5 flex items-center justify-center rounded-md border-none bg-transparent cursor-pointer transition ${
               isTransparent
                 ? 'text-slate-400 hover:text-white'

@@ -1303,7 +1303,7 @@ Answer: b"
             </Form.Item>
           </div>
 
-          <Form.Item label="মনে রাখার দেশি ট্রিক (Mnemonic)" name="mnemonic">
+          <Form.Item label="মনে রাখার কৌশল" name="mnemonic">
             <Input className="rounded-xl" />
           </Form.Item>
 

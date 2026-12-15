@@ -723,7 +723,7 @@ export default function StudyPlannerPage() {
                   href="/pomodoro"
                   className="flex items-center justify-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300 py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors"
                 >
-                  <span>ফুলস্ক্রিন জেন মোড টাইমার ও অ্যানালিটিক্স</span>
+                  <span>ফুলস্ক্রিন ফোকাস মোড টাইমার ও অ্যানালিটিক্স</span>
                   <span>→</span>
                 </Link>
               </div>

@@ -1081,7 +1081,7 @@ const Words: React.FC = () => {
                 <BulbOutlined className="text-amber-600 text-2xl shrink-0 mt-0.5" />
                 <div>
                   <span className="text-xs font-black uppercase tracking-wider text-amber-800 block mb-1">
-                    মনে রাখার দেশি ট্রিক (Mnemonic Hook)
+                    মনে রাখার কৌশল
                   </span>
                   <p className="text-sm font-bold text-amber-950 m-0 leading-relaxed">
                     {selectedWord.mnemonic}
@@ -1234,7 +1234,7 @@ const Words: React.FC = () => {
           </Form.Item>
 
           <Form.Item
-            label="মনে রাখার দেশি ট্রিক (ঐচ্ছিক)"
+            label="মনে রাখার কৌশল (ঐচ্ছিক)"
             name="mnemonic"
             tooltip="খালি রাখলে Groq / Gemini AI স্বয়ংক্রিয়ভাবে তৈরি করবে"
           >

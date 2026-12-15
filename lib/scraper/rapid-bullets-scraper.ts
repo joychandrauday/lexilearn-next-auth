@@ -285,7 +285,7 @@ Output strictly valid JSON with this exact schema:
       "category": "constitution" | "liberation_war" | "economy" | "treaties",
       "categoryBn": "সংবিধান" | "মুক্তিযুদ্ধ" | "অর্থনৈতিক সমীক্ষা" | "আন্তর্জাতিক চুক্তি",
       "detail": "পরীক্ষার ট্র্যাপ, প্রাসঙ্গিক অনুচ্ছেদ বা গুরুত্বপূর্ণ প্রেক্ষাপট",
-      "mnemonic": "মনে রাখার সহজ দেশি নেমোনিক বা ছন্দ",
+      "mnemonic": "মনে রাখার সহজ মনে রাখার কৌশল বা ছন্দ",
       "examTags": ["46th BCS", "Bangladesh Bank AD", "পরীক্ষার ট্যাগ"],
       "source": "উৎস (যেমন: বাংলাদেশ সংবিধান, অর্থনৈতিক সমীক্ষা, বা মুক্তিযুদ্ধ বিষয়ক মন্ত্রণালয়)"
     }

@@ -3,12 +3,13 @@ import Link from 'next/link';
 import { BookOutlined, FireOutlined, TrophyOutlined } from '@ant-design/icons';
 import { connectDb } from '../../lib/db';
 import Pack from '../../lib/models/Pack';
+import QuestionBankItem from '../../lib/models/QuestionBank';
 import { toBnDigits } from '../../lib/bn-digits';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'রিপিট রাডার প্যাক — বারবার আসা প্রশ্নের সেট | OwlPrep',
+  title: 'রিপিট রাডার প্যাক — বারবার আসা প্রশ্নের সেট',
   description:
     'বারবার পরীক্ষায় আসা প্রশ্নের সাজানো প্যাক — প্রতিটিতে আসল পরীক্ষা ও সালের ট্যাগ, উত্তর দিয়ে সঙ্গে সঙ্গে যাচাই।',
   alternates: { canonical: 'https://growwithowl.com/packs' },
@@ -32,12 +33,19 @@ export default async function PacksPage() {
     bySeries.get(p.series)!.push(p);
   }
 
+  // 2–3 sample stems per pack so the index shows real content, not shell cards.
+  const sampleIds = [...new Set((packs as any[]).flatMap((p) => (p.sourceIds || []).slice(0, 3)))];
+  const sampleDocs = sampleIds.length
+    ? await QuestionBankItem.find({ sourceId: { $in: sampleIds } }).select('sourceId question').lean()
+    : [];
+  const stemById = new Map((sampleDocs as any[]).map((d) => [d.sourceId, d.question]));
+
   return (
     <div className="min-h-screen bg-gray-50 pb-20">
       <section className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 text-white pt-8 pb-14 px-4">
         <div className="max-w-4xl mx-auto space-y-3">
           <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider bg-white/10 border border-white/20 rounded-full px-3 py-1 text-emerald-200">
-            <FireOutlined /> Repeat Radar
+            <FireOutlined /> রিপিট রাডার
           </span>
           <h1 className="text-2xl sm:text-4xl font-black m-0 tracking-tight">
             রিপিট রাডার প্যাক
@@ -45,12 +53,12 @@ export default async function PacksPage() {
           <p className="text-emerald-200 text-xs sm:text-sm m-0 leading-relaxed max-w-2xl">
             যে প্রশ্নগুলো একবার নয়, বারবার পরীক্ষায় এসেছে। প্রতিটি প্যাকে আসল
             পরীক্ষা ও সালের ট্যাগসহ প্রশ্ন — উত্তর দেওয়ার পরেই সঠিক উত্তর দেখা যায়।
-            ফেসবুক গ্রুপ পোস্টে প্যাকের প্রথম অংশ থাকে, পুরোটা আর উত্তর এখানে।
+            ফেসবুক গ্রুপ পোস্টে প্যাকের প্রথম অংশ থাকে, বাকি প্রশ্ন আর উত্তর এখানে।
           </p>
         </div>
       </section>
 
-      <main className="max-w-4xl mx-auto px-4 -mt-6 space-y-6 relative z-10">
+      <div className="max-w-4xl mx-auto px-4 mt-6 space-y-6 relative z-10">
         {packs.length === 0 ? (
           <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center">
             <BookOutlined className="text-3xl text-gray-300" />
@@ -83,6 +91,22 @@ export default async function PacksPage() {
                       {toBnDigits((p.sourceIds || []).length)}টা প্রশ্ন · গ্রুপ পোস্টে{' '}
                       {toBnDigits(p.groupVersionCount)}টা
                     </span>
+                    {(p.sourceIds || []).slice(0, 3).some((id: string) => stemById.has(id)) ? (
+                      <span className="block mt-2 space-y-1">
+                        {(p.sourceIds || [])
+                          .slice(0, 3)
+                          .map((id: string) => stemById.get(id))
+                          .filter(Boolean)
+                          .map((stem: string, i: number) => (
+                            <span
+                              key={i}
+                              className="block text-[11px] text-gray-500 leading-snug line-clamp-2"
+                            >
+                              • {stem}
+                            </span>
+                          ))}
+                      </span>
+                    ) : null}
                     <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
                       প্যাক খুলুন →
                     </span>
@@ -92,7 +116,7 @@ export default async function PacksPage() {
             </section>
           ))
         )}
-      </main>
+      </div>
     </div>
   );
 }

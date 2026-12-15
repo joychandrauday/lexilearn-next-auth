@@ -4,6 +4,7 @@ import QuestionBankItem from '../../../lib/models/QuestionBank';
 import UserProfile from '../../../lib/models/UserProfile';
 import AspirantItem from '../../../lib/models/AspirantItem';
 import { getRequestUserEmail } from '../../../lib/request-user';
+import { withQuestionLabels, toPracticeQuestion } from '../../../lib/question-bank-view';
 import { getTopicLabelBn } from '../../../lib/question-bank-taxonomy';
 import { recordAttempt } from '../../../lib/attempts';
 import { addMistakeToVault } from '../../../lib/mistakes';
@@ -35,9 +36,7 @@ function toPractice(question: any) {
 }
 
 function withLabels(question: any) {
-  if (!question) return question;
-  const topicLabelBn = getTopicLabelBn(question.topicCanonical || question.topic);
-  return { ...question, topicLabelBn };
+  return withQuestionLabels(question);
 }
 
 export async function GET(req: NextRequest) {
@@ -128,18 +127,36 @@ export async function GET(req: NextRequest) {
             { $limit: limit },
           ])
         : QuestionBankItem.find(query).sort(sortSpec).skip(skip).limit(limit).lean(),
+      // Summary counts the same deduped representatives the list paginates,
+      // so total / pages / headline counters always agree.
       QuestionBankItem.aggregate([
-        { $match: { isPublished: true, verified: 'cross-checked' } },
+        { $match: { isPublished: true, verified: 'cross-checked', stale: { $ne: true } } },
+        { $sort: { repeatCount: -1, sourceId: 1 } },
+        { $addFields: { _groupKey: { $ifNull: ['$repeatGroupId', '$sourceId'] } } },
+        { $group: { _id: '$_groupKey', doc: { $first: '$$ROOT' } } },
+        { $replaceRoot: { newRoot: '$doc' } },
+        {
+          $addFields: {
+            _dc: {
+              $cond: [
+                {
+                  $and: [
+                    { $ne: ['$repeatGroupId', null] },
+                    { $gt: [{ $size: { $ifNull: ['$examTags', []] } }, 0] },
+                  ],
+                },
+                { $size: '$examTags' },
+                { $ifNull: ['$repeatCount', 1] },
+              ],
+            },
+          },
+        },
         {
           $group: {
             _id: null,
             totalItems: { $sum: 1 },
-            superHigh: {
-              $sum: { $cond: [{ $eq: ['$repeatLevel', 'super_high'] }, 1, 0] },
-            },
-            frequent: {
-              $sum: { $cond: [{ $eq: ['$repeatLevel', 'frequent'] }, 1, 0] },
-            },
+            superHigh: { $sum: { $cond: [{ $gte: ['$_dc', 5] }, 1, 0] } },
+            frequent: { $sum: { $cond: [{ $gte: ['$_dc', 3] }, 1, 0] } },
           },
         },
       ]),

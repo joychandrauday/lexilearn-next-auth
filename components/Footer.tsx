@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import axios from 'axios';
 import { siteConfig, setStoredUserEmail } from '../lib/config/site';
+import { toBnDigits } from '../lib/bn-digits';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
@@ -118,7 +119,7 @@ export default function Footer() {
               <div className="w-8 h-8 rounded-xl relative flex items-center justify-center overflow-hidden bg-white/10 p-0.5 shadow-sm">
                 <Image
                   src="/iconflat.png"
-                  alt="OwlPrep Logo"
+                  alt="OwlPrep লোগো"
                   width={32}
                   height={32}
                   className="object-contain w-full h-full"
@@ -126,7 +127,7 @@ export default function Footer() {
               </div>
               <div>
                 <span className="font-black text-white text-lg tracking-tight block leading-none">{siteConfig.name}</span>
-                <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">by {siteConfig.parentBrand}</span>
+                <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">{`by ${siteConfig.parentBrand}`}</span>
               </div>
             </div>
 
@@ -137,7 +138,7 @@ export default function Footer() {
             <div className="pt-2 space-y-1.5 text-[11px] text-slate-400 font-semibold">
               <div className="flex items-center gap-1.5 text-emerald-400">
                 <CheckCircleFilled />
-                <span>৯৯% ভেরিফাইড বিগত প্রশ্ন</span>
+                <span>৫,৪০০+ যাচাই করা বিগত প্রশ্ন</span>
               </div>
               <div className="flex items-center gap-1.5 text-emerald-400">
                 <CheckCircleFilled />
@@ -391,7 +392,7 @@ export default function Footer() {
       <div className="border-t border-slate-800/80 bg-slate-950 py-6 text-xs text-slate-500">
         <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex flex-col sm:flex-row items-center gap-2">
-            <span>© 2026 {siteConfig.name} by {siteConfig.parentBrand}. সর্বস্বত্ব সংরক্ষিত।</span>
+            <span>{`© ${toBnDigits(2026)} ${siteConfig.name} by ${siteConfig.parentBrand} — সর্বস্বত্ব সংরক্ষিত।`}</span>
             <span className="hidden sm:inline text-slate-700">•</span>
             <span>
               নির্মাতা:{' '}

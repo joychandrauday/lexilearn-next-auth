@@ -98,7 +98,7 @@ export default async function PackDetailPage({
         </div>
       </section>
 
-      <main className="max-w-3xl mx-auto px-4 -mt-8 space-y-4 relative z-10">
+      <div className="max-w-3xl mx-auto px-4 -mt-8 space-y-4 relative z-10">
         {questions.length === 0 ? (
           <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center">
             <ReadOutlined className="text-3xl text-gray-300" />
@@ -151,7 +151,7 @@ export default async function PackDetailPage({
             সব প্যাক দেখো
           </Link>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

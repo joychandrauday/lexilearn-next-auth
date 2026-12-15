@@ -142,7 +142,7 @@ export interface TodayPayload {
   totalQuestions: number;
   nextEvents: any[];
   extras?: {
-    word?: { word: string; meaning: string; bangla: string } | null;
+    word?: { word: string; meaning: string; bangla: string; example?: string } | null;
     baghdhara?: { idiom: string; meaning: string } | null;
   };
 }
@@ -202,7 +202,7 @@ async function hydrate(dateStr: string): Promise<TodayPayload> {
     ]);
     const seed = dateStr;
     const words = await Word.find({ status: { $ne: 'rejected' } })
-      .select('word meaning bangla')
+      .select('word meaning bangla example')
       .limit(200)
       .lean();
     const idioms = await Baghdhara.find().select('idiom meaning').limit(200).lean();

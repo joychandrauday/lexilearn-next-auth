@@ -89,7 +89,7 @@ export default async function TodayArchivePage({
         </div>
       </section>
 
-      <main className="max-w-3xl mx-auto px-4 -mt-6 space-y-4">
+      <div className="max-w-3xl mx-auto px-4 -mt-6 space-y-4">
         {months.length === 0 ? (
           <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center">
             <CalendarOutlined className="text-2xl text-gray-300" />
@@ -157,7 +157,7 @@ export default async function TodayArchivePage({
             );
           })
         )}
-      </main>
+      </div>
     </div>
   );
 }

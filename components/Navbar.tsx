@@ -446,8 +446,8 @@ export default function Navbar() {
             : 'bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-xs'
         }`}
       >
-        {/* Top Transparent Exam News Ticker */}
-        <NavbarTicker isTransparent={isTransparent} />
+        {/* Top Transparent Exam News Ticker (hidden on the plain circulars page) */}
+        {!pathname?.startsWith('/circulars') && <NavbarTicker isTransparent={isTransparent} />}
 
         {/* Desktop Navbar Row */}
         <div className="flex max-w-7xl mx-auto px-4 h-16 items-center justify-between">

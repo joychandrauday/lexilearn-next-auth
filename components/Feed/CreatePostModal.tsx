@@ -315,7 +315,7 @@ export default function CreatePostModal({
               </div>
 
               <div>
-                <label className="text-xs font-bold text-amber-800 block mb-1">দেশি নেমোনিক / স্মৃতিসূত্র (Mnemonic)</label>
+                <label className="text-xs font-bold text-amber-800 block mb-1">মনে রাখার কৌশল / স্মৃতিসূত্র</label>
                 <Input.TextArea
                   rows={2}
                   placeholder="সহজে মনে রাখার দেশি ছন্দ বা ট্রিক (যেমন: Ubi মানে কোথায়, quitous মানে সর্বত্র...)"

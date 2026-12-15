@@ -276,7 +276,7 @@ function AddWordContent() {
             </Form.Item>
 
             <Form.Item
-              label={<span className="font-bold text-gray-700">মনে রাখার দেশি ট্রিক (ঐচ্ছিক)</span>}
+              label={<span className="font-bold text-gray-700">মনে রাখার কৌশল (ঐচ্ছিক)</span>}
               name="mnemonic"
               tooltip="খালি রাখলে Groq / Gemini AI স্বয়ংক্রিয়ভাবে তৈরি করবে"
             >

@@ -10,6 +10,7 @@ import {
   ArrowRightOutlined,
 } from '@ant-design/icons';
 import { ExamTrickPair, FALLBACK_EXAM_TRICKS } from '../lib/types/exam-tricks';
+import { toBnDigits } from '../lib/bn-digits';
 
 export default function DynamicExamTeaser() {
   const router = useRouter();
@@ -107,7 +108,7 @@ export default function DynamicExamTeaser() {
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
           <span className="text-xs font-black uppercase tracking-wider text-emerald-300">
-            আজকের মোস্ট-রিপিটেড পরীক্ষার ট্রিক (Quick Teaser)
+            আজকের সবচেয়ে বেশি রিপিট হওয়া পরীক্ষার ট্রিক
           </span>
         </div>
 
@@ -217,10 +218,10 @@ export default function DynamicExamTeaser() {
       {/* Footer Navigation Dots & Counter */}
       <div className="flex items-center justify-between pt-2.5 mt-2 border-t border-emerald-500/10 text-[10px] text-slate-400">
         <span className="font-mono">
-          ট্রিক {currentIndex + 1} / {tricks.length}
+          ট্রিক {toBnDigits(currentIndex + 1)} / {toBnDigits(tricks.length)}
         </span>
-        <div className="flex items-center gap-1.5">
-          {tricks.slice(0, 8).map((_, idx) => (
+        <div className="flex flex-wrap justify-center items-center gap-1.5 max-w-[60%]">
+          {tricks.map((_, idx) => (
             <button
               key={idx}
               type="button"

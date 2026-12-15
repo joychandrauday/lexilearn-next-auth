@@ -375,7 +375,7 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
               <div className="bg-amber-50/90 border border-amber-200/80 p-2.5 rounded-xl flex items-start gap-2 text-xs">
                 <BulbOutlined className="text-amber-600 text-sm mt-0.5 shrink-0" />
                 <div>
-                  <span className="font-bold text-amber-950 text-[11px] block">দেশি স্মৃতিসূত্র:</span>
+                  <span className="font-bold text-amber-950 text-[11px] block">মনে রাখার কৌশল:</span>
                   <span className="text-amber-900 leading-snug">{post.vocabData.mnemonic}</span>
                 </div>
               </div>

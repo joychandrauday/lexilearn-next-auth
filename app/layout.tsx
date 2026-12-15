@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'OwlPrep — রাতজাগা প্রার্থীদের স্মার্ট চাকরি প্রস্তুতি | Grow With Owl',
     description:
-      '১ মিনিটের মাইক্রো-ক্যাপসুল, বৈজ্ঞানিক স্পেসড রিপিটেশন এবং সার্বিক এআই মেন্টর নিয়ে এগিয়ে থাকুন সবার চেয়ে। আর্কিটেক্ট: Joy Chandra Uday (Co-Founder, G2G Digital).',
+      '১ মিনিটের ছোট রিভিশন, বিগত বছরের যাচাই করা প্রশ্নব্যাংক — Owl AI-কে জিজ্ঞেস করুন। আর্কিটেক্ট: Joy Chandra Uday (Co-Founder, G2G Digital).',
     url: 'https://growwithowl.com',
     siteName: 'OwlPrep by Grow With Owl',
     locale: 'bn_BD',

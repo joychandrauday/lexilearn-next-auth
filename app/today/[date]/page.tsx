@@ -94,7 +94,7 @@ export default async function TodayDatePage({
         </div>
       </section>
 
-      <main className="max-w-3xl mx-auto px-4 -mt-8 space-y-6 relative z-10">
+      <div className="max-w-3xl mx-auto px-4 -mt-8 space-y-6 relative z-10">
         {/* 7-day strip */}
         <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-2 flex items-center justify-between gap-1 overflow-x-auto">
           {strip.map((d) => {
@@ -168,7 +168,8 @@ export default async function TodayDatePage({
         ) : (
           <section className="space-y-3">
             <h2 className="text-sm font-black text-gray-900 m-0 flex items-center gap-2">
-              <ReadOutlined className="text-emerald-700" /> এই দিনের বিষয়ে প্রশ্ন
+              <ReadOutlined className="text-emerald-700" />{' '}
+              {payload.topUpIds.length > 0 ? 'আজকের প্রশ্ন ও বারবার আসা GK' : 'এই দিনের প্রশ্ন'}
             </h2>
             <TodayQuestions
               date={date}
@@ -196,9 +197,23 @@ export default async function TodayDatePage({
                 <p className="text-sm font-black text-gray-900 m-0 mt-1">
                   {payload.extras.word.word}
                 </p>
-                <p className="text-xs text-gray-600 m-0 mt-1">
-                  {payload.extras.word.meaning || payload.extras.word.bangla}
-                </p>
+                {payload.extras.word.bangla ? (
+                  <p className="text-xs text-gray-700 m-0 mt-1">
+                    <span className="text-gray-400 font-bold">বাংলা অর্থ:</span>{' '}
+                    {payload.extras.word.bangla}
+                  </p>
+                ) : null}
+                {payload.extras.word.meaning ? (
+                  <p className="text-xs text-gray-600 m-0 mt-1">
+                    <span className="text-gray-400 font-bold">English:</span>{' '}
+                    {payload.extras.word.meaning}
+                  </p>
+                ) : null}
+                {payload.extras.word.example ? (
+                  <p className="text-[11px] text-gray-500 italic m-0 mt-1.5 leading-relaxed">
+                    “{payload.extras.word.example}”
+                  </p>
+                ) : null}
               </div>
             ) : null}
             {payload.extras.baghdhara ? (
@@ -224,7 +239,7 @@ export default async function TodayDatePage({
               <ThunderboltOutlined className="text-amber-500" /> আরও বিগত বছরের প্রশ্ন চাও?
             </p>
             <p className="text-[11px] text-gray-600 m-0 mt-1">
-              ৫,৪০০+ যাচাই করা প্রশ্নের ভাণ্ডার — টপিক, পরীক্ষা ও বছর অনুযায়ী ফিল্টার করে প্র্যাকটিস করো।
+              ৫,৪০০+ যাচাই করা প্রশ্ন আছে — টপিক, পরীক্ষা ও বছর অনুযায়ী ফিল্টার করে প্র্যাকটিস করো।
             </p>
           </div>
           <Link
@@ -257,7 +272,7 @@ export default async function TodayDatePage({
             পরের দিন <ArrowRightOutlined />
           </Link>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

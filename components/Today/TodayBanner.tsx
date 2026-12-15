@@ -8,9 +8,9 @@ import { todayDhaka } from '../../lib/date-dhaka';
 import { toBnDigits } from '../../lib/bn-digits';
 
 /**
- * First-visit-per-day Today banner (§3.2).
- * Never a modal, never blocks content: a dismissible card that appears after
- * 1.5s or the first scroll, whichever is later.
+ * First-visit-per-day Today banner (§3.2, bottom-sheet).
+ * Never a modal, never blocks content or the header: anchored to the bottom
+ * (above the mobile BottomNav), dismissed for the rest of the Dhaka day.
  */
 export default function TodayBanner() {
   const pathname = usePathname();
@@ -66,11 +66,35 @@ export default function TodayBanner() {
     setOpen(false);
   };
 
+  // Esc closes and counts as the daily dismiss.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') dismiss();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
   if (!open || !data) return null;
 
+  const meta: string[] = [];
+  if (data.questionCount > 0) meta.push(`${toBnDigits(data.questionCount)}টা প্রশ্ন`);
+  if (data.eventCount > 0) meta.push(`${toBnDigits(data.eventCount)}টা ঘটনা`);
+
   return (
-    <div className="fixed z-40 left-3 right-3 bottom-20 md:left-auto md:right-4 md:top-24 md:bottom-auto md:w-96">
-      <div className="bg-white rounded-2xl border border-emerald-200 shadow-2xl p-4 space-y-2">
+    <div
+      role="dialog"
+      aria-label="আজকের দিন"
+      className="fixed z-40 inset-x-3 bottom-[76px] md:inset-x-auto md:right-4 md:bottom-6 md:w-96"
+    >
+      <div className="bg-white rounded-t-3xl md:rounded-3xl border border-emerald-200 shadow-2xl px-4 pt-2 pb-4 space-y-2">
+        {/* sheet handle */}
+        <div className="flex justify-center md:hidden">
+          <span className="w-10 h-1 rounded-full bg-gray-300" />
+        </div>
+
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2 text-emerald-800 font-black text-sm">
             <CalendarOutlined />
@@ -79,9 +103,10 @@ export default function TodayBanner() {
           <button
             onClick={dismiss}
             aria-label="আজ আর দেখাব না"
-            className="w-7 h-7 rounded-full hover:bg-gray-100 text-gray-400 flex items-center justify-center"
+            className="h-9 px-2.5 rounded-full hover:bg-gray-100 text-gray-500 flex items-center gap-1 text-[11px] font-bold"
           >
-            <CloseOutlined className="text-xs" />
+            <CloseOutlined className="text-[10px]" />
+            আজ আর দেখাব না
           </button>
         </div>
 
@@ -101,12 +126,12 @@ export default function TodayBanner() {
 
         <div className="flex items-center justify-between gap-2 pt-1">
           <span className="text-[10px] text-gray-400 font-bold">
-            {toBnDigits(data.questionCount)}টা প্রশ্ন · {toBnDigits(data.eventCount)}টা ঘটনা
+            {meta.join(' · ') || 'আজকের সেট তৈরি'}
           </span>
           <Link
             href={`/today/${data.date}`}
             onClick={dismiss}
-            className="text-[11px] font-black text-white bg-emerald-700 hover:bg-emerald-600 rounded-full px-3 py-1.5 flex items-center gap-1"
+            className="text-[11px] font-black text-white bg-emerald-700 hover:bg-emerald-600 rounded-full px-3 py-2 flex items-center gap-1 min-h-[36px]"
           >
             সব দেখো <ArrowRightOutlined className="text-[9px]" />
           </Link>

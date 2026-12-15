@@ -12,7 +12,7 @@ export const siteConfig = {
   tagline: 'রাতজাগা স্বপ্নবাজ প্রার্থীদের স্মার্ট চাকরি প্রস্তুতি',
   subTagline: 'বিসিএস, ব্যাংক ও সরকারি চাকরি পরীক্ষার এআই লার্নিং প্ল্যাটফর্ম',
   description:
-    'Gamified Spaced Repetition, 1-Minute Micro-Capsules, Smart Question Bank & AI Mentor for BCS, Bank & Career Exams.',
+    'বিসিএস, ব্যাংক ও সরকারি চাকরির প্রস্তুতি — বিগত বছরের যাচাই করা প্রশ্নব্যাংক, প্রতিদিনের ছোট রিভিশন আর Owl AI-কে জিজ্ঞেস করার সুবিধা। Created by Joy Chandra Uday.',
   
   // AI Bot Persona (The Wise Owl)
   bot: {
@@ -21,7 +21,7 @@ export const siteConfig = {
     nameBn: 'আউল এআই',
     eventTrigger: 'owl_bot:ask',
     legacyEventTrigger: 'lexibot:ask',
-    role: 'আপনার সার্বিক বিসিএস, ব্যাংক ও চাকরি প্রস্তুতি এআই মেন্টর',
+    role: 'Owl AI — বিসিএস ও ব্যাংক প্রস্তুতির সহকারী',
   },
 
   // URLs & Contacts

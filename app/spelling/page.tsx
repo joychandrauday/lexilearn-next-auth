@@ -301,7 +301,7 @@ export default function SpellingPage() {
                     {currentPair.examTag}
                   </Tag>
                   <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-300 bg-emerald-800/80 px-2.5 py-0.5 rounded-full">
-                    <CheckCircleFilled className="text-emerald-400" /> ৯৯% ভেরিফাইড
+                    <CheckCircleFilled className="text-emerald-400" /> যাচাই করা
                   </span>
                 </div>
               </div>
@@ -438,7 +438,7 @@ export default function SpellingPage() {
                   {currentBee.examTag}
                 </Tag>
                 <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                  <CheckCircleFilled className="text-emerald-600" /> ৯৯% ভেরিফাইড
+                  <CheckCircleFilled className="text-emerald-600" /> যাচাই করা
                 </span>
               </div>
 

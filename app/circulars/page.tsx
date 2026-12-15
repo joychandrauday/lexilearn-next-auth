@@ -11,11 +11,12 @@ import {
   daysLeftFrom,
 } from '../../lib/circulars';
 import { toBnDigits } from '../../lib/bn-digits';
+import Footer from '../../components/Footer';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'সার্কুলার ও শেষ তারিখ — বিসিএস, ব্যাংক, প্রাইমারি, এনটিআরসিএ | আজকের দিন',
+  title: 'সার্কুলার ও শেষ তারিখ',
   description:
     'সরকারি ও ব্যাংকের চলমান সার্কুলার, আবেদনের শেষ তারিখ ও পরীক্ষার তারিখ — সূত্রসহ যাচাই করা, প্রতিদিন আপডেট।',
   alternates: { canonical: 'https://growwithowl.com/circulars' },
@@ -49,6 +50,7 @@ export default async function CircularsPage({
   if (category !== 'all') filter.category = category;
 
   const docs = await Circular.find(filter).lean();
+  const totalDocs = await Circular.countDocuments({});
   const circulars = (docs as any[])
     .map((d) => ({ ...d, daysLeft: daysLeftFrom(d.deadline), examDaysLeft: daysLeftFrom(d.examDate) }))
     .sort((a, b) => {
@@ -59,21 +61,21 @@ export default async function CircularsPage({
 
   return (
     <div className="min-h-screen bg-gray-50 pb-20">
-      <section className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 text-white pt-8 pb-14 px-4">
-        <div className="max-w-3xl mx-auto space-y-3">
-          <h1 className="text-2xl sm:text-4xl font-black m-0 tracking-tight">
+      <section className="bg-white border-b border-gray-200 pt-6 pb-6 px-4">
+        <div className="max-w-3xl mx-auto">
+          <h1 className="text-xl sm:text-2xl font-black text-gray-900 m-0 tracking-tight">
             সার্কুলার ও শেষ তারিখ
           </h1>
-          <p className="text-emerald-200 text-xs sm:text-sm m-0 leading-relaxed">
-            বিসিএস, ব্যাংক, প্রাইমারি, এনটিআরসিএ ও অন্যান্য সরকারি চাকরির চলমান
-            সার্কুলার। প্রতিটি তারিখের সঙ্গে সূত্র ও শেষ যাচাইয়ের তারিখ থাকে — বানানো
-            তারিখ নেই।
+          <p className="text-gray-500 text-xs sm:text-sm m-0 mt-1.5 leading-relaxed">
+            বিসিএস, ব্যাংক, প্রাইমারি, এনটিআরসিএ ও অন্যান্য সরকারি চাকরির চলমান সার্কুলার।
+            প্রতিটি তারিখের পাশে সূত্রের লিংক আর শেষ যাচাইয়ের তারিখ দেওয়া আছে।
           </p>
         </div>
       </section>
 
-      <main className="max-w-3xl mx-auto px-4 -mt-6 space-y-4 relative z-10">
-        {/* category filter */}
+      <div className="max-w-3xl mx-auto px-4 mt-5 space-y-4">
+        {/* category filter — only when there is data to filter */}
+        {totalDocs > 0 ? (
         <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-2 flex flex-wrap gap-1.5">
           {[{ key: 'all', label: 'সব' }, ...Object.entries(CIRCULAR_CATEGORY_LABEL_BN).map(([key, label]) => ({ key, label }))].map(
             (c) => {
@@ -92,17 +94,22 @@ export default async function CircularsPage({
             }
           )}
         </div>
+        ) : null}
 
         {circulars.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center">
-            <CalendarOutlined className="text-3xl text-gray-300" />
-            <p className="text-sm font-black text-gray-800 mt-3 mb-0">
+          <div className="bg-white rounded-2xl border border-gray-200 px-5 py-5">
+            <p className="text-sm font-bold text-gray-800 m-0">
               এখন কোনো যাচাই করা সার্কুলার নেই
             </p>
             <p className="text-xs text-gray-500 mt-1 mb-0 leading-relaxed">
-              আমরা শুধু সূত্রসহ যাচাই করা তথ্য দেখাই। নতুন সার্কুলার এলে এখানে চলে আসবে।
-              ইতিমধ্যে <Link href="/today" className="text-emerald-700 font-bold">আজকের দিন</Link> দেখো।
+              নতুন সার্কুলার এলে এখানে সূত্রসহ যোগ হবে।
             </p>
+            <Link
+              href="/today"
+              className="inline-flex items-center gap-1 mt-3 text-xs font-black text-emerald-800 hover:underline"
+            >
+              আজকের দিন দেখো →
+            </Link>
           </div>
         ) : (
           <ul className="space-y-3 list-none p-0 m-0">
@@ -169,7 +176,8 @@ export default async function CircularsPage({
             ))}
           </ul>
         )}
-      </main>
+      </div>
+      <Footer />
     </div>
   );
 }

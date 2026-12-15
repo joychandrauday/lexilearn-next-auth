@@ -114,7 +114,7 @@ export default function IdiomsFlipCard({ idiom, isFlipped, onFlipToggle }: Idiom
             {/* English Meaning */}
             {idiom.meaning && (
               <div className="mb-4 text-xs text-slate-300 bg-slate-800/80 p-3 rounded-xl border border-slate-700/60 leading-relaxed">
-                <strong className="text-slate-100">English Definition: </strong>{idiom.meaning}
+                <strong className="text-slate-100">ইংরেজি অর্থ: </strong>{idiom.meaning}
               </div>
             )}
 
@@ -122,7 +122,7 @@ export default function IdiomsFlipCard({ idiom, isFlipped, onFlipToggle }: Idiom
             {idiom.mnemonic && (
               <div className="mb-4 bg-amber-500/10 border border-amber-500/30 p-3.5 rounded-2xl">
                 <div className="text-[11px] font-black uppercase text-amber-400 flex items-center gap-1 mb-1">
-                  💡 মনে রাখার টেকনিক ও প্রয়োগ (Mnemonic)
+                  💡 মনে রাখার টেকনিক ও প্রয়োগ
                 </div>
                 <p className="text-xs text-amber-100 font-medium leading-relaxed">
                   {idiom.mnemonic}

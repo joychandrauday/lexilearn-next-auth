@@ -8,7 +8,7 @@ export interface IAspirantItem extends Document {
   category?: string;
   content: string;
   secondaryText?: string; // e.g. Bangla meaning or translation
-  mnemonic?: string; // দেশি স্মৃতিসূত্র
+  mnemonic?: string; // মনে রাখার কৌশল
   tags: string[];
   targetExam: string;
   priority: 'high' | 'medium' | 'normal';

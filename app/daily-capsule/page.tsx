@@ -575,7 +575,7 @@ export default function DailyCapsulePage() {
                         The Daily Star ও জাতীয় পত্রিকার সম্পাদকীয় ভোকাবুলারি
                       </h4>
                       <p className="text-xs text-emerald-800 m-0">
-                        উচ্চারণ, বাংলা অর্থ, দেশি স্মৃতিসূত্র (Desi Mnemonic) ও প্রয়োগসহ মুখস্থ করুন।
+                        উচ্চারণ, বাংলা অর্থ, মনে রাখার কৌশল ও প্রয়োগসহ মুখস্থ করুন।
                       </p>
                     </div>
                   </div>
@@ -634,7 +634,7 @@ export default function DailyCapsulePage() {
 
                               {item.mnemonic && (
                                 <div className="bg-amber-50 border border-amber-200 p-3 rounded-xl text-xs text-amber-950">
-                                  <strong>দেশি স্মৃতিসূত্র:</strong> {item.mnemonic}
+                                  <strong>মনে রাখার কৌশল:</strong> {item.mnemonic}
                                 </div>
                               )}
 
@@ -781,7 +781,7 @@ export default function DailyCapsulePage() {
                               <div className="bg-amber-50/80 border border-amber-200 p-3.5 rounded-2xl space-y-1">
                                 <span className="text-xs font-black text-amber-950 flex items-center gap-1.5">
                                   <BulbOutlined className="text-amber-600" />
-                                  দেশি স্মৃতিসূত্র (Desi Mnemonic)
+                                  মনে রাখার কৌশল
                                 </span>
                                 <p className="text-xs text-amber-950 font-medium m-0 leading-relaxed">
                                   {item.mnemonic}

@@ -235,7 +235,7 @@ export default function NotebookPage() {
 
   // Copy note as Markdown
   const handleCopyNote = (item: NotebookItem) => {
-    const text = `### ${item.title} (${getSubjectName(item.subject)})\n${item.secondaryText ? `অর্থ: ${item.secondaryText}\n` : ''}\n${item.content}\n${item.mnemonic ? `\nস্মৃতিসূত্র (Mnemonic): ${item.mnemonic}` : ''}`;
+    const text = `### ${item.title} (${getSubjectName(item.subject)})\n${item.secondaryText ? `অর্থ: ${item.secondaryText}\n` : ''}\n${item.content}\n${item.mnemonic ? `\nস্মৃতিসূত্র: ${item.mnemonic}` : ''}`;
     if (navigator?.clipboard) {
       navigator.clipboard.writeText(text);
       setCopiedId(item._id);
@@ -254,7 +254,7 @@ export default function NotebookPage() {
     const header = `# ${siteConfig.name} Personal Binder Study Sheet\nতারিখ: ${new Date().toLocaleDateString('bn-BD')}\nমোট আইটেম: ${items.length}টি\nফিল্টার: ${getSubjectName(activeSubject)}\n\n---\n\n`;
     const body = items
       .map((item, idx) => {
-        return `## ${idx + 1}. ${item.title} [${getSubjectName(item.subject)} - ${item.targetExam || 'BCS'}]\n${item.secondaryText ? `**ব্যাখ্যা/অর্থ:** ${item.secondaryText}\n\n` : ''}${item.content ? `**সারসংক্ষেপ:**\n${item.content}\n\n` : ''}${item.mnemonic ? `> **দেশি নেমোনিক / ট্রিক:** ${item.mnemonic}\n\n` : ''}**স্ট্যাটাস:** ${item.isMastered ? 'আয়ত্ত হয়েছে' : 'রিভিশন বাকি'} | অগ্রাধিকার: ${item.priority}\n\n---`;
+        return `## ${idx + 1}. ${item.title} [${getSubjectName(item.subject)} - ${item.targetExam || 'BCS'}]\n${item.secondaryText ? `**ব্যাখ্যা/অর্থ:** ${item.secondaryText}\n\n` : ''}${item.content ? `**সারসংক্ষেপ:**\n${item.content}\n\n` : ''}${item.mnemonic ? `> **মনে রাখার কৌশল / ট্রিক:** ${item.mnemonic}\n\n` : ''}**স্ট্যাটাস:** ${item.isMastered ? 'আয়ত্ত হয়েছে' : 'রিভিশন বাকি'} | অগ্রাধিকার: ${item.priority}\n\n---`;
       })
       .join('\n\n');
 
@@ -319,7 +319,7 @@ export default function NotebookPage() {
               প্রস্তুতি নোটবুক ও রিভিশন ভল্ট
             </h1>
             <p className="text-emerald-100/80 text-xs md:text-sm font-normal max-w-xl m-0 leading-relaxed">
-              চাকরির পরীক্ষার জন্য কনফিউজিং শব্দ, গ্রামার নিয়ম, দেশি নেমোনিক ও সংবিধানের অনুচ্ছেদ এক ক্লিকে সেভ ও ঝালাই করুন।
+              চাকরির পরীক্ষার জন্য কনফিউজিং শব্দ, গ্রামার নিয়ম, মনে রাখার কৌশল ও সংবিধানের অনুচ্ছেদ এক ক্লিকে সেভ ও ঝালাই করুন।
             </p>
           </div>
 
@@ -602,7 +602,7 @@ export default function NotebookPage() {
                           <div className="bg-amber-50/70 border border-amber-200/80 p-2.5 rounded-2xl text-xs text-amber-950 mb-3 flex items-start gap-2">
                             <BulbOutlined className="text-amber-600 text-sm mt-0.5 shrink-0" />
                             <div>
-                              <span className="font-black text-[11px] text-amber-900 block">দেশি স্মৃতিসূত্র:</span>
+                              <span className="font-black text-[11px] text-amber-900 block">মনে রাখার কৌশল:</span>
                               <span className="font-medium text-amber-950">{item.mnemonic}</span>
                             </div>
                           </div>
@@ -754,7 +754,7 @@ export default function NotebookPage() {
             </div>
 
             <div>
-              <label className="text-xs font-bold text-amber-800 block mb-1">দেশি নেমোনিক / স্মৃতিসূত্র</label>
+              <label className="text-xs font-bold text-amber-800 block mb-1">মনে রাখার কৌশল / স্মৃতিসূত্র</label>
               <Input.TextArea
                 rows={2}
                 value={editingItem.mnemonic || ''}

@@ -40,6 +40,7 @@ export default function Daily10Client() {
   const [leaderboard, setLeaderboard] = useState<any[]>([]);
   const [displayName, setDisplayName] = useState('');
   const [savingName, setSavingName] = useState(false);
+  const [stalled, setStalled] = useState(false);
   const mergedRef = useRef(false);
 
   const load = useCallback(async () => {
@@ -67,6 +68,16 @@ export default function Daily10Client() {
   useEffect(() => {
     load();
   }, [load]);
+
+  // If loading stalls, offer a retry instead of an endless spinner.
+  useEffect(() => {
+    if (!loading) {
+      setStalled(false);
+      return;
+    }
+    const t = setTimeout(() => setStalled(true), 8000);
+    return () => clearTimeout(t);
+  }, [loading]);
 
   // Timer: counts up, never auto-submits (overtime is allowed).
   useEffect(() => {
@@ -192,8 +203,22 @@ https://growwithowl.com/daily-10
   // ---------------------------------------------------------------- loading
   if (loading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center">
+      <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3">
         <Spin size="large" tip="আজকের ১০ তৈরি হচ্ছে..." />
+        {stalled ? (
+          <>
+            <p className="text-xs text-gray-500 m-0">লোড হতে সময় লাগছে…</p>
+            <Button
+              onClick={() => {
+                setStalled(false);
+                load();
+              }}
+              className="rounded-xl font-bold"
+            >
+              আবার চেষ্টা করো
+            </Button>
+          </>
+        ) : null}
       </div>
     );
   }
@@ -412,7 +437,7 @@ https://growwithowl.com/daily-10
               <span className="text-2xl font-black text-amber-400 flex items-center gap-1.5">
                 <ClockCircleOutlined className="text-base" /> {mmss(elapsed)}
               </span>
-              <span className="text-[10px] text-emerald-200 block">সময় শেষ হলেও থামবে না</span>
+              <span className="text-[10px] text-emerald-200 block">স্টপওয়াচ — সময়সীমা নেই, শেষ হলেও টেস্ট থামে না</span>
             </div>
           </div>
 

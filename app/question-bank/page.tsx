@@ -49,7 +49,7 @@ export default function QuestionBankPage() {
   const [questions, setQuestions] = useState<any[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
-  const [summary, setSummary] = useState<any>({ totalItems: 0, superHigh: 0, frequent: 0 });
+  const [summary, setSummary] = useState<any>(null);
   const [topics, setTopics] = useState<string[]>([]);
   const [topicLabels, setTopicLabels] = useState<Record<string, string>>({});
 
@@ -92,7 +92,8 @@ export default function QuestionBankPage() {
         }
       }
     } catch {
-      toast.error('Failed to load question bank');
+      toast.error('প্রশ্নব্যাংক লোড করা যায়নি');
+      setSummary((prev) => prev || { totalItems: 0, superHigh: 0, frequent: 0 });
     } finally {
       setLoading(false);
     }
@@ -188,88 +189,89 @@ export default function QuestionBankPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 pb-20">
-      {/* Top Hero Banner */}
-      <section className="bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white pt-8 pb-12 px-4 relative overflow-hidden border-b border-slate-800">
-        <div className="absolute inset-0 bg-[radial-gradient(#6366f1_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none" />
-
-        <div className="max-w-6xl mx-auto space-y-6 relative z-10">
+      {/* Plain header (no gradient hero) */}
+      <section className="bg-white text-slate-900 pt-8 pb-8 px-4 border-b border-gray-200">
+        <div className="max-w-6xl mx-auto space-y-6">
           {/* Top Status Badges */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-black px-3 py-1 rounded-full flex items-center gap-1.5">
-              <BookOutlined className="text-amber-400" />
-              30-YEAR PAST EXAM SMART VAULT
+            <span className="bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-black px-3 py-1 rounded-full flex items-center gap-1.5">
+              <BookOutlined className="text-emerald-600" />
+              বিগত বছরের প্রশ্নব্যাংক
             </span>
 
             {/* Session Performance Stats */}
             <div className="flex items-center gap-2">
-              <div className="bg-white/10 border border-white/15 px-3 py-1 rounded-full text-xs font-bold text-slate-200">
-                Solved: <span className="text-amber-400">{sessionStats.solved}</span>
+              <div className="bg-slate-50 border border-slate-200 px-3 py-1 rounded-full text-xs font-bold text-slate-600">
+                উত্তর দিয়েছ: <span className="text-amber-600">{toBnDigits(sessionStats.solved)}</span>
               </div>
-              <div className="bg-emerald-500/20 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-bold text-emerald-300">
-                Accuracy: <span className="text-emerald-400">{accuracyPercent}%</span>
+              <div className="bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full text-xs font-bold text-emerald-800">
+                নির্ভুলতা: <span className="text-emerald-600">{toBnDigits(accuracyPercent)}%</span>
               </div>
             </div>
           </div>
 
           {/* Headline */}
           <div className="space-y-2">
-            <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight m-0">
+            <h1 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight m-0">
               বিগত ৩০ বছরের অধ্যায়ভিত্তিক প্রশ্নব্যাংক ও রিপিট ইনডেক্স
             </h1>
-            <p className="text-slate-300 text-xs sm:text-sm max-w-3xl leading-relaxed m-0">
+            <p className="text-slate-600 text-xs sm:text-sm max-w-3xl leading-relaxed m-0">
               ১০ম থেকে ৪৬তম বিসিএস, বাংলাদেশ ব্যাংক ও সহকারী পরিচালক পরীক্ষার বিগত প্রশ্নগুলোর অধ্যায়ভিত্তিক বিশ্লেষণ। কোন প্রশ্নগুলো সবচেয়ে বেশিবার পরীক্ষায় রিপিট হয়েছে তা দেখে প্রস্তুতি নিন।
             </p>
           </div>
 
           {/* Quick Metrics Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-            <div className="bg-white/10 border border-white/15 rounded-2xl p-3.5 backdrop-blur-md">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
-                মোট প্রশ্নভাণ্ডার
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
+                মোট প্রশ্ন
               </span>
-              <span className="text-2xl font-black text-white mt-0.5 block">
-                {toBnDigits(summary?.totalItems || total)} টি
+              <span className="text-2xl font-black text-slate-900 mt-0.5 block">
+                {summary ? `${toBnDigits(summary.totalItems)} টি` : 'লোড হচ্ছে…'}
               </span>
-              <span className="text-[10px] text-indigo-300">১০ম–৪৬তম বিসিএস ও ব্যাংক</span>
+              <span className="text-[10px] text-slate-500">১০ম–৪৬তম বিসিএস ও ব্যাংক</span>
             </div>
 
-            <div className="bg-white/10 border border-white/15 rounded-2xl p-3.5 backdrop-blur-md">
-              <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1">
-                <FireOutlined /> সুপার হাই-ইল্ড (৫+ বার)
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+              <span className="text-[10px] font-bold text-amber-600 uppercase tracking-wider flex items-center gap-1">
+                <FireOutlined /> ৫+ বার আসা প্রশ্ন
               </span>
-              <span className="text-2xl font-black text-amber-400 mt-0.5 block">
-                {toBnDigits(summary?.superHigh || 0)} টি
+              <span className="text-2xl font-black text-amber-600 mt-0.5 block">
+                {summary ? `${toBnDigits(summary.superHigh)} টি` : '—'}
               </span>
-              <span className="text-[10px] text-amber-200">সর্বোচ্চ রিপিট হওয়া প্রশ্ন</span>
+              <span className="text-[10px] text-slate-500">সর্বোচ্চ রিপিট হওয়া প্রশ্ন</span>
             </div>
 
-            <div className="bg-white/10 border border-white/15 rounded-2xl p-3.5 backdrop-blur-md">
-              <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1">
-                <StarFilled /> ফ্রিকোয়েন্ট প্যাটার্ন (৩-৪ বার)
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+              <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider flex items-center gap-1">
+                <StarFilled /> ৩–৪ বার আসা প্রশ্ন
               </span>
-              <span className="text-2xl font-black text-emerald-300 mt-0.5 block">
-                {toBnDigits(summary?.frequent || 0)} টি
+              <span className="text-2xl font-black text-emerald-700 mt-0.5 block">
+                {summary ? `${toBnDigits(summary.frequent)} টি` : '—'}
               </span>
-              <span className="text-[10px] text-emerald-200">ধারাবাহিক আসা প্রশ্ন</span>
+              <span className="text-[10px] text-slate-500">বারবার আসা প্রশ্ন</span>
             </div>
 
-            <div className="bg-white/10 border border-white/15 rounded-2xl p-3.5 backdrop-blur-md">
-              <span className="text-[10px] font-bold text-purple-400 uppercase tracking-wider block">
-                স্মার্ট সমাধান মোড
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+              <span className="text-[10px] font-bold text-purple-600 uppercase tracking-wider block">
+                উত্তরের ব্যাখ্যা
               </span>
-              <span className="text-sm font-black text-white mt-1 block">
-                ইনস্ট্যান্ট রুল ও ব্যাখ্যা
+              <span className="text-sm font-black text-slate-900 mt-1 block">
+                উত্তর দেওয়ার পরপরই সঠিক উত্তর দেখা যায়
               </span>
-              <span className="text-[10px] text-purple-200">১-ক্লিকে ভুলের খাতায় সংরক্ষণ</span>
+              <span className="text-[10px] text-slate-500">১-ক্লিকে ভুলের খাতায় সংরক্ষণ</span>
             </div>
           </div>
+          <p className="text-[10px] text-slate-400 m-0">
+            গণনা: শুধু দুটি সূত্রে মিলিয়ে দেখা (cross-checked) প্রশ্ন; একই প্রশ্নের রিপিট ভার্সন একবারই গোনা হয়।
+          </p>
         </div>
       </section>
 
-      {/* Main Container */}
-      <main className="max-w-6xl mx-auto px-4 -mt-6 space-y-6">
-        {/* Subject Navigation Tabs */}
-        <div className="bg-white rounded-2xl p-2 border border-slate-200 shadow-md flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      {/* Content (layout already provides the page <main>) */}
+      <div className="max-w-6xl mx-auto px-4 mt-6 space-y-6">
+        {/* Subject Navigation Tabs — wrap so nothing is clipped or scrolls */}
+        <div className="bg-white rounded-2xl p-2 border border-slate-200 shadow-md flex flex-wrap items-center gap-1.5">
           {SUBJECT_CONFIG.map((sub) => {
             const Icon = sub.icon;
             const isActive = selectedSubject === sub.key;
@@ -307,8 +309,8 @@ export default function QuestionBankPage() {
               className="w-44"
             >
               <Option value="all">সকল রিপিট লেভেল</Option>
-              <Option value="super_high">🔥 সুপার হাই-ইল্ড (৫+ বার)</Option>
-              <Option value="frequent">⭐ ফ্রিকোয়েন্ট (৩-৪ বার)</Option>
+              <Option value="super_high">৫+ বার আসা প্রশ্ন</Option>
+              <Option value="frequent">৩–৪ বার আসা প্রশ্ন</Option>
               <Option value="standard">স্ট্যান্ডার্ড বিগত প্রশ্ন</Option>
             </Select>
 
@@ -580,7 +582,7 @@ export default function QuestionBankPage() {
             </div>
           </div>
         )}
-      </main>
+      </div>
     </div>
   );
 }

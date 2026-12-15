@@ -131,13 +131,6 @@ const MCQ_DEMOS = [
   },
 ];
 
-const LIVE_COMMUNITY_PULSES = [
-  { user: 'তানভীর আহমেদ', action: '৪৬তম বিসিএস নোটবুকে "Subjunctive Mood" সেভ করেছেন', time: '১ মিনিট আগে' },
-  { user: 'ফারহানা ইয়াসমিন', action: 'বাংলাদেশ ব্যাংক এডি কুইজে ৯৫% নির্ভুলতা অর্জন করেছেন', time: '৩ মিনিট আগে' },
-  { user: 'সাকিব আল হাসান', action: '৬৪৮টি বাগধারার মধ্যে "অকাল কুষ্মাণ্ড" রিভিশন করেছেন', time: '৫ মিনিট আগে' },
-  { user: 'নুসরাত জাহান', action: 'SM-2 স্পেসড ফ্লাশকার্ডে ৫০টি শব্দ আয়ত্ত করেছেন', time: '৮ মিনিট আগে' },
-];
-
 export default function LandingPage() {
   const [activeDemo, setActiveDemo] = useState<'reel' | 'mcq' | 'ai' | 'notebook'>('reel');
 
@@ -153,22 +146,12 @@ export default function LandingPage() {
   // Live Interactive AI state
   const [customAiQuery, setCustomAiQuery] = useState('');
   const [aiResponse, setAiResponse] = useState<string>(
-    'Candid মানে সরল বা অকপট (Frank, Outspoken)। আর Cynical মানে মানুষের ভালো উদ্দেশ্যে সন্দেহপ্রবণ বা স্বার্থপর মনে করা (Distrustful)।\n\n• দেশি ট্রিক: Can-did -> যা পারে অকপটে সরাসরি বলে।\n• বিসিএস ট্র্যাপ: ৪৩তম বিসিএস-এ "A person who doubts human sincerity" প্রশ্নের উত্তর ছিল Cynical।'
+    'Candid মানে সরল বা অকপট (Frank, Outspoken)। আর Cynical মানে মানুষের ভালো উদ্দেশ্যে সন্দেহপ্রবণ বা স্বার্থপর মনে করা (Distrustful)।\n\n• মনে রাখার কৌশল: Can-did -> যা পারে অকপটে সরাসরি বলে।\n• বিসিএস ট্র্যাপ: ৪৩তম বিসিএস-এ "A person who doubts human sincerity" প্রশ্নের উত্তর ছিল Cynical।'
   );
   const [aiLoading, setAiLoading] = useState(false);
 
   // Daily target habit calculator
   const [selectedTargetExam, setSelectedTargetExam] = useState<'bcs' | 'bank' | 'primary'>('bcs');
-
-  // Live community ticker index
-  const [tickerIndex, setTickerIndex] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTickerIndex((prev) => (prev + 1) % LIVE_COMMUNITY_PULSES.length);
-    }, 4500);
-    return () => clearInterval(timer);
-  }, []);
 
   // Speech TTS handler
   const handlePronounce = (text: string) => {
@@ -246,7 +229,7 @@ export default function LandingPage() {
           >
             <div className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-emerald-400/40 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold text-emerald-200 shadow-inner transition-colors">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              <span>⚡ ৪৭তম বিসিএস ও ২০২৬ ব্যাংক জব স্পেশাল</span>
+              <span>৪৬তম ও ৪৭তম বিসিএস ও ২০২৬ ব্যাংক জব স্পেশাল</span>
             </div>
           </motion.div>
 
@@ -259,14 +242,14 @@ export default function LandingPage() {
           >
             <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight mb-6 leading-[1.18] text-white">
               পড়ার পর ভুলে যাওয়ার ভয়?{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300">
+              <span className="text-emerald-300">
                 এবার প্রস্তুতি হবে টু-দ্য-পয়েন্ট ও স্ট্রেস-ফ্রি
               </span>
             </h1>
 
             <p className="text-sm sm:text-lg md:text-xl text-emerald-100/90 font-normal max-w-3xl mx-auto mb-10 leading-relaxed">
               নীলক্ষেতের ৫০০ পৃষ্ঠার গাইডবই মুখস্থের দিন শেষ। ফেসবুক ডুমস্ক্রলিংয়ের অপরাধবোধ ভুলে দিনে মাত্র ৫ মিনিটে
-              রিভিশন দিন মোস্ট-রিপিটেড ম্যাথ শর্টকাট, সম্পাদকীয় ভোকাব আর দেশি নেমোনিক—যা সত্যি সত্যি পরীক্ষার হলে কাজে লাগবে।
+              রিভিশন দিন মোস্ট-রিপিটেড ম্যাথ শর্টকাট, সম্পাদকীয় ভোকাব আর মনে রাখার কৌশল—যা সত্যি সত্যি পরীক্ষার হলে কাজে লাগবে।
             </p>
 
             {/* CTAs */}
@@ -353,9 +336,6 @@ export default function LandingPage() {
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 m-0">ফ্রি টুলস — আজই ব্যবহার করুন</h2>
               <p className="text-sm text-slate-500 mt-1 m-0">প্রতিদিনের প্রস্তুতির সব টুল এক জায়গায় — সম্পূর্ণ ফ্রি।</p>
             </div>
-            <Link href="/planner" className="text-sm font-bold text-teal-700 hover:text-teal-800 inline-flex items-center gap-1">
-              প্ল্যানার খুলুন <ArrowRight className="w-4 h-4" />
-            </Link>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
             {[
@@ -391,19 +371,14 @@ export default function LandingPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="text-center max-w-3xl mx-auto mb-14"
+            className="max-w-3xl mb-10"
           >
-            <div className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full mb-3">
-              <Target className="w-3.5 h-3.5 text-emerald-600" />
-              <span>আমাদের লক্ষ্য ও স্বপ্ন</span>
-            </div>
             <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight mb-4">
-              কেন {siteConfig.nameBn}? আপনার ভেতরের স্বপ্নকে বাস্তবে রূপ দেওয়ার অঙ্গীকার
+              কেন {siteConfig.nameBn}?
             </h2>
             <p className="text-xs sm:text-base text-gray-600 leading-relaxed font-normal">
-              আমরা জানি একজন চাকরিপ্রার্থীর প্রতিদিনের নীরব সংগ্রাম। নীলক্ষেতের শত শত পৃষ্ঠার গাইডবইয়ের ক্লান্তি,
-              সোশ্যাল মিডিয়ায় সময় নষ্টের পর গভীর অপরাধবোধ, এবং পড়ার ৩ দিন পর ভুলে যাওয়ার নিদারুণ যন্ত্রণা।
-              আমরা সেই গল্পটি চিরতরে বদলে দিতে এসেছি।
+              নীলক্ষেতের শত শত পৃষ্ঠার গাইডবই, ফেসবুক স্ক্রলে ঘণ্টা পার হয়ে যাওয়ার পরের অপরাধবোধ,
+              আর তিন দিন পর পড়া ভুলে যাওয়া — প্রতিদিনের লড়াইটা এখানেই।
             </p>
           </motion.div>
 
@@ -421,11 +396,11 @@ export default function LandingPage() {
               </div>
               <div>
                 <h3 className="font-black text-base text-slate-900 mb-1.5">
-                  ১. ডুমস্ক্রলিং বন্ধ করে ১ মিনিটের নিশ্চিত মার্কস
+                  ১. ডুমস্ক্রলিংয়ের বদলে প্রতিদিনের ছোট রিভিশন
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-normal m-0">
-                  যেখানে ফেসবুক ও ইনস্টাগ্রামে অহেতুক ঘণ্টা পার হতো, সেখানে এখন প্রতি স্ক্রলে শিখবেন ১টি মোস্ট-রিপিটেড শব্দ,
-                  সম্পাদকীয় ভোকাব কিংবা বিসিএস ব্যাকরণ ট্র্যাপ। সময় নষ্টের দিন শেষ।
+                  ঘণ্টার পর ঘণ্টা স্ক্রলের বদলে ছোট ছোট সেশনে একটা করে মোস্ট-রিপিটেড শব্দ,
+                  সম্পাদকীয় ভোকাব কিংবা বিসিএস ব্যাকরণ ট্র্যাপ। সময় নষ্টের দিন শেষ।
                 </p>
               </div>
             </motion.div>
@@ -443,11 +418,11 @@ export default function LandingPage() {
               </div>
               <div>
                 <h3 className="font-black text-base text-slate-900 mb-1.5">
-                  ২. পড়া ভুলে যাওয়ার চিরতরে অবসান (SM-2 বৈজ্ঞানিক অ্যালগরিদম)
+                  ২. ভুলে যাওয়া কমাতে ব্যবধানভিত্তিক রিভিশন
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-normal m-0">
-                  মানুষ ভুলে যাবে এটাই স্বাভাবিক। আমাদের বৈজ্ঞানিক স্পেসড রিপিটেশন অ্যালগরিদম ঠিক যে সময়ে আপনার কোনো নিয়ম
-                  ভুলে যাওয়ার কথা, তখনই তা পুনরায় রিভিশনে হাজির করে স্থায়ী স্মৃতি গড়ে তোলে।
+                  পড়া ভুলে যাবেই — তাই যে নিয়মটা ভুলে যাওয়ার কথা, সেটা ঠিক সময়ে আবার সামনে আসে।
+                  এভাবেই জিনিসটা টিকে থাকে।
                 </p>
               </div>
             </motion.div>
@@ -469,7 +444,7 @@ export default function LandingPage() {
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-normal m-0">
                   বিসিএস বা ব্যাংক পরীক্ষার আগের রাতে ১০টি বই ও খাতা নিয়ে দিশেহারা হতে হবে না। আপনার সেভ করা শব্দ,
-                  ব্যাকরণ রুল ও শর্টকাট দেশি নেমোনিকসহ গোছানো থাকবে আপনার নিজস্ব বাইন্ডারে — ১ ক্লিকেই প্রিন্ট শিট তৈরি।
+                  ব্যাকরণ রুল ও শর্টকাট মনে রাখার কৌশলসহ গোছানো থাকবে আপনার নিজস্ব বাইন্ডারে — ১ ক্লিকেই প্রিন্ট শিট তৈরি।
                 </p>
               </div>
             </motion.div>
@@ -487,11 +462,11 @@ export default function LandingPage() {
               </div>
               <div>
                 <h3 className="font-black text-base text-slate-900 mb-1.5">
-                  ৪. ২৪/৭ ব্যক্তিগত সার্বিক এআই মেন্টর ({siteConfig.bot.name})
+                  ৪. Owl AI-কে জিজ্ঞেস করুন
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-normal m-0">
-                  রাত ২টায় সংবিধানের কোনো অনুচ্ছেদ বা ইংরেজি Subjunctive Mood-এ খটকা লাগলে শিক্ষক বা বন্ধুদের খুঁজতে হবে না;
-                  {siteConfig.bot.name} সাথে সাথে পরিমিত, টু-দ্য-পয়েন্ট ও বিসিএস ট্র্যাপসহ সমাধান বুঝিয়ে দেবে।
+                  রাত ২টায় সংবিধানের কোনো অনুচ্ছেদ বা ইংরেজি Subjunctive Mood-এ খটকা লাগলে শিক্ষক বা বন্ধুদের খুঁজতে হবে না;
+                  {siteConfig.bot.name}-কে সরাসরি জিজ্ঞেস করলেই হবে।
                 </p>
               </div>
             </motion.div>
@@ -602,7 +577,7 @@ export default function LandingPage() {
                       <div className="bg-amber-50/90 border border-amber-200 p-3 rounded-xl flex items-start gap-2 text-xs">
                         <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                         <div>
-                          <span className="font-bold text-amber-950 block text-[11px]">দেশি স্মৃতিসূত্র (Desi Mnemonic):</span>
+                          <span className="font-bold text-amber-950 block text-[11px]">মনে রাখার কৌশল:</span>
                           <span className="text-amber-900 leading-snug">{activeReel.mnemonic}</span>
                         </div>
                       </div>
@@ -925,22 +900,19 @@ export default function LandingPage() {
       </section>
 
       {/* 4. OLD WAY VS UTKORSHO WAY (CONTRAST COMPARISON) */}
-      <section className="py-16 md:py-24 bg-white border-b border-gray-200">
+      <section className="py-12 md:py-16 bg-white border-b border-gray-200">
         <div className="max-w-5xl mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center max-w-2xl mx-auto mb-14"
+            className="max-w-2xl mb-10"
           >
-            <span className="text-xs font-black uppercase tracking-widest text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
-              বাস্তবতার মুখোমুখি
-            </span>
             <h2 className="text-2xl sm:text-4xl font-black text-slate-900 mt-3 mb-2 tracking-tight">
               প্রচলিত ক্লান্তিকর পথ বনাম {siteConfig.nameBn} স্মার্ট প্রস্তুতি
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 font-medium">
-              একই সময় ব্যয় করে দ্বিগুণ নির্ভুলতা ও স্মৃতিশক্তি অর্জন করুন।
+              একই সময় ব্যয় করে যেটা ভুলছ, সেটা আবার সামনে আসে।
             </p>
           </motion.div>
 
@@ -970,7 +942,7 @@ export default function LandingPage() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-400 mt-2 shrink-0" />
-                  <span>আজকে পড়া শব্দ বা সংবিধানের অনুচ্ছেদ ৩ দিন পর ভুলে যাওয়া (রিটেনশন জিরো)।</span>
+                  <span>আজকে পড়া শব্দ বা সংবিধানের অনুচ্ছেদ তিন দিন পর ভুলে যাওয়া।</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-400 mt-2 shrink-0" />
@@ -1004,7 +976,7 @@ export default function LandingPage() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 shrink-0" />
-                  <span>SM-2 বৈজ্ঞানিক স্পেসড রিপিটেশন অ্যালগরিদমে দীর্ঘস্থায়ী মস্তিষ্কের স্মৃতি।</span>
+                  <span>ভুলে যাওয়া প্রশ্ন আবার রিভিশনে সামনে আসে।</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 shrink-0" />
@@ -1159,12 +1131,9 @@ export default function LandingPage() {
               <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center mb-4 shadow-sm">
                 <Play className="w-6 h-6" />
               </div>
-              <Tag color="cyan" className="font-bold text-[10px] rounded-md mb-2">
-                সিঙ্গেল-স্ট্রোক রিলস
-              </Tag>
               <h3 className="font-black text-lg text-slate-900 mb-2">প্রস্তুতি ক্যাপসুল ফিড</h3>
               <p className="text-xs text-gray-600 leading-relaxed font-normal">
-                ফেসবুক রিলস-এর মতো একক স্ট্রোক স্ক্রলিং। জাতীয় সম্পাদকীয় শব্দ, বিসিএস গ্রামার ট্র্যাপ ও লাইভ ভোটযুক্ত এমসিকিউ কুইজ।
+                সিঙ্গেল স্ট্রোকের বদলে ছোট ছোট সাধারণ কার্ড। সম্পাদকীয় শব্দ, বিসিএস ব্যাকরণের ট্র্যাপ আর প্রতিদিনের কুইজ।
               </p>
             </div>
             <Link href="/feed" className="mt-5 block">
@@ -1183,12 +1152,9 @@ export default function LandingPage() {
               <div className="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center mb-4 shadow-sm">
                 <BookOpen className="w-6 h-6" />
               </div>
-              <Tag color="green" className="font-bold text-[10px] rounded-md mb-2">
-                ডিজিটাল বাইন্ডার
-              </Tag>
               <h3 className="font-black text-lg text-slate-900 mb-2">স্টাডি নোটবুক ও রিভিশন শিট</h3>
               <p className="text-xs text-gray-600 leading-relaxed font-normal">
-                যেকোনো শব্দ, বাগধারা, ব্যাকরণ রুল ও প্রশ্ন সাবজেক্ট অনুযায়ী দেশি নেমোনিকসহ সেভ করুন এবং পরীক্ষার আগে প্রিন্ট করুন।
+                যেকোনো শব্দ, বাগধারা, ব্যাকরণ রুল ও প্রশ্ন সাবজেক্ট অনুযায়ী মনে রাখার কৌশলসহ সেভ করুন এবং পরীক্ষার আগে প্রিন্ট করুন।
               </p>
             </div>
             <Link href="/notebook" className="mt-5 block">
@@ -1207,17 +1173,14 @@ export default function LandingPage() {
               <div className="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center mb-4 shadow-sm">
                 <Bot className="w-6 h-6" />
               </div>
-              <Tag color="purple" className="font-bold text-[10px] rounded-md mb-2">
-                সার্বজনীন এআই গাইড
-              </Tag>
-              <h3 className="font-black text-lg text-slate-900 mb-2">{siteConfig.bot.name} সার্বিক এআই মেন্টর</h3>
+              <h3 className="font-black text-lg text-slate-900 mb-2">Owl AI-কে জিজ্ঞেস করুন</h3>
               <p className="text-xs text-gray-600 leading-relaxed font-normal">
                 সাধারণ জ্ঞান, সংবিধান, মুক্তিযুদ্ধ, বাংলা প্রমিত বানান (কুষ্মাণ্ড, অকালপক্ব), ইংরেজি ও গণিত যে কোনো বিষয়ে টু-দ্য-পয়েন্ট ব্যাখ্যা।
               </p>
             </div>
             <button onClick={triggerAIMentor} className="mt-5 text-left cursor-pointer">
               <span className="text-xs font-black text-indigo-700 hover:text-indigo-800 flex items-center gap-1">
-                এআই মেন্টরকে প্রশ্ন করুন <ArrowRight className="w-3.5 h-3.5" />
+                Owl AI-কে জিজ্ঞেস করুন <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </button>
           </motion.div>
@@ -1231,12 +1194,9 @@ export default function LandingPage() {
               <div className="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center mb-4 shadow-sm">
                 <BookmarkCheck className="w-6 h-6" />
               </div>
-              <Tag color="volcano" className="font-bold text-[10px] rounded-md mb-2">
-                বাংলা একাডেমি প্রমিত
-              </Tag>
               <h3 className="font-black text-lg text-slate-900 mb-2">৬৪৮+ প্রমিত বাগধারা কোষ</h3>
               <p className="text-xs text-gray-600 leading-relaxed font-normal">
-                ণ-ত্ব/ষ-ত্ব বিধান অনুযায়ী প্রমিত বানান শুদ্ধিকরণ, ৯৯% ভেরিফিকেশন স্কোর এবং বিগত বিসিএস/ব্যাংক নিয়োগ পরীক্ষার অথেনটিক ট্যাগ।
+                ণ-ত্ব/ষ-ত্ব বিধান অনুযায়ী প্রমিত বানান শুদ্ধিকরণ, এবং বিগত বিসিএস/ব্যাংক পরীক্ষার আসল ট্যাগ।
               </p>
             </div>
             <Link href="/bangla/baghdhara" className="mt-5 block">
@@ -1279,9 +1239,6 @@ export default function LandingPage() {
               <div className="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center mb-4 shadow-sm">
                 <Flame className="w-6 h-6" />
               </div>
-              <Tag color="gold" className="font-bold text-[10px] rounded-md mb-2">
-                লাইভ স্পিড গেম
-              </Tag>
               <h3 className="font-black text-lg text-slate-900 mb-2">সার্ভাইভার ক্যাম্পেইন</h3>
               <p className="text-xs text-gray-600 leading-relaxed font-normal">
                 ৩টি লাইফলাইন নিয়ে আসল পরীক্ষার চাপ ও নেগেটিভ মার্কিং সামলানোর যুদ্ধ। কম সময়ে নির্ভুল উত্তর দেওয়ার মানসিক দৃঢ়তা গড়ুন।
@@ -1303,9 +1260,6 @@ export default function LandingPage() {
               <div className="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center mb-4 shadow-sm">
                 <RotateCcw className="w-6 h-6" />
               </div>
-              <Tag color="blue" className="font-bold text-[10px] rounded-md mb-2">
-                স্পেসড রিপিটেশন
-              </Tag>
               <h3 className="font-black text-lg text-slate-900 mb-2">ভুলের খাতা ও SM-2 কার্ড</h3>
               <p className="text-xs text-gray-600 leading-relaxed font-normal">
                 কুইজে যেসব প্রশ্নে ভুল হয় তা স্বয়ংক্রিয়ভাবে সংরক্ষিত থাকে এবং নির্দিষ্ট সময় পর পর রিভিশনে এসে তথ্য স্মৃতিতে স্থায়ী করে।
@@ -1327,9 +1281,6 @@ export default function LandingPage() {
               <div className="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center mb-4 shadow-sm">
                 <Clock className="w-6 h-6 text-emerald-400" />
               </div>
-              <Tag color="purple" className="font-bold text-[10px] rounded-md mb-2">
-                ডিপ ওয়ার্ক ও জেন মোড
-              </Tag>
               <h3 className="font-black text-lg text-slate-900 mb-2">পোমোডোরো ফোকাস টাইমার</h3>
               <p className="text-xs text-gray-600 leading-relaxed font-normal">
                 কাস্টমাইজেবল ব্যাকগ্রাউন্ড, অটো ফুলস্ক্রিন, বাংলা-ইংরেজি ভাষা পরিবর্তন এবং দিনভিত্তিক পড়ার ঘণ্টা ও মিনিটের নির্ভরযোগ্য অ্যানালিটিক্স।
@@ -1347,8 +1298,8 @@ export default function LandingPage() {
       {/* 7. COVERED COMPETITIVE EXAMS */}
       <section className="bg-slate-100/80 border-y border-gray-200 py-14">
         <div className="max-w-5xl mx-auto px-4 text-center">
-          <span className="text-xs font-bold text-gray-400 uppercase tracking-widest block mb-2">
-            টার্গেটেড কম্পিটিটিভ পরীক্ষা
+          <span className="text-xs font-bold text-gray-500 block mb-2">
+            লক্ষ্য পরীক্ষা
           </span>
           <h3 className="text-xl sm:text-2xl font-black text-slate-900 mb-6">
             যেসব নিয়োগ পরীক্ষার জন্য {siteConfig.nameBn} ডিজাইন করা হয়েছে
@@ -1406,12 +1357,8 @@ export default function LandingPage() {
                   </a>
                 </p>
 
-                <blockquote className="border-l-2 border-emerald-400 pl-4 py-1 italic text-xs sm:text-sm text-slate-300 my-3">
-                  &ldquo;Systems before heroics. Learn why before how. Understand systems instead of memorizing tools. See what others scroll past.&rdquo;
-                </blockquote>
-
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-                  গতানুগতিক মুখস্থবিদ্যা ও নীলক্ষেতের ভারী গাইডবইয়ের সীমাবদ্ধতা ভেঙে বাংলাদেশের চাকরিপ্রার্থীদের জন্য একটি বৈজ্ঞানিক স্পেসড-রিপিটিশন (SM-2) ও এআই-চালিত লার্নিং ইকোসিস্টেম তৈরি করার লক্ষ্যেই <strong>{siteConfig.name}</strong>-এর জন্ম। এটি তৈরি করা হয়েছে আধুনিক হাই-পারফরম্যান্স সিস্টেম ডিজাইন এবং অপারেটর-গ্রেড এক্সিকিউশন কাঠামোর সমন্বয়ে।
+                  নীলক্ষেতের ভারী গাইডবই বয়ে বেড়ানো ছাড়াই ছোট ছোট সেশনে বিগত বছরের প্রশ্ন দিয়ে প্র্যাকটিস করা যায় — <strong>{siteConfig.name}</strong> ঠিক এটাই করে।
                 </p>
 
                 {/* Backlink Action Buttons */}
@@ -1451,17 +1398,16 @@ export default function LandingPage() {
               {/* Right Column: Engineering Principles & G2G Pillars */}
               <div className="lg:col-span-5 bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-md space-y-4">
                 <h4 className="text-xs font-black uppercase tracking-wider text-emerald-300 border-b border-white/10 pb-2 m-0 flex items-center justify-between">
-                  <span>ইঞ্জিনিয়ারিং ও প্রোডাক্ট পিলার</span>
-                  <span className="text-[10px] text-slate-400 font-mono">G2GOS / {siteConfig.name}</span>
+                  <span>কীভাবে কাজ করে</span>
                 </h4>
 
                 <div className="space-y-3 text-xs">
                   <div className="flex items-start gap-2.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" />
                     <div>
-                      <span className="font-bold text-white block">সিস্টেমস ওভার হিরোইকস (Systems Before Heroics):</span>
+                      <span className="font-bold text-white block">প্রতিদিনের রিভিশন:</span>
                       <span className="text-slate-400 leading-normal">
-                        র‌্যান্ডম পড়ার বদলে প্রতিদিনের অ্যালগরিদমিক রিভিশন ট্র্যাক যা তথ্যকে দীর্ঘস্থায়ী স্মৃতিতে রূপান্তর করে।
+                        ভুলে যাওয়া প্রশ্ন আবার সামনে আসে, তাই পড়াটা শেষ পর্যন্ত টিকে থাকে।
                       </span>
                     </div>
                   </div>
@@ -1469,9 +1415,9 @@ export default function LandingPage() {
                   <div className="flex items-start gap-2.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-teal-400 mt-1.5 shrink-0" />
                     <div>
-                      <span className="font-bold text-white block">জ্ঞানভিত্তিক এআই ইঞ্জিন (Context-Aware AI):</span>
+                      <span className="font-bold text-white block">Owl AI-কে জিজ্ঞেস করুন:</span>
                       <span className="text-slate-400 leading-normal">
-                        বাংলাদেশের সংবিধান, মুক্তিযুদ্ধ ও বিগত বিসিএস ট্র্যাপ প্রশ্নের সুনির্দিষ্ট ও বিভ্রান্তিমুক্ত সমাধান।
+                        সংবিধান, মুক্তিযুদ্ধ, বিগত বছরের ট্র্যাপ প্রশ্ন — সরাসরি জিজ্ঞেস করে উত্তর নাও।
                       </span>
                     </div>
                   </div>
@@ -1479,9 +1425,9 @@ export default function LandingPage() {
                   <div className="flex items-start gap-2.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0" />
                     <div>
-                      <span className="font-bold text-white block">জবাবিদিহিতামূলক ফলাফল (Accountable Outcomes):</span>
+                      <span className="font-bold text-white block">ফলাফল নিজেই দেখা যায়:</span>
                       <span className="text-slate-400 leading-normal">
-                        ভ্যানিটি টাইম নষ্ট নয়; দিনে মাত্র ৫ মিনিটে ১টি করে বিসিএস বা ব্যাংক পরীক্ষায় নির্ভরযোগ্য নম্বর বৃদ্ধি।
+                        দিনে ৫ মিনিট করে পড়লে মাসে প্রায় আড়াই ঘণ্টা রিভিশন হয় — স্কোর আর স্ট্রিকে সেটা দেখা যায়।
                       </span>
                     </div>
                   </div>
@@ -1507,14 +1453,11 @@ export default function LandingPage() {
         <div className="bg-gradient-to-r from-emerald-950 via-slate-950 to-emerald-900 text-white rounded-3xl p-8 sm:p-14 shadow-2xl relative overflow-hidden text-center">
           <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
           <div className="relative z-10 max-w-2xl mx-auto">
-            <Tag color="cyan" className="font-bold text-xs rounded-md mb-4 border-0">
-              আজই হোক শুভসূচনা
-            </Tag>
             <h2 className="text-2xl sm:text-4xl font-black text-white mb-4 tracking-tight leading-tight">
-              আপনার স্বপ্নের সরকারি চাকরির প্রস্তুতি আজ থেকেই হোক গোছানো ও অপ্রতিরোধ্য
+              আজকের ১০ দিয়ে শুরু করো
             </h2>
             <p className="text-xs sm:text-base text-emerald-100/80 font-normal mb-8 leading-relaxed">
-              হাজার হাজার পরীক্ষার্থীর ভিড়ে এগিয়ে থাকতে প্রতিদিনের ৫ মিনিট বিনিয়োগ করুন নিজের উজ্জ্বল ভবিষ্যতের জন্য।
+              প্রতিদিন ১০টা যাচাই করা প্রশ্ন। ৫ মিনিট লাগে। স্কোর আর স্ট্রিক সেভ থাকে।
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link href="/feed">
@@ -1539,37 +1482,6 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
-      {/* 9. FLOATING LIVE COMMUNITY ACTIVITY TOAST */}
-      <div className="hidden sm:block fixed bottom-6 left-6 z-40 max-w-sm">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={tickerIndex}
-            initial={{ opacity: 0, y: 15, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -15, scale: 0.95 }}
-            transition={{ duration: 0.4 }}
-            className="bg-slate-900/90 backdrop-blur-md border border-slate-700/80 text-white p-3 rounded-2xl shadow-xl flex items-center gap-3"
-          >
-            <div className="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-xs shrink-0 border border-emerald-400/30">
-              <Users className="w-4 h-4" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center justify-between gap-1">
-                <span className="font-black text-xs text-white truncate">
-                  {LIVE_COMMUNITY_PULSES[tickerIndex].user}
-                </span>
-                <span className="text-[10px] text-gray-400 shrink-0">
-                  {LIVE_COMMUNITY_PULSES[tickerIndex].time}
-                </span>
-              </div>
-              <p className="text-[11px] text-emerald-200/90 leading-tight m-0 truncate">
-                {LIVE_COMMUNITY_PULSES[tickerIndex].action}
-              </p>
-            </div>
-          </motion.div>
-        </AnimatePresence>
-      </div>
 
       {/* 10. DETAILED COMPREHENSIVE FOOTER */}
       <Footer />

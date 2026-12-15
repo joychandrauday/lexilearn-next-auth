@@ -66,7 +66,12 @@ https://growwithowl.com/today/${date}
               <TrophyOutlined /> আজকের স্কোর
             </div>
             <p className="text-xl sm:text-2xl font-black m-0 mt-1">
-              {toBnDigits(answered)}টার মধ্যে {toBnDigits(correct)}টা ঠিক
+              মোট {toBnDigits(questions.length)} টির মধ্যে {toBnDigits(correct)} টা ঠিক
+            </p>
+            <p className="text-[11px] text-emerald-200/80 m-0 mt-1">
+              {answered === 0
+                ? 'এখনো কোনো উত্তর দাওনি — উপরের প্রশ্নগুলো থেকে উত্তর দাও।'
+                : `উত্তর দিয়েছ ${toBnDigits(answered)} টি · বাকি ${toBnDigits(questions.length - answered)} টি`}
             </p>
             <p className="text-[11px] text-emerald-200/80 m-0 mt-1">
               হারিয়ে যাবে না — ভুলগুলো নিয়মিত রিভিশনের খাতায় যোগ হয়।
@@ -74,6 +79,7 @@ https://growwithowl.com/today/${date}
           </div>
           <Button
             icon={<ShareAltOutlined />}
+            disabled={answered === 0}
             onClick={copyShare}
             className="rounded-xl font-bold border-none bg-amber-400 hover:bg-amber-300 text-slate-900"
           >

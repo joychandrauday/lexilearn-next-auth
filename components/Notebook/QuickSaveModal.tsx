@@ -272,7 +272,7 @@ export default function QuickSaveModal({
         <div className="mb-3 bg-amber-50/60 p-2.5 rounded-2xl border border-amber-200/80">
           <label className="text-[11px] font-bold text-amber-950 flex items-center gap-1.5 mb-1">
             <BulbOutlined className="text-amber-600" />
-            <span>মনে রাখার দেশি ট্রিক বা স্মৃতিসূত্র (Mnemonic - ঐচ্ছিক):</span>
+            <span>মনে রাখার কৌশল বা স্মৃতিসূত্র (ঐচ্ছিক):</span>
           </label>
           <Input
             value={mnemonic}

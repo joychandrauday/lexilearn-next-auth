@@ -281,7 +281,7 @@ export async function GET(req: NextRequest) {
       leaderboard: leaderboard.slice(0, 20),
       userStats,
       rewardRules: [
-        { action: 'নতুন শব্দ ও দেশি নেমোনিক যুক্ত করুন', xp: 50, badge: 'ভোকাব হিরো' },
+        { action: 'নতুন শব্দ ও মনে রাখার কৌশল যুক্ত করুন', xp: 50, badge: 'ভোকাব হিরো' },
         { action: 'বিগত পরীক্ষার ট্যাগ যুক্ত করুন (Exam Tag)', xp: 50, badge: 'ট্যাগ স্পেশালিস্ট' },
         { action: 'প্রস্তুতি পরামর্শ ও অভিজ্ঞতা শেয়ার', xp: 40, badge: 'মেন্টর পদক' },
         { action: 'কনফিউজিং বিসিএস/ব্যাংক প্রশ্ন ও ব্যাখ্যা তৈরি', xp: 35, badge: 'কুইজ মাস্টার' },

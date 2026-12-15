@@ -150,6 +150,11 @@ QuestionBankItemSchema.index({ repeatGroupId: 1 });
 QuestionBankItemSchema.index({ isPublished: 1, verified: 1 });
 QuestionBankItemSchema.index({ question: 'text', topic: 'text', exam: 'text' });
 
+// Exact indexes required by the bank handover instructions
+QuestionBankItemSchema.index({ category: 1, subject: 1, topic: 1 });
+QuestionBankItemSchema.index({ exam: 1, year: 1 });
+QuestionBankItemSchema.index({ verified: 1 });
+
 const QuestionBankItem: Model<IQuestionBankItem> =
   mongoose.models.QuestionBankItem ||
   mongoose.model<IQuestionBankItem>('QuestionBankItem', QuestionBankItemSchema);

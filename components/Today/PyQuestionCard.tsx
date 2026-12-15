@@ -88,17 +88,17 @@ export default function PyQuestionCard({ question, index, isTopUp, onResult, att
             {question.topicLabelBn}
           </Tag>
         ) : null}
-        {question.repeatCount > 1 ? (
-          <span className="text-[10px] font-black text-amber-800 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5 flex items-center gap-1">
-            <FireOutlined /> রিপিট: {toBnDigits(question.repeatCount)} বার
-          </span>
-        ) : null}
+        {/* One badge per card: top-up label XOR repeat info */}
         {isTopUp ? (
           <span className="text-[10px] font-bold text-slate-500 bg-slate-100 rounded-full px-2 py-0.5">
             বারবার আসা GK
           </span>
+        ) : question.repeatCount > 1 ? (
+          <span className="text-[10px] font-black text-amber-800 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5 flex items-center gap-1">
+            <FireOutlined /> রিপিট: {toBnDigits(question.repeatCount)} বার
+          </span>
         ) : null}
-        {question.repeatKind === 'variant' ? (
+        {!isTopUp && question.repeatKind === 'variant' ? (
           <span className="text-[10px] font-bold text-violet-700 bg-violet-50 border border-violet-200 rounded-full px-2 py-0.5">
             ভিন্নভাবে এসেছে
           </span>

@@ -36,7 +36,7 @@ export default function PomodoroGuestModal({
         <button
           onClick={onClose}
           className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white rounded-full bg-slate-800/60 hover:bg-slate-800 transition"
-          aria-label="Close"
+          aria-label="বন্ধ করুন"
         >
           <X className="w-5 h-5" />
         </button>

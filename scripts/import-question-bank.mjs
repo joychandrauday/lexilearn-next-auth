@@ -407,6 +407,9 @@ const schema = new mongoose.Schema(
   { timestamps: true, collection: 'questionbankitems' }
 );
 schema.index({ sourceId: 1 }, { unique: true, sparse: true });
+schema.index({ category: 1, subject: 1, topic: 1 });
+schema.index({ exam: 1, year: 1 });
+schema.index({ verified: 1 });
 const QuestionBankItem = mongoose.model('QuestionBankItem', schema);
 
 await mongoose.connect(process.env.MONGODB_URI);

@@ -436,7 +436,7 @@ export default function QuizPage() {
                     {currentQ?.word.exam ? `${currentQ.word.exam.toUpperCase()} প্রিলিমিনারি` : 'বিসিএস ও ব্যাংক'}
                   </span>
                   <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
-                    <CheckCircleFilled className="text-emerald-600" /> ৯৯% নির্ভুল ভেরিফাইড
+                    <CheckCircleFilled className="text-emerald-600" /> যাচাই করা প্রশ্ন
                   </span>
                 </div>
               </div>

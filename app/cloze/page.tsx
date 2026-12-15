@@ -321,7 +321,7 @@ export default function ClozeArenaPage() {
               {currentQ.examTag}
             </Tag>
             <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-              <CheckCircleFilled className="text-emerald-600" /> ৯৯% ভেরিফাইড প্রশ্ন
+              <CheckCircleFilled className="text-emerald-600" /> যাচাই করা প্রশ্ন
             </span>
           </div>
 
