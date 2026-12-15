@@ -1,0 +1,234 @@
+#!/usr/bin/env node
+/**
+ * Import OwlPrep topic-note drafts (Batch 1 + 2) into TopicNote.
+ *
+ * Source: ../owlprep-notes-all-60-drafts-2026-12-16/owlprep-note-*.md
+ * Rules (publish pack §5):
+ *  - Strip "(DRAFT …)" title suffix; exclude header blockquote metadata and
+ *    any "Data note" / queue section from the published body.
+ *  - Traps section -> traps[], Revision checklist -> tricks[], rest -> body.
+ *  - Import as draft; ONLY Joy-approved notes are published:
+ *    Batch 1: 01 03 04 05 06 09 10 · Batch 2: 11 13 15 19 20 (02/07/08/12/14/16/17/18 stay draft).
+ *  - Idempotent upsert by (topicKey, categorySlug=null); never downgrades a
+ *    published note; preserves previously linked resources.
+ *  - Draft typo fix at import: Note 04 "discussed about the mater." -> "matter."
+ *
+ * Usage: node scripts/import-topic-notes.mjs [--dry-run] [--dir <path>]
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import mongoose from 'mongoose';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, '..');
+const argv = process.argv.slice(2);
+const dryRun = argv.includes('--dry-run');
+const dirFlag = argv.indexOf('--dir');
+const NOTES_DIR = path.resolve(
+  REPO_ROOT,
+  dirFlag >= 0 && argv[dirFlag + 1] ? argv[dirFlag + 1] : '../owlprep-notes-all-60-drafts-2026-12-16'
+);
+
+const taxonomy = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'lib', 'prepare', 'taxonomy.json'), 'utf8'));
+const topicByKey = new Map(taxonomy.topics.map((t) => [t.key, t]));
+
+// note# -> { file, topicKey }
+const NOTES = [
+  { n: '01', file: 'owlprep-note-01-sahitya-lekhok-rochona-draft-2026-12-15.md', topicKey: 'literature-authors-works' },
+  { n: '02', file: 'owlprep-note-02-algebra-sets-functions-draft-2026-12-15.md', topicKey: 'algebra-sets-functions' },
+  { n: '03', file: 'owlprep-note-03-bangla-vocabulary-idioms-draft-2026-12-15.md', topicKey: 'vocabulary-idioms' },
+  { n: '04', file: 'owlprep-note-04-english-parts-of-speech-draft-2026-12-15.md', topicKey: 'grammar-parts-of-speech-sentence-structure' },
+  { n: '05', file: 'owlprep-note-05-english-analogy-sentence-completion-draft-2026-12-15.md', topicKey: 'analogy-sentence-completion' },
+  { n: '06', file: 'owlprep-note-06-bangla-word-formation-draft-2026-12-16.md', topicKey: 'word-formation-sandhi-samas-prefix-suffix' },
+  { n: '07', file: 'owlprep-note-07-bangla-grammar-sentence-draft-2026-12-16.md', topicKey: 'grammar-sentence' },
+  { n: '08', file: 'owlprep-note-08-geometry-mensuration-trigonometry-draft-2026-12-16.md', topicKey: 'geometry-mensuration-trigonometry' },
+  { n: '09', file: 'owlprep-note-09-number-system-arithmetic-draft-2026-12-16.md', topicKey: 'number-system-arithmetic-basics' },
+  { n: '10', file: 'owlprep-note-10-bangla-phonetics-spelling-draft-2026-12-16.md', topicKey: 'phonetics-letters-spelling' },
+  { n: '11', file: 'owlprep-note-11-english-synonym-antonym-draft-2026-12-16.md', topicKey: 'vocabulary-synonym-antonym' },
+  { n: '12', file: 'owlprep-note-12-english-literature-draft-2026-12-16.md', topicKey: 'literature-authors-works-quotations' },
+  { n: '13', file: 'owlprep-note-13-english-idioms-phrases-draft-2026-12-16.md', topicKey: 'vocabulary-idioms-phrases-one-word-substitution' },
+  { n: '14', file: 'owlprep-note-14-gk-bangladesh-geography-society-draft-2026-12-16.md', topicKey: 'bangladesh-geography-society-culture' },
+  { n: '15', file: 'owlprep-note-15-gk-bangladesh-history-liberation-draft-2026-12-16.md', topicKey: 'bangladesh-history-liberation-war' },
+  { n: '16', file: 'owlprep-note-16-english-spelling-word-formation-draft-2026-12-16.md', topicKey: 'spelling-word-formation' },
+  { n: '17', file: 'owlprep-note-17-gk-general-science-draft-2026-12-16.md', topicKey: 'general-science' },
+  { n: '18', file: 'owlprep-note-18-gk-international-countries-organisations-draft-2026-12-16.md', topicKey: 'international-countries-organisations' },
+  { n: '19', file: 'owlprep-note-19-english-tense-voice-narration-draft-2026-12-16.md', topicKey: 'grammar-tense-voice-narration' },
+  { n: '20', file: 'owlprep-note-20-english-prepositions-draft-2026-12-16.md', topicKey: 'grammar-prepositions' },
+];
+const PUBLISH = new Set(['01', '03', '04', '05', '06', '09', '10', '11', '13', '15', '19', '20']);
+
+const TYPO_FIXES = [
+  ['discussed about the mater.', 'discussed about the matter.'],
+];
+
+function cleanLine(line) {
+  return line
+    .replace(/^#{2,3}\s+/, '')
+    .replace(/\*\*/g, '')
+    .trimEnd();
+}
+
+function parseDraft(text) {
+  const lines = text.split(/\r?\n/);
+  // Title (unused downstream; topic label is canonical)
+  const title = (lines[0] || '')
+    .replace(/^#\s+.*—\s*/, '')
+    .replace(/\s*\(DRAFT.*$/, '')
+    .trim();
+
+  // Split into sections by ## headings; drop leading blockquote metadata.
+  const sections = []; // {heading, lines[]}
+  let current = { heading: null, lines: [] };
+  let seenHeading = false;
+  for (const raw of lines.slice(1)) {
+    const h = raw.match(/^##\s+(.*)$/);
+    if (h) {
+      if (current.heading !== null || current.lines.some((l) => l.trim())) sections.push(current);
+      current = { heading: h[1].trim(), lines: [] };
+      seenHeading = true;
+      continue;
+    }
+    if (!seenHeading && raw.trim().startsWith('>')) continue; // header metadata
+    current.lines.push(raw);
+  }
+  sections.push(current);
+
+  const bodyParts = [];
+  const traps = [];
+  const tricks = [];
+  for (const sec of sections) {
+    if (sec.heading === null) {
+      // Preamble before first heading: keep non-blockquote text
+      const kept = sec.lines.filter((l) => !l.trim().startsWith('>') && l.trim() !== '---');
+      if (kept.join('').trim()) bodyParts.push(kept.map(cleanLine).join('\n').trim());
+      continue;
+    }
+    if (/queue|data note/i.test(sec.heading)) continue; // internal only
+    // Drop blockquote blocks that are data notes (contain "Data note")
+    const kept = [];
+    let block = [];
+    const flush = () => {
+      if (block.length && !block.join('\n').includes('Data note')) kept.push(...block);
+      block = [];
+    };
+    for (const l of sec.lines) {
+      if (l.trim().startsWith('>')) block.push(l);
+      else { flush(); kept.push(l); }
+    }
+    flush();
+
+    if (/ফাঁদ|trap/i.test(sec.heading)) {
+      for (const l of kept) {
+        const t = l.replace(/^\s*-\s*/, '').trim();
+        if (t) traps.push(cleanLine(t));
+      }
+      continue;
+    }
+    if (/revision checklist/i.test(sec.heading)) {
+      for (const l of kept) {
+        const t = l.replace(/^\s*-\s*\[\s*\]\s*/, '').trim();
+        if (t) tricks.push(cleanLine(t));
+      }
+      continue;
+    }
+    const cleaned = [sec.heading, ...kept]
+      .map(cleanLine)
+      .join('\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+    if (cleaned) bodyParts.push(cleaned);
+  }
+
+  let noteBn = bodyParts.join('\n\n');
+  for (const [from, to] of TYPO_FIXES) noteBn = noteBn.split(from).join(to);
+  return { title, noteBn, traps, tricks };
+}
+
+function loadEnvLocal() {
+  const envPath = path.join(REPO_ROOT, '.env.local');
+  if (!fs.existsSync(envPath)) return;
+  for (const line of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^([A-Za-z_][A-Za-z0-9_]*)=(.*)$/);
+    if (!m) continue;
+    let value = m[2].trim();
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) value = value.slice(1, -1);
+    if (!process.env[m[1]]) process.env[m[1]] = value;
+  }
+}
+
+// Validate mapping first
+for (const note of NOTES) {
+  if (!topicByKey.has(note.topicKey)) {
+    console.error(`UNKNOWN topicKey for note ${note.n}: ${note.topicKey}`);
+    process.exit(1);
+  }
+  if (!fs.existsSync(path.join(NOTES_DIR, note.file))) {
+    console.error(`MISSING draft file for note ${note.n}: ${note.file}`);
+    process.exit(1);
+  }
+}
+console.log(`Notes dir: ${NOTES_DIR}`);
+console.log(`Plan: import ${NOTES.length} drafts; publish approved: ${[...PUBLISH].join(', ')}${dryRun ? ' (DRY RUN)' : ''}`);
+
+const parsed = NOTES.map((note) => {
+  const topic = topicByKey.get(note.topicKey);
+  const draft = parseDraft(fs.readFileSync(path.join(NOTES_DIR, note.file), 'utf8'));
+  return { ...note, topic, ...draft };
+});
+for (const p of parsed) {
+  console.log(`  ${p.n} ${p.topicKey} -> body=${p.noteBn.length}ch traps=${p.traps.length} tricks=${p.tricks.length} status=${PUBLISH.has(p.n) ? 'PUBLISH' : 'draft'} title="${p.title}"`);
+}
+if (dryRun) {
+  console.log('Dry run: nothing written.');
+  process.exit(0);
+}
+
+loadEnvLocal();
+if (!process.env.MONGODB_URI) {
+  console.error('MONGODB_URI missing');
+  process.exit(1);
+}
+await mongoose.connect(process.env.MONGODB_URI);
+console.log(`Connected: ${mongoose.connection.name}`);
+
+const TopicNote = mongoose.models.TopicNote ||
+  mongoose.model('TopicNote', new mongoose.Schema({
+    topicKey: String, categorySlug: { type: String, default: null }, noteBn: String,
+    tricks: [String], traps: [String], linkedResources: [], status: String,
+  }, { timestamps: true, collection: 'topicnotes' }));
+const QB = mongoose.models.QuestionBankItem ||
+  mongoose.model('QuestionBankItem', new mongoose.Schema({}, { collection: 'questionbankitems', strict: false }));
+
+for (const p of parsed) {
+  const existing = await TopicNote.findOne({ topicKey: p.topicKey, categorySlug: null }).lean();
+  const resources = new Map();
+  for (const r of existing?.linkedResources || []) resources.set(r.url, r);
+  // (drafts carry no resource links in body parse; preserve existing seed links)
+  const status = PUBLISH.has(p.n) ? 'published' : existing?.status === 'published' ? 'published' : 'draft';
+  await TopicNote.updateOne(
+    { topicKey: p.topicKey, categorySlug: null },
+    {
+      $set: {
+        noteBn: p.noteBn,
+        tricks: p.tricks,
+        traps: p.traps,
+        linkedResources: [...resources.values()],
+        status,
+      },
+      $setOnInsert: { topicKey: p.topicKey, categorySlug: null },
+    },
+    { upsert: true }
+  );
+  const lowUnreviewed = await QB.countDocuments({
+    subjectCanonical: p.topic.subjectKey ? taxonomy.subjects.find((s) => s.key === p.topic.subjectKey)?.canonical : '',
+    topicCanonical: p.topic.canonical,
+    confidence: 'low',
+    $or: [{ confidenceReviewedAt: null }, { confidenceReviewedAt: { $exists: false } }],
+  });
+  console.log(`  ${p.n} ${p.topicKey}: ${status.toUpperCase()} (low-unreviewed in topic: ${lowUnreviewed})`);
+}
+
+const publishedCount = await TopicNote.countDocuments({ status: 'published' });
+console.log(`\nDone. Published notes in DB now: ${publishedCount}. Re-running updates drafts, never duplicates, never downgrades published.`);
+await mongoose.disconnect();
