@@ -3,13 +3,11 @@ import type { ReactNode } from 'react';
 import Providers from '../components/Provider';
 import Navbar from '../components/Navbar';
 import BottomNav from '../components/BottomNav';
-import PwaRegister from '../components/PwaRegister';
 import DeferredAIChatBot from '../components/DeferredAIChatBot';
 import DeferredSmartAuthPrompt from '../components/DeferredSmartAuthPrompt';
-import TodayBanner from '../components/Today/TodayBanner';
-import FunnelCapture from '../components/prepare/FunnelCapture';
+import DeferredIslands from '../components/DeferredIslands';
 import { Hind_Siliguri } from 'next/font/google';
-import { Toaster } from 'sonner';
+import DeferredToaster from '../components/DeferredToaster';
 import type { Metadata } from 'next';
 import { Analytics } from '@vercel/analytics/next';
 
@@ -154,15 +152,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body className="bg-gray-50 text-gray-900 min-h-screen flex flex-col font-sans">
         <Providers>
-          <PwaRegister />
           <Navbar />
           <main className="flex-1 pb-20 md:pb-6">{children}</main>
           <DeferredAIChatBot />
           <DeferredSmartAuthPrompt />
-          <TodayBanner />
+          <DeferredIslands />
           <BottomNav />
-          <Toaster richColors expand={true} position="top-center" />
-          <FunnelCapture />
+          <DeferredToaster />
           <Analytics />
         </Providers>
       </body>
