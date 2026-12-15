@@ -270,9 +270,15 @@ const resourceDropdownItems: MenuProps['items'] = [
   },
 ];
 
-export function PrepDropdown({ buttonClassName }: { buttonClassName: string }) {
+interface DropdownProps {
+  buttonClassName: string;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}
+
+export function PrepDropdown({ buttonClassName, open, onOpenChange }: DropdownProps) {
   return (
-    <Dropdown menu={{ items: prepDropdownItems }} placement="bottom" trigger={['hover', 'click']} getPopupContainer={(triggerNode) => triggerNode.parentElement ?? document.body} overlayStyle={{ zIndex: 1100 }}>
+    <Dropdown menu={{ items: prepDropdownItems }} placement="bottom" trigger={['hover', 'click']} open={open} onOpenChange={onOpenChange} getPopupContainer={(triggerNode) => triggerNode.parentElement ?? document.body} overlayStyle={{ zIndex: 1100 }}>
       <button type="button" className={buttonClassName}>
         <BookOutlined />
         <span>প্রস্তুতি</span>
@@ -282,9 +288,9 @@ export function PrepDropdown({ buttonClassName }: { buttonClassName: string }) {
   );
 }
 
-export function PracticeDropdown({ buttonClassName }: { buttonClassName: string }) {
+export function PracticeDropdown({ buttonClassName, open, onOpenChange }: DropdownProps) {
   return (
-    <Dropdown menu={{ items: practiceDropdownItems }} placement="bottom" trigger={['hover', 'click']} getPopupContainer={(triggerNode) => triggerNode.parentElement ?? document.body} overlayStyle={{ zIndex: 1100 }}>
+    <Dropdown menu={{ items: practiceDropdownItems }} placement="bottom" trigger={['hover', 'click']} open={open} onOpenChange={onOpenChange} getPopupContainer={(triggerNode) => triggerNode.parentElement ?? document.body} overlayStyle={{ zIndex: 1100 }}>
       <button type="button" className={buttonClassName}>
         <TrophyOutlined />
         <span>অনুশীলন</span>
@@ -294,9 +300,9 @@ export function PracticeDropdown({ buttonClassName }: { buttonClassName: string 
   );
 }
 
-export function ResourceDropdown({ buttonClassName }: { buttonClassName: string }) {
+export function ResourceDropdown({ buttonClassName, open, onOpenChange }: DropdownProps) {
   return (
-    <Dropdown menu={{ items: resourceDropdownItems }} placement="bottom" trigger={['hover', 'click']} getPopupContainer={(triggerNode) => triggerNode.parentElement ?? document.body} overlayStyle={{ zIndex: 1100 }}>
+    <Dropdown menu={{ items: resourceDropdownItems }} placement="bottom" trigger={['hover', 'click']} open={open} onOpenChange={onOpenChange} getPopupContainer={(triggerNode) => triggerNode.parentElement ?? document.body} overlayStyle={{ zIndex: 1100 }}>
       <button type="button" className={buttonClassName}>
         <AppstoreOutlined />
         <span>রিসোর্স</span>

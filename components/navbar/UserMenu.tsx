@@ -25,7 +25,7 @@ export interface SessionUserInfo {
   image?: string | null;
 }
 
-export default function UserMenu({ user }: { user: SessionUserInfo }) {
+export default function UserMenu({ user, open, onOpenChange }: { user: SessionUserInfo; open?: boolean; onOpenChange?: (open: boolean) => void }) {
   const userMenuItems: MenuProps['items'] = [
     {
       key: 'user-info',
@@ -79,7 +79,7 @@ export default function UserMenu({ user }: { user: SessionUserInfo }) {
   ];
 
   return (
-    <Dropdown menu={{ items: userMenuItems }} placement="bottomRight" arrow getPopupContainer={(triggerNode) => triggerNode.parentElement ?? document.body}>
+    <Dropdown menu={{ items: userMenuItems }} placement="bottomRight" arrow open={open} onOpenChange={onOpenChange} getPopupContainer={(triggerNode) => triggerNode.parentElement ?? document.body}>
       <div className="cursor-pointer p-0.5 rounded-full hover:ring-2 hover:ring-emerald-500 transition">
         {user?.image ? (
           // eslint-disable-next-line @next/next/no-img-element

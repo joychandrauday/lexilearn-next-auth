@@ -29,9 +29,10 @@ import NavbarTicker from './NavbarTicker';
  * Navbar shell (performance refactor): the antd-heavy parts — desktop
  * Dropdown menus, the logged-in avatar menu and the mobile Drawer — live
  * in components/navbar/* and are code-split. They load on first
- * hover/focus/touch of their triggers (plus an idle backstop), so the
- * initial bundle no longer pays for antd Dropdown/Drawer/Menu. Trigger
- * markup, classes and behaviour after load are unchanged.
+ * hover/focus/touch of their triggers (controlled open state carries the
+ * recorded intent across the swap), so the initial bundle no longer pays
+ * for antd Dropdown/Drawer/Menu. Trigger markup, classes and behaviour
+ * after load are unchanged.
  */
 const PrepDropdown = dynamic(() => import('./navbar/NavDropdowns').then((m) => m.PrepDropdown), { ssr: false });
 const PracticeDropdown = dynamic(() => import('./navbar/NavDropdowns').then((m) => m.PracticeDropdown), { ssr: false });
@@ -47,6 +48,16 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [menusReady, setMenusReady] = useState(false);
   const [drawerReady, setDrawerReady] = useState(false);
+  // Controlled open state: hover/focus intent recorded on the fallback
+  // trigger opens the menu as soon as the lazy chunk mounts (a plain
+  // hover-triggered Dropdown would miss the already-hovering pointer).
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [userOpen, setUserOpen] = useState(false);
+
+  useEffect(() => {
+    setOpenMenu(null);
+    setUserOpen(false);
+  }, [pathname]);
 
   const isLanding = pathname === '/';
 
@@ -150,10 +161,36 @@ export default function Navbar() {
         : 'text-gray-600 hover:text-emerald-700 hover:bg-gray-50'
     }`;
 
-  const interactProps = {
-    onMouseEnter: preloadMenus,
-    onFocus: preloadMenus,
-    onTouchStart: preloadMenus,
+  const intent = (id: string) => ({
+    onMouseEnter: () => {
+      preloadMenus();
+      setOpenMenu(id);
+    },
+    onFocus: () => {
+      preloadMenus();
+      setOpenMenu(id);
+    },
+    onTouchStart: () => {
+      preloadMenus();
+      setOpenMenu(id);
+    },
+    onMouseLeave: () => setOpenMenu((cur) => (cur === id ? null : cur)),
+  });
+
+  const userIntent = {
+    onMouseEnter: () => {
+      preloadMenus();
+      setUserOpen(true);
+    },
+    onFocus: () => {
+      preloadMenus();
+      setUserOpen(true);
+    },
+    onTouchStart: () => {
+      preloadMenus();
+      setUserOpen(true);
+    },
+    onMouseLeave: () => setUserOpen(false),
   };
 
   return (
@@ -228,9 +265,9 @@ export default function Navbar() {
 
             {/* Preparation Modules Dropdown */}
             {menusReady ? (
-              <PrepDropdown buttonClassName={dropdownBtnClass(isPrepActive)} />
+              <PrepDropdown buttonClassName={dropdownBtnClass(isPrepActive)} open={openMenu === 'prep'} onOpenChange={(o) => setOpenMenu(o ? 'prep' : null)} />
             ) : (
-              <button type="button" className={dropdownBtnClass(isPrepActive)} {...interactProps}>
+              <button type="button" className={dropdownBtnClass(isPrepActive)} {...intent('prep')}>
                 <BookOutlined />
                 <span>প্রস্তুতি</span>
                 <DownOutlined className="text-[9px] opacity-60" />
@@ -245,9 +282,9 @@ export default function Navbar() {
 
             {/* Practice & Tests Dropdown */}
             {menusReady ? (
-              <PracticeDropdown buttonClassName={dropdownBtnClass(isPracticeActive)} />
+              <PracticeDropdown buttonClassName={dropdownBtnClass(isPracticeActive)} open={openMenu === 'practice'} onOpenChange={(o) => setOpenMenu(o ? 'practice' : null)} />
             ) : (
-              <button type="button" className={dropdownBtnClass(isPracticeActive)} {...interactProps}>
+              <button type="button" className={dropdownBtnClass(isPracticeActive)} {...intent('practice')}>
                 <TrophyOutlined />
                 <span>অনুশীলন</span>
                 <DownOutlined className="text-[9px] opacity-60" />
@@ -256,9 +293,9 @@ export default function Navbar() {
 
             {/* Tools & Resources Dropdown */}
             {menusReady ? (
-              <ResourceDropdown buttonClassName={dropdownBtnClass(isResourcesActive)} />
+              <ResourceDropdown buttonClassName={dropdownBtnClass(isResourcesActive)} open={openMenu === 'resources'} onOpenChange={(o) => setOpenMenu(o ? 'resources' : null)} />
             ) : (
-              <button type="button" className={dropdownBtnClass(isResourcesActive)} {...interactProps}>
+              <button type="button" className={dropdownBtnClass(isResourcesActive)} {...intent('resources')}>
                 <AppstoreOutlined />
                 <span>রিসোর্স</span>
                 <DownOutlined className="text-[9px] opacity-60" />
@@ -300,9 +337,9 @@ export default function Navbar() {
             {/* Auth Dropdown or Login Button */}
             {session?.user ? (
               menusReady ? (
-                <UserMenu user={session.user} />
+                <UserMenu user={session.user} open={userOpen} onOpenChange={setUserOpen} />
               ) : (
-                <div className="cursor-pointer p-0.5 rounded-full hover:ring-2 hover:ring-emerald-500 transition" {...interactProps}>
+                <div className="cursor-pointer p-0.5 rounded-full hover:ring-2 hover:ring-emerald-500 transition" {...userIntent}>
                   {session.user.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
