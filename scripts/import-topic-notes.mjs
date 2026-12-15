@@ -55,8 +55,18 @@ const NOTES = [
   { n: '18', file: 'owlprep-note-18-gk-international-countries-organisations-draft-2026-12-16.md', topicKey: 'international-countries-organisations' },
   { n: '19', file: 'owlprep-note-19-english-tense-voice-narration-draft-2026-12-16.md', topicKey: 'grammar-tense-voice-narration' },
   { n: '20', file: 'owlprep-note-20-english-prepositions-draft-2026-12-16.md', topicKey: 'grammar-prepositions' },
+  { n: '31', file: 'owlprep-note-31-banking-gk-international-draft-2026-12-16.md', topicKey: 'international-gk' },
+  { n: '32', file: 'owlprep-note-32-bangladesh-economy-agriculture-industry-draft-2026-12-16.md', topicKey: 'economy-agriculture-industry' },
+  { n: '37', file: 'owlprep-note-37-language-movement-liberation-war-draft-2026-12-16.md', topicKey: 'language-movement-liberation-war' },
+  { n: '42', file: 'owlprep-note-42-ancient-medieval-bengal-draft-2026-12-16.md', topicKey: 'history-ancient-medieval-bengal' },
+  { n: '48', file: 'owlprep-note-48-banking-finance-gk-draft-2026-12-16.md', topicKey: 'economy-finance-markets' },
+  { n: '49', file: 'owlprep-note-49-ethics-values-governance-draft-2026-12-16.md', topicKey: 'good-governance-concepts-principles' },
+  { n: '50', file: 'owlprep-note-50-bangladesh-geography-rivers-environment-draft-2026-12-16.md', topicKey: 'bangladesh-geography-rivers' },
+  { n: '57', file: 'owlprep-note-57-ict-cyber-security-modern-tech-draft-2026-12-16.md', topicKey: 'cyber-security-emerging-technology' },
+  // 59/60 MULTI-TOPIC: intentionally NOT imported until Joy decides mapping
+  // (59 overlaps Note 01's topic; 60 spans three topics — see report).
 ];
-const PUBLISH = new Set(['01', '03', '04', '05', '06', '09', '10', '11', '13', '15', '19', '20']);
+const PUBLISH = new Set(['01', '03', '04', '05', '06', '09', '10', '11', '13', '15', '19', '20', '42']);
 
 const TYPO_FIXES = [
   ['discussed about the mater.', 'discussed about the matter.'],
@@ -173,8 +183,11 @@ console.log(`Plan: import ${NOTES.length} drafts; publish approved: ${[...PUBLIS
 
 const parsed = NOTES.map((note) => {
   const topic = topicByKey.get(note.topicKey);
-  const draft = parseDraft(fs.readFileSync(path.join(NOTES_DIR, note.file), 'utf8'));
-  return { ...note, topic, ...draft };
+  const raw = fs.readFileSync(path.join(NOTES_DIR, note.file), 'utf8');
+  const glitches = (raw.match(/\uFFFD/g) || []).length;
+  if (glitches > 0) console.log(`  !! Note ${note.n}: ${glitches} U+FFFD glitch char(s) in draft — needs manual fix`);
+  const draft = parseDraft(raw);
+  return { ...note, topic, glitches, ...draft };
 });
 for (const p of parsed) {
   console.log(`  ${p.n} ${p.topicKey} -> body=${p.noteBn.length}ch traps=${p.traps.length} tricks=${p.tricks.length} status=${PUBLISH.has(p.n) ? 'PUBLISH' : 'draft'} title="${p.title}"`);

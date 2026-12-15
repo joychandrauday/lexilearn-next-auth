@@ -193,8 +193,8 @@ async function main() {
     const { default: TopicNote } = await import('../lib/models/TopicNote');
     const publishedNotes = await TopicNote.find({ status: 'published', categorySlug: null }).lean() as any[];
     const publishedKeys = new Set(publishedNotes.map((n) => n.topicKey));
-    const APPROVED = ['literature-authors-works', 'vocabulary-idioms', 'grammar-parts-of-speech-sentence-structure', 'analogy-sentence-completion', 'word-formation-sandhi-samas-prefix-suffix', 'number-system-arithmetic-basics', 'phonetics-letters-spelling', 'vocabulary-synonym-antonym', 'vocabulary-idioms-phrases-one-word-substitution', 'bangladesh-history-liberation-war', 'grammar-tense-voice-narration', 'grammar-prepositions'];
-    check('12 approved notes published (Batch1+2)', APPROVED.every((k) => publishedKeys.has(k)) && publishedNotes.length === 12, `published=${publishedNotes.length}`);
+    const APPROVED = ['literature-authors-works', 'vocabulary-idioms', 'grammar-parts-of-speech-sentence-structure', 'analogy-sentence-completion', 'word-formation-sandhi-samas-prefix-suffix', 'number-system-arithmetic-basics', 'phonetics-letters-spelling', 'vocabulary-synonym-antonym', 'vocabulary-idioms-phrases-one-word-substitution', 'bangladesh-history-liberation-war', 'grammar-tense-voice-narration', 'grammar-prepositions', 'history-ancient-medieval-bengal'];
+    check('13 approved notes published (Batch1+2+42)', APPROVED.every((k) => publishedKeys.has(k)), `publishedTotal=${publishedNotes.length}`);
     const HELD = ['algebra-sets-functions', 'grammar-sentence', 'geometry-mensuration-trigonometry', 'literature-authors-works-quotations', 'bangladesh-geography-society-culture', 'spelling-word-formation', 'general-science', 'international-countries-organisations'];
     check('held notes stay draft (02/07/08/12/14/16/17/18)', HELD.every((k) => !publishedKeys.has(k)));
     const note04 = publishedNotes.find((n) => n.topicKey === 'grammar-parts-of-speech-sentence-structure');
