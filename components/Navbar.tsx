@@ -84,6 +84,15 @@ export default function Navbar() {
   // Dropdown Items: Preparation / Subject Modules
   const prepDropdownItems: MenuProps['items'] = [
     {
+      key: 'prepare',
+      icon: <BookOutlined className="text-[#0F766E] text-sm" />,
+      label: (
+        <Link href="/prepare" className="font-semibold text-gray-700 text-xs py-1 block">
+          এক জায়গায় সব পরীক্ষার প্রস্তুতি
+        </Link>
+      ),
+    },
+    {
       key: 'bank-ad-routine',
       icon: <CalendarOutlined className="text-emerald-600 text-sm" />,
       label: (
@@ -328,6 +337,7 @@ export default function Navbar() {
       links: [
         { key: 'dashboard', label: 'ড্যাশবোর্ড', href: '/dashboard', icon: <HomeOutlined /> },
         { key: 'daily-capsule', label: 'দৈনিক ক্যাপসুল', href: '/daily-capsule', icon: <ThunderboltOutlined /> },
+        { key: 'prepare', label: 'এক জায়গায় সব পরীক্ষার প্রস্তুতি', href: '/prepare', icon: <BookOutlined className="text-[#0F766E]" /> },
       ],
     },
     {
