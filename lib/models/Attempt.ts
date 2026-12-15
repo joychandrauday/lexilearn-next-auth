@@ -8,7 +8,8 @@ export type AttemptSource =
   | 'pack'
   | 'question-bank'
   | 'capsule'
-  | 'battle';
+  | 'battle'
+  | 'prepare-test';
 
 /**
  * One row per answered question, from every surface.
@@ -29,7 +30,7 @@ const AttemptSchema = new Schema<IAttempt>(
     userEmail: { type: String, required: true, index: true, lowercase: true, trim: true },
     source: {
       type: String,
-      enum: ['today', 'daily10', 'quiz', 'mock', 'pack', 'question-bank', 'capsule', 'battle'],
+      enum: ['today', 'daily10', 'quiz', 'mock', 'pack', 'question-bank', 'capsule', 'battle', 'prepare-test'],
       required: true,
     },
     questionSourceId: { type: String, default: '', index: true },
