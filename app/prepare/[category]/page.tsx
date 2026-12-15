@@ -1,0 +1,287 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import {
+  getCategory,
+  getTracksForCategory,
+  getTrack,
+  getDefaultTrackSlug,
+  formatLastCheckedBn,
+  formatNegativeBn,
+  sourceSubjectKeys,
+} from '../../../lib/prepare/blueprints';
+import { getBlueprintForTrack, getCategoryStats } from '../../../lib/prepare/queries';
+import { connectDb } from '../../../lib/db';
+import QuestionBankItem from '../../../lib/models/QuestionBank';
+import Circular from '../../../lib/models/Circular';
+import { publishableFilter } from '../../../lib/prepare/queries';
+import { bankCategoryForPrepareSlug, getPrepareSubject, getTopicsForSubject } from '../../../lib/prepare/taxonomy';
+import { subjectKeyForCanonical } from '../../../lib/prepare/taxonomy';
+import { toBnDigits } from '../../../lib/bn-digits';
+import { subjectSlug } from '../../../lib/prepare/test-sets';
+import { dhakaDateLabelFromStr, todayDhaka } from '../../../lib/date-dhaka';
+
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ category: string }>;
+}): Promise<Metadata> {
+  const { category } = await params;
+  const cat = getCategory(category);
+  if (!cat) return { title: 'প্রস্তুতি | OwlPrep' };
+  return {
+    title: `${cat.labelBn} পরীক্ষার প্রস্তুতি — নম্বর বণ্টন, টপিক ও মক টেস্ট | OwlPrep`,
+    description: `${cat.labelBn} পরীক্ষার নম্বর বণ্টন, সবচেয়ে বেশি আসা টপিক, বিগত বছরের যাচাই করা প্রশ্ন আর ফুল মক টেস্ট — এক জায়গায়।`,
+  };
+}
+
+const CIRCULAR_CATEGORY: Record<string, string> = {
+  bcs: 'bcs',
+  bank: 'bank',
+  ntrca: 'ntrca',
+  primary: 'primary',
+  govt: 'other',
+};
+
+export default async function CategoryPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ category: string }>;
+  searchParams: Promise<{ track?: string }>;
+}) {
+  const { category } = await params;
+  const cat = getCategory(category);
+  if (!cat) notFound();
+
+  const { track: trackParam } = await searchParams;
+  const tracks = getTracksForCategory(category);
+  const selectedTrackSlug =
+    trackParam && getTrack(trackParam)?.categorySlug === category
+      ? trackParam
+      : getDefaultTrackSlug(category) || tracks[0]?.slug;
+
+  const [{ blueprint }, stats] = await Promise.all([
+    selectedTrackSlug
+      ? getBlueprintForTrack(selectedTrackSlug).catch(() => ({ blueprint: null, fromDb: false }))
+      : Promise.resolve({ blueprint: null }),
+    getCategoryStats(category).catch(() => ({ pyCount: 0, totalPapers: 0, subjectKeys: [], mockSetCount: 0 })),
+  ]);
+
+  // PY counts per canonical subject (one aggregate).
+  const pyBySubject = new Map<string, number>();
+  try {
+    await connectDb();
+    const bankCat = bankCategoryForPrepareSlug(category);
+    const agg = await QuestionBankItem.aggregate([
+      { $match: publishableFilter(bankCat ? { category: bankCat } : {}) },
+      { $group: { _id: '$subjectCanonical', n: { $sum: 1 } } },
+    ]);
+    for (const a of agg as any[]) {
+      const sk = subjectKeyForCanonical(a._id);
+      if (sk) pyBySubject.set(sk, (pyBySubject.get(sk) || 0) + a.n);
+    }
+  } catch {
+    /* honest zero state below */
+  }
+
+  // Circular / deadline strip (verified, source-linked records only).
+  let circulars: any[] = [];
+  try {
+    await connectDb();
+    circulars = await Circular.find({
+      category: CIRCULAR_CATEGORY[category] || 'other',
+      status: 'open',
+      sourceUrl: { $exists: true, $ne: '' },
+    })
+      .sort({ deadline: 1 })
+      .limit(3)
+      .lean();
+  } catch {
+    circulars = [];
+  }
+
+  const sections = blueprint?.subjects || [];
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 py-8 sm:py-10">
+      <nav className="text-xs font-bold text-slate-400" aria-label="ব্রেডক্রাম্ব">
+        <Link href="/prepare" className="hover:text-[#0F766E]">প্রস্তুতি</Link>
+        <span className="mx-1.5">›</span>
+        <span className="text-slate-700">{cat.labelBn}</span>
+      </nav>
+
+      <header className="mt-3 max-w-2xl">
+        <h1 className="m-0 text-2xl sm:text-3xl font-black text-slate-900">{cat.labelBn} প্রস্তুতি</h1>
+        <p className="m-0 mt-2 text-sm text-slate-600 leading-relaxed">
+          বিগত বছরের {toBnDigits(stats.pyCount)}টা যাচাই করা প্রশ্ন ({toBnDigits(stats.totalPapers)}টা পেপার) থেকে
+          সাজানো এই প্রস্তুতি: কোন টপিক থেকে কত প্রশ্ন আসে, তারপর নোট, টেস্ট আর ফুল মক।
+        </p>
+      </header>
+
+      {circulars.length > 0 && (
+        <section className="mt-5 bg-[#C5A880]/15 border border-[#C5A880]/50 rounded-2xl px-4 py-3">
+          <h2 className="m-0 text-sm font-black text-slate-900">সার্কুলার ও শেষ তারিখ</h2>
+          <ul className="m-0 mt-1.5 p-0 list-none space-y-1">
+            {circulars.map((c: any) => (
+              <li key={String(c._id)} className="text-sm text-slate-700">
+                <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-[#0F766E] hover:underline">
+                  {c.titleBn}
+                </a>
+                {c.deadline && (
+                  <span className="text-slate-500">
+                    {' '}· আবেদনের শেষ তারিখ {toBnDigits(dhakaDateLabelFromStr(new Date(c.deadline).toISOString().slice(0, 10)))}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p className="m-0 mt-1 text-[11px] text-slate-400">তারিখগুলো অফিসিয়াল সূত্র থেকে যাচাই করা (শেষ যাচাইসহ সার্কুলার তালিকায়)।</p>
+        </section>
+      )}
+
+      {tracks.length > 1 && (
+        <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="ট্র্যাক বাছাই">
+          {tracks.map((t) => (
+            <Link
+              key={t.slug}
+              href={`/prepare/${category}?track=${t.slug}`}
+              className={`text-sm font-bold px-4 py-2 rounded-xl border transition ${
+                t.slug === selectedTrackSlug
+                  ? 'bg-[#0F766E] text-white border-[#0F766E]'
+                  : 'bg-white text-slate-700 border-slate-200 hover:border-[#0F766E]'
+              }`}
+            >
+              {t.labelBn}
+            </Link>
+          ))}
+        </div>
+      )}
+
+      {blueprint ? (
+        <section className="mt-6 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="m-0 text-base font-black text-slate-900">
+                নম্বর বণ্টন — {getTrack(blueprint.trackSlug)?.labelBn}
+              </h2>
+              <p className="m-0 mt-1 text-xs text-slate-500">
+                মোট {toBnDigits(blueprint.totalMarks)} নম্বর · {toBnDigits(blueprint.totalQuestions)}টা প্রশ্ন · সময়{' '}
+                {toBnDigits(blueprint.durationMinutes)} মিনিট · ভুল উত্তরে −{toBnDigits(String(blueprint.negativeMark))} নম্বর
+                {blueprint.passMark ? ` · পাস নম্বর ${toBnDigits(blueprint.passMark)}` : ''}
+              </p>
+            </div>
+            <Link
+              href={`/prepare/${category}/mock?track=${blueprint.trackSlug}`}
+              className="rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-bold px-4 py-2.5"
+            >
+              ফুল মক টেস্ট দাও
+            </Link>
+          </div>
+
+          <div className="mt-5 space-y-2.5">
+            {sections.map((s) => {
+              const pct = Math.max(3, Math.round((s.marks / blueprint.totalMarks) * 100));
+              const py = sourceSubjectKeys(s).reduce((sum, k) => sum + (pyBySubject.get(k) || 0), 0);
+              return (
+                <div key={s.subjectKey} className="flex items-center gap-3">
+                  <div className="w-40 sm:w-52 shrink-0">
+                    <Link
+                      href={`/prepare/${category}/${s.subjectKey}?track=${blueprint.trackSlug}`}
+                      className="text-sm font-bold text-slate-800 hover:text-[#0F766E]"
+                    >
+                      {s.labelBn}
+                    </Link>
+                    <div className="text-[11px] text-slate-400">
+                      {toBnDigits(py)}টা বিগত প্রশ্ন · {toBnDigits(s.questionCount)}টা আসবে
+                    </div>
+                  </div>
+                  <div className="flex-1 h-4 bg-slate-100 rounded-md overflow-hidden">
+                    <div className="h-full bg-[#0F766E]" style={{ width: `${pct}%` }} />
+                  </div>
+                  <div className="w-20 shrink-0 text-right text-sm font-black text-slate-900">
+                    {toBnDigits(s.marks)} <span className="text-[11px] font-bold text-slate-400">নম্বর</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="m-0 mt-5 text-[11px] text-slate-400 leading-relaxed">
+            সূত্র:{' '}
+            <a href={blueprint.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-[#0F766E] hover:underline">
+              {blueprint.sourceName}
+            </a>{' '}
+            · {formatLastCheckedBn(blueprint.lastCheckedAt)} · ব্লুপ্রিন্ট সংস্করণ {toBnDigits(blueprint.version)}
+          </p>
+          {blueprint.sourceNoteBn && <p className="m-0 mt-1 text-[11px] text-slate-400 leading-relaxed">{blueprint.sourceNoteBn}</p>}
+        </section>
+      ) : (
+        <section className="mt-6 bg-white border border-slate-200 rounded-2xl p-6">
+          <p className="m-0 font-bold text-slate-800">এই ট্র্যাকের ব্লুপ্রিন্ট এখনো প্রকাশ করা হয়নি</p>
+          <p className="m-0 mt-1 text-sm text-slate-500">অফিসিয়াল সূত্রসহ ব্লুপ্রিন্ট যোগ হলে নম্বর বণ্টন এখানে দেখা যাবে।</p>
+        </section>
+      )}
+
+      <section className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {sections.map((s) => {
+          const subjectKeys = sourceSubjectKeys(s);
+          const topicTotal = subjectKeys.reduce((sum, k) => sum + getTopicsForSubject(k).length, 0);
+          const py = subjectKeys.reduce((sum, k) => sum + (pyBySubject.get(k) || 0), 0);
+          const subjLabel = getPrepareSubject(s.subjectKey)?.labelBn;
+          return (
+            <article key={s.subjectKey} className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col">
+              <h3 className="m-0 text-base font-black text-slate-900">{s.labelBn}</h3>
+              {subjLabel && subjLabel !== s.labelBn && <p className="m-0 mt-0.5 text-[11px] text-slate-400">{subjLabel}</p>}
+              <p className="m-0 mt-2 text-sm text-slate-600">
+                {toBnDigits(s.marks)} নম্বর · {toBnDigits(s.questionCount)}টা প্রশ্ন · {toBnDigits(topicTotal)}টি টপিক ·{' '}
+                {toBnDigits(py)}টা বিগত প্রশ্ন
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2 mt-auto pt-2">
+                <Link
+                  href={`/prepare/${category}/${s.subjectKey}?track=${blueprint?.trackSlug}`}
+                  className="text-xs font-bold px-3 py-2 rounded-xl bg-[#0F766E]/10 text-[#0F766E] border border-[#0F766E]/25 hover:bg-[#0F766E]/20"
+                >
+                  টপিকগুলো দেখো
+                </Link>
+                {blueprint && (
+                  <Link
+                    href={`/tests/${subjectSlug(blueprint.trackSlug, s.subjectKey, 1)}`}
+                    className="text-xs font-bold px-3 py-2 rounded-xl border border-slate-300 text-slate-700 hover:border-[#0F766E]"
+                  >
+                    বিষয় সেট ১ দাও
+                  </Link>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </section>
+
+      {(category === 'bank' || category === 'bcs') && (
+        <section className="mt-6 bg-white border border-[#C5A880]/60 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="m-0 text-base font-black text-slate-900">লিখিত পরীক্ষার প্রস্তুতি</h2>
+            <p className="m-0 mt-1 text-sm text-slate-600">
+              {category === 'bank'
+                ? 'ফোকাস রাইটিং, অনুবাদ ও যুক্তিভিত্তিক লেখার অনুশীলন — ব্যাংক লিখিত ট্র্যাক।'
+                : 'লিখিত পরীক্ষার কাঠামো ও লেখার অনুশীলনের রিসোর্স — বিসিএস লিখিত ট্র্যাক।'}
+            </p>
+          </div>
+          <Link
+            href={`/prepare/${category}/written`}
+            className="rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-bold px-4 py-2.5"
+          >
+            লিখিত ট্র্যাকে যাও
+          </Link>
+        </section>
+      )}
+
+      <p className="mt-6 text-xs text-slate-400">
+        আজকের তারিখ (ঢাকা): {toBnDigits(todayDhaka())}। নম্বর বণ্টন বদলালে নতুন সংস্করণ যোগ করা হবে — পুরনো সংস্করণ মুছে ফেলা হয় না।
+      </p>
+    </div>
+  );
+}

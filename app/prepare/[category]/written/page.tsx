@@ -1,0 +1,123 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { connectDb } from '../../../../lib/db';
+import FocusTopic from '../../../../lib/models/FocusTopic';
+import { getCategory } from '../../../../lib/prepare/blueprints';
+import { toBnDigits } from '../../../../lib/bn-digits';
+
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ category: string }>;
+}): Promise<Metadata> {
+  const { category } = await params;
+  const cat = getCategory(category);
+  return {
+    title: cat ? `${cat.labelBn} লিখিত পরীক্ষার প্রস্তুতি | OwlPrep` : 'লিখিত প্রস্তুতি | OwlPrep',
+    description: 'লিখিত পরীক্ষার লেখার অনুশীলন: ফোকাস রাইটিং টপিক, অনুবাদ স্টুডিও এবং যুক্তিভিত্তিক লেখার গাইড।',
+  };
+}
+
+const RESOURCES = [
+  {
+    title: 'ফোকাস রাইটিং',
+    desc: 'বিষয়ভিত্তিক লেখার টপিক ব্যাংক — গঠন, তথ্যনির্দেশক ও সিদ্ধান্তসহ পূর্ণাঙ্গ অনুশীলন।',
+    href: '/focus-writing',
+    cta: 'ফোকাস রাইটিং খুলো',
+  },
+  {
+    title: 'অনুবাদ স্টুডিও',
+    desc: 'বাংলা↔ইংরেজি অনুবাদ অনুশীলন — লিখিত পরীক্ষার অনুবাদ অংশের জন্য।',
+    href: '/translation',
+    cta: 'অনুবাদ অনুশীলন করো',
+  },
+];
+
+export default async function WrittenHubPage({
+  params,
+}: {
+  params: Promise<{ category: string }>;
+}) {
+  const { category } = await params;
+  const cat = getCategory(category);
+  if (!cat || (category !== 'bank' && category !== 'bcs')) notFound();
+
+  let focusCount = 0;
+  try {
+    await connectDb();
+    focusCount = await FocusTopic.countDocuments();
+  } catch {
+    focusCount = 0;
+  }
+
+  const isBank = category === 'bank';
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 py-8 sm:py-10">
+      <nav className="text-xs font-bold text-slate-400" aria-label="ব্রেডক্রাম্ব">
+        <Link href="/prepare" className="hover:text-[#0F766E]">প্রস্তুতি</Link>
+        <span className="mx-1.5">›</span>
+        <Link href={`/prepare/${category}`} className="hover:text-[#0F766E]">{cat.labelBn}</Link>
+        <span className="mx-1.5">›</span>
+        <span className="text-slate-700">লিখিত প্রস্তুতি</span>
+      </nav>
+
+      <header className="mt-3 max-w-2xl">
+        <h1 className="m-0 text-2xl font-black text-slate-900">
+          {cat.labelBn} — লিখিত পরীক্ষার প্রস্তুতি
+        </h1>
+        <p className="m-0 mt-2 text-sm text-slate-600 leading-relaxed">
+          {isBank
+            ? 'ব্যাংক লিখিত পরীক্ষায় (সাধারণত ২০০ নম্বর) প্রিলিমিনারির পরের ধাপ হলো লেখা: ফোকাস রাইটিং, অনুবাদ, অনুধাবন ও যুক্তিভিত্তিক লেখা। নির্দিষ্ট ধারা ও নম্বর বণ্টন সংশ্লিষ্ট সার্কুলারের বিজ্ঞপ্তি অনুযায়ী বদলায় — বিজ্ঞপ্তি অনুযায়ী নিজের ট্র্যাকের বণ্টন যাচাই করে নাও।'
+            : 'বিসিএস লিখিত পরীক্ষা (মোট ৯০০ নম্বর) ক্যাডার ও বিষয় অনুযায়ী সাজানো হয়। এই পেজ লেখার অনুশীলনের রিসোর্সগুলো এক জায়গায় রাখে; পূর্ণ বিষয়ভিত্তিক লিখিত মক পরবর্তী ধাপে যুক্ত হলে এখানেই আসবে।'}
+        </p>
+      </header>
+
+      {focusCount > 0 && (
+        <p className="m-0 mt-3 text-xs font-bold text-[#0F766E]">
+          ফোকাস রাইটিং ক্যাটালগে এখন {toBnDigits(focusCount)}টি টপিক আছে
+        </p>
+      )}
+
+      <section className="mt-6 grid sm:grid-cols-2 gap-4">
+        {RESOURCES.map((r) => (
+          <article key={r.href} className="bg-white border border-slate-200 rounded-2xl p-5">
+            <h2 className="m-0 text-base font-black text-slate-900">{r.title}</h2>
+            <p className="m-0 mt-1.5 text-sm text-slate-600 leading-relaxed">{r.desc}</p>
+            <Link href={r.href} className="mt-3 inline-block text-sm font-bold text-[#0F766E] hover:underline">
+              {r.cta} →
+            </Link>
+          </article>
+        ))}
+        <article className="bg-white border border-slate-200 rounded-2xl p-5">
+          <h2 className="m-0 text-base font-black text-slate-900">যুক্তি ও গঠন</h2>
+          <p className="m-0 mt-1.5 text-sm text-slate-600 leading-relaxed">
+            ভূমিকা–মূল আলোচনা–সিদ্ধান্ত গঠন, তথ্যনির্দেশক ব্যবহার এবং সময়মতো শেষ করার অভ্যাস — ফোকাস রাইটিং টপিকগুলোর
+            ভেতরেই এই অনুশীলন আছে। টাইম ধরে লেখো, তারপর নিজের খসড়া নিজেই যাচাই করো।
+          </p>
+          <Link href="/focus-writing" className="mt-3 inline-block text-sm font-bold text-[#0F766E] hover:underline">
+            টপিক বেছে লেখা শুরু করো →
+          </Link>
+        </article>
+        <article className="bg-white border border-slate-200 rounded-2xl p-5">
+          <h2 className="m-0 text-base font-black text-slate-900">প্রিলিমিনারি শক্ত করো</h2>
+          <p className="m-0 mt-1.5 text-sm text-slate-600 leading-relaxed">
+            লিখিতের ভিত্তি প্রিলিমিনারির বিষয়গুলোতেই — টপিক নোট পড়ে, বিগত বছরের প্রশ্ন দিয়ে আর ফুল মক দিয়ে প্রস্তুতি
+            সম্পূর্ণ করো।
+          </p>
+          <Link href={`/prepare/${category}`} className="mt-3 inline-block text-sm font-bold text-[#0F766E] hover:underline">
+            {cat.labelBn} প্রিলিমিনারি ট্র্যাকে ফিরো →
+          </Link>
+        </article>
+      </section>
+
+      <p className="m-0 mt-6 text-[11px] text-slate-400 leading-relaxed max-w-2xl">
+        নম্বর বণ্টন বা ধারার কোনো নির্দিষ্ট দাবি এখানে করা হয়নি — প্রতিটি সার্কুলারের বিজ্ঞপ্তিই চূড়ান্ত। বিজ্ঞপ্তি
+        প্রকাশ হলে সংশ্লিষ্ট ট্র্যাকের ব্লুপ্রিন্টে সূত্রসহ তা যুক্ত করা হবে।
+      </p>
+    </div>
+  );
+}

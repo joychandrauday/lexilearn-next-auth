@@ -42,6 +42,7 @@ const drawerSections = [
       { key: 'today', label: 'আজকের দিন', href: '/today', icon: <CalendarOutlined className="text-emerald-600" /> },
       { key: 'daily-capsule', label: 'দৈনিক ক্যাপসুল', href: '/daily-capsule', icon: <ThunderboltOutlined /> },
       { key: 'circulars', label: 'সার্কুলার ও শেষ তারিখ', href: '/circulars', icon: <CalendarOutlined className="text-rose-500" /> },
+      { key: 'prepare', label: 'সব পরীক্ষার প্রস্তুতি', href: '/prepare', icon: <BookOutlined className="text-[#0F766E]" /> },
     ],
   },
   {
