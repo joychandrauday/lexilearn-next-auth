@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: 'পরীক্ষার প্রস্তুতি — ব্যাংক, বিসিএস, এনটিআরসিএ, প্রাইমারি ও সরকারি চাকরি | OwlPrep',
   description:
     'এক জায়গায় সব সরকারি চাকরির প্রস্তুতি: নম্বর বণ্টন, সবচেয়ে বেশি আসা টপিক, বিগত বছরের যাচাই করা প্রশ্ন, টপিক টেস্ট আর আসল পরীক্ষার মতো ফুল মক।',
+  alternates: { canonical: 'https://growwithowl.com/prepare' },
 };
 
 export default async function PrepareLandingPage() {
@@ -91,30 +92,31 @@ export default async function PrepareLandingPage() {
           <Link
             key={cat.slug}
             href={`/prepare/${cat.slug}`}
+            prefetch={false}
             className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-[#0F766E] hover:shadow-sm transition group"
           >
             <div className="flex items-start justify-between gap-3">
               <h2 className="m-0 text-lg font-black text-slate-900 group-hover:text-[#0F766E]">{cat.labelBn}</h2>
-              <span className="text-[11px] font-bold text-slate-400">{cat.labelEn}</span>
+              <span className="text-[11px] font-bold text-slate-600">{cat.labelEn}</span>
             </div>
             <p className="m-0 mt-1 text-xs text-slate-500">
               {toBnDigits(getTracksForCategory(cat.slug).length)}টি ট্র্যাক
             </p>
             <dl className="m-0 mt-4 grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
               <div>
-                <dt className="text-[11px] font-bold text-slate-400">বিগত বছরের প্রশ্ন</dt>
+                <dt className="text-[11px] font-bold text-slate-600">বিগত বছরের প্রশ্ন</dt>
                 <dd className="m-0 font-black text-slate-900">{toBnDigits(stats.pyCount)}টা</dd>
               </div>
               <div>
-                <dt className="text-[11px] font-bold text-slate-400">পেপার</dt>
+                <dt className="text-[11px] font-bold text-slate-600">পেপার</dt>
                 <dd className="m-0 font-black text-slate-900">{toBnDigits(stats.totalPapers)}টা</dd>
               </div>
               <div>
-                <dt className="text-[11px] font-bold text-slate-400">টপিক</dt>
+                <dt className="text-[11px] font-bold text-slate-600">টপিক</dt>
                 <dd className="m-0 font-black text-slate-900">{toBnDigits(topicCount)}টি</dd>
               </div>
               <div>
-                <dt className="text-[11px] font-bold text-slate-400">ফুল মক সেট</dt>
+                <dt className="text-[11px] font-bold text-slate-600">ফুল মক সেট</dt>
                 <dd className="m-0 font-black text-slate-900">{toBnDigits(stats.mockSetCount)}টি</dd>
               </div>
             </dl>
@@ -123,7 +125,7 @@ export default async function PrepareLandingPage() {
         ))}
       </section>
 
-      <p className="mt-8 text-xs text-slate-400 leading-relaxed max-w-2xl">
+      <p className="mt-8 text-xs text-slate-600 leading-relaxed max-w-2xl">
         সংখ্যাগুলো প্রশ্নব্যাংক থেকে সরাসরি গণনা করা — যাচাই করা (ক্রস-চেক) প্রশ্ন ছাড়া কোনো সংখ্যাই এখানে আসে না।
         প্রতিটি পরীক্ষার নম্বর বণ্টনের পাশে অফিসিয়াল সূত্র ও শেষ যাচাইয়ের তারিখ দেওয়া আছে।
       </p>

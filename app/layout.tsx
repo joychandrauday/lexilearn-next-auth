@@ -5,7 +5,7 @@ import Navbar from '../components/Navbar';
 import BottomNav from '../components/BottomNav';
 import PwaRegister from '../components/PwaRegister';
 import DeferredAIChatBot from '../components/DeferredAIChatBot';
-import SmartAuthPrompt from '../components/Auth/SmartAuthPrompt';
+import DeferredSmartAuthPrompt from '../components/DeferredSmartAuthPrompt';
 import TodayBanner from '../components/Today/TodayBanner';
 import FunnelCapture from '../components/prepare/FunnelCapture';
 import { Hind_Siliguri } from 'next/font/google';
@@ -133,12 +133,12 @@ export const viewport = {
   themeColor: '#059669',
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
 };
 
 export const hindSiliguri = Hind_Siliguri({
   subsets: ['bengali', 'latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  // '300' dropped: no font-light usage in app/components (Lighthouse byte/TBT saving).
+  weight: ['400', '500', '600', '700'],
   variable: '--font-hind-siliguri',
   display: 'swap',
 });
@@ -158,7 +158,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Navbar />
           <main className="flex-1 pb-20 md:pb-6">{children}</main>
           <DeferredAIChatBot />
-          <SmartAuthPrompt />
+          <DeferredSmartAuthPrompt />
           <TodayBanner />
           <BottomNav />
           <Toaster richColors expand={true} position="top-center" />

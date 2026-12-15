@@ -29,13 +29,14 @@ export async function generateMetadata({
 }: {
   params: Promise<{ category: string; subject: string; topic: string }>;
 }): Promise<Metadata> {
-  const { category, topic } = await params;
+  const { category, subject, topic } = await params;
   const cat = getCategory(category);
   const t = getPrepareTopic(topic);
   if (!cat || !t) return { title: 'প্রস্তুতি | OwlPrep' };
   return {
     title: `${cat.labelBn} পরীক্ষায় ${t.labelBn} — বিগত বছরের প্রশ্ন ও নোট | OwlPrep`,
     description: `${t.labelBn}: বিগত বছরের যাচাই করা প্রশ্ন, দরকারি ট্রিকস, সাধারণ ফাঁদ আর টপিক টেস্ট — ${cat.labelBn} প্রস্তুতির জন্য এক পেজে।`,
+    alternates: { canonical: `https://growwithowl.com/prepare/${category}/${subject}/${topic}` },
     openGraph: {
       title: `${cat.labelBn} পরীক্ষায় ${t.labelBn} | OwlPrep`,
       description: `বিগত বছরের প্রশ্ন ও নোট — ${t.labelBn} (${cat.labelBn} প্রস্তুতি)`,
@@ -105,7 +106,7 @@ export default async function TopicHubPage({
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8 sm:py-10">
-      <nav className="text-xs font-bold text-slate-400" aria-label="ব্রেডক্রাম্ব">
+      <nav className="text-xs font-bold text-slate-600" aria-label="ব্রেডক্রাম্ব">
         <Link href="/prepare" className="hover:text-[#0F766E]">প্রস্তুতি</Link>
         <span className="mx-1.5">›</span>
         <Link href={`/prepare/${category}`} className="hover:text-[#0F766E]">{cat.labelBn}</Link>
@@ -220,7 +221,7 @@ export default async function TopicHubPage({
       {nextTopic && (
         <nav className="mt-8 bg-white border border-slate-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="m-0 text-[11px] font-bold text-slate-400">পরের টপিক (ফ্রিকোয়েন্সি ক্রমে)</p>
+            <p className="m-0 text-[11px] font-bold text-slate-600">পরের টপিক (ফ্রিকোয়েন্সি ক্রমে)</p>
             <p className="m-0 mt-0.5 font-black text-slate-900">{getPrepareTopic(nextTopic.topicKey)?.labelBn}</p>
           </div>
           <Link
