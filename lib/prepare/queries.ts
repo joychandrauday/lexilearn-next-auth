@@ -92,6 +92,7 @@ export async function getBlueprintForTrack(
       return {
         fromDb: true,
         blueprint: {
+          kind: doc.kind || 'mcq',
           trackSlug: doc.trackSlug,
           categorySlug: doc.categorySlug,
           version: doc.version,

@@ -19,6 +19,7 @@ export interface PrepareTrack {
   categorySlug: string;
   slug: string;
   labelBn: string;
+  stage?: 'preliminary' | 'written';
 }
 
 export interface BlueprintSubjectSeed {
@@ -30,6 +31,7 @@ export interface BlueprintSubjectSeed {
 }
 
 export interface BlueprintSeed {
+  kind?: 'mcq' | 'written';
   trackSlug: string;
   categorySlug: string;
   version: number;
@@ -65,7 +67,11 @@ export function getCategory(categorySlug?: string | null): PrepareCategory | nul
 }
 
 export function getTracksForCategory(categorySlug: string): PrepareTrack[] {
-  return PREPARE_TRACKS.filter((t) => t.categorySlug === categorySlug);
+  return PREPARE_TRACKS.filter((t) => t.categorySlug === categorySlug && t.stage !== 'written');
+}
+
+export function getWrittenTracksForCategory(categorySlug: string): PrepareTrack[] {
+  return PREPARE_TRACKS.filter((t) => t.categorySlug === categorySlug && t.stage === 'written');
 }
 
 export function getTrack(trackSlug?: string | null): PrepareTrack | null {

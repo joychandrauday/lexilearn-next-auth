@@ -11,6 +11,8 @@ export interface IBlueprintSubject {
 }
 
 export interface IBlueprint extends Document {
+  /** 'written' blueprints carry marks per paper; questionCount/totalQuestions are 0. */
+  kind?: 'mcq' | 'written';
   trackSlug: string;
   categorySlug: string;
   version: number;
@@ -42,6 +44,7 @@ const BlueprintSubjectSchema = new Schema<IBlueprintSubject>(
 
 const BlueprintSchema = new Schema<IBlueprint>(
   {
+    kind: { type: String, enum: ['mcq', 'written'], default: 'mcq' },
     trackSlug: { type: String, required: true, index: true, trim: true },
     categorySlug: { type: String, required: true, index: true },
     version: { type: Number, required: true },

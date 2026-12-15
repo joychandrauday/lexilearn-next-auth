@@ -290,7 +290,7 @@ export async function ensureTestSet(slug: string): Promise<ITestSet | null> {
     } else if (spec.kind === 'subject') {
       const track = getTrack(spec.trackSlug);
       const { blueprint } = await getBlueprintForTrack(spec.trackSlug);
-      if (!track || !blueprint) return null;
+      if (!track || !blueprint || blueprint.kind === 'written') return null;
       const section = blueprint.subjects.find(
         (s) => s.subjectKey === spec.subjectKey || sourceSubjectKeys(s).includes(spec.subjectKey)
       );
@@ -328,7 +328,7 @@ export async function ensureTestSet(slug: string): Promise<ITestSet | null> {
     } else {
       const track = getTrack(spec.trackSlug);
       const { blueprint } = await getBlueprintForTrack(spec.trackSlug);
-      if (!track || !blueprint) return null;
+      if (!track || !blueprint || blueprint.kind === 'written') return null;
       const excludeIds = await usedQuestionIds({
         level: 'mock',
         trackSlug: spec.trackSlug,

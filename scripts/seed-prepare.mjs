@@ -40,7 +40,8 @@ for (const b of seedData.blueprints) {
 const subjectKeys = new Set(taxonomy.subjects.map((s) => s.key));
 for (const b of seedData.blueprints) {
   for (const s of b.subjects) {
-    if (!subjectKeys.has(s.subjectKey)) errors.push(`${b.trackSlug}: unknown subjectKey ${s.subjectKey}`);
+    // Written blueprints may carry non-taxonomy sections (e.g. post-related subject).
+    if (b.kind !== 'written' && !subjectKeys.has(s.subjectKey)) errors.push(`${b.trackSlug}: unknown subjectKey ${s.subjectKey}`);
     for (const k of s.topicSubjectKeys || []) {
       if (!subjectKeys.has(k)) errors.push(`${b.trackSlug}: unknown topicSubjectKey ${k}`);
     }
@@ -130,6 +131,7 @@ for (const b of seedData.blueprints) {
     { trackSlug: b.trackSlug, version: b.version },
     {
       $set: {
+        kind: b.kind || 'mcq',
         categorySlug: b.categorySlug,
         effectiveFrom: b.effectiveFrom ? new Date(b.effectiveFrom) : null,
         totalMarks: b.totalMarks,

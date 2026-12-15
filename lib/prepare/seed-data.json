@@ -12,6 +12,8 @@
     { "categorySlug": "bank", "slug": "combined-officer-general", "labelBn": "সমন্বিত অফিসার (সাধারণ)" },
     { "categorySlug": "bank", "slug": "combined-officer-cash", "labelBn": "সমন্বিত অফিসার (ক্যাশ)" },
     { "categorySlug": "bcs", "slug": "bcs-prelim", "labelBn": "বিসিএস প্রিলিমিনারি" },
+    { "categorySlug": "bcs", "slug": "bcs-written-general", "labelBn": "বিসিএস লিখিত (সাধারণ ক্যাডার)", "stage": "written" },
+    { "categorySlug": "bcs", "slug": "bcs-written-technical", "labelBn": "বিসিএস লিখিত (কারিগরি/পেশাগত ক্যাডার)", "stage": "written" },
     { "categorySlug": "ntrca", "slug": "ntrca-prelim", "labelBn": "এনটিআরসিএ প্রিলিমিনারি" },
     { "categorySlug": "primary", "slug": "primary-written", "labelBn": "প্রাথমিক শিক্ষক লিখিত" },
     { "categorySlug": "govt", "slug": "govt-generic", "labelBn": "সরকারি চাকরি (সাধারণ)" }
@@ -197,6 +199,56 @@
       "sourceUrl": "https://www.bpsc.gov.bd/",
       "sourceNoteBn": "সাধারণ অনুশীলনী প্যাটার্ন — কোনো একক অফিসিয়াল প্যাটার্ন নয়। নির্দিষ্ট সার্কুলারের নিজস্ব ট্র্যাক ও ব্লুপ্রিন্ট তৈরি করা হবে সার্কুলার প্রকাশ হলে।",
       "lastCheckedAt": "2026-12-15",
+      "isCurrent": true
+    },
+    {
+      "trackSlug": "bcs-written-general",
+      "categorySlug": "bcs",
+      "kind": "written",
+      "version": 1,
+      "effectiveFrom": "2014-01-01",
+      "totalMarks": 900,
+      "totalQuestions": 0,
+      "durationMinutes": 0,
+      "negativeMark": 0,
+      "passMark": 450,
+      "subjects": [
+        { "subjectKey": "bangla", "labelBn": "বাংলা", "marks": 200, "questionCount": 0 },
+        { "subjectKey": "english", "labelBn": "ইংরেজি", "marks": 200, "questionCount": 0 },
+        { "subjectKey": "bangladesh-affairs", "labelBn": "বাংলাদেশ বিষয়াবলি", "marks": 200, "questionCount": 0 },
+        { "subjectKey": "international-affairs", "labelBn": "আন্তর্জাতিক বিষয়াবলি", "marks": 100, "questionCount": 0 },
+        { "subjectKey": "math", "labelBn": "গাণিতিক যুক্তি ও মানসিক দক্ষতা", "marks": 100, "questionCount": 0, "topicSubjectKeys": ["math", "mental-ability"] },
+        { "subjectKey": "general-science", "labelBn": "সাধারণ বিজ্ঞান ও প্রযুক্তি", "marks": 100, "questionCount": 0, "topicSubjectKeys": ["general-science", "ict"] }
+      ],
+      "sourceName": "Bangladesh Public Service Commission (BPSC) — BCS written examination mark distribution (general cadre)",
+      "sourceUrl": "https://bpsc.gov.bd/pages/static-pages/691997b3933eb65569dde2bf",
+      "sourceNoteBn": "BPSC অফিসিয়াল পেজ অনুযায়ী সাধারণ ক্যাডারের ৯০০ নম্বরের লিখিত পরীক্ষা (গড় পাস ৫০%)। কারিগরি/পেশাগত ক্যাডারের বণ্টন আলাদা — দেখো bcs-written-technical।",
+      "lastCheckedAt": "2026-12-16",
+      "isCurrent": true
+    },
+    {
+      "trackSlug": "bcs-written-technical",
+      "categorySlug": "bcs",
+      "kind": "written",
+      "version": 1,
+      "effectiveFrom": "2014-01-01",
+      "totalMarks": 900,
+      "totalQuestions": 0,
+      "durationMinutes": 0,
+      "negativeMark": 0,
+      "passMark": 450,
+      "subjects": [
+        { "subjectKey": "bangla", "labelBn": "বাংলা", "marks": 100, "questionCount": 0 },
+        { "subjectKey": "english", "labelBn": "ইংরেজি", "marks": 200, "questionCount": 0 },
+        { "subjectKey": "bangladesh-affairs", "labelBn": "বাংলাদেশ বিষয়াবলি", "marks": 200, "questionCount": 0 },
+        { "subjectKey": "international-affairs", "labelBn": "আন্তর্জাতিক বিষয়াবলি", "marks": 100, "questionCount": 0 },
+        { "subjectKey": "math", "labelBn": "গাণিতিক যুক্তি ও মানসিক দক্ষতা", "marks": 100, "questionCount": 0, "topicSubjectKeys": ["math", "mental-ability"] },
+        { "subjectKey": "post-related", "labelBn": "পদ-সংশ্লিষ্ট বিষয়", "marks": 200, "questionCount": 0 }
+      ],
+      "sourceName": "Bangladesh Public Service Commission (BPSC) — BCS written examination mark distribution (technical/professional cadre)",
+      "sourceUrl": "https://bpsc.gov.bd/pages/static-pages/691997b3933eb65569dde2bf",
+      "sourceNoteBn": "BPSC অফিসিয়াল পেজ অনুযায়ী কারিগরি/পেশাগত ক্যাডারের ৯০০ নম্বরের লিখিত পরীক্ষা (গড় পাস ৫০%)। পদ-সংশ্লিষ্ট বিষয় ক্যাডারভেদে আলাদা।",
+      "lastCheckedAt": "2026-12-16",
       "isCurrent": true
     }
   ],

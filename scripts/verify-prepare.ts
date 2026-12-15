@@ -36,7 +36,13 @@ async function main() {
   // 1. Blueprints
   const bpErrors = validateAllSeedBlueprints();
   check('blueprint validation (sums + sources)', bpErrors.length === 0, bpErrors.join('; '));
-  check('8 blueprints seeded', SEED_BLUEPRINTS.length === 8, String(SEED_BLUEPRINTS.length));
+  check('10 blueprints seeded (8 prelim + 2 BCS written)', SEED_BLUEPRINTS.length === 10, String(SEED_BLUEPRINTS.length));
+  const writtenGeneral = SEED_BLUEPRINTS.find((b) => b.trackSlug === 'bcs-written-general');
+  const writtenTech = SEED_BLUEPRINTS.find((b) => b.trackSlug === 'bcs-written-technical');
+  check('BCS written general = 900 (200/200/200/100/100/100)', !!writtenGeneral && writtenGeneral.subjects.reduce((s, x) => s + x.marks, 0) === 900 && writtenGeneral.subjects[0].marks === 200 && writtenGeneral.kind === 'written');
+  check('BCS written technical = 900 (Bangla 100, post-related 200)', !!writtenTech && writtenTech.subjects.reduce((s, x) => s + x.marks, 0) === 900 && writtenTech.subjects[0].marks === 100 && writtenTech.subjects.some((s) => s.labelBn === 'পদ-সংশ্লিষ্ট বিষয়' && s.marks === 200));
+  check('written blueprints carry official BPSC source', [writtenGeneral, writtenTech].every((b) => b?.sourceUrl.startsWith('https://bpsc.gov.bd/') && b?.lastCheckedAt === '2026-12-16'));
+  check('no bank-written blueprint (section marks unverified officially)', !SEED_BLUEPRINTS.some((b) => b.trackSlug === 'bank-written'));
   check('all current blueprints have sourceUrl + lastCheckedAt', SEED_BLUEPRINTS.filter((b) => b.isCurrent).every((b) => b.sourceUrl && b.lastCheckedAt));
 
   // 2. Scoring (worked example from the plan)
