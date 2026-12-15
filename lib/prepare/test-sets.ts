@@ -117,6 +117,19 @@ interface PoolRow {
   isPractice?: boolean;
 }
 
+function groupOf(q: { sourceId: string; repeatGroupId?: string | null }): string {
+  return q.repeatGroupId || q.sourceId;
+}
+
+/** A pool doc is usable only if it can actually be asked and scored. */
+function isUsableQuestion(q: any): boolean {
+  if (!q?.sourceId || typeof q.question !== 'string' || !q.question.trim()) return false;
+  if (!Array.isArray(q.options) || q.options.length < 2) return false;
+  if (!q.options.every((o: any) => typeof o === 'string' && o.length > 0)) return false;
+  const aiOk = Number.isInteger(q.answerIndex) && q.answerIndex >= 0 && q.answerIndex < q.options.length;
+  return aiOk || q.options.includes(q.correctAnswer);
+}
+
 async function loadPool(
   categorySlug: string,
   subjectKeys?: string[],
@@ -137,8 +150,17 @@ async function loadPool(
     subjectCanonical: 1,
     topicCanonical: 1,
     isPractice: 1,
+    question: 1,
+    options: 1,
+    answerIndex: 1,
+    correctAnswer: 1,
   }).lean();
-  return (docs as any[]).filter((d) => d.sourceId);
+  const byId = new Map<string, PoolRow>();
+  for (const d of docs as any[]) {
+    if (!d.sourceId || !isUsableQuestion(d)) continue;
+    if (!byId.has(d.sourceId)) byId.set(d.sourceId, d as PoolRow);
+  }
+  return [...byId.values()];
 }
 
 async function usedQuestionIds(spec: {
@@ -161,25 +183,51 @@ async function usedQuestionIds(spec: {
   return set;
 }
 
+/**
+ * Mock picker (strict): exact blueprint quotas, PY-only pools.
+ * - No duplicate sourceId and no duplicate repeat group inside one set
+ *   (near-duplicate variants count as duplicates) — cap is 1 per group,
+ *   with no cap-ignoring second pass.
+ * - Minimal overlap with earlier sets of the same track: fresh ids+groups
+ *   first, then fresh-id group variants, then earlier-set questions only
+ *   to fill a quota the fresh pool cannot meet. Never pads with a
+ *   wrong subject; if even that cannot fill the quota the set stays
+ *   honestly short (caller logs it). Mirrors scripts/generate-mock-sets.mjs.
+ */
 async function pickForSubjectSection(args: {
   categorySlug: string;
   blueprintSubjects: BlueprintSeed['subjects'];
   slug: string;
   excludeIds: Set<string>;
+  excludeGroups?: Set<string>;
 }): Promise<{ ids: string[]; fallbackIds: string[] }> {
   const ids: string[] = [];
   const fallbackIds: string[] = [];
+  const usedIds = new Set<string>();
+  const usedGroups = new Set<string>();
+  const excludeGroups = args.excludeGroups || new Set<string>();
   for (const section of args.blueprintSubjects) {
     const pool = await loadPool(args.categorySlug, sourceSubjectKeys(section), { pyOnly: true });
     const ordered = seededShuffle(pool, `${args.slug}:${section.subjectKey}`, (q) => q.sourceId);
     const wanted = section.questionCount;
-    const fresh = ordered.filter((q) => !args.excludeIds.has(q.sourceId) && !ids.includes(q.sourceId));
-    const stale = ordered.filter((q) => args.excludeIds.has(q.sourceId) && !ids.includes(q.sourceId));
-    const picked = pickWithRepeatCap(fresh, Math.min(wanted, fresh.length));
-    const fill = picked.length < wanted ? pickWithRepeatCap(stale, wanted - picked.length) : [];
-    for (const q of [...picked, ...fill]) if (!ids.includes(q.sourceId)) ids.push(q.sourceId);
-    if (fresh.length < wanted) {
-      for (const q of fresh) if (!ids.includes(q.sourceId) && !fallbackIds.includes(q.sourceId)) fallbackIds.push(q.sourceId);
+    const tiersFactory = [
+      ordered.filter((q) => !args.excludeIds.has(q.sourceId) && !excludeGroups.has(groupOf(q))),
+      ordered.filter((q) => !args.excludeIds.has(q.sourceId)),
+      ordered,
+    ];
+    let pickedCount = 0;
+    for (const tier of tiersFactory) {
+      for (const q of tier) {
+        if (pickedCount >= wanted) break;
+        const g = groupOf(q);
+        if (usedIds.has(q.sourceId) || usedGroups.has(g)) continue;
+        usedIds.add(q.sourceId);
+        usedGroups.add(g);
+        ids.push(q.sourceId);
+        pickedCount += 1;
+        if (args.excludeIds.has(q.sourceId) && !fallbackIds.includes(q.sourceId)) fallbackIds.push(q.sourceId);
+      }
+      if (pickedCount >= wanted) break;
     }
   }
   return { ids, fallbackIds };
@@ -334,13 +382,29 @@ export async function ensureTestSet(slug: string): Promise<ITestSet | null> {
         trackSlug: spec.trackSlug,
         setNumber: spec.setNumber,
       });
+      const excludeGroups = new Set<string>();
+      if (excludeIds.size) {
+        const fullPool = await loadPool(blueprint.categorySlug, undefined, { pyOnly: true });
+        const groupById = new Map(fullPool.map((q) => [q.sourceId, groupOf(q)]));
+        for (const id of excludeIds) {
+          const g = groupById.get(id);
+          if (g) excludeGroups.add(g);
+        }
+      }
       const { ids } = await pickForSubjectSection({
         categorySlug: blueprint.categorySlug,
         blueprintSubjects: blueprint.subjects,
         slug,
         excludeIds,
+        excludeGroups,
       });
       if (ids.length === 0) return null;
+      if (ids.length !== blueprint.totalQuestions) {
+        console.warn(
+          `[prepare] mock ${slug} is short: ${ids.length}/${blueprint.totalQuestions} questions ` +
+            `(publishable PY pool too thin for exact quotas — not padded)`
+        );
+      }
       doc = {
         slug,
         level: 'mock',
