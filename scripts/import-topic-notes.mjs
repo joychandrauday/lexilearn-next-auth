@@ -80,9 +80,14 @@ const NOTES = [
   { n: '54', file: 'owlprep-note-54-mental-ability-syllogism-ranking-draft-2026-12-16.md', topicKey: 'syllogism-logical-deduction' },
   { n: '55', file: 'owlprep-note-55-world-geography-draft-2026-12-16.md', topicKey: 'world-geography' },
   { n: '56', file: 'owlprep-note-56-math-lcm-hcf-divisibility-draft-2026-12-16.md', topicKey: 'lcm-hcf-divisibility' },
+  { n: '21', file: 'owlprep-note-21-gk-constitution-government-draft-2026-12-16.md', topicKey: 'bangladesh-constitution-government-institutions' },
+  { n: '22', file: 'owlprep-note-22-ict-hardware-devices-draft-2026-12-16.md', topicKey: 'hardware-devices' },
+  { n: '24', file: 'owlprep-note-24-international-organisations-draft-2026-12-16.md', topicKey: 'international-organisations' },
+  { n: '28', file: 'owlprep-note-28-banking-gk-bangladesh-draft-2026-12-16.md', topicKey: 'bangladesh-gk' },
+  { n: '30', file: 'owlprep-note-30-international-countries-capitals-geography-draft-2026-12-16.md', topicKey: 'countries-capitals-world-geography' },
   // 59/60 MULTI-TOPIC merges handled separately below (Joy decision 2026-12-16):
 ];
-const PUBLISH = new Set(['01', '03', '04', '05', '06', '09', '10', '11', '13', '15', '19', '20', '42', '43', '45', '46', '51', '53', '33', '34', '36', '38', '41', '54', '55', '44', '47', '52', '58', '56']);
+const PUBLISH = new Set(['01', '03', '04', '05', '06', '09', '10', '11', '13', '15', '19', '20', '42', '43', '45', '46', '51', '53', '33', '34', '36', '38', '41', '54', '55', '44', '47', '52', '58', '56', '22', '24', '28', '30', '31', '32', '37', '48', '49', '50']);
 
 // Joy mapping decisions: 59 merges into Note 01's topic; 60 into Note 11's topic.
 const MERGES = [
