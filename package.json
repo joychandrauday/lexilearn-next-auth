@@ -2,6 +2,11 @@
   "name": "owlprep-app",
   "version": "0.1.0",
   "private": true,
+  "browserslist": [
+    ">0.3%",
+    "not dead",
+    "not ie 11"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",

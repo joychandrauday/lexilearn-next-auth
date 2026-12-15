@@ -4,7 +4,7 @@ import Providers from '../components/Provider';
 import Navbar from '../components/Navbar';
 import BottomNav from '../components/BottomNav';
 import PwaRegister from '../components/PwaRegister';
-import AIChatBot from '../components/AIChatBot';
+import DeferredAIChatBot from '../components/DeferredAIChatBot';
 import SmartAuthPrompt from '../components/Auth/SmartAuthPrompt';
 import TodayBanner from '../components/Today/TodayBanner';
 import FunnelCapture from '../components/prepare/FunnelCapture';
@@ -157,7 +157,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <PwaRegister />
           <Navbar />
           <main className="flex-1 pb-20 md:pb-6">{children}</main>
-          <AIChatBot />
+          <DeferredAIChatBot />
           <SmartAuthPrompt />
           <TodayBanner />
           <BottomNav />

@@ -1,6 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  experimental: {
+    // Tree-shake the big icon/component libraries (Lighthouse: unused JS / bootup time).
+    optimizePackageImports: ['antd', '@ant-design/icons', 'lucide-react'],
+  },
   async headers() {
     return [
       {
