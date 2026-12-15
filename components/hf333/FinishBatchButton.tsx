@@ -5,6 +5,7 @@ import { Button, Tooltip } from 'antd';
 import { CheckCircleFilled, LockOutlined } from '@ant-design/icons';
 import { finishCurrentSession } from '../../actions/hf333.actions';
 import { toast } from 'sonner';
+import { registerToastOptions } from '../../lib/lead-toast';
 
 interface FinishBatchButtonProps {
   sessionId: string;
@@ -29,7 +30,11 @@ export default function FinishBatchButton({
     try {
       const res = await finishCurrentSession(sessionId);
       if (!res.success) {
-        toast.error(res.error || 'ব্যাচ সম্পন্ন করতে সমস্যা হয়েছে');
+        const needsLogin = /লগইন|রেজিস্ট্রেশন/.test(res.error || '');
+        toast.error(
+          needsLogin ? 'আগে লগইন বা রেজিস্ট্রেশন করো' : res.error || 'ব্যাচ সম্পন্ন করতে সমস্যা হয়েছে',
+          needsLogin ? registerToastOptions() : undefined
+        );
       } else {
         toast.success(res.message || 'ব্যাচ সফলভাবে সম্পন্ন হয়েছে!');
         onFinishSuccess({

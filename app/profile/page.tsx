@@ -31,6 +31,7 @@ import { useSession } from 'next-auth/react';
 import Link from 'next/link';
 import axios from 'axios';
 import { toast } from 'sonner';
+import { registerToastOptions } from '../../lib/lead-toast';
 
 export default function ProfilePage() {
   const { data: session, status } = useSession();
@@ -108,7 +109,7 @@ export default function ProfilePage() {
   const handleSaveProfile = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!activeEmail) {
-      toast.error('অনুগ্রহ করে প্রথমে সাইন ইন করুন');
+      toast.error('সেভ করতে আগে লগইন বা রেজিস্ট্রেশন করো', registerToastOptions());
       if (typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent('lexi:request_auth'));
       }

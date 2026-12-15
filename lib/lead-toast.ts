@@ -6,11 +6,15 @@
 export const REGISTER_BENEFIT_BN =
   'রেজিস্ট্রেশন করলে তোমার স্কোর, স্ট্রিক, নোটবুক আর ভুলের খাতা সেভ থাকবে।';
 
-export function registerToastOptions() {
+export const REGISTER_BENEFIT_EN =
+  'Register to save your score and streak, plus your notebook and mistake notebook.';
+
+export function registerToastOptions(lang?: string) {
+  const en = lang === 'en';
   return {
-    description: REGISTER_BENEFIT_BN,
+    description: en ? REGISTER_BENEFIT_EN : REGISTER_BENEFIT_BN,
     action: {
-      label: 'রেজিস্ট্রেশন করো',
+      label: en ? 'Register' : 'রেজিস্ট্রেশন করো',
       onClick: () => {
         const back = encodeURIComponent(window.location.pathname + window.location.search);
         window.location.href = `/login?callbackUrl=${back}`;

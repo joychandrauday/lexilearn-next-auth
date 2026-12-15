@@ -147,11 +147,11 @@ export default function HF333HistoryPage() {
           </div>
           <h2 className="text-xl font-black text-gray-900 mb-2">ব্যক্তিগত হিস্টোরি সংরক্ষণাগার</h2>
           <p className="text-xs text-gray-500 mb-6 leading-relaxed">
-            আপনার সম্পন্নকৃত প্রতিটি ব্যাচের মাস্টার্ড শব্দভাণ্ডার দেখতে অনুগ্রহ করে লগইন করুন।
+            তোমার সম্পন্ন করা প্রতিটি ব্যাচের মাস্টার্ড শব্দভাণ্ডার দেখতে লগইন বা রেজিস্ট্রেশন করো।
           </p>
           <Link href="/login">
             <Button type="primary" size="large" block className="h-11 rounded-xl bg-emerald-600 hover:!bg-emerald-700 font-bold text-sm">
-              লগইন করুন
+              লগইন / রেজিস্ট্রেশন করো
             </Button>
           </Link>
         </div>

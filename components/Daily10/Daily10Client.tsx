@@ -293,7 +293,7 @@ https://growwithowl.com/daily-10
               <p className="text-[11px] text-amber-900 bg-amber-50 border border-amber-100 rounded-xl px-3 py-2 mt-3 mb-0">
                 গেস্ট হিসেবে দিচ্ছো — লগইন করলে স্কোর আর স্ট্রিক সেভ থাকবে।{' '}
                 <Link href="/login" className="font-black text-emerald-800 underline">
-                  লগইন
+                  রেজিস্ট্রেশন করো
                 </Link>
               </p>
             ) : null}

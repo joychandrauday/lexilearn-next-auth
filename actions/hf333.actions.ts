@@ -102,7 +102,7 @@ export async function getOrStartSession(batchSize: number = 7): Promise<{ succes
   try {
     const session = await auth();
     if (!session?.user?.email) {
-      return { success: false, error: 'অনুগ্রহ করে প্রথমে সাইন ইন করুন' };
+      return { success: false, error: 'আগে লগইন বা রেজিস্ট্রেশন করো' };
     }
 
     await connectDb();
@@ -241,7 +241,7 @@ export async function finishCurrentSession(sessionId: string) {
   try {
     const session = await auth();
     if (!session?.user?.email) {
-      return { success: false, error: 'অনুগ্রহ করে প্রথমে সাইন ইন করুন' };
+      return { success: false, error: 'আগে লগইন বা রেজিস্ট্রেশন করো' };
     }
 
     await connectDb();
@@ -443,7 +443,7 @@ export async function getUserBatchHistory(deckSlug: string = 'barron-333'): Prom
     if (!session?.user?.email) {
       return {
         success: false,
-        error: 'অনুগ্রহ করে প্রথমে সাইন ইন করুন',
+        error: 'আগে লগইন বা রেজিস্ট্রেশন করো',
         batches: [],
         totalMasteredWords: 0,
         totalBatches: 0,
@@ -544,7 +544,7 @@ export async function getUserBatchHistory(deckSlug: string = 'barron-333'): Prom
 export async function addWordsToActiveBatch(sessionId: string, count: number = 3) {
   try {
     const session = await auth();
-    if (!session?.user?.email) return { success: false, error: 'অনুগ্রহ করে প্রথমে সাইন ইন করুন' };
+    if (!session?.user?.email) return { success: false, error: 'আগে লগইন বা রেজিস্ট্রেশন করো' };
 
     await connectDb();
     const userId = session.user.email.toLowerCase().trim();
@@ -617,7 +617,7 @@ export async function excludeWordFromBatch(
 ) {
   try {
     const session = await auth();
-    if (!session?.user?.email) return { success: false, error: 'অনুগ্রহ করে প্রথমে সাইন ইন করুন' };
+    if (!session?.user?.email) return { success: false, error: 'আগে লগইন বা রেজিস্ট্রেশন করো' };
 
     await connectDb();
     const userId = session.user.email.toLowerCase().trim();

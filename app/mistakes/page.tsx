@@ -169,10 +169,10 @@ export default function MistakeVaultPage() {
           <SafetyCertificateOutlined className="text-5xl text-rose-500 mb-3" />
           <h3 className="text-2xl font-black text-gray-800 mb-2">লগইন প্রয়োজন</h3>
           <p className="text-gray-500 text-sm mb-6 max-w-sm mx-auto">
-            আপনার ব্যক্তিগত ভুল প্রশ্নগুলো ক্লাউডে সেভ রাখতে প্রথমে গুগল দিয়ে সাইন ইন করুন।
+            তোমার ব্যক্তিগত ভুল প্রশ্নগুলো সেভ রাখতে লগইন বা রেজিস্ট্রেশন করো — স্কোর, স্ট্রিক আর নোটবুকও সেভ থাকবে।
           </p>
           <Button type="primary" href="/login" size="large" className="bg-rose-600 rounded-xl font-bold">
-            লগইন করুন
+            লগইন / রেজিস্ট্রেশন করো
           </Button>
         </div>
       ) : loading ? (

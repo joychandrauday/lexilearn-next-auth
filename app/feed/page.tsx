@@ -16,6 +16,7 @@ import {
 } from '@ant-design/icons';
 import axios from 'axios';
 import { toast } from 'sonner';
+import { registerToastOptions } from '../../lib/lead-toast';
 import { useSession } from 'next-auth/react';
 import ReelCard, { IReelPost } from '../../components/Feed/ReelCard';
 import CreatePostModal from '../../components/Feed/CreatePostModal';
@@ -203,7 +204,7 @@ export default function FeedPage() {
   const handleOpenCreateModal = () => {
     const isAuthed = !!(session?.user?.email || getStoredUserEmail());
     if (!isAuthed) {
-      toast.error('কমিউনিটিতে অভিজ্ঞতা বা প্রশ্ন শেয়ার করতে অনুগ্রহ করে সাইন ইন বা রেজিস্টার করুন');
+      toast.error('কমিউনিটিতে অভিজ্ঞতা বা প্রশ্ন শেয়ার করতে লগইন বা রেজিস্ট্রেশন করো', registerToastOptions());
       triggerAuthRequest();
       return;
     }
@@ -214,7 +215,7 @@ export default function FeedPage() {
   const handleAskAI = (prompt: string) => {
     const isAuthed = !!(session?.user?.email || getStoredUserEmail());
     if (!isAuthed) {
-      toast.error('Owl AI-কে জিজ্ঞেস করতে অনুগ্রহ করে সাইন ইন বা রেজিস্টার করুন');
+      toast.error('Owl AI-কে জিজ্ঞেস করতে লগইন বা রেজিস্ট্রেশন করো', registerToastOptions());
       triggerAuthRequest();
       return;
     }

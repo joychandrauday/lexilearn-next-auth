@@ -65,13 +65,13 @@ export default function PomodoroGuestModal({
         <div className="text-center mb-6">
           <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white mb-2">
             {lang === 'bn'
-              ? 'আপনার ফোকাস ও স্ট্রিক সুরক্ষিত রাখুন'
+              ? 'তোমার ফোকাস ও স্ট্রিক সুরক্ষিত রাখো'
               : 'Save Your Focus History & Streak'}
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
             {lang === 'bn'
-              ? 'লগইন করলে প্রতিটি সম্পন্ন সেশন, প্রতিদিনের স্ট্রিক ও অর্জিত XP সরাসরি আপনার ক্লাউড অ্যাকাউন্টে যোগ হবে।'
-              : 'Sign in to automatically sync your completed focus sessions, daily streaks, and earned XP to the cloud.'}
+              ? 'লগইন করলে প্রতিটি সম্পন্ন সেশন, প্রতিদিনের স্ট্রিক ও অর্জিত XP সরাসরি তোমার ক্লাউড অ্যাকাউন্টে যোগ হবে।'
+              : 'Log in to automatically sync your completed focus sessions, daily streaks, and earned XP to the cloud.'}
           </p>
         </div>
 
@@ -132,7 +132,7 @@ export default function PomodoroGuestModal({
             href="/login?callbackUrl=/pomodoro"
             className="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 transition-all transform hover:-translate-y-0.5 active:translate-y-0"
           >
-            <span>{lang === 'bn' ? 'লগইন / রেজিস্টার করুন' : 'Sign In / Register'}</span>
+            <span>{lang === 'bn' ? 'লগইন / রেজিস্ট্রেশন করো' : 'Log In / Register'}</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
 

@@ -282,14 +282,14 @@ export default function BankAdDashboardPage() {
           <div className="flex items-center gap-2.5">
             <Sparkles className="w-4 h-4 text-indigo-400 flex-shrink-0" />
             <p className="text-xs sm:text-sm">
-              আপনি প্রিভিউ মোডে আছেন। আপনার অগ্রগতি, নোট এবং মক টেস্ট ডাটা ক্লাউডে সুরক্ষিত রাখতে লগইন করুন।
+              তুমি গেস্ট হিসেবে আছো। তোমার অগ্রগতি, নোট আর মক টেস্ট ডাটা সেভ রাখতে লগইন বা রেজিস্ট্রেশন করো।
             </p>
           </div>
           <Link
             href="/login"
             className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs whitespace-nowrap self-start sm:self-auto transition"
           >
-            লগইন / সাইন আপ
+            লগইন / রেজিস্ট্রেশন করো
           </Link>
         </div>
       )}

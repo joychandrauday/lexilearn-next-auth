@@ -21,6 +21,7 @@ import {
   Flame,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { registerToastOptions } from '../../lib/lead-toast';
 import { useSession } from 'next-auth/react';
 import PomodoroAnalytics, {
   FocusSessionRecord,
@@ -298,7 +299,7 @@ export default function PomodoroTimer() {
         lang === 'bn'
           ? `দারুণ! ${toBnDigits(minutes)} মিনিটের ফোকাস সেশন সম্পন্ন হয়েছে!`
           : `Awesome! ${minutes}m focus session completed!`;
-      toast.success(guestMsg);
+      toast.success(guestMsg, registerToastOptions(lang));
     },
     [selectedPreset, session, lang, fetchServerStats]
   );
@@ -538,7 +539,7 @@ export default function PomodoroTimer() {
               className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/30 transition shadow-xs"
             >
               <Flame className="w-3.5 h-3.5 text-amber-400" />
-              <span>{lang === 'bn' ? 'লগইন করুন' : 'Sign In'}</span>
+              <span>{lang === 'bn' ? 'লগইন / রেজিস্ট্রেশন করো' : 'Log In / Register'}</span>
             </button>
           )}
         </div>
