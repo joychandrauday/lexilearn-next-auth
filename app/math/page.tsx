@@ -18,6 +18,7 @@ import {
 } from '@ant-design/icons';
 import { Button, Input, Select, Pagination, Spin, Tag } from 'antd';
 import { toast } from 'sonner';
+import { registerToastOptions } from '../../lib/lead-toast';
 
 import { MATH_STREAMS, MathStreamConfig } from '../../lib/math/syllabus-config';
 import MathStreamSelector from '../../components/math/MathStreamSelector';
@@ -130,7 +131,7 @@ export default function MathPreparationPage() {
   // Bookmark / Save to notebook
   const handleSaveToNotebook = async (problem: any) => {
     if (!userEmail) {
-      toast.info('নোটবুকে সংরক্ষণ করতে লগইন করুন');
+      toast.info('নোটবুকে সংরক্ষণ করতে লগইন বা রেজিস্ট্রেশন করো', registerToastOptions());
       return;
     }
 

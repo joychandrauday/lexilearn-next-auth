@@ -5,6 +5,7 @@ import Link from 'next/link';
 import axios from 'axios';
 import { useSession } from 'next-auth/react';
 import { toast } from 'sonner';
+import { registerToastOptions } from '../../lib/lead-toast';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FireOutlined,
@@ -133,7 +134,7 @@ export default function QuestionBankPage() {
   // Sync wrong answer to Mistake Vault
   const handleSaveToMistakes = async (question: any, wrongOption: string) => {
     if (!userEmail) {
-      toast.error('লগইন করো আগে, তারপর ভুলের খাতায় রাখা যাবে');
+      toast.error('লগইন করো আগে, তারপর ভুলের খাতায় রাখা যাবে', registerToastOptions());
       return;
     }
 
@@ -159,7 +160,7 @@ export default function QuestionBankPage() {
   // 1-Click Save to Notebook
   const handleSaveToNotebook = async (question: any) => {
     if (!userEmail) {
-      toast.error('লগইন করো আগে, তারপর নোটবুকে রাখা যাবে');
+      toast.error('লগইন করো আগে, তারপর নোটবুকে রাখা যাবে', registerToastOptions());
       return;
     }
 
@@ -215,7 +216,7 @@ export default function QuestionBankPage() {
               বিগত ৩০ বছরের অধ্যায়ভিত্তিক প্রশ্নব্যাংক ও রিপিট ইনডেক্স
             </h1>
             <p className="text-slate-600 text-xs sm:text-sm max-w-3xl leading-relaxed m-0">
-              ১০ম থেকে ৪৬তম বিসিএস, বাংলাদেশ ব্যাংক ও সহকারী পরিচালক পরীক্ষার বিগত প্রশ্নগুলোর অধ্যায়ভিত্তিক বিশ্লেষণ। কোন প্রশ্নগুলো সবচেয়ে বেশিবার পরীক্ষায় রিপিট হয়েছে তা দেখে প্রস্তুতি নিন।
+              বিসিএস, বাংলাদেশ ব্যাংক ও সহকারী পরিচালক পরীক্ষার বিগত প্রশ্নগুলোর অধ্যায়ভিত্তিক বিশ্লেষণ। কোন প্রশ্নগুলো সবচেয়ে বেশিবার পরীক্ষায় রিপিট হয়েছে তা দেখে প্রস্তুতি নিন।
             </p>
           </div>
 
@@ -228,7 +229,7 @@ export default function QuestionBankPage() {
               <span className="text-2xl font-black text-slate-900 mt-0.5 block">
                 {summary ? `${toBnDigits(summary.totalItems)} টি` : 'লোড হচ্ছে…'}
               </span>
-              <span className="text-[10px] text-slate-500">১০ম–৪৬তম বিসিএস ও ব্যাংক</span>
+              <span className="text-[10px] text-slate-500">বিসিএস ও ব্যাংক পরীক্ষার প্রশ্ন</span>
             </div>
 
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">

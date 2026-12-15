@@ -45,7 +45,7 @@ function LoginContent() {
   const handleCredentialsLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!loginEmail || !loginPassword) {
-      toast.error('ইমেইল ও পাসওয়ার্ড প্রদান করুন');
+      toast.error('ইমেইল ও পাসওয়ার্ড দাও');
       return;
     }
 
@@ -59,13 +59,13 @@ function LoginContent() {
       });
 
       if (res?.error) {
-        toast.error('ভুল ইমেইল বা পাসওয়ার্ড। পুনরায় চেষ্টা করুন।');
+        toast.error('ভুল ইমেইল বা পাসওয়ার্ড। আবার চেষ্টা করো।');
       } else {
-        toast.success('সফলভাবে লগইন হয়েছে!');
+        toast.success('লগইন হয়ে গেছে!');
         router.push(callbackUrl);
       }
     } catch (err) {
-      toast.error('লগইনে সমস্যা হয়েছে');
+      toast.error('লগইনে সমস্যা হয়েছে — আবার চেষ্টা করো');
     } finally {
       setSubmitting(false);
     }
@@ -74,7 +74,7 @@ function LoginContent() {
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!regEmail || !regPassword) {
-      toast.error('ইমেইল ও পাসওয়ার্ড আবশ্যক');
+      toast.error('ইমেইল ও পাসওয়ার্ড দরকার');
       return;
     }
 
@@ -88,9 +88,9 @@ function LoginContent() {
       });
 
       if (!res.success) {
-        toast.error(res.error || 'রেজিস্ট্রেশন ব্যর্থ হয়েছে');
+        toast.error(res.error || 'রেজিস্ট্রেশন হয়নি — আবার চেষ্টা করো');
       } else {
-        toast.success('অ্যাকাউন্ট তৈরি সফল হয়েছে! লগইন করা হচ্ছে...');
+        toast.success('রেজিস্ট্রেশন হয়ে গেছে! লগইন করা হচ্ছে…');
         // Auto login with credentials
         const loginRes = await signIn('credentials', {
           redirect: false,
@@ -107,7 +107,7 @@ function LoginContent() {
         }
       }
     } catch (err) {
-      toast.error('রেজিস্ট্রেশনে ত্রুটি ঘটেছে');
+      toast.error('রেজিস্ট্রেশনে সমস্যা হয়েছে — আবার চেষ্টা করো');
     } finally {
       setSubmitting(false);
     }
@@ -127,9 +127,12 @@ function LoginContent() {
               priority
             />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-gray-800">OwlPrep স্টুডেন্ট পোর্টাল</h1>
-          <p className="text-xs text-emerald-600 font-bold uppercase tracking-wider mt-1">
-            Barron's 333 & ট্রান্সলেশন স্টুডিও
+          <h1 className="text-2xl sm:text-3xl font-black text-gray-800">OwlPrep লগইন / রেজিস্ট্রেশন</h1>
+          <p className="text-sm text-gray-600 font-medium mt-2 leading-relaxed">
+            লগইন করলে তোমার স্কোর আর স্ট্রিক সেভ থাকবে — নোটবুক আর ভুলের খাতাও থাকবে তোমার অ্যাকাউন্টে।
+          </p>
+          <p className="text-[11px] text-gray-400 mt-1">
+            সব পড়া গেস্ট হিসেবেই ফ্রি; অ্যাকাউন্ট শুধু তোমার অগ্রগতি ধরে রাখে।
           </p>
         </div>
 
@@ -141,7 +144,7 @@ function LoginContent() {
           onClick={() => signIn('google', { callbackUrl })}
           className="h-12 rounded-xl font-bold text-gray-700 shadow-sm border-gray-300 hover:border-emerald-500 mb-5 flex items-center justify-center gap-2"
         >
-          গুগল দিয়ে প্রবেশ করুন
+          গুগল দিয়ে লগইন / রেজিস্ট্রেশন করো
         </Button>
 
         <div className="relative flex py-2 items-center mb-4">
@@ -157,7 +160,7 @@ function LoginContent() {
           className="mb-4"
           items={[
             { key: 'login', label: 'লগইন' },
-            { key: 'register', label: 'নতুন রেজিস্ট্রেশন' },
+            { key: 'register', label: 'রেজিস্ট্রেশন' },
           ]}
         />
 
@@ -178,11 +181,11 @@ function LoginContent() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">পাসওয়ার্ড</label>
+              <label className="block text-xs font-bold text-gray-700 mb-1">তোমার পাসওয়ার্ড</label>
               <Input.Password
                 size="large"
                 prefix={<LockOutlined className="text-gray-400 mr-1" />}
-                placeholder="আপনার পাসওয়ার্ড"
+                placeholder="তোমার পাসওয়ার্ড"
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
                 required
@@ -199,17 +202,17 @@ function LoginContent() {
               icon={<ArrowRightOutlined />}
               className="bg-emerald-600 hover:!bg-emerald-700 h-12 rounded-xl font-bold text-base shadow-md mt-2"
             >
-              সাইন ইন করুন
+              লগইন করো
             </Button>
           </form>
         ) : (
           <form onSubmit={handleRegister} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">আপনার নাম</label>
+              <label className="block text-xs font-bold text-gray-700 mb-1">তোমার নাম</label>
               <Input
                 size="large"
                 prefix={<UserOutlined className="text-gray-400 mr-1" />}
-                placeholder="পূর্ণ নাম"
+                placeholder="তোমার পুরো নাম"
                 value={regName}
                 onChange={(e) => setRegName(e.target.value)}
                 required
@@ -232,11 +235,11 @@ function LoginContent() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
+              <label className="block text-xs font-bold text-gray-700 mb-1">তোমার পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
               <Input.Password
                 size="large"
                 prefix={<LockOutlined className="text-gray-400 mr-1" />}
-                placeholder="একটি শক্তিশালী পাসওয়ার্ড"
+                placeholder="একটা পাসওয়ার্ড দাও"
                 value={regPassword}
                 onChange={(e) => setRegPassword(e.target.value)}
                 required
@@ -245,7 +248,7 @@ function LoginContent() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">টার্গেট পরীক্ষা</label>
+              <label className="block text-xs font-bold text-gray-700 mb-1">তোমার টার্গেট পরীক্ষা</label>
               <Select
                 size="large"
                 value={regTargetExam}
@@ -269,13 +272,13 @@ function LoginContent() {
               loading={submitting}
               className="bg-emerald-600 hover:!bg-emerald-700 h-12 rounded-xl font-bold text-base shadow-md mt-2"
             >
-              বিনামূল্যে অ্যাকাউন্ট খুলুন
+              রেজিস্ট্রেশন করো
             </Button>
           </form>
         )}
 
         <p className="text-[11px] text-gray-400 text-center mt-6">
-          অ্যাকাউন্ট ব্যবহারের মাধ্যমে আপনি শর্তাবলী ও গোপনীয়তা নীতি মেনে নিচ্ছেন।
+          লগইন বা রেজিস্ট্রেশন করলে তুমি শর্তাবলী ও গোপনীয়তা নীতি মেনে নিচ্ছ।
         </p>
       </Card>
     </div>

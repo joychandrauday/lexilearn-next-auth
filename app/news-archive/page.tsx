@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import axios from 'axios';
 import { toast } from 'sonner';
+import { registerToastOptions } from '../../lib/lead-toast';
 import {
   CalendarOutlined,
   SearchOutlined,
@@ -188,7 +189,7 @@ export default function NewsArchivePage() {
   // 1-Click Save to Notebook
   const handleSaveToNotebook = async (item: NewsItem) => {
     if (!userEmail) {
-      toast.error('নোটবুকে সেভ করতে অনুগ্রহ করে লগইন করুন');
+      toast.error('নোটবুকে সেভ করতে লগইন বা রেজিস্ট্রেশন করো', registerToastOptions());
       return;
     }
     setSavingId(item._id);

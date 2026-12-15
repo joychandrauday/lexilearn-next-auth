@@ -433,18 +433,19 @@ export default function StudyPlannerPage() {
               <div className="text-xs">
                 <span className="font-black block sm:inline">আপনি গেস্ট মোডে স্টাডি প্ল্যানার ব্যবহার করছেন।</span>
                 <span className="text-amber-700 ml-0 sm:ml-1 font-medium">
-                  আপনার পড়ার ধারাবাহিকতা, রুটিন ও অর্জিত XP ক্লাউডে স্থায়ীভাবে সংরক্ষণ করতে গুগল দিয়ে লগইন করুন।
+                  তোমার রুটিন, স্ট্রিক আর অর্জিত XP সেভ রাখতে লগইন বা রেজিস্ট্রেশন করো।
                 </span>
               </div>
             </div>
-            <Button
-              size="small"
-              type="primary"
-              onClick={() => signIn('google')}
-              className="bg-amber-600 hover:!bg-amber-700 rounded-xl font-bold text-xs shrink-0"
-            >
-              গুগল দিয়ে লগইন
-            </Button>
+            <Link href="/login?callbackUrl=/planner">
+              <Button
+                size="small"
+                type="primary"
+                className="bg-amber-600 hover:!bg-amber-700 rounded-xl font-bold text-xs shrink-0"
+              >
+                লগইন / রেজিস্ট্রেশন
+              </Button>
+            </Link>
           </div>
         )}
         {/* Progress & Quick Stats Card */}

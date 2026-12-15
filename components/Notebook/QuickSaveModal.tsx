@@ -12,6 +12,7 @@ import {
   PlusOutlined,
 } from '@ant-design/icons';
 import { toast } from 'sonner';
+import { registerToastOptions } from '../../lib/lead-toast';
 import axios from 'axios';
 
 interface QuickSaveModalProps {
@@ -60,7 +61,7 @@ export default function QuickSaveModal({
     }
 
     if (!userEmail) {
-      toast.error('সংরক্ষণ করতে অনুগ্রহ করে সাইন ইন করুন');
+      toast.error('সংরক্ষণ করতে লগইন বা রেজিস্ট্রেশন করো', registerToastOptions());
       if (typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent('lexi:request_auth'));
       }
@@ -303,7 +304,7 @@ export default function QuickSaveModal({
             <Input
               value={tagsInput}
               onChange={(e) => setTagsInput(e.target.value)}
-              placeholder="যেমন: 46th BCS, ট্রিকি"
+              placeholder="যেমন: বিসিএস, ট্রিকি"
               className="rounded-xl p-2 text-xs"
             />
           </div>

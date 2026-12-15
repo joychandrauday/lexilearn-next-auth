@@ -7,6 +7,7 @@ import Link from 'next/link';
 import axios from 'axios';
 import { useSession } from 'next-auth/react';
 import { toast } from 'sonner';
+import { registerToastOptions } from '../../lib/lead-toast';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FireOutlined,
@@ -171,7 +172,7 @@ export default function DailyCapsulePage() {
   // 1-Click Save to Notebook
   const handleSaveToNotebook = async (wordItem: any) => {
     if (!userEmail) {
-      toast.error('নোটবুকে সেভ করতে অনুগ্রহ করে লগইন করুন');
+      toast.error('নোটবুকে সেভ করতে লগইন বা রেজিস্ট্রেশন করো', registerToastOptions());
       return;
     }
 
@@ -205,7 +206,7 @@ export default function DailyCapsulePage() {
   // 1-Click Save Rapid Fact to Notebook
   const handleSaveFactToNotebook = async (factItem: any) => {
     if (!userEmail) {
-      toast.error('নোটবুকে সেভ করতে অনুগ্রহ করে লগইন করুন');
+      toast.error('নোটবুকে সেভ করতে লগইন বা রেজিস্ট্রেশন করো', registerToastOptions());
       return;
     }
     const factText = typeof factItem === 'string' ? factItem : factItem.fact;
@@ -236,7 +237,7 @@ export default function DailyCapsulePage() {
   };
   const handleSaveToWords = async (wordItem: any) => {
     if (!userEmail) {
-      toast.error('ভোকাব ডেক-এ সেভ করতে লগইন করুন');
+      toast.error('ভোকাব ডেক-এ সেভ করতে লগইন বা রেজিস্ট্রেশন করো', registerToastOptions());
       return;
     }
 
@@ -270,7 +271,7 @@ export default function DailyCapsulePage() {
   // Save failed MCQ to Mistake Vault
   const handleSaveToMistakes = async (mcq: any, wrongOption: string) => {
     if (!userEmail) {
-      toast.error('Mistake Vault-এ রাখতে লগইন করুন');
+      toast.error('ভুলের খাতায় রাখতে লগইন বা রেজিস্ট্রেশন করো', registerToastOptions());
       return;
     }
 
@@ -284,17 +285,17 @@ export default function DailyCapsulePage() {
         mistakeType: 'general',
       });
       if (res.data.success) {
-        toast.success('ভুল উত্তরটি Mistake Vault-এ যোগ হয়েছে (স্পেসড রিভিউ নিশ্চিত হবে)!');
+        toast.success('ভুল উত্তরটি ভুলের খাতায় যোগ হয়েছে!');
       }
     } catch {
-      toast.error('Mistake Vault-এ সেভ করা যায়নি');
+      toast.error('ভুলের খাতায় সেভ করা যায়নি');
     }
   };
 
   // Mark Today's Capsule Complete
   const handleCompleteCapsule = async () => {
     if (!userEmail) {
-      toast.error('স্ট্রিক ধরে রাখতে ও +২৫ XP পেতে লগইন করুন');
+      toast.error('স্ট্রিক ধরে রাখতে লগইন বা রেজিস্ট্রেশন করো', registerToastOptions());
       return;
     }
 

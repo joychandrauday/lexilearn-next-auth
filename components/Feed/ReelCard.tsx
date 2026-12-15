@@ -24,6 +24,7 @@ import {
 } from '@ant-design/icons';
 import { Button, Tag, Modal } from 'antd';
 import { toast } from 'sonner';
+import { registerToastOptions } from '../../lib/lead-toast';
 import axios from 'axios';
 import { useSession } from 'next-auth/react';
 import { siteConfig, getStoredUserEmail, triggerAuthRequest } from '../../lib/config/site';
@@ -105,7 +106,7 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
 
     if (!isAuthed) {
       triggerAuthRequest();
-      toast.error('নোটবুকে সংরক্ষণ করতে অনুগ্রহ করে সাইন ইন বা রেজিস্টার করুন');
+      toast.error('নোটবুকে সংরক্ষণ করতে লগইন বা রেজিস্ট্রেশন করো', registerToastOptions());
       return;
     }
 

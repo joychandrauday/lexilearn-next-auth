@@ -5,6 +5,7 @@ import Link from 'next/link';
 import axios from 'axios';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { toast } from 'sonner';
+import { registerToastOptions } from '../../lib/lead-toast';
 import {
   Table,
   Tag,
@@ -246,7 +247,7 @@ const Words: React.FC = () => {
       if (typeof window !== 'undefined') {
         window.dispatchEvent(new CustomEvent('lexi:request_auth'));
       }
-      toast.info('আপনার ব্যক্তিগত ডেকে সেভ করতে অনুগ্রহ করে লগইন বা রেজিস্টার করুন');
+      toast.info('তোমার ব্যক্তিগত ডেকে সেভ করতে লগইন বা রেজিস্ট্রেশন করো', registerToastOptions());
       return;
     }
 

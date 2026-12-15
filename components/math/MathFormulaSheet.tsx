@@ -18,6 +18,7 @@ import {
 } from '@ant-design/icons';
 import { Button, Input, Tag, Spin, Tooltip } from 'antd';
 import { toast } from 'sonner';
+import { registerToastOptions } from '../../lib/lead-toast';
 import MathKatexRenderer from './MathKatexRenderer';
 
 interface MathFormulaSheetProps {
@@ -143,7 +144,7 @@ export default function MathFormulaSheet({
 
   const handleSaveToNotebook = async (vault: any, formula: any, key: string) => {
     if (!userEmail) {
-      toast.info('নোটবুকে সংরক্ষণ করতে অনুগ্রহ করে লগইন করুন');
+      toast.info('নোটবুকে সংরক্ষণ করতে লগইন বা রেজিস্ট্রেশন করো', registerToastOptions());
       return;
     }
 

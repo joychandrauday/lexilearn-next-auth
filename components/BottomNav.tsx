@@ -279,18 +279,20 @@ export default function BottomNav() {
                 </Button>
               </div>
             ) : (
-              <Button
-                type="primary"
-                block
-                icon={<UserOutlined />}
-                onClick={() => {
-                  closeDrawer();
-                  signIn('google');
-                }}
-                className="bg-emerald-600 hover:!bg-emerald-500 rounded-xl font-bold h-10 text-xs shadow-md border-none"
+              <Link
+                href="/login"
+                onClick={closeDrawer}
+                className="block"
               >
-                গুগল দিয়ে লগইন করুন
-              </Button>
+                <Button
+                  type="primary"
+                  block
+                  icon={<UserOutlined />}
+                  className="bg-emerald-600 hover:!bg-emerald-500 rounded-xl font-bold h-10 text-xs shadow-md border-none"
+                >
+                  লগইন / রেজিস্ট্রেশন
+                </Button>
+              </Link>
             )}
           </div>
         </div>

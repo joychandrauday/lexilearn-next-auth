@@ -27,7 +27,8 @@ import {
   TrophyOutlined,
   EditOutlined,
 } from '@ant-design/icons';
-import { useSession, signIn } from 'next-auth/react';
+import { useSession } from 'next-auth/react';
+import Link from 'next/link';
 import axios from 'axios';
 import { toast } from 'sonner';
 
@@ -156,16 +157,17 @@ export default function ProfilePage() {
         </div>
         <h2 className="text-2xl font-black text-gray-900 mb-2">আপনার প্রোফাইল</h2>
         <p className="text-xs text-gray-500 mb-6">
-          প্রোফাইল দেখতে এবং তথ্য আপডেট করতে অনুগ্রহ করে গুগল দিয়ে সাইন ইন করুন।
+          প্রোফাইল দেখতে লগইন বা রেজিস্ট্রেশন করো — তোমার স্কোর, স্ট্রিক, নোটবুক আর ভুলের খাতা সেভ থাকবে।
         </p>
-        <Button
-          type="primary"
-          icon={<UserOutlined />}
-          onClick={() => signIn('google')}
-          className="bg-emerald-600 font-bold rounded-xl h-11 px-8 text-xs"
-        >
-          গুগল দিয়ে লগইন করুন
-        </Button>
+        <Link href="/login?callbackUrl=/profile">
+          <Button
+            type="primary"
+            icon={<UserOutlined />}
+            className="bg-emerald-600 font-bold rounded-xl h-11 px-8 text-xs"
+          >
+            লগইন / রেজিস্ট্রেশন করো
+          </Button>
+        </Link>
       </div>
     );
   }

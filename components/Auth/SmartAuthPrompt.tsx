@@ -139,7 +139,7 @@ export default function SmartAuthPrompt() {
             block
             className="bg-emerald-600 hover:!bg-emerald-500 text-white font-black rounded-xl h-11 text-xs border-0 shadow-md"
           >
-            সংরক্ষণ ও আনলক করুন
+            ইমেইল সেভ করো
           </Button>
         </form>
 
@@ -153,10 +153,13 @@ export default function SmartAuthPrompt() {
         <Button
           block
           icon={<GoogleOutlined />}
-          onClick={() => signIn('google')}
+          onClick={() => {
+            const back = encodeURIComponent(window.location.pathname + window.location.search);
+            window.location.href = `/login?callbackUrl=${back}`;
+          }}
           className="rounded-xl h-11 text-xs font-bold border-gray-200 text-gray-700 hover:border-gray-300 mb-3"
         >
-          গুগল অ্যাকাউন্ট দিয়ে সাইন ইন
+          গুগল দিয়ে লগইন / রেজিস্ট্রেশন করো
         </Button>
 
         {/* Footer notes */}

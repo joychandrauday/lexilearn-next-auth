@@ -644,18 +644,19 @@ export default function Navbar() {
                 </div>
               </Dropdown>
             ) : (
-              <Button
-                type="default"
-                icon={<UserOutlined />}
-                onClick={() => signIn('google')}
-                className={`rounded-xl font-bold text-xs h-9 ${
-                  isTransparent
-                    ? 'bg-white/15 text-white hover:!bg-white/25 border-white/30 hover:!text-white'
-                    : 'border-gray-300 hover:!border-emerald-500 hover:!text-emerald-600 text-gray-700'
-                }`}
-              >
-                লগইন
-              </Button>
+              <Link href="/login">
+                <Button
+                  type="default"
+                  icon={<UserOutlined />}
+                  className={`rounded-xl font-bold text-xs h-9 ${
+                    isTransparent
+                      ? 'bg-white/15 text-white hover:!bg-white/25 border-white/30 hover:!text-white'
+                      : 'border-gray-300 hover:!border-emerald-500 hover:!text-emerald-600 text-gray-700'
+                  }`}
+                >
+                  লগইন / রেজিস্ট্রেশন
+                </Button>
+              </Link>
             )}
           </div>
         </div>
@@ -760,15 +761,16 @@ export default function Navbar() {
                 </Button>
               </div>
             ) : (
-              <Button
-                type="primary"
-                block
-                icon={<UserOutlined />}
-                onClick={() => signIn('google')}
-                className="bg-emerald-600 rounded-xl font-bold h-10 text-xs"
-              >
-                গুগল দিয়ে লগইন
-              </Button>
+              <Link href="/login" onClick={toggleDrawer} className="block">
+                <Button
+                  type="primary"
+                  block
+                  icon={<UserOutlined />}
+                  className="bg-emerald-600 rounded-xl font-bold h-10 text-xs"
+                >
+                  লগইন / রেজিস্ট্রেশন
+                </Button>
+              </Link>
             )}
           </div>
         </div>

@@ -12,6 +12,7 @@ import {
   FireOutlined,
 } from '@ant-design/icons';
 import { toBnDigits } from '../../lib/bn-digits';
+import { registerToastOptions } from '../../lib/lead-toast';
 
 interface Props {
   question: any;
@@ -66,9 +67,11 @@ export default function PyQuestionCard({ question, index, isTopUp, onResult, att
         toast.success(res.data.message);
       }
     } catch (err: any) {
-      toast.error(err?.response?.data?.error === 'User login required'
-        ? 'নোটবুকে রাখতে আগে লগইন করো'
-        : 'নোটবুকে রাখা যায়নি');
+      if (err?.response?.data?.error === 'User login required') {
+        toast.error('নোটবুকে রাখতে আগে লগইন করো', registerToastOptions());
+      } else {
+        toast.error('নোটবুকে রাখা যায়নি');
+      }
     } finally {
       setSaving(false);
     }
