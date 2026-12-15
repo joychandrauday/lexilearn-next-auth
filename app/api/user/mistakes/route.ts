@@ -1,6 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectDb } from '../../../../lib/db';
 import MistakeVault from '../../../../lib/models/MistakeVault';
+import { nextSm2 } from '../../../../lib/mistake-sm2';
+import type { SM2Rating } from '../../../../lib/sm2';
+
+const RATINGS: SM2Rating[] = ['again', 'hard', 'good', 'easy'];
+
+const isDueNow = (m: any, now: Date) =>
+  !m.isResolved && (!m.sm2?.dueDate || new Date(m.sm2.dueDate).getTime() <= now.getTime());
 
 export async function GET(req: NextRequest) {
   try {
@@ -13,19 +20,36 @@ export async function GET(req: NextRequest) {
     }
 
     await connectDb();
-    const mistakes = await MistakeVault.find({
-      userEmail,
-      isResolved: resolved,
-    })
-      .sort({ lastFailedAt: -1 })
-      .lean();
+    const now = new Date();
 
-    const unresolvedCount = await MistakeVault.countDocuments({
-      userEmail,
-      isResolved: false,
-    });
+    const [items, unresolvedCount, dueCount] = await Promise.all([
+      MistakeVault.find({ userEmail, isResolved: resolved }).lean(),
+      MistakeVault.countDocuments({ userEmail, isResolved: false }),
+      MistakeVault.countDocuments({
+        userEmail,
+        isResolved: false,
+        $or: [
+          { 'sm2.dueDate': { $lte: now } },
+          { sm2: { $exists: false } },
+          { 'sm2.dueDate': null },
+        ],
+      }),
+    ]);
 
-    return NextResponse.json({ mistakes, unresolvedCount });
+    // Due queue first (oldest due date first), then the rest by recency.
+    const mistakes = (items as any[])
+      .map((m) => ({ ...m, isDue: isDueNow(m, now) }))
+      .sort((a, b) => {
+        if (a.isDue !== b.isDue) return a.isDue ? -1 : 1;
+        if (a.isDue) {
+          const da = new Date(a.sm2?.dueDate || a.lastFailedAt).getTime();
+          const dbb = new Date(b.sm2?.dueDate || b.lastFailedAt).getTime();
+          return da - dbb;
+        }
+        return new Date(b.lastFailedAt).getTime() - new Date(a.lastFailedAt).getTime();
+      });
+
+    return NextResponse.json({ mistakes, unresolvedCount, dueCount });
   } catch (error: any) {
     console.error('GET /api/user/mistakes error:', error);
     return NextResponse.json({ error: error.message || 'Server error' }, { status: 500 });
@@ -52,6 +76,7 @@ export async function POST(req: NextRequest) {
       existing.lastFailedAt = new Date();
       existing.isResolved = false;
       if (userFailedAnswer) existing.userFailedAnswer = userFailedAnswer;
+      (existing as any).sm2 = nextSm2((existing as any).sm2, 'again');
       await existing.save();
       return NextResponse.json({ success: true, data: existing });
     }
@@ -63,6 +88,7 @@ export async function POST(req: NextRequest) {
       correctMeaning,
       userFailedAnswer: userFailedAnswer || '',
       exam: exam || 'bcs',
+      sm2: nextSm2(undefined, 'again'),
       failureCount: 1,
       lastFailedAt: new Date(),
       isResolved: false,
@@ -75,23 +101,36 @@ export async function POST(req: NextRequest) {
   }
 }
 
+/**
+ * PATCH /api/user/mistakes
+ * { id, isResolved? }            -> manual resolve toggle
+ * { id, rating: again|hard|good|easy } -> SM-2 review, sets the next due date
+ */
 export async function PATCH(req: NextRequest) {
   try {
     const body = await req.json();
-    const { id, isResolved } = body;
+    const { id, isResolved, rating } = body;
 
     if (!id) {
       return NextResponse.json({ error: 'id required' }, { status: 400 });
     }
 
     await connectDb();
-    const updated = await MistakeVault.findByIdAndUpdate(
-      id,
-      { $set: { isResolved: Boolean(isResolved) } },
-      { new: true }
-    );
+    const item = await MistakeVault.findById(id);
+    if (!item) {
+      return NextResponse.json({ error: 'Not found' }, { status: 404 });
+    }
 
-    return NextResponse.json({ success: true, data: updated });
+    if (rating && RATINGS.includes(rating)) {
+      (item as any).sm2 = nextSm2((item as any).sm2, rating);
+      item.isResolved = false; // stays in the rotation with a new due date
+    }
+    if (isResolved !== undefined) {
+      item.isResolved = Boolean(isResolved);
+    }
+    await item.save();
+
+    return NextResponse.json({ success: true, data: item });
   } catch (error: any) {
     console.error('PATCH /api/user/mistakes error:', error);
     return NextResponse.json({ error: error.message || 'Server error' }, { status: 500 });

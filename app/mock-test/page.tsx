@@ -75,11 +75,25 @@ export default function MockTestPage() {
             correctMeaning: `${q.answerText} (${q.topic})`,
             userFailedAnswer: q.options[picked],
             exam: q.source,
-            itemType: 'question',
+            itemType: 'mcq',
           })
           .catch(() => {});
       }
     });
+    // Unified progress: one Attempt row per question (weakness diagnosis).
+    axios
+      .post('/api/user/attempts', {
+        source: 'mock',
+        items: MOCK_QUESTIONS.map((q, i) => {
+          const picked = answers[i];
+          return {
+            subject: 'mock',
+            topic: q.topic || '',
+            isCorrect: picked !== undefined && picked === q.answer,
+          };
+        }),
+      })
+      .catch(() => {});
     axios
       .post('/api/user/progress', {
         userEmail: session.user.email,

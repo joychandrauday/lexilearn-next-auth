@@ -6,27 +6,7 @@ import AspirantItem from '../../../lib/models/AspirantItem';
 import Word from '../../../lib/models/Word';
 import { getOrCreateDailyCapsule } from '../../../lib/daily-capsule-generator';
 import { todayDhaka } from '../../../lib/date-dhaka';
-
-const TARGET_EXAM_COUNTDOWNS = [
-  {
-    name: '47th BCS Preliminary',
-    targetDate: '2026-12-11',
-    badge: 'BCS Cadre',
-    color: 'emerald',
-  },
-  {
-    name: 'Combined 9 Banks Senior Officer',
-    targetDate: '2026-11-27',
-    badge: 'Bank AD',
-    color: 'blue',
-  },
-  {
-    name: '19th NTRCA Preliminary',
-    targetDate: '2026-12-25',
-    badge: 'Teacher Exam',
-    color: 'purple',
-  },
-];
+import { getUpcomingCountdowns } from '../../../lib/circulars';
 
 export async function GET(req: NextRequest) {
   try {
@@ -55,17 +35,9 @@ export async function GET(req: NextRequest) {
       capsuleStreak = profile?.capsuleStreak || 0;
     }
 
-    // Calculate days left for target exams
-    const now = new Date();
-    const countdowns = TARGET_EXAM_COUNTDOWNS.map((exam) => {
-      const target = new Date(exam.targetDate);
-      const diffMs = target.getTime() - now.getTime();
-      const daysLeft = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
-      return {
-        ...exam,
-        daysLeft,
-      };
-    });
+    // Verified upcoming exam dates come from the circular tracker - never
+    // hardcoded, so a past exam can never linger with a stale countdown.
+    const countdowns = await getUpcomingCountdowns(3);
 
     return NextResponse.json({
       success: true,

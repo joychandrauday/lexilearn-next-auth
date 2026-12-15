@@ -23,6 +23,7 @@ import { getTranslationStats } from '../../actions/translation.actions';
 import { getFocusWritingStats } from '../../actions/focus-writing.actions';
 import { getCurrentStudent } from '../../actions/auth.actions';
 import { ExamSyllabusMatrix } from '@/components/dashboard/ExamSyllabusMatrix';
+import WeaknessCard from '../../components/WeaknessCard';
 
 export default function StudentDashboardPage() {
   const [loading, setLoading] = useState(true);
@@ -99,6 +100,9 @@ export default function StudentDashboardPage() {
 
         {/* Dynamic Exam & Syllabus Matrix */}
         <ExamSyllabusMatrix />
+
+        {/* Weakness diagnosis + due revision (unified Attempt history) */}
+        <WeaknessCard />
 
         {/* Two Primary Learning Engines */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

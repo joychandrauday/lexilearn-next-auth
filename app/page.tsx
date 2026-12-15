@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
+import CircularsStrip from '../components/CircularsStrip';
 import { Button, Tag, Input } from 'antd';
 import {
   Sparkles,
@@ -343,6 +344,8 @@ export default function LandingPage() {
 
       {/* FREE TOOLS — discoverability (Phase 0): Pomodoro, Panic Sheet, Capsule,
           Planner and the practice mock were buried in dropdowns/footer. */}
+      <CircularsStrip />
+
       <section className="py-10 md:py-14 bg-slate-50 border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex flex-wrap items-end justify-between gap-3 mb-6">

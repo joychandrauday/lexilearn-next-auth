@@ -1,0 +1,175 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { CalendarOutlined, CheckCircleOutlined, LinkOutlined } from '@ant-design/icons';
+import { connectDb } from '../../lib/db';
+import Circular from '../../lib/models/Circular';
+import {
+  CIRCULAR_CATEGORY_LABEL_BN,
+  CIRCULAR_STATUS_LABEL_BN,
+  bnDate,
+  closeExpiredCirculars,
+  daysLeftFrom,
+} from '../../lib/circulars';
+import { toBnDigits } from '../../lib/bn-digits';
+
+export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'সার্কুলার ও শেষ তারিখ — বিসিএস, ব্যাংক, প্রাইমারি, এনটিআরসিএ | আজকের দিন',
+  description:
+    'সরকারি ও ব্যাংকের চলমান সার্কুলার, আবেদনের শেষ তারিখ ও পরীক্ষার তারিখ — সূত্রসহ যাচাই করা, প্রতিদিন আপডেট।',
+  alternates: { canonical: 'https://growwithowl.com/circulars' },
+};
+
+function daysChip(days: number | null) {
+  if (days === null) return null;
+  const style =
+    days <= 3
+      ? 'bg-rose-50 text-rose-700 border-rose-200'
+      : days <= 7
+        ? 'bg-amber-50 text-amber-800 border-amber-200'
+        : 'bg-emerald-50 text-emerald-800 border-emerald-200';
+  return (
+    <span className={`text-[10px] font-black border rounded-full px-2 py-0.5 ${style}`}>
+      {days === 0 ? 'আজ শেষ দিন!' : `${toBnDigits(days)} দিন বাকি`}
+    </span>
+  );
+}
+
+export default async function CircularsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string }>;
+}) {
+  const { category = 'all' } = await searchParams;
+  await connectDb();
+  await closeExpiredCirculars();
+
+  const filter: any = { status: { $in: ['open', 'exam'] } };
+  if (category !== 'all') filter.category = category;
+
+  const docs = await Circular.find(filter).lean();
+  const circulars = (docs as any[])
+    .map((d) => ({ ...d, daysLeft: daysLeftFrom(d.deadline), examDaysLeft: daysLeftFrom(d.examDate) }))
+    .sort((a, b) => {
+      const da = a.deadline ? new Date(a.deadline).getTime() : Infinity;
+      const dbb = b.deadline ? new Date(b.deadline).getTime() : Infinity;
+      return da - dbb;
+    });
+
+  return (
+    <div className="min-h-screen bg-gray-50 pb-20">
+      <section className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 text-white pt-8 pb-14 px-4">
+        <div className="max-w-3xl mx-auto space-y-3">
+          <h1 className="text-2xl sm:text-4xl font-black m-0 tracking-tight">
+            সার্কুলার ও শেষ তারিখ
+          </h1>
+          <p className="text-emerald-200 text-xs sm:text-sm m-0 leading-relaxed">
+            বিসিএস, ব্যাংক, প্রাইমারি, এনটিআরসিএ ও অন্যান্য সরকারি চাকরির চলমান
+            সার্কুলার। প্রতিটি তারিখের সঙ্গে সূত্র ও শেষ যাচাইয়ের তারিখ থাকে — বানানো
+            তারিখ নেই।
+          </p>
+        </div>
+      </section>
+
+      <main className="max-w-3xl mx-auto px-4 -mt-6 space-y-4 relative z-10">
+        {/* category filter */}
+        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-2 flex flex-wrap gap-1.5">
+          {[{ key: 'all', label: 'সব' }, ...Object.entries(CIRCULAR_CATEGORY_LABEL_BN).map(([key, label]) => ({ key, label }))].map(
+            (c) => {
+              const active = category === c.key;
+              return (
+                <Link
+                  key={c.key}
+                  href={c.key === 'all' ? '/circulars' : `/circulars?category=${c.key}`}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                    active ? 'bg-emerald-700 text-white' : 'text-gray-600 hover:bg-gray-100'
+                  }`}
+                >
+                  {c.label}
+                </Link>
+              );
+            }
+          )}
+        </div>
+
+        {circulars.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-gray-200 p-8 text-center">
+            <CalendarOutlined className="text-3xl text-gray-300" />
+            <p className="text-sm font-black text-gray-800 mt-3 mb-0">
+              এখন কোনো যাচাই করা সার্কুলার নেই
+            </p>
+            <p className="text-xs text-gray-500 mt-1 mb-0 leading-relaxed">
+              আমরা শুধু সূত্রসহ যাচাই করা তথ্য দেখাই। নতুন সার্কুলার এলে এখানে চলে আসবে।
+              ইতিমধ্যে <Link href="/today" className="text-emerald-700 font-bold">আজকের দিন</Link> দেখো।
+            </p>
+          </div>
+        ) : (
+          <ul className="space-y-3 list-none p-0 m-0">
+            {circulars.map((c) => (
+              <li key={String(c._id)}>
+                <article className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 shadow-xs space-y-2">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <h2 className="text-sm sm:text-base font-black text-gray-900 m-0 leading-snug">
+                        {c.titleBn}
+                      </h2>
+                      <p className="text-[11px] text-gray-500 m-0 mt-0.5 font-semibold">
+                        {c.organisation}
+                        {c.posts ? ` · ${c.posts}` : ''}
+                      </p>
+                    </div>
+                    <span className="text-[10px] font-black bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-full px-2 py-0.5">
+                      {CIRCULAR_CATEGORY_LABEL_BN[c.category] || c.category}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    {c.deadline ? (
+                      <span className="text-[11px] font-bold text-gray-700 flex items-center gap-1">
+                        <CalendarOutlined /> আবেদনের শেষ: {bnDate(c.deadline)}
+                      </span>
+                    ) : null}
+                    {daysChip(c.daysLeft)}
+                    {c.examDate ? (
+                      <span className="text-[11px] font-bold text-indigo-800 bg-indigo-50 border border-indigo-100 rounded-full px-2 py-0.5">
+                        পরীক্ষা: {bnDate(c.examDate)}
+                        {c.examDaysLeft !== null ? ` · ${toBnDigits(c.examDaysLeft)} দিন` : ''}
+                      </span>
+                    ) : null}
+                    {c.status !== 'open' ? (
+                      <span className="text-[10px] font-black bg-slate-100 text-slate-600 rounded-full px-2 py-0.5">
+                        {CIRCULAR_STATUS_LABEL_BN[c.status] || c.status}
+                      </span>
+                    ) : null}
+                  </div>
+
+                  {c.noteBn ? (
+                    <p className="text-[11px] text-amber-900 bg-amber-50 border border-amber-100 rounded-lg px-2.5 py-1.5 m-0">
+                      📌 {c.noteBn}
+                    </p>
+                  ) : null}
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-gray-100">
+                    <a
+                      href={c.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[10px] font-bold text-emerald-800 hover:underline flex items-center gap-1"
+                    >
+                      <LinkOutlined /> সূত্র: {c.sourceName}
+                    </a>
+                    <span className="text-[10px] text-gray-400 font-semibold flex items-center gap-1">
+                      <CheckCircleOutlined className="text-emerald-600" /> শেষ যাচাই:{' '}
+                      {bnDate(c.lastCheckedAt)}
+                    </span>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        )}
+      </main>
+    </div>
+  );
+}

@@ -1,0 +1,79 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { toBnDigits } from '../lib/bn-digits';
+
+/**
+ * Homepage deadline strip. Renders only when verified circulars exist -
+ * never invents a deadline to fill the space.
+ */
+export default function CircularsStrip() {
+  const [items, setItems] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch('/api/circulars?limit=3')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => json?.success && setItems(json.circulars || []))
+      .catch(() => {});
+  }, []);
+
+  if (items.length === 0) return null;
+
+  return (
+    <section className="py-10 md:py-14 bg-white border-b border-gray-200">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900 m-0">
+              সার্কুলার ও শেষ তারিখ
+            </h2>
+            <p className="text-sm text-slate-500 mt-1 m-0">
+              সূত্রসহ যাচাই করা আসন্ন ডেডলাইন — বানানো তারিখ নেই।
+            </p>
+          </div>
+          <Link
+            href="/circulars"
+            className="text-sm font-bold text-teal-700 hover:text-teal-800"
+          >
+            সব সার্কুলার দেখুন →
+          </Link>
+        </div>
+
+        <div className="grid sm:grid-cols-3 gap-3">
+          {items.map((c) => (
+            <Link
+              key={String(c._id)}
+              href="/circulars"
+              className="block bg-white rounded-2xl border border-gray-200 p-4 shadow-xs hover:border-teal-400 hover:shadow-md transition"
+            >
+              <span className="block text-[10px] font-black text-emerald-700 uppercase tracking-wide">
+                {c.organisation}
+              </span>
+              <span className="block text-sm font-black text-slate-900 mt-1 leading-snug line-clamp-2">
+                {c.titleBn}
+              </span>
+              <span
+                className={`mt-2.5 inline-block text-[10px] font-black rounded-full px-2 py-0.5 border ${
+                  c.daysLeft === null
+                    ? 'bg-slate-50 text-slate-500 border-slate-200'
+                    : c.daysLeft <= 3
+                      ? 'bg-rose-50 text-rose-700 border-rose-200'
+                      : c.daysLeft <= 7
+                        ? 'bg-amber-50 text-amber-800 border-amber-200'
+                        : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                }`}
+              >
+                {c.daysLeft === null
+                  ? 'শেষ তারিখ ঘোষণা হয়নি'
+                  : c.daysLeft === 0
+                    ? 'আজ শেষ দিন!'
+                    : `${toBnDigits(c.daysLeft)} দিন বাকি`}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

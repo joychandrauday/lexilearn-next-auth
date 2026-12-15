@@ -24,6 +24,8 @@ export interface IUserProfile extends Document {
   capsuleStreak?: number;
   lastCapsuleDate?: string;
   completedCapsules?: string[];
+  daily10Streak?: number;
+  lastDaily10Date?: string;
   totalFocusMinutes?: number;
   duelWins?: number;
   duelLosses?: number;
@@ -135,6 +137,14 @@ const userProfileSchema = new Schema<IUserProfile>(
     completedCapsules: {
       type: [String],
       default: [],
+    },
+    daily10Streak: {
+      type: Number,
+      default: 0,
+    },
+    lastDaily10Date: {
+      type: String,
+      default: '',
     },
     totalFocusMinutes: {
       type: Number,

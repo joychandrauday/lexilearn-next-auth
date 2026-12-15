@@ -30,8 +30,8 @@ import { siteConfig } from '../lib/config/site';
 const navItems = [
   { label: 'হোম', href: '/', icon: HomeOutlined },
   { label: 'ভোকাবুলারি', href: '/words', icon: ReadOutlined },
-  { label: 'রিভিশন', href: '/flashcards', icon: ThunderboltOutlined },
-  { label: 'মডেল টেস্ট', href: '/quiz', icon: TrophyOutlined },
+  { label: 'আজকের দিন', href: '/today', icon: CalendarOutlined },
+  { label: 'আজকের ১০', href: '/daily-10', icon: TrophyOutlined },
 ];
 
 const drawerSections = [
@@ -39,7 +39,9 @@ const drawerSections = [
     title: 'প্রধান মেনু',
     links: [
       { key: 'dashboard', label: 'ড্যাশবোর্ড', href: '/dashboard', icon: <HomeOutlined /> },
+      { key: 'today', label: 'আজকের দিন', href: '/today', icon: <CalendarOutlined className="text-emerald-600" /> },
       { key: 'daily-capsule', label: 'দৈনিক ক্যাপসুল', href: '/daily-capsule', icon: <ThunderboltOutlined /> },
+      { key: 'circulars', label: 'সার্কুলার ও শেষ তারিখ', href: '/circulars', icon: <CalendarOutlined className="text-rose-500" /> },
     ],
   },
   {
@@ -66,6 +68,8 @@ const drawerSections = [
       { key: 'cloze', label: 'ক্লজ টেস্ট', href: '/cloze', icon: <ReadOutlined className="text-cyan-600" /> },
       { key: 'spelling', label: 'বানান শুদ্ধিকরণ', href: '/spelling', icon: <CheckCircleFilled className="text-emerald-500" /> },
       { key: 'question-bank', label: 'স্মার্ট প্রশ্নব্যাংক', href: '/question-bank', icon: <BookOutlined className="text-blue-500" /> },
+      { key: 'daily-10', label: 'আজকের ১০ চ্যালেঞ্জ', href: '/daily-10', icon: <TrophyOutlined className="text-amber-600" /> },
+      { key: 'packs', label: 'রিপিট রাডার প্যাক', href: '/packs', icon: <FireOutlined className="text-orange-500" /> },
     ],
   },
   {

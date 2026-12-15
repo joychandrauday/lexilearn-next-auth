@@ -27,3 +27,34 @@ export function dhakaDateLabel(date: Date = new Date()): string {
     year: 'numeric',
   }).format(date);
 }
+
+/** Bangla label for a YYYY-MM-DD Dhaka calendar date (noon +06 avoids DST/UTC drift). */
+export function dhakaDateLabelFromStr(
+  dateStr: string,
+  options: Intl.DateTimeFormatOptions = {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }
+): string {
+  return new Intl.DateTimeFormat('bn-BD', { timeZone: TIME_ZONE, ...options }).format(
+    new Date(`${dateStr}T12:00:00+06:00`)
+  );
+}
+
+export function isValidDateStr(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const d = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
+}
+
+export function monthDayOf(dateStr: string): string {
+  return dateStr.slice(5);
+}
+
+export function addDays(dateStr: string, days: number): string {
+  const d = new Date(`${dateStr}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}

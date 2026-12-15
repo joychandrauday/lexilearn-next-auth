@@ -114,7 +114,7 @@ export const CURATED_DUEL_QUESTIONS: IDuelQuestion[] = [
 
 export async function getRandomDuelQuestions(count: number = 5, subject?: string): Promise<IDuelQuestion[]> {
   try {
-    const filter: Record<string, any> = {};
+    const filter: Record<string, any> = { isPublished: true };
     if (subject && subject !== 'all') {
       filter.subject = subject.toLowerCase();
     }

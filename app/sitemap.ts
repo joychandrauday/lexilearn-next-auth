@@ -1,8 +1,20 @@
 import { MetadataRoute } from 'next';
+import { addDays, todayDhaka } from '../lib/date-dhaka';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://growwithowl.com';
   const currentDate = new Date().toISOString();
+
+  // Today pages: last 30 days + next 7 days (each date is indexable).
+  const today = todayDhaka();
+  const todayPages: MetadataRoute.Sitemap = [{ url: `${baseUrl}/today/archive`, priority: 0.8, changeFrequency: 'weekly' as const }];
+  for (let i = -30; i <= 7; i++) {
+    todayPages.push({
+      url: `${baseUrl}/today/${addDays(today, i)}`,
+      priority: i === 0 ? 0.95 : 0.75,
+      changeFrequency: 'daily' as const,
+    });
+  }
 
   const routes = [
     { url: '', priority: 1.0, changeFrequency: 'daily' as const },
@@ -12,6 +24,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: '/high-frequency-333', priority: 0.9, changeFrequency: 'weekly' as const },
     { url: '/feed', priority: 0.9, changeFrequency: 'hourly' as const },
     { url: '/question-bank', priority: 0.9, changeFrequency: 'daily' as const },
+    { url: '/circulars', priority: 0.9, changeFrequency: 'daily' as const },
+    { url: '/daily-10', priority: 0.95, changeFrequency: 'daily' as const },
+    { url: '/packs', priority: 0.9, changeFrequency: 'daily' as const },
     { url: '/battle', priority: 0.85, changeFrequency: 'always' as const },
     { url: '/pomodoro', priority: 0.85, changeFrequency: 'weekly' as const },
     { url: '/planner', priority: 0.8, changeFrequency: 'weekly' as const },
@@ -24,10 +39,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: '/terms', priority: 0.5, changeFrequency: 'yearly' as const },
   ];
 
-  return routes.map((route) => ({
-    url: `${baseUrl}${route.url}`,
-    lastModified: currentDate,
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
-  }));
+  return [
+    ...todayPages,
+    ...routes.map((route) => ({
+      url: `${baseUrl}${route.url}`,
+      lastModified: currentDate,
+      changeFrequency: route.changeFrequency,
+      priority: route.priority,
+    })),
+  ];
 }

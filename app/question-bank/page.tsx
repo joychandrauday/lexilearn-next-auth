@@ -25,6 +25,7 @@ import {
   LaptopOutlined,
 } from '@ant-design/icons';
 import { Button, Tag, Spin, Input, Select, Pagination } from 'antd';
+import { toBnDigits } from '../../lib/bn-digits';
 
 const { Option } = Select;
 
@@ -35,6 +36,8 @@ const SUBJECT_CONFIG = [
   { key: 'bangladesh', label: 'বাংলাদেশ বিষয়াবলী', icon: GlobalOutlined, color: 'emerald' },
   { key: 'international', label: 'আন্তর্জাতিক বিষয়াবলী', icon: GlobalOutlined, color: 'purple' },
   { key: 'science_it', label: 'বিজ্ঞান ও তথ্যপ্রযুক্তি', icon: LaptopOutlined, color: 'cyan' },
+  { key: 'general', label: 'সাধারণ জ্ঞান', icon: GlobalOutlined, color: 'orange' },
+  { key: 'banking', label: 'ব্যাংকিং ও অর্থনীতি', icon: TrophyOutlined, color: 'gold' },
   { key: 'math', label: 'গাণিতিক যুক্তি ও মানসিক দক্ষতা', icon: CalculatorOutlined, color: 'amber' },
 ];
 
@@ -48,6 +51,7 @@ export default function QuestionBankPage() {
   const [page, setPage] = useState(1);
   const [summary, setSummary] = useState<any>({ totalItems: 0, superHigh: 0, frequent: 0 });
   const [topics, setTopics] = useState<string[]>([]);
+  const [topicLabels, setTopicLabels] = useState<Record<string, string>>({});
 
   // Filters
   const [selectedSubject, setSelectedSubject] = useState('all');
@@ -82,6 +86,7 @@ export default function QuestionBankPage() {
         setQuestions(res.data.questions || []);
         setTotal(res.data.total || 0);
         setTopics(res.data.topics || []);
+        setTopicLabels(res.data.topicLabels || {});
         if (res.data.summary) {
           setSummary(res.data.summary);
         }
@@ -118,8 +123,7 @@ export default function QuestionBankPage() {
       await axios.post('/api/question-bank', {
         action: 'attempt',
         questionId: question._id,
-        isCorrect,
-        userEmail,
+        selectedOption: option,
       });
     } catch {
       // ignore telemetry failure
@@ -224,7 +228,7 @@ export default function QuestionBankPage() {
                 মোট প্রশ্নভাণ্ডার
               </span>
               <span className="text-2xl font-black text-white mt-0.5 block">
-                {summary?.totalItems || total} টি
+                {toBnDigits(summary?.totalItems || total)} টি
               </span>
               <span className="text-[10px] text-indigo-300">১০ম–৪৬তম বিসিএস ও ব্যাংক</span>
             </div>
@@ -234,7 +238,7 @@ export default function QuestionBankPage() {
                 <FireOutlined /> সুপার হাই-ইল্ড (৫+ বার)
               </span>
               <span className="text-2xl font-black text-amber-400 mt-0.5 block">
-                {summary?.superHigh || 0} টি
+                {toBnDigits(summary?.superHigh || 0)} টি
               </span>
               <span className="text-[10px] text-amber-200">সর্বোচ্চ রিপিট হওয়া প্রশ্ন</span>
             </div>
@@ -244,7 +248,7 @@ export default function QuestionBankPage() {
                 <StarFilled /> ফ্রিকোয়েন্ট প্যাটার্ন (৩-৪ বার)
               </span>
               <span className="text-2xl font-black text-emerald-300 mt-0.5 block">
-                {summary?.frequent || 0} টি
+                {toBnDigits(summary?.frequent || 0)} টি
               </span>
               <span className="text-[10px] text-emerald-200">ধারাবাহিক আসা প্রশ্ন</span>
             </div>
@@ -320,6 +324,8 @@ export default function QuestionBankPage() {
               <Option value="all">সকল পরীক্ষা</Option>
               <Option value="bcs">বিসিএস প্রিলিমিনারি</Option>
               <Option value="bank">ব্যাংক অফিসার ও AD</Option>
+              <Option value="ntrca">এনটিআরসিএ পরীক্ষা</Option>
+              <Option value="psc">পিএসসি ও অন্যান্য সরকারি চাকরি</Option>
               <Option value="primary">প্রাইমারি শিক্ষক পরীক্ষা</Option>
             </Select>
 
@@ -336,7 +342,7 @@ export default function QuestionBankPage() {
                 <Option value="all">সকল অধ্যায় / টপিক</Option>
                 {topics.map((t, idx) => (
                   <Option key={idx} value={t}>
-                    {t}
+                    {topicLabels[t] || t}
                   </Option>
                 ))}
               </Select>
@@ -402,21 +408,21 @@ export default function QuestionBankPage() {
                       {q.repeatLevel === 'super_high' ? (
                         <span className="bg-amber-500/15 text-amber-900 border border-amber-500/30 font-black text-xs px-2.5 py-0.5 rounded-full flex items-center gap-1">
                           <FireOutlined className="text-amber-600 animate-pulse" />
-                          রিপিট ইনডেক্স: {q.repeatCount} বার এসেছে
+                          রিপিট ইনডেক্স: {toBnDigits(q.repeatCount)} বার এসেছে
                         </span>
                       ) : q.repeatLevel === 'frequent' ? (
                         <span className="bg-emerald-500/15 text-emerald-900 border border-emerald-500/30 font-black text-xs px-2.5 py-0.5 rounded-full flex items-center gap-1">
                           <StarFilled className="text-emerald-600" />
-                          রিপিট ইনডেক্স: {q.repeatCount} বার এসেছে
+                          রিপিট ইনডেক্স: {toBnDigits(q.repeatCount)} বার এসেছে
                         </span>
                       ) : (
                         <span className="bg-slate-100 text-slate-700 font-bold text-xs px-2.5 py-0.5 rounded-full">
-                          রিপিট ইনডেক্স: {q.repeatCount} বার
+                          রিপিট ইনডেক্স: {toBnDigits(q.repeatCount)} বার
                         </span>
                       )}
 
                       <Tag color="cyan" className="font-bold text-[10px] rounded border-none">
-                        {q.topic}
+                        {q.topicLabelBn || q.topic}
                       </Tag>
                     </div>
 
@@ -441,7 +447,7 @@ export default function QuestionBankPage() {
                   {/* Question Title */}
                   <div className="flex items-start gap-3">
                     <span className="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
-                      {(page - 1) * 12 + idx + 1}
+                      {toBnDigits((page - 1) * 12 + idx + 1)}
                     </span>
                     <h3 className="font-black text-base sm:text-lg text-slate-900 m-0 leading-snug">
                       {q.question}

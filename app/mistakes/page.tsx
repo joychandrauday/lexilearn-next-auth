@@ -15,6 +15,7 @@ import {
 } from '@ant-design/icons';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
+import { toBnDigits } from '../../lib/bn-digits';
 
 interface IMistakeItem {
   _id: string;
@@ -26,6 +27,10 @@ interface IMistakeItem {
   lastFailedAt: string;
   isResolved: boolean;
   exam?: string;
+  questionSourceId?: string;
+  topic?: string;
+  isDue?: boolean;
+  sm2?: { ease?: number; interval?: number; repetitions?: number; dueDate?: string };
 }
 
 export default function MistakeVaultPage() {
@@ -33,6 +38,7 @@ export default function MistakeVaultPage() {
   const [mistakes, setMistakes] = useState<IMistakeItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'unresolved' | 'resolved'>('unresolved');
+  const [dueCount, setDueCount] = useState(0);
 
   const fetchMistakes = useCallback(async () => {
     if (!session?.user?.email) {
@@ -49,6 +55,7 @@ export default function MistakeVaultPage() {
         },
       });
       setMistakes(res.data.mistakes || []);
+      setDueCount(res.data.dueCount || 0);
     } catch {
       toast.error('ভুল ব্যাংক লোড করা যায়নি');
     } finally {
@@ -73,6 +80,23 @@ export default function MistakeVaultPage() {
       }
     } catch {
       toast.error('স্ট্যাটাস পরিবর্তন করা সম্ভব হয়নি');
+    }
+  };
+
+  const review = async (id: string, rating: 'again' | 'hard' | 'good' | 'easy') => {
+    try {
+      const res = await axios.patch('/api/user/mistakes', { id, rating });
+      if (res.data.success) {
+        const due = res.data.data?.sm2?.dueDate;
+        toast.success(
+          due
+            ? `রিভিউ শিডিউল আপডেট হয়েছে — পরেরবার ${new Date(due).toLocaleDateString('bn-BD')}`
+            : 'রিভিউ শিডিউল আপডেট হয়েছে'
+        );
+        fetchMistakes();
+      }
+    } catch {
+      toast.error('রিভিউ সেভ করা যায়নি');
     }
   };
 
@@ -102,8 +126,13 @@ export default function MistakeVaultPage() {
         </div>
 
         <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20 text-center min-w-[130px]">
-          <span className="text-xs text-rose-200 font-bold block">সমাধান বাকি</span>
-          <span className="text-3xl font-black text-white">{activeTab === 'unresolved' ? mistakes.length : '—'}</span>
+          <span className="text-xs text-rose-200 font-bold block">আজ রিভিউ বাকি</span>
+          <span className="text-3xl font-black text-white">
+            {activeTab === 'unresolved' ? toBnDigits(dueCount) : '—'}
+          </span>
+          <span className="text-[10px] text-rose-200/80 block">
+            মোট অমীমাংসিত: {activeTab === 'unresolved' ? toBnDigits(mistakes.length) : '—'}
+          </span>
         </div>
       </div>
 
@@ -187,6 +216,11 @@ export default function MistakeVaultPage() {
                   <Tag color="cyan" className="uppercase font-bold text-[11px] rounded-md m-0">
                     {item.exam || 'BCS'}
                   </Tag>
+                  {item.isDue ? (
+                    <Tag color="red" className="font-bold text-[11px] rounded-md m-0">
+                      আজ রিভিউ
+                    </Tag>
+                  ) : null}
                 </div>
 
                 <p className="text-sm text-emerald-800 font-bold bg-emerald-50/70 px-3 py-1.5 rounded-lg border border-emerald-100/80 mb-1 inline-block">
@@ -200,7 +234,33 @@ export default function MistakeVaultPage() {
                 )}
               </div>
 
-              <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+              <div className="flex flex-col items-end gap-2 w-full sm:w-auto">
+                {item.sm2?.dueDate ? (
+                  <span className="text-[10px] text-gray-400 font-bold">
+                    পরবর্তী রিভিউ: {new Date(item.sm2.dueDate).toLocaleDateString('bn-BD')}
+                  </span>
+                ) : null}
+                {!item.isResolved ? (
+                  <div className="flex gap-1">
+                    {(
+                      [
+                        ['again', 'আবার', 'bg-rose-50 text-rose-700 border-rose-200'],
+                        ['hard', 'কঠিন', 'bg-amber-50 text-amber-800 border-amber-200'],
+                        ['good', 'ঠিক', 'bg-emerald-50 text-emerald-800 border-emerald-200'],
+                        ['easy', 'সহজ', 'bg-cyan-50 text-cyan-800 border-cyan-200'],
+                      ] as const
+                    ).map(([rating, label, style]) => (
+                      <Button
+                        key={rating}
+                        size="small"
+                        onClick={() => review(item._id, rating)}
+                        className={`rounded-lg font-bold text-[11px] ${style}`}
+                      >
+                        {label}
+                      </Button>
+                    ))}
+                  </div>
+                ) : null}
                 <Button
                   onClick={() => toggleResolved(item._id, item.isResolved)}
                   className={`rounded-xl font-bold text-xs h-10 ${

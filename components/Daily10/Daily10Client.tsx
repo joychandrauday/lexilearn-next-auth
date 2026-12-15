@@ -1,0 +1,543 @@
+'use client';
+
+import { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import axios from 'axios';
+import { useSession } from 'next-auth/react';
+import { Button, Input, Spin } from 'antd';
+import { toast } from 'sonner';
+import {
+  ArrowLeftOutlined,
+  ArrowRightOutlined,
+  CheckCircleFilled,
+  ClockCircleOutlined,
+  CloseCircleFilled,
+  FireOutlined,
+  ShareAltOutlined,
+  TrophyOutlined,
+} from '@ant-design/icons';
+import { dhakaDateLabelFromStr, todayDhaka } from '../../lib/date-dhaka';
+import { toBnDigits } from '../../lib/bn-digits';
+
+const LOCAL_KEY = (date: string) => `owl-daily10-${date}`;
+const OPTION_LETTERS = ['ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ'];
+
+function mmss(seconds: number): string {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return toBnDigits(`${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`);
+}
+
+export default function Daily10Client() {
+  const { data: session } = useSession();
+  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<any>(null);
+  const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [current, setCurrent] = useState(0);
+  const [elapsed, setElapsed] = useState(0);
+  const [result, setResult] = useState<any>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [leaderboard, setLeaderboard] = useState<any[]>([]);
+  const [displayName, setDisplayName] = useState('');
+  const [savingName, setSavingName] = useState(false);
+  const mergedRef = useRef(false);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    try {
+      const res = await axios.get('/api/daily-10');
+      setData(res.data);
+      if (res.data.hasAttempt) {
+        setResult({
+          ...res.data.attempt,
+          review: res.data.review,
+          streak: res.data.streak,
+          alreadyAttempted: true,
+          saved: true,
+        });
+        setDisplayName(res.data.attempt?.displayName || '');
+      }
+    } catch {
+      toast.error('আজকের সেট লোড করা যায়নি');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  // Timer: counts up, never auto-submits (overtime is allowed).
+  useEffect(() => {
+    if (loading || result || !data) return;
+    const t = setInterval(() => setElapsed((e) => e + 1), 1000);
+    return () => clearInterval(t);
+  }, [loading, result, data]);
+
+  // Guest attempt saved in localStorage -> merge into the account on login.
+  useEffect(() => {
+    if (!session?.user || !data || data.hasAttempt || result || mergedRef.current) return;
+    let raw: string | null = null;
+    try {
+      raw = localStorage.getItem(LOCAL_KEY(data.date));
+    } catch {
+      return;
+    }
+    if (!raw) return;
+    mergedRef.current = true;
+    try {
+      const local = JSON.parse(raw);
+      axios
+        .post('/api/daily-10/attempt', {
+          date: data.date,
+          answers: local.answers || [],
+          timeSeconds: local.timeSeconds || 0,
+        })
+        .then((res) => {
+          if (res.data?.success) {
+            setResult(res.data);
+            localStorage.removeItem(LOCAL_KEY(data.date));
+            toast.success('গেস্ট হিসেবে দেওয়া উত্তর তোমার অ্যাকাউন্টে সেভ হয়েছে');
+          }
+        })
+        .catch(() => {
+          mergedRef.current = false;
+        });
+    } catch {
+      mergedRef.current = false;
+    }
+  }, [session, data, result]);
+
+  const loadLeaderboard = useCallback(async (date: string) => {
+    try {
+      const res = await axios.get(`/api/daily-10/leaderboard?date=${date}`);
+      setLeaderboard(res.data.entries || []);
+    } catch {
+      // leaderboard is non-critical
+    }
+  }, []);
+
+  useEffect(() => {
+    if (result && data?.date) loadLeaderboard(data.date);
+  }, [result, data, loadLeaderboard]);
+
+  const questions: any[] = data?.questions || [];
+  const total = questions.length;
+  const answeredCount = Object.keys(answers).length;
+  const question = questions[current];
+
+  const submit = async () => {
+    if (submitting) return;
+    setSubmitting(true);
+    try {
+      const payload = {
+        date: data.date,
+        answers: Object.entries(answers).map(([sourceId, selectedIndex]) => ({
+          sourceId,
+          selectedIndex,
+        })),
+        timeSeconds: elapsed,
+      };
+      const res = await axios.post('/api/daily-10/attempt', payload);
+      setResult(res.data);
+      if (!res.data.saved) {
+        try {
+          localStorage.setItem(
+            LOCAL_KEY(data.date),
+            JSON.stringify({ answers: payload.answers, timeSeconds: elapsed })
+          );
+        } catch {
+          /* ignore */
+        }
+      }
+    } catch {
+      toast.error('সাবমিট করা যায়নি, আবার চেষ্টা করো');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const saveName = async () => {
+    setSavingName(true);
+    try {
+      await axios.post('/api/daily-10/attempt', {
+        action: 'opt-in',
+        date: data.date,
+        displayName,
+      });
+      toast.success(displayName.trim() ? 'নাম লিডারবোর্ডে দেখানো হবে' : 'লিডারবোর্ড থেকে নাম সরানো হয়েছে');
+      loadLeaderboard(data.date);
+    } catch {
+      toast.error('নাম সেভ করা যায়নি');
+    } finally {
+      setSavingName(false);
+    }
+  };
+
+  const share = () => {
+    const label = data?.date ? dhakaDateLabelFromStr(data.date) : '';
+    const text = `আজকের ১০ · ${label}
+━━━━━━━━━━━━━━
+স্কোর: ${toBnDigits(result?.score ?? 0)}/${toBnDigits(result?.total ?? 10)}
+সময়: ${mmss(result?.timeSeconds ?? 0)}
+━━━━━━━━━━━━━━
+তুমিও আজকের ১০ দাও:
+https://growwithowl.com/daily-10
+#OwlPrep #BCS #ব্যাংক_জব`;
+    navigator.clipboard.writeText(text);
+    toast.success('কপি হয়েছে! ফেসবুকে পেস্ট করো');
+  };
+
+  // ---------------------------------------------------------------- loading
+  if (loading) {
+    return (
+      <div className="min-h-[60vh] flex items-center justify-center">
+        <Spin size="large" tip="আজকের ১০ তৈরি হচ্ছে..." />
+      </div>
+    );
+  }
+
+  if (!data) {
+    return (
+      <div className="max-w-2xl mx-auto px-4 py-16 text-center">
+        <p className="text-sm font-black text-gray-800 m-0">আজকের সেট এখন পাওয়া যাচ্ছে না</p>
+        <p className="text-xs text-gray-500 mt-1 mb-4">একটু পরে আবার চেষ্টা করো।</p>
+        <Button onClick={load} className="rounded-xl font-bold">
+          আবার চেষ্টা
+        </Button>
+      </div>
+    );
+  }
+
+  const dateLabel = dhakaDateLabelFromStr(data.date);
+  const isToday = data.date === todayDhaka();
+
+  // ---------------------------------------------------------------- result
+  if (result) {
+    const review: any[] = result.review || [];
+    return (
+      <div className="min-h-screen bg-gray-50 pb-20">
+        <section className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 text-white pt-8 pb-16 px-4">
+          <div className="max-w-2xl mx-auto space-y-2">
+            <p className="text-[11px] font-bold text-emerald-300 m-0">{dateLabel}</p>
+            <h1 className="text-2xl sm:text-3xl font-black m-0">আজকের ১০ — ফলাফল</h1>
+            <p className="text-emerald-200 text-xs m-0">{data.theme}</p>
+          </div>
+        </section>
+
+        <main className="max-w-2xl mx-auto px-4 -mt-10 space-y-4">
+          {/* score card */}
+          <div className="bg-white rounded-3xl border border-emerald-200 shadow-xl p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 flex items-center gap-1">
+                  <TrophyOutlined /> আজকের স্কোর
+                </span>
+                <p className="text-4xl font-black text-gray-900 m-0 mt-1">
+                  {toBnDigits(result.score)}
+                  <span className="text-lg text-gray-400">/{toBnDigits(result.total)}</span>
+                </p>
+                <p className="text-[11px] text-gray-500 m-0 mt-1 flex items-center gap-2">
+                  <span className="flex items-center gap-1">
+                    <ClockCircleOutlined /> {mmss(result.timeSeconds || 0)}
+                  </span>
+                  {result.streak !== null && result.streak !== undefined ? (
+                    <span className="flex items-center gap-1 text-amber-700 font-bold">
+                      <FireOutlined /> স্ট্রিক: {toBnDigits(result.streak)} দিন
+                    </span>
+                  ) : null}
+                </p>
+              </div>
+              <Button
+                icon={<ShareAltOutlined />}
+                onClick={share}
+                className="rounded-xl font-bold border-none bg-amber-400 hover:bg-amber-300 text-slate-900"
+              >
+                স্কোর শেয়ার
+              </Button>
+            </div>
+
+            {result.alreadyAttempted ? (
+              <p className="text-[11px] text-indigo-900 bg-indigo-50 border border-indigo-100 rounded-xl px-3 py-2 mt-3 mb-0">
+                আজকের উত্তর তুমি একবারই দিতে পেরেছো — এটা সেই ফলাফলের রিভিউ।
+              </p>
+            ) : null}
+
+            {!result.saved ? (
+              <p className="text-[11px] text-amber-900 bg-amber-50 border border-amber-100 rounded-xl px-3 py-2 mt-3 mb-0">
+                গেস্ট হিসেবে দিচ্ছো — লগইন করলে স্কোর আর স্ট্রিক সেভ থাকবে।{' '}
+                <Link href="/login" className="font-black text-emerald-800 underline">
+                  লগইন
+                </Link>
+              </p>
+            ) : null}
+          </div>
+
+          {/* leaderboard opt-in */}
+          {result.saved ? (
+            <div className="bg-white rounded-2xl border border-gray-200 p-4 space-y-2">
+              <p className="text-xs font-black text-gray-900 m-0 flex items-center gap-1.5">
+                <TrophyOutlined className="text-amber-500" /> লিডারবোর্ডে নাম দেখাতে চাও?
+              </p>
+              <p className="text-[10px] text-gray-500 m-0">
+                নাম না দিলে তোমার ইমেইল মাস্ক করা থাকবে (j***@gmail.com)। ফাঁকা রাখলে নাম সরবে।
+              </p>
+              <div className="flex gap-2">
+                <Input
+                  size="small"
+                  value={displayName}
+                  onChange={(e) => setDisplayName(e.target.value)}
+                  maxLength={40}
+                  placeholder="তোমার নাম (ঐচ্ছিক)"
+                  className="rounded-lg"
+                />
+                <Button size="small" loading={savingName} onClick={saveName} className="rounded-lg font-bold">
+                  সেভ
+                </Button>
+              </div>
+            </div>
+          ) : null}
+
+          {/* review */}
+          <section className="space-y-3">
+            <h2 className="text-sm font-black text-gray-900 m-0">উত্তর মিলিয়ে দেখো</h2>
+            {review.map((r) => (
+              <article key={r.sourceId} className="bg-white rounded-2xl border border-gray-200 p-4 space-y-2">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="w-6 h-6 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-[11px]">
+                    {toBnDigits(r.index + 1)}
+                  </span>
+                  {r.isCorrect ? (
+                    <span className="text-[10px] font-black text-emerald-700 bg-emerald-50 rounded-full px-2 py-0.5 flex items-center gap-1">
+                      <CheckCircleFilled /> ঠিক
+                    </span>
+                  ) : (
+                    <span className="text-[10px] font-black text-rose-700 bg-rose-50 rounded-full px-2 py-0.5 flex items-center gap-1">
+                      <CloseCircleFilled /> ভুল
+                    </span>
+                  )}
+                  {r.topicLabelBn ? (
+                    <span className="text-[10px] text-slate-500 font-bold">{r.topicLabelBn}</span>
+                  ) : null}
+                </div>
+                <p className="text-xs sm:text-sm font-bold text-gray-900 m-0 leading-relaxed">{r.question}</p>
+                <ul className="list-none p-0 m-0 space-y-1">
+                  {(r.options || []).map((opt: string, i: number) => {
+                    const isCorrect = i === r.correctIndex;
+                    const isMine = i === r.selectedIndex;
+                    const style = isCorrect
+                      ? 'border-emerald-400 bg-emerald-50 text-emerald-950 font-bold'
+                      : isMine
+                        ? 'border-rose-300 bg-rose-50 text-rose-950'
+                        : 'border-gray-100 bg-gray-50 text-gray-500';
+                    return (
+                      <li key={i} className={`text-[11px] border rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2 ${style}`}>
+                        <span>
+                          <b>{OPTION_LETTERS[i] || toBnDigits(i + 1)}.</b> {opt}
+                        </span>
+                        {isCorrect ? <CheckCircleFilled className="text-emerald-600" /> : null}
+                        {isMine && !isCorrect ? <CloseCircleFilled className="text-rose-600" /> : null}
+                      </li>
+                    );
+                  })}
+                </ul>
+                {r.examTags?.length ? (
+                  <p className="text-[9px] text-gray-400 m-0">এসেছিল: {r.examTags.join(' · ')}</p>
+                ) : null}
+              </article>
+            ))}
+          </section>
+
+          {/* leaderboard */}
+          <section className="bg-white rounded-2xl border border-gray-200 p-4">
+            <h2 className="text-sm font-black text-gray-900 m-0 mb-2 flex items-center gap-1.5">
+              <TrophyOutlined className="text-amber-500" /> আজকের লিডারবোর্ড (টপ ২০)
+            </h2>
+            {leaderboard.length === 0 ? (
+              <p className="text-[11px] text-gray-500 m-0">এখনো কেউ আজকের ১০ শেষ করেনি — প্রথম হও!</p>
+            ) : (
+              <ol className="list-none p-0 m-0 space-y-1">
+                {leaderboard.map((e) => (
+                  <li key={e.rank} className="flex items-center justify-between text-[11px] bg-gray-50 rounded-lg px-2.5 py-1.5">
+                    <span className="flex items-center gap-2 min-w-0">
+                      <span className={`w-5 h-5 rounded-full flex items-center justify-center font-black text-[10px] ${e.rank === 1 ? 'bg-amber-400 text-slate-900' : 'bg-white border border-gray-200 text-gray-600'}`}>
+                        {toBnDigits(e.rank)}
+                      </span>
+                      <span className="font-bold text-gray-800 truncate">{e.name}</span>
+                    </span>
+                    <span className="font-black text-emerald-800 shrink-0">
+                      {toBnDigits(e.score)}/{toBnDigits(e.total)} · {mmss(e.timeSeconds)}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
+
+          <div className="flex items-center justify-between gap-3 pb-4">
+            <Link href="/today" className="text-xs font-bold text-emerald-800 hover:underline">
+              আজকের দিন দেখো
+            </Link>
+            <Link href="/daily-10" className="text-xs font-bold text-gray-500 hover:underline">
+              পেজ রিফ্রেশ
+            </Link>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  // ---------------------------------------------------------------- quiz
+  if (!question) {
+    return (
+      <div className="max-w-2xl mx-auto px-4 py-16 text-center">
+        <p className="text-sm font-black text-gray-800 m-0">আজকের প্রশ্ন এখনো তৈরি হয়নি</p>
+        <p className="text-xs text-gray-500 mt-1 mb-0">একটু পরে আবার দেখো।</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 pb-20">
+      <section className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 text-white pt-8 pb-14 px-4">
+        <div className="max-w-2xl mx-auto space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="text-[11px] font-bold text-emerald-300 m-0">{dateLabel}</p>
+              <h1 className="text-2xl sm:text-3xl font-black m-0">আজকের ১০</h1>
+              <p className="text-emerald-200 text-xs m-0">{data.theme} · সবাই একই ১০টা প্রশ্ন পায়</p>
+            </div>
+            <div className="text-right">
+              <span className="text-2xl font-black text-amber-400 flex items-center gap-1.5">
+                <ClockCircleOutlined className="text-base" /> {mmss(elapsed)}
+              </span>
+              <span className="text-[10px] text-emerald-200 block">সময় শেষ হলেও থামবে না</span>
+            </div>
+          </div>
+
+          {/* progress */}
+          <div className="flex items-center gap-2">
+            <div className="flex-1 h-2 bg-white/15 rounded-full overflow-hidden">
+              <div
+                className="h-full bg-amber-400 rounded-full transition-all"
+                style={{ width: `${total ? (answeredCount / total) * 100 : 0}%` }}
+              />
+            </div>
+            <span className="text-[10px] font-black text-emerald-200">
+              {toBnDigits(answeredCount)}/{toBnDigits(total)}
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <main className="max-w-2xl mx-auto px-4 -mt-8 space-y-4">
+        <article className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6 shadow-sm space-y-3">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="w-6 h-6 rounded-lg bg-emerald-700 text-white flex items-center justify-center font-bold text-[11px]">
+              {toBnDigits(current + 1)}
+            </span>
+            {question.topicLabelBn ? (
+              <span className="text-[10px] font-bold text-cyan-800 bg-cyan-50 border border-cyan-100 rounded-full px-2 py-0.5">
+                {question.topicLabelBn}
+              </span>
+            ) : null}
+            {question.repeatCount > 1 ? (
+              <span className="text-[10px] font-black text-amber-800 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5 flex items-center gap-1">
+                <FireOutlined /> রিপিট: {toBnDigits(question.repeatCount)} বার
+              </span>
+            ) : null}
+          </div>
+
+          <h2 className="text-sm sm:text-base font-bold text-gray-900 leading-relaxed m-0">
+            {question.question}
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {(question.options || []).map((opt: string, i: number) => {
+              const active = answers[question.sourceId] === i;
+              return (
+                <button
+                  key={i}
+                  onClick={() =>
+                    setAnswers((prev) => ({ ...prev, [question.sourceId]: i }))
+                  }
+                  className={`p-3 rounded-xl text-left text-xs sm:text-sm transition-all flex items-center gap-2 border ${
+                    active
+                      ? 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold'
+                      : 'border-gray-200 bg-gray-50 hover:bg-gray-100 text-gray-800'
+                  }`}
+                >
+                  <span className="w-5 h-5 rounded-full border border-current text-[10px] font-black flex items-center justify-center shrink-0">
+                    {OPTION_LETTERS[i] || toBnDigits(i + 1)}
+                  </span>
+                  <span>{opt}</span>
+                </button>
+              );
+            })}
+          </div>
+        </article>
+
+        <div className="flex items-center justify-between gap-3">
+          <Button
+            disabled={current === 0}
+            icon={<ArrowLeftOutlined />}
+            onClick={() => setCurrent((c) => Math.max(0, c - 1))}
+            className="rounded-xl font-bold"
+          >
+            আগের
+          </Button>
+
+          {current === total - 1 ? (
+            <Button
+              type="primary"
+              loading={submitting}
+              onClick={submit}
+              icon={<TrophyOutlined />}
+              className="bg-emerald-700 hover:!bg-emerald-600 rounded-xl font-black border-none"
+            >
+              ফলাফল দেখো
+            </Button>
+          ) : (
+            <Button
+              type="primary"
+              onClick={() => setCurrent((c) => Math.min(total - 1, c + 1))}
+              className="bg-emerald-700 hover:!bg-emerald-600 rounded-xl font-black border-none"
+            >
+              পরের প্রশ্ন <ArrowRightOutlined />
+            </Button>
+          )}
+        </div>
+
+        {/* quick jump */}
+        <div className="flex flex-wrap gap-1.5 pb-4">
+          {questions.map((q, i) => {
+            const answered = answers[q.sourceId] !== undefined;
+            return (
+              <button
+                key={q.sourceId}
+                onClick={() => setCurrent(i)}
+                aria-label={`প্রশ্ন ${i + 1}`}
+                className={`w-7 h-7 rounded-lg text-[10px] font-black border transition-all ${
+                  i === current
+                    ? 'bg-slate-900 text-white border-slate-900'
+                    : answered
+                      ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                      : 'bg-white text-gray-400 border-gray-200'
+                }`}
+              >
+                {toBnDigits(i + 1)}
+              </button>
+            );
+          })}
+        </div>
+
+        {!isToday ? (
+          <p className="text-[10px] text-gray-400 text-center">
+            এটা {dateLabel} তারিখের সেট।
+          </p>
+        ) : null}
+      </main>
+    </div>
+  );
+}

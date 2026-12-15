@@ -1,0 +1,13 @@
+import { redirect } from 'next/navigation';
+import { todayDhaka } from '../../lib/date-dhaka';
+
+export const dynamic = 'force-dynamic';
+
+export const metadata = {
+  title: 'আজকের দিন',
+  alternates: { canonical: 'https://growwithowl.com/today' },
+};
+
+export default function TodayIndexPage() {
+  redirect(`/today/${todayDhaka()}`);
+}

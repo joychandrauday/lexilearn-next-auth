@@ -2,66 +2,108 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectDb } from '../../../lib/db';
 import QuestionBankItem from '../../../lib/models/QuestionBank';
 import UserProfile from '../../../lib/models/UserProfile';
-import MistakeVault from '../../../lib/models/MistakeVault';
 import AspirantItem from '../../../lib/models/AspirantItem';
-import { seedQuestionBankIfEmpty } from '../../../lib/question-bank-seeder';
+import { getRequestUserEmail } from '../../../lib/request-user';
+import { getTopicLabelBn } from '../../../lib/question-bank-taxonomy';
+import { recordAttempt } from '../../../lib/attempts';
+import { addMistakeToVault } from '../../../lib/mistakes';
+
+const CATEGORIES = ['bcs', 'bank', 'primary', 'ntrca', 'psc-noncadre'];
+const EXAM_ALIASES: Record<string, string> = {
+  bcs: 'bcs',
+  bank: 'bank',
+  primary: 'primary',
+  ntrca: 'ntrca',
+  psc: 'psc-noncadre',
+  'psc-noncadre': 'psc-noncadre',
+};
+
+function escapeRegex(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Practice mode must never leak the answer to the client. */
+function toPractice(question: any) {
+  const {
+    correctAnswer,
+    answerIndex,
+    explanation,
+    mnemonic,
+    ...safe
+  } = question;
+  return safe;
+}
+
+function withLabels(question: any) {
+  if (!question) return question;
+  const topicLabelBn = getTopicLabelBn(question.topicCanonical || question.topic);
+  return { ...question, topicLabelBn };
+}
 
 export async function GET(req: NextRequest) {
   try {
     await connectDb();
-    await seedQuestionBankIfEmpty();
 
     const { searchParams } = new URL(req.url);
     const subject = searchParams.get('subject') || 'all';
+    const subjectCanonical = searchParams.get('subjectCanonical') || 'all';
     const topic = searchParams.get('topic') || 'all';
     const repeatLevel = searchParams.get('repeatLevel') || 'all';
+    const repeatOnly = ['1', 'true'].includes(searchParams.get('repeatOnly') || '');
+    const category = searchParams.get('category') || 'all';
     const exam = searchParams.get('exam') || 'all';
+    const year = searchParams.get('year') || '';
+    const verifiedOnly = searchParams.get('verifiedOnly') !== 'false'; // default true
+    const mode = searchParams.get('mode') || 'study';
+    const sort = searchParams.get('sort') || 'repeat';
     const search = (searchParams.get('search') || '').trim();
     const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
-    const limit = Math.max(1, parseInt(searchParams.get('limit') || '15', 10));
+    const limit = Math.min(50, Math.max(1, parseInt(searchParams.get('limit') || '15', 10)));
     const skip = (page - 1) * limit;
 
-    const query: any = {};
+    // Public queries only ever see published, cross-checked, non-cancelled items.
+    const query: any = { isPublished: true, stale: { $ne: true } };
+    if (verifiedOnly) query.verified = 'cross-checked';
 
-    if (subject !== 'all') {
-      query.subject = subject;
-    }
+    if (subject !== 'all') query.subject = subject;
+    if (subjectCanonical !== 'all') query.subjectCanonical = subjectCanonical;
+    if (topic !== 'all') query.topic = topic;
+    if (repeatLevel !== 'all') query.repeatLevel = repeatLevel;
+    if (repeatOnly) query.repeatCount = { $gte: 2 };
 
-    if (topic !== 'all') {
-      query.topic = topic;
-    }
-
-    if (repeatLevel !== 'all') {
-      query.repeatLevel = repeatLevel;
+    if (category !== 'all' && CATEGORIES.includes(category)) {
+      query.category = category;
     }
 
     if (exam !== 'all') {
-      if (exam === 'bcs') {
-        query.examTags = { $regex: 'BCS|বিসিএস', $options: 'i' };
-      } else if (exam === 'bank') {
-        query.examTags = { $regex: 'Bank|ব্যাংক', $options: 'i' };
-      } else if (exam === 'primary') {
-        query.examTags = { $regex: 'Primary|প্রাইমারি', $options: 'i' };
-      }
+      const alias = EXAM_ALIASES[exam];
+      if (alias) query.category = alias;
+      else query.exam = exam;
     }
 
+    if (year && Number.isInteger(Number(year))) query.year = Number(year);
+
     if (search) {
+      const rx = new RegExp(escapeRegex(search), 'i');
       query.$or = [
-        { question: { $regex: search, $options: 'i' } },
-        { topic: { $regex: search, $options: 'i' } },
-        { explanation: { $regex: search, $options: 'i' } },
-        { examTags: { $in: [new RegExp(search, 'i')] } },
+        { question: rx },
+        { topic: rx },
+        { topicLabelBn: rx },
+        { exam: rx },
+        { examTags: rx },
       ];
     }
 
-    const [total, questions, stats] = await Promise.all([
+    const sortSpec: any =
+      sort === 'source'
+        ? { sourceId: 1 }
+        : { repeatCount: -1, sourceId: 1 };
+
+    const [total, rawQuestions, stats] = await Promise.all([
       QuestionBankItem.countDocuments(query),
-      QuestionBankItem.find(query)
-        .sort({ repeatCount: -1, createdAt: -1 })
-        .skip(skip)
-        .limit(limit)
-        .lean(),
+      QuestionBankItem.find(query).sort(sortSpec).skip(skip).limit(limit).lean(),
       QuestionBankItem.aggregate([
+        { $match: { isPublished: true, verified: 'cross-checked' } },
         {
           $group: {
             _id: null,
@@ -77,9 +119,18 @@ export async function GET(req: NextRequest) {
       ]),
     ]);
 
-    // Distinct topics for current subject
-    const topicQuery = subject !== 'all' ? { subject } : {};
-    const topics = await QuestionBankItem.distinct('topic', topicQuery);
+    const questions = rawQuestions.map((q) => {
+      const labelled = withLabels(q);
+      return mode === 'practice' ? toPractice(labelled) : labelled;
+    });
+
+    // Distinct topics for the current subject, plus Bangla labels.
+    const topicQuery: any = { isPublished: true };
+    if (subject !== 'all') topicQuery.subject = subject;
+    if (subjectCanonical !== 'all') topicQuery.subjectCanonical = subjectCanonical;
+    const topicKeys: string[] = await QuestionBankItem.distinct('topic', topicQuery);
+    const topicLabels: Record<string, string> = {};
+    for (const key of topicKeys) topicLabels[key] = getTopicLabelBn(key);
 
     const summary = stats[0] || { totalItems: total, superHigh: 0, frequent: 0 };
 
@@ -89,8 +140,10 @@ export async function GET(req: NextRequest) {
       limit,
       total,
       hasMore: skip + limit < total,
+      mode,
       questions,
-      topics,
+      topics: topicKeys,
+      topicLabels,
       summary,
     });
   } catch (error: any) {
@@ -106,28 +159,48 @@ export async function POST(req: NextRequest) {
   try {
     await connectDb();
     const body = await req.json();
-    const { action, questionId, userEmail, isCorrect, userFailedAnswer } = body;
+    const { action, questionId, selectedOption, selectedIndex, userFailedAnswer } = body;
 
-    const cleanEmail = (userEmail || '').toLowerCase().trim();
+    const cleanEmail = await getRequestUserEmail(req);
 
-    // 1. RECORD QUESTION ATTEMPT
+    // 1. RECORD QUESTION ATTEMPT - correctness is checked here, server-side.
     if (action === 'attempt') {
       if (!questionId) {
         return NextResponse.json({ error: 'questionId required' }, { status: 400 });
       }
 
       const item = await QuestionBankItem.findById(questionId);
-      if (!item) {
+      if (!item || (item.sourceId && !item.isPublished)) {
         return NextResponse.json({ error: 'Question not found' }, { status: 404 });
       }
 
-      item.solvedCount = (item.solvedCount || 0) + 1;
-      if (isCorrect) {
-        item.correctCount = (item.correctCount || 0) + 1;
+      const optionIndex = Number.isInteger(selectedIndex)
+        ? selectedIndex
+        : typeof selectedOption === 'string'
+          ? item.options.indexOf(selectedOption)
+          : -1;
+
+      if (optionIndex < 0 || optionIndex >= item.options.length) {
+        return NextResponse.json(
+          { error: 'selectedOption or selectedIndex required' },
+          { status: 400 }
+        );
       }
+
+      if (item.answerIndex < 0 && !item.correctAnswer) {
+        return NextResponse.json({ error: 'This question is cancelled' }, { status: 400 });
+      }
+
+      const isCorrect =
+        item.answerIndex >= 0
+          ? optionIndex === item.answerIndex
+          : item.options[optionIndex] === item.correctAnswer;
+
+      item.solvedCount = (item.solvedCount || 0) + 1;
+      if (isCorrect) item.correctCount = (item.correctCount || 0) + 1;
       await item.save();
 
-      // If user is logged in, reward XP (+5 XP for correct answer)
+      // Reward XP only for a logged-in, verified-correct answer.
       if (cleanEmail && isCorrect) {
         await UserProfile.findOneAndUpdate(
           { email: cleanEmail },
@@ -136,8 +209,20 @@ export async function POST(req: NextRequest) {
         );
       }
 
+      await recordAttempt({
+        email: cleanEmail,
+        source: 'question-bank',
+        questionSourceId: item.sourceId,
+        subject: item.subjectCanonical,
+        topic: item.topicCanonical || item.topic,
+        isCorrect,
+      });
+
       return NextResponse.json({
         success: true,
+        isCorrect,
+        correctAnswer: item.correctAnswer,
+        answerIndex: item.answerIndex,
         solvedCount: item.solvedCount,
         correctCount: item.correctCount,
       });
@@ -154,27 +239,17 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: 'Question not found' }, { status: 404 });
       }
 
-      const existingMistake = await MistakeVault.findOne({
-        userEmail: cleanEmail,
-        wordOrTitle: item.question,
+      await addMistakeToVault({
+        email: cleanEmail,
+        question: item.question,
+        correctMeaning: `${item.correctAnswer}${item.explanation ? ` — ${item.explanation}` : ''}`,
+        userFailedAnswer: userFailedAnswer || '',
+        exam: item.category || 'bcs',
+        itemType: 'mcq',
+        questionSourceId: item.sourceId,
+        subject: item.subjectCanonical,
+        topic: item.topicCanonical || item.topic,
       });
-
-      if (existingMistake) {
-        existingMistake.failureCount += 1;
-        existingMistake.lastFailedAt = new Date();
-        existingMistake.userFailedAnswer = userFailedAnswer || existingMistake.userFailedAnswer;
-        await existingMistake.save();
-      } else {
-        await MistakeVault.create({
-          userEmail: cleanEmail,
-          wordOrTitle: item.question,
-          correctMeaning: `${item.correctAnswer} — ${item.explanation}`,
-          userFailedAnswer: userFailedAnswer || '',
-          examContext: item.examTags?.[0] || 'বিগত সালের প্রশ্ন',
-          mistakeType: 'general',
-          failureCount: 1,
-        });
-      }
 
       return NextResponse.json({
         success: true,
@@ -196,12 +271,12 @@ export async function POST(req: NextRequest) {
       await AspirantItem.create({
         userEmail: cleanEmail,
         title: item.question,
-        content: `সঠিক উত্তর: ${item.correctAnswer}\n\nব্যাখ্যা: ${item.explanation}\n\nটপিক: ${item.topic}\nরিপিট ইনডেক্স: ${item.repeatCount} বার এসেছে।`,
+        content: `সঠিক উত্তর: ${item.correctAnswer}\n\nব্যাখ্যা: ${item.explanation}\n\nটপিক: ${getTopicLabelBn(item.topicCanonical || item.topic)}\nরিপিট ইনডেক্স: ${item.repeatCount} বার এসেছে।`,
         secondaryText: `সঠিক উত্তর: ${item.correctAnswer}`,
         mnemonic: item.mnemonic || '',
         subject: item.subject,
-        category: 'বিগত ৩০ বছরের প্রশ্নব্যাংক',
-        tags: [...(item.examTags || []), item.topic, 'Repeat Index'],
+        category: 'বিগত বছরের প্রশ্নব্যাংক',
+        tags: [...(item.examTags || []), item.topicLabelBn || item.topic, 'Repeat Index'],
         targetExam: 'BCS & Bank',
         priority: 'high',
         isMastered: false,

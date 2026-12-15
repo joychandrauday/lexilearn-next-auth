@@ -35,9 +35,20 @@ export async function GET(req: NextRequest) {
     if (searchParams.get('quiz') === 'true') {
       const count = Math.min(50, Math.max(5, parseInt(searchParams.get('count') || '15', 10)));
       
-      // Attempt to pull direct questions from QuestionBankItem under english / Idioms and Phrases
+      // Attempt to pull direct questions from QuestionBankItem under english / Idioms
       const qbQuestions = await QuestionBankItem.aggregate([
-        { $match: { subject: 'english', topic: 'Idioms and Phrases' } },
+        {
+          $match: {
+            isPublished: true,
+            subject: 'english',
+            topic: {
+              $in: [
+                'Vocabulary: Idioms, Phrases & One-word Substitution',
+                'Idioms and Phrases',
+              ],
+            },
+          },
+        },
         { $sample: { size: count } },
       ]);
 
