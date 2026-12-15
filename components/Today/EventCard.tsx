@@ -1,14 +1,14 @@
 import { toBnDigits } from '../../lib/bn-digits';
 
-const CATEGORY_EMOJI: Record<string, string> = {
-  national: '🇧🇩',
-  liberation: '🎖️',
-  constitution: '⚖️',
-  literature: '📖',
-  international: '🌍',
-  banking: '🏦',
-  science: '🔬',
-  person: '👤',
+const CATEGORY_LABEL_BN: Record<string, string> = {
+  national: 'জাতীয়',
+  liberation: 'মুক্তিযুদ্ধ',
+  constitution: 'সংবিধান',
+  literature: 'সাহিত্য',
+  international: 'আন্তর্জাতিক',
+  banking: 'ব্যাংকিং',
+  science: 'বিজ্ঞান',
+  person: 'ব্যক্তিত্ব',
 };
 
 export default function EventCard({ event }: { event: any }) {
@@ -16,8 +16,8 @@ export default function EventCard({ event }: { event: any }) {
     <article className="bg-white rounded-2xl border border-gray-200 p-4 sm:p-5 shadow-xs">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-2 min-w-0">
-          <span className="text-lg leading-none mt-0.5">
-            {CATEGORY_EMOJI[event.category] || '📅'}
+          <span className="shrink-0 text-[10px] font-black text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-full px-2 py-0.5 mt-0.5">
+            {CATEGORY_LABEL_BN[event.category] || 'ঘটনা'}
           </span>
           <h3 className="font-black text-gray-900 text-sm sm:text-base m-0 leading-snug">
             {event.titleBn}
