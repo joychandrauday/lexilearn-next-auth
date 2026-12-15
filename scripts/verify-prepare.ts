@@ -205,9 +205,16 @@ async function main() {
     );
     check('zero U+FFFD glitches in all note bodies', glitchy.length === 0, glitchy.map((n: any) => n.topicKey).join(','));
     // Ratified by Joy (2026-12-16): parallel-session publishes of 02/07/12/14/16/17/18 stand.
-    // Still held: 08 (incomplete stem), 21 (official judgment text pending), 27 + 57 (legal verification pending).
-    const HELD = ['geometry-mensuration-trigonometry', 'bangladesh-constitution-government-institutions', 'constitution-law-government', 'cyber-security-emerging-technology'];
-    check('held notes stay draft (08/21/27/57; 02/07/12/14/16/17/18 ratified-published)', HELD.every((k) => !publishedKeys.has(k)));
+    // 21/57 legally verified + published (supremecourt.gov.bd judgment 20.11.2025; bdlaws Act 81/2026);
+    // 27 published on officially verified items only (HCD judgment 17.12.2024 + referendum gazettes),
+    // with the AD-dismissal date-stamped as reported pending official AD text.
+    // Still held: 08 (incomplete stem).
+    const HELD = ['geometry-mensuration-trigonometry'];
+    check('held notes stay draft (08 only; 21/27/57 verified+published; 02/07/12/14/16/17/18 ratified-published)', HELD.every((k) => !publishedKeys.has(k)));
+    check('notes 21/27/57 published with verified legal updates',
+      publishedKeys.has('bangladesh-constitution-government-institutions') &&
+      publishedKeys.has('constitution-law-government') &&
+      publishedKeys.has('cyber-security-emerging-technology'));
     const note04 = publishedNotes.find((n) => n.topicKey === 'grammar-parts-of-speech-sentence-structure');
     check('Note 04 mater typo fixed at import', Boolean(note04) && String(note04.noteBn).includes('discussed about the matter.') && !String(note04.noteBn).includes('discussed about the mater.'));
 
