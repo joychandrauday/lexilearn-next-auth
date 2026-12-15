@@ -1,0 +1,224 @@
+{
+  "categories": [
+    { "slug": "bank", "labelBn": "ব্যাংক", "labelEn": "Bank Jobs", "order": 1 },
+    { "slug": "bcs", "labelBn": "বিসিএস", "labelEn": "BCS", "order": 2 },
+    { "slug": "ntrca", "labelBn": "এনটিআরসিএ", "labelEn": "NTRCA", "order": 3 },
+    { "slug": "primary", "labelBn": "প্রাথমিক শিক্ষক", "labelEn": "Primary Teacher", "order": 4 },
+    { "slug": "govt", "labelBn": "সরকারি চাকরি", "labelEn": "Govt / PSC", "order": 5 }
+  ],
+  "tracks": [
+    { "categorySlug": "bank", "slug": "bb-ad", "labelBn": "বাংলাদেশ ব্যাংক সহকারী পরিচালক (AD)" },
+    { "categorySlug": "bank", "slug": "combined-senior-officer", "labelBn": "সমন্বিত সিনিয়র অফিসার" },
+    { "categorySlug": "bank", "slug": "combined-officer-general", "labelBn": "সমন্বিত অফিসার (সাধারণ)" },
+    { "categorySlug": "bank", "slug": "combined-officer-cash", "labelBn": "সমন্বিত অফিসার (ক্যাশ)" },
+    { "categorySlug": "bcs", "slug": "bcs-prelim", "labelBn": "বিসিএস প্রিলিমিনারি" },
+    { "categorySlug": "ntrca", "slug": "ntrca-prelim", "labelBn": "এনটিআরসিএ প্রিলিমিনারি" },
+    { "categorySlug": "primary", "slug": "primary-written", "labelBn": "প্রাথমিক শিক্ষক লিখিত" },
+    { "categorySlug": "govt", "slug": "govt-generic", "labelBn": "সরকারি চাকরি (সাধারণ)" }
+  ],
+  "blueprints": [
+    {
+      "trackSlug": "bcs-prelim",
+      "categorySlug": "bcs",
+      "version": 1,
+      "effectiveFrom": "2014-01-01",
+      "totalMarks": 200,
+      "totalQuestions": 200,
+      "durationMinutes": 120,
+      "negativeMark": 0.5,
+      "subjects": [
+        { "subjectKey": "bangla", "labelBn": "বাংলা ভাষা ও সাহিত্য", "marks": 35, "questionCount": 35 },
+        { "subjectKey": "english", "labelBn": "ইংরেজি ভাষা ও সাহিত্য", "marks": 35, "questionCount": 35 },
+        { "subjectKey": "bangladesh-affairs", "labelBn": "বাংলাদেশ বিষয়াবলি", "marks": 30, "questionCount": 30 },
+        { "subjectKey": "international-affairs", "labelBn": "আন্তর্জাতিক বিষয়াবলি", "marks": 20, "questionCount": 20 },
+        { "subjectKey": "geography-environment", "labelBn": "ভূগোল, পরিবেশ ও দুর্যোগ", "marks": 10, "questionCount": 10 },
+        { "subjectKey": "general-science", "labelBn": "সাধারণ বিজ্ঞান", "marks": 15, "questionCount": 15 },
+        { "subjectKey": "ict", "labelBn": "তথ্য ও যোগাযোগ প্রযুক্তি", "marks": 15, "questionCount": 15 },
+        { "subjectKey": "math", "labelBn": "গাণিতিক যুক্তি", "marks": 15, "questionCount": 15, "topicSubjectKeys": ["math"] },
+        { "subjectKey": "mental-ability", "labelBn": "মানসিক দক্ষতা", "marks": 15, "questionCount": 15 },
+        { "subjectKey": "ethics-governance", "labelBn": "নৈতিকতা ও সুশাসন", "marks": 10, "questionCount": 10 }
+      ],
+      "sourceName": "Bangladesh Public Service Commission (BPSC)",
+      "sourceUrl": "https://www.bpsc.gov.bd/",
+      "sourceNoteBn": "সর্বশেষ নিশ্চিত প্রিলিমিনারি বণ্টন অনুযায়ী ব্লুপ্রিন্ট v1। ৫০তম বিসিএস থেকে বণ্টন পরিবর্তনের খবর যাচাইাধীন — অফিসিয়াল সার্কুলার নিশ্চিত হলে v2 যোগ করা হবে, v1 ওভাররাইট করা হবে না।",
+      "lastCheckedAt": "2026-12-15",
+      "isCurrent": true
+    },
+    {
+      "trackSlug": "bb-ad",
+      "categorySlug": "bank",
+      "version": 1,
+      "effectiveFrom": "2015-01-01",
+      "totalMarks": 100,
+      "totalQuestions": 100,
+      "durationMinutes": 60,
+      "negativeMark": 0.25,
+      "subjects": [
+        { "subjectKey": "english", "labelBn": "ইংরেজি", "marks": 20, "questionCount": 20 },
+        { "subjectKey": "bangla", "labelBn": "বাংলা", "marks": 20, "questionCount": 20 },
+        { "subjectKey": "math", "labelBn": "গণিত", "marks": 20, "questionCount": 20 },
+        { "subjectKey": "mental-ability", "labelBn": "বিশ্লেষণী দক্ষতা", "marks": 20, "questionCount": 20 },
+        { "subjectKey": "banking-gk", "labelBn": "আর্থিক ও ব্যাংকিং জ্ঞান", "marks": 10, "questionCount": 10 },
+        { "subjectKey": "ict", "labelBn": "তথ্য ও যোগাযোগ প্রযুক্তি", "marks": 10, "questionCount": 10 }
+      ],
+      "sourceName": "Bangladesh Bank",
+      "sourceUrl": "https://www.bb.org.bd/",
+      "sourceNoteBn": "বাংলাদেশ ব্যাংক সহকারী পরিচালক প্রিলিমিনারি প্যাটার্ন অনুযায়ী।",
+      "lastCheckedAt": "2026-12-15",
+      "isCurrent": true
+    },
+    {
+      "trackSlug": "combined-senior-officer",
+      "categorySlug": "bank",
+      "version": 1,
+      "effectiveFrom": "2015-01-01",
+      "totalMarks": 100,
+      "totalQuestions": 100,
+      "durationMinutes": 60,
+      "negativeMark": 0.25,
+      "subjects": [
+        { "subjectKey": "english", "labelBn": "ইংরেজি", "marks": 20, "questionCount": 20 },
+        { "subjectKey": "bangla", "labelBn": "বাংলা", "marks": 20, "questionCount": 20 },
+        { "subjectKey": "math", "labelBn": "গণিত", "marks": 20, "questionCount": 20 },
+        { "subjectKey": "mental-ability", "labelBn": "বিশ্লেষণী দক্ষতা", "marks": 20, "questionCount": 20 },
+        { "subjectKey": "banking-gk", "labelBn": "আর্থিক ও ব্যাংকিং জ্ঞান", "marks": 10, "questionCount": 10 },
+        { "subjectKey": "ict", "labelBn": "তথ্য ও যোগাযোগ প্রযুক্তি", "marks": 10, "questionCount": 10 }
+      ],
+      "sourceName": "Bangladesh Bank / Bankers Selection Committee",
+      "sourceUrl": "https://www.bb.org.bd/",
+      "sourceNoteBn": "সমন্বিত সিনিয়র অফিসার প্রিলিমিনারি প্যাটার্ন — BB AD প্যাটার্নের সমান।",
+      "lastCheckedAt": "2026-12-15",
+      "isCurrent": true
+    },
+    {
+      "trackSlug": "combined-officer-general",
+      "categorySlug": "bank",
+      "version": 1,
+      "effectiveFrom": "2015-01-01",
+      "totalMarks": 100,
+      "totalQuestions": 100,
+      "durationMinutes": 60,
+      "negativeMark": 0.25,
+      "subjects": [
+        { "subjectKey": "bangla", "labelBn": "বাংলা", "marks": 25, "questionCount": 25 },
+        { "subjectKey": "english", "labelBn": "ইংরেজি", "marks": 25, "questionCount": 25 },
+        { "subjectKey": "math", "labelBn": "গণিত", "marks": 20, "questionCount": 20 },
+        { "subjectKey": "general-knowledge", "labelBn": "সাধারণ জ্ঞান", "marks": 20, "questionCount": 20, "topicSubjectKeys": ["general-knowledge", "bangladesh-affairs", "international-affairs", "banking-gk", "geography-environment", "ethics-governance"] },
+        { "subjectKey": "ict", "labelBn": "তথ্য ও যোগাযোগ প্রযুক্তি", "marks": 10, "questionCount": 10 }
+      ],
+      "sourceName": "Bangladesh Bank / Bankers Selection Committee",
+      "sourceUrl": "https://www.bb.org.bd/",
+      "sourceNoteBn": "সমন্বিত অফিসার (সাধারণ) প্রিলিমিনারি প্যাটার্ন অনুযায়ী।",
+      "lastCheckedAt": "2026-12-15",
+      "isCurrent": true
+    },
+    {
+      "trackSlug": "combined-officer-cash",
+      "categorySlug": "bank",
+      "version": 1,
+      "effectiveFrom": "2015-01-01",
+      "totalMarks": 100,
+      "totalQuestions": 100,
+      "durationMinutes": 60,
+      "negativeMark": 0.25,
+      "subjects": [
+        { "subjectKey": "bangla", "labelBn": "বাংলা", "marks": 25, "questionCount": 25 },
+        { "subjectKey": "english", "labelBn": "ইংরেজি", "marks": 25, "questionCount": 25 },
+        { "subjectKey": "math", "labelBn": "গণিত", "marks": 20, "questionCount": 20 },
+        { "subjectKey": "general-knowledge", "labelBn": "সাধারণ জ্ঞান", "marks": 20, "questionCount": 20, "topicSubjectKeys": ["general-knowledge", "bangladesh-affairs", "international-affairs", "banking-gk", "geography-environment", "ethics-governance"] },
+        { "subjectKey": "ict", "labelBn": "তথ্য ও যোগাযোগ প্রযুক্তি", "marks": 10, "questionCount": 10 }
+      ],
+      "sourceName": "Bangladesh Bank / Bankers Selection Committee",
+      "sourceUrl": "https://www.bb.org.bd/",
+      "sourceNoteBn": "সমন্বিত অফিসার (ক্যাশ) প্রিলিমিনারি প্যাটার্ন অনুযায়ী।",
+      "lastCheckedAt": "2026-12-15",
+      "isCurrent": true
+    },
+    {
+      "trackSlug": "ntrca-prelim",
+      "categorySlug": "ntrca",
+      "version": 1,
+      "effectiveFrom": "2023-01-01",
+      "totalMarks": 100,
+      "totalQuestions": 100,
+      "durationMinutes": 60,
+      "negativeMark": 0.25,
+      "passMark": 40,
+      "subjects": [
+        { "subjectKey": "bangla", "labelBn": "বাংলা", "marks": 25, "questionCount": 25 },
+        { "subjectKey": "english", "labelBn": "ইংরেজি", "marks": 25, "questionCount": 25 },
+        { "subjectKey": "math", "labelBn": "গণিত", "marks": 25, "questionCount": 25 },
+        { "subjectKey": "general-knowledge", "labelBn": "সাধারণ জ্ঞান", "marks": 25, "questionCount": 25, "topicSubjectKeys": ["general-knowledge", "bangladesh-affairs", "international-affairs", "geography-environment", "ethics-governance"] }
+      ],
+      "sourceName": "Non-Government Teachers' Registration and Certification Authority (NTRCA)",
+      "sourceUrl": "https://www.ntrca.gov.bd/",
+      "sourceNoteBn": "শেষ নিশ্চিত প্যাটার্ন (১৮তম চক্র) অনুযায়ী। নতুন চক্রের বিজ্ঞপ্তি এলে নতুন সংস্করণ যোগ করা হবে।",
+      "lastCheckedAt": "2026-12-15",
+      "isCurrent": true
+    },
+    {
+      "trackSlug": "primary-written",
+      "categorySlug": "primary",
+      "version": 1,
+      "effectiveFrom": "2025-01-01",
+      "totalMarks": 90,
+      "totalQuestions": 90,
+      "durationMinutes": 90,
+      "negativeMark": 0.25,
+      "passMark": 45,
+      "subjects": [
+        { "subjectKey": "bangla", "labelBn": "বাংলা", "marks": 25, "questionCount": 25 },
+        { "subjectKey": "english", "labelBn": "ইংরেজি", "marks": 25, "questionCount": 25 },
+        { "subjectKey": "math", "labelBn": "গণিত ও দৈনন্দিন বিজ্ঞান", "marks": 20, "questionCount": 20, "topicSubjectKeys": ["math", "general-science"] },
+        { "subjectKey": "general-knowledge", "labelBn": "সাধারণ জ্ঞান", "marks": 20, "questionCount": 20, "topicSubjectKeys": ["general-knowledge", "bangladesh-affairs", "international-affairs"] }
+      ],
+      "sourceName": "Directorate of Primary Education (DPE) — Govt Primary School Assistant Teacher Recruitment Rules 2025",
+      "sourceUrl": "https://www.dpe.gov.bd/",
+      "sourceNoteBn": "২০২৫ সালের নিয়োগ বিধিমালা অনুযায়ী লিখিত পরীক্ষা ৯০ নম্বর, পাস ৪৫ (৫০%)। নেগেটিভ নম্বর প্রতি চক্রের বিজ্ঞপ্তি অনুযায়ী — ডিফল্ট −০.২৫ ধরা হয়েছে, বিজ্ঞপ্তিতে ভিন্ন হার থাকলে সেটাই প্রযোজ্য।",
+      "lastCheckedAt": "2026-12-15",
+      "isCurrent": true
+    },
+    {
+      "trackSlug": "govt-generic",
+      "categorySlug": "govt",
+      "version": 1,
+      "effectiveFrom": "2026-01-01",
+      "totalMarks": 100,
+      "totalQuestions": 100,
+      "durationMinutes": 60,
+      "negativeMark": 0.25,
+      "subjects": [
+        { "subjectKey": "bangla", "labelBn": "বাংলা", "marks": 25, "questionCount": 25 },
+        { "subjectKey": "english", "labelBn": "ইংরেজি", "marks": 25, "questionCount": 25 },
+        { "subjectKey": "math", "labelBn": "গণিত", "marks": 25, "questionCount": 25 },
+        { "subjectKey": "general-knowledge", "labelBn": "সাধারণ জ্ঞান", "marks": 25, "questionCount": 25, "topicSubjectKeys": ["general-knowledge", "bangladesh-affairs", "international-affairs", "geography-environment", "ethics-governance"] }
+      ],
+      "sourceName": "Bangladesh Public Service Commission (BPSC) — PSC non-cadre papers (practice pattern)",
+      "sourceUrl": "https://www.bpsc.gov.bd/",
+      "sourceNoteBn": "সাধারণ অনুশীলনী প্যাটার্ন — কোনো একক অফিসিয়াল প্যাটার্ন নয়। নির্দিষ্ট সার্কুলারের নিজস্ব ট্র্যাক ও ব্লুপ্রিন্ট তৈরি করা হবে সার্কুলার প্রকাশ হলে।",
+      "lastCheckedAt": "2026-12-15",
+      "isCurrent": true
+    }
+  ],
+  "assetLinks": [
+    {
+      "topicKey": "vocabulary-idioms",
+      "resources": [
+        { "labelBn": "বাংলা বাগধারা ভান্ডার", "url": "/bangla/baghdhara" },
+        { "labelBn": "বাংলা শব্দ উৎস", "url": "/bangla/shobdo" }
+      ]
+    },
+    {
+      "topicKey": "vocabulary-idioms-phrases-one-word-substitution",
+      "resources": [
+        { "labelBn": "ইংরেজি ইডিয়ম ও ফ্রেজ", "url": "/english/idioms" }
+      ]
+    },
+    {
+      "topicKey": "vocabulary-synonym-antonym",
+      "resources": [
+        { "labelBn": "ব্যারন ৩৩৩ ভোকাবুলারি", "url": "/high-frequency-333" }
+      ]
+    }
+  ]
+}
