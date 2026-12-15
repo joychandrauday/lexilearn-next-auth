@@ -1,0 +1,327 @@
+[
+  {
+    "question": "All editors are readers. Some readers are poets. Conclusions: I. Some editors are poets. II. Some poets are readers.",
+    "options": [
+      "Only I",
+      "Only II",
+      "Both I and II",
+      "Neither"
+    ],
+    "answerIndex": 1,
+    "explanationBn": "Poet-রা reader বৃত্তের editor-এর বাইরের অংশেও থাকতে পারে, তাই I নিশ্চিত নয়। \"Some readers are poets\" উল্টালে II সবসময় সত্য।",
+    "topicKey": "syllogism-logical-deduction",
+    "difficulty": "medium"
+  },
+  {
+    "question": "No mango is an apple. Some fruits are apples. Conclusions: I. Some fruits are not mangoes. II. No fruit is a mango.",
+    "options": [
+      "Only I",
+      "Only II",
+      "Both",
+      "Neither"
+    ],
+    "answerIndex": 0,
+    "explanationBn": "যে fruit-গুলো apple, সেগুলো mango হতে পারে না (I সত্য)। বাকি fruit mango হতেই পারে, তাই II বলা যায় না।",
+    "topicKey": "syllogism-logical-deduction",
+    "difficulty": "medium"
+  },
+  {
+    "question": "\"লাইব্রেরির খোলার সময় রাত ১০টা পর্যন্ত বাড়ালে পাঠক বাড়বে।\" — এই যুক্তির assumption কোনটি?",
+    "options": [
+      "সব পাঠক রাতে পড়তে পছন্দ করে",
+      "এমন পাঠক আছে যারা বর্তমান সময়ে আসতে পারে না কিন্তু রাতে পারবে",
+      "লাইব্রেরিতে বইয়ের সংখ্যা বাড়াতে হবে",
+      "অন্য লাইব্রেরি রাত ১০টা পর্যন্ত খোলা থাকে"
+    ],
+    "answerIndex": 1,
+    "explanationBn": "B অস্বীকার করলে (রাতে আসার মতো কেউ নেই) যুক্তিটা ভেঙে পড়ে। বাকিগুলো সত্য না হলেও যুক্তি টেকে।",
+    "topicKey": "verbal-general-reasoning",
+    "difficulty": "medium"
+  },
+  {
+    "question": "\"অনলাইন ট্রেনিং দিলে কর্মীদের ভুল কমবে।\" — কোন তথ্য যুক্তিটা সবচেয়ে দুর্বল করে?",
+    "options": [
+      "ট্রেনিংয়ে দুই সপ্তাহ সময় লাগবে",
+      "বেশিরভাগ ভুল হয় যন্ত্রপাতির ত্রুটি থেকে, কর্মীর দক্ষতার অভাবে নয়",
+      "কিছু কর্মী অনলাইন ট্রেনিং পছন্দ করে না",
+      "গত বছর ট্রেনিং দেওয়া হয়নি"
+    ],
+    "answerIndex": 1,
+    "explanationBn": "ভুলের কারণই যদি যন্ত্র হয়, ট্রেনিংয়ে ভুল কমার যুক্তি থাকে না। বাকিগুলো কারণকে ছোঁয় না।",
+    "topicKey": "verbal-general-reasoning",
+    "difficulty": "medium"
+  },
+  {
+    "question": "এক জরিপে ৭০% শিক্ষার্থী বলেছে সকালে পড়লে মনে থাকে বেশি; সকালের ব্যাচের ফলও আগের বছরের চেয়ে ভালো। সঠিক সিদ্ধান্ত কোনটি?",
+    "options": [
+      "সকালে পড়াই ভালো ফলের একমাত্র কারণ",
+      "সব শিক্ষার্থীর সকালে পড়া উচিত",
+      "সকালে পড়া ভালো ফলে ভূমিকা রাখতে পারে",
+      "বিকেলে পড়লে ফল খারাপ হবেই"
+    ],
+    "answerIndex": 2,
+    "explanationBn": "তথ্য যতটুকু বলে ততটুকুই: \"পারে\"। only/সব/হবেই জাতীয় অতিরঞ্জন তথ্যে নেই।",
+    "topicKey": "verbal-general-reasoning",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Is x > 0? I. x² = 9 II. x > −1",
+    "options": [
+      "I একাই যথেষ্ট",
+      "II একাই যথেষ্ট",
+      "দুটি মিলে যথেষ্ট, একা কোনোটিই নয়",
+      "দুটি মিলেও যথেষ্ট নয়"
+    ],
+    "answerIndex": 2,
+    "explanationBn": "I থেকে x = 3 বা −3; II থেকে x ঋণাত্মকও হতে পারে (−0.5)। মিলালে x = 3, তাই x > 0 নিশ্চিত।",
+    "topicKey": "data-sufficiency",
+    "difficulty": "medium"
+  },
+  {
+    "question": "এক সারিতে রফিক উপর থেকে ৯ম এবং নিচ থেকে ১৮তম। সারিতে মোট কতজন?",
+    "options": [
+      "25",
+      "26",
+      "27",
+      "28"
+    ],
+    "answerIndex": 1,
+    "explanationBn": "মোট = ৯ + ১৮ − ১ = ২৬ (নিজেকে দুবার গোনা হয়েছে)।",
+    "topicKey": "ranking-order-seating-puzzle",
+    "difficulty": "medium"
+  },
+  {
+    "question": "P, Q-এর চেয়ে লম্বা; R, P-এর চেয়ে লম্বা; S, R-এর চেয়ে লম্বা; T, Q-এর চেয়ে খাটো। দ্বিতীয় সর্বোচ্চ লম্বা কে?",
+    "options": [
+      "P",
+      "Q",
+      "R",
+      "S"
+    ],
+    "answerIndex": 2,
+    "explanationBn": "শৃঙ্খল: S > R > P > Q > T। দ্বিতীয় R।",
+    "topicKey": "ranking-order-seating-puzzle",
+    "difficulty": "medium"
+  },
+  {
+    "question": "A > B, C > A, D < B, E > C হলে সবচেয়ে ছোট কে?",
+    "options": [
+      "A",
+      "B",
+      "D",
+      "E"
+    ],
+    "answerIndex": 2,
+    "explanationBn": "E > C > A > B > D, তাই D সবচেয়ে ছোট।",
+    "topicKey": "ranking-order-seating-puzzle",
+    "difficulty": "medium"
+  },
+  {
+    "question": "Plane, Planet, Plank, Plant — অভিধানের ক্রমে তৃতীয় শব্দ কোনটি?",
+    "options": [
+      "Plane",
+      "Planet",
+      "Plank",
+      "Plant"
+    ],
+    "answerIndex": 2,
+    "explanationBn": "\"Plan\"-এর পরের অক্ষর: Plane/Planet-এ e, Plank-এ k, Plant-এ t। ক্রম: Plane, Planet, Plank, Plant।",
+    "topicKey": "verbal-general-reasoning",
+    "difficulty": "medium"
+  },
+  {
+    "question": "রহিমের মা করিমের বাবার বোন। করিমের সঙ্গে রহিমের সম্পর্ক কী?",
+    "options": [
+      "ভাই",
+      "চাচাতো/ফুফাতো ভাই (cousin)",
+      "মামা",
+      "ভাতিজা"
+    ],
+    "answerIndex": 1,
+    "explanationBn": "রহিমের মা করিমের ফুফু, তাই রহিম করিমের ফুফাতো ভাই।",
+    "topicKey": "blood-relation-family",
+    "difficulty": "medium"
+  },
+  {
+    "question": "একজন পূর্বে ৪ km, তারপর বামে ঘুরে ৩ km, তারপর আবার বামে ঘুরে ৪ km গেল। শুরুর জায়গা থেকে সে কোথায়?",
+    "options": [
+      "৩ km উত্তরে",
+      "৩ km দক্ষিণে",
+      "৪ km পূর্বে",
+      "শুরুর জায়গাতেই"
+    ],
+    "answerIndex": 0,
+    "explanationBn": "পূর্ব ৪ আর পশ্চিম ৪ কেটে যায়; বাকি থাকে উত্তর ৩ km।",
+    "topicKey": "direction-distance",
+    "difficulty": "medium"
+  },
+  {
+    "question": "১২০ জনের মধ্যে ৭০ জন চা, ৫৫ জন কফি পছন্দ করে, ২০ জন কোনোটিই নয়। দুটোই পছন্দ করে কতজন?",
+    "options": [
+      "20",
+      "25",
+      "30",
+      "35"
+    ],
+    "answerIndex": 1,
+    "explanationBn": "দুটোই = ৭০ + ৫৫ − (১২০ − ২০) = ২৫।",
+    "topicKey": "quantitative-reasoning",
+    "difficulty": "medium"
+  },
+  {
+    "question": "এক খামারে ছাগল ও হাঁস মিলে মাথা ৩০টি, পা ৮৪টি। ছাগল কয়টি?",
+    "options": [
+      "10",
+      "12",
+      "15",
+      "18"
+    ],
+    "answerIndex": 1,
+    "explanationBn": "সব হাঁস হলে পা ৬০; বাড়তি ২৪ পা ÷ প্রতি ছাগলে বাড়তি ২ = ১২টি ছাগল।",
+    "topicKey": "quantitative-reasoning",
+    "difficulty": "medium"
+  },
+  {
+    "question": "একটি ঘনকের সব মুখ রং করে ১২৫টি সমান ছোট ঘনকে কাটা হলো। ঠিক এক মুখে রং আছে এমন ছোট ঘনক কয়টি?",
+    "options": [
+      "36",
+      "48",
+      "54",
+      "64"
+    ],
+    "answerIndex": 2,
+    "explanationBn": "ধারে ৫টি (5³ = 125)। এক-মুখ রঙিন = ৬ × (৫ − ২)² = ৫৪।",
+    "topicKey": "quantitative-reasoning",
+    "difficulty": "medium"
+  },
+  {
+    "question": "A ও B-এর প্রত্যেকে হয় সবসময় সত্য বলে, নয় সবসময় মিথ্যা। A বলে: \"B আর আমি আলাদা ধরনের।\" B বলে: \"A সত্যবাদী।\" কে মিথ্যাবাদী?",
+    "options": [
+      "শুধু A",
+      "শুধু B",
+      "দুজনেই",
+      "কেউই নয়"
+    ],
+    "answerIndex": 2,
+    "explanationBn": "A সত্যবাদী হলে B মিথ্যাবাদী, কিন্তু B-এর কথা (\"A সত্যবাদী\") তখন সত্য — দ্বন্দ্ব। তাই A মিথ্যাবাদী; তার কথা মিথ্যা মানে দুজনে একই ধরনের, অর্থাৎ B-ও মিথ্যাবাদী (B-এর কথাও মিথ্যা, মিলে যায়)।",
+    "topicKey": "verbal-general-reasoning",
+    "difficulty": "medium"
+  },
+  {
+    "question": "৪:২০-এ ঘণ্টা ও মিনিটের কাঁটার মধ্যে কোণ কত?",
+    "options": [
+      "0°",
+      "10°",
+      "20°",
+      "30°"
+    ],
+    "answerIndex": 1,
+    "explanationBn": "|30×4 − 5.5×20| = |120 − 110| = 10°।",
+    "topicKey": "clock-calendar-mirror",
+    "difficulty": "medium"
+  },
+  {
+    "question": "আয়নায় ঘড়িতে ৭:২৫ দেখা যাচ্ছে। আসল সময় কত?",
+    "options": [
+      "4:35",
+      "5:35",
+      "4:25",
+      "7:35"
+    ],
+    "answerIndex": 0,
+    "explanationBn": "আসল সময় = ১২:০০ − ৭:২৫ = ৪:৩৫।",
+    "topicKey": "clock-calendar-mirror",
+    "difficulty": "medium"
+  },
+  {
+    "question": "আগামীকালের ৩ দিন পর শুক্রবার হলে আজ কী বার?",
+    "options": [
+      "রবিবার",
+      "সোমবার",
+      "মঙ্গলবার",
+      "বুধবার"
+    ],
+    "answerIndex": 1,
+    "explanationBn": "আজ থেকে ৪ দিন পর শুক্রবার, তাই আজ সোমবার।",
+    "topicKey": "clock-calendar-mirror",
+    "difficulty": "medium"
+  },
+  {
+    "question": "3, 6, 11, 18, 27, 38, ?",
+    "options": [
+      "47",
+      "49",
+      "51",
+      "53"
+    ],
+    "answerIndex": 2,
+    "explanationBn": "পার্থক্য 3, 5, 7, 9, 11 — পরের পার্থক্য 13, তাই 38 + 13 = 51।",
+    "topicKey": "number-letter-series",
+    "difficulty": "medium"
+  },
+  {
+    "question": "AZ, BY, CX, DW, ?",
+    "options": [
+      "EV",
+      "EU",
+      "FV",
+      "EW"
+    ],
+    "answerIndex": 0,
+    "explanationBn": "প্রথম অক্ষর A, B, C, D, E; দ্বিতীয় Z, Y, X, W, V।",
+    "topicKey": "number-letter-series",
+    "difficulty": "medium"
+  },
+  {
+    "question": "কোনো সাংকেতিক ভাষায় BANK লেখা হয় CBOL। একই নিয়মে OWL কী হবে?",
+    "options": [
+      "PXM",
+      "PXN",
+      "OXL",
+      "QXM"
+    ],
+    "answerIndex": 0,
+    "explanationBn": "প্রতিটি অক্ষর এক ধাপ এগিয়ে: O→P, W→X, L→M।",
+    "topicKey": "coding-decoding",
+    "difficulty": "medium"
+  },
+  {
+    "question": "কোনটি আলাদা? 27, 64, 125, 144",
+    "options": [
+      "27",
+      "64",
+      "125",
+      "144"
+    ],
+    "answerIndex": 3,
+    "explanationBn": "27 = 3³, 64 = 4³, 125 = 5³; 144 ঘনসংখ্যা নয় (12²)।",
+    "topicKey": "analogy-classification",
+    "difficulty": "medium"
+  },
+  {
+    "question": "পাঁচজন সারিতে বসেছে। A, B-এর বামে কিন্তু C-এর ডানে। D সবার ডানে। E, B-এর ডানে কিন্তু D-এর বামে। মাঝখানে কে?",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "answerIndex": 1,
+    "explanationBn": "ক্রম: C, A, B, E, D। মাঝখানে B।",
+    "topicKey": "ranking-order-seating-puzzle",
+    "difficulty": "medium"
+  },
+  {
+    "question": "বাবার বয়স ছেলের বয়সের ৩ গুণ। ১০ বছর পর বাবার বয়স ছেলের দ্বিগুণ হবে। বাবার বর্তমান বয়স কত?",
+    "options": [
+      "25",
+      "30",
+      "35",
+      "40"
+    ],
+    "answerIndex": 1,
+    "explanationBn": "ছেলে s হলে 3s + 10 = 2(s + 10) → s = 10, বাবা 30।",
+    "topicKey": "quantitative-reasoning",
+    "difficulty": "medium"
+  }
+]

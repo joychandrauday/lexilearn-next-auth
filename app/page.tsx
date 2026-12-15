@@ -291,6 +291,18 @@ export default function LandingPage() {
                   </Button>
                 </motion.div>
               </Link>
+
+              <Link href="/prepare">
+                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+                  <Button
+                    size="large"
+                    icon={<GraduationCap className="w-4 h-4 text-emerald-300" />}
+                    className="bg-emerald-500/20 hover:!bg-emerald-500/30 !text-emerald-100 font-bold rounded-2xl h-14 px-6 text-sm sm:text-base border border-emerald-300/40 backdrop-blur-md flex items-center gap-2"
+                  >
+                    সব পরীক্ষার প্রস্তুতি (মক টেস্টসহ)
+                  </Button>
+                </motion.div>
+              </Link>
             </div>
           </motion.div>
 
