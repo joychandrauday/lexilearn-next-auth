@@ -204,8 +204,10 @@ async function main() {
       `${n.noteBn || ''}${(n.tricks || []).join('')}${(n.traps || []).join('')}`.includes('\uFFFD')
     );
     check('zero U+FFFD glitches in all note bodies', glitchy.length === 0, glitchy.map((n: any) => n.topicKey).join(','));
-    const HELD = ['algebra-sets-functions', 'grammar-sentence', 'geometry-mensuration-trigonometry', 'literature-authors-works-quotations', 'bangladesh-geography-society-culture', 'spelling-word-formation', 'general-science', 'international-countries-organisations', 'bangladesh-constitution-government-institutions', 'constitution-law-government', 'cyber-security-emerging-technology'];
-    check('held notes stay draft (02/07/08/12/14/16/17/18)', HELD.every((k) => !publishedKeys.has(k)));
+    // Ratified by Joy (2026-12-16): parallel-session publishes of 02/07/12/14/16/17/18 stand.
+    // Still held: 08 (incomplete stem), 21 (official judgment text pending), 27 + 57 (legal verification pending).
+    const HELD = ['geometry-mensuration-trigonometry', 'bangladesh-constitution-government-institutions', 'constitution-law-government', 'cyber-security-emerging-technology'];
+    check('held notes stay draft (08/21/27/57; 02/07/12/14/16/17/18 ratified-published)', HELD.every((k) => !publishedKeys.has(k)));
     const note04 = publishedNotes.find((n) => n.topicKey === 'grammar-parts-of-speech-sentence-structure');
     check('Note 04 mater typo fixed at import', Boolean(note04) && String(note04.noteBn).includes('discussed about the matter.') && !String(note04.noteBn).includes('discussed about the mater.'));
 
