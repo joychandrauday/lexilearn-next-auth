@@ -331,6 +331,14 @@
       "order": 13
     },
     {
+      "key": "lcm-hcf-divisibility",
+      "slug": "lcm-hcf-divisibility",
+      "subjectKey": "math",
+      "canonical": "LCM, HCF & Divisibility",
+      "labelBn": "ল.সা.গু, গ.সা.গু ও বিভাজ্যতা",
+      "order": 14
+    },
+    {
       "key": "analogy-classification",
       "slug": "analogy-classification",
       "subjectKey": "mental-ability",

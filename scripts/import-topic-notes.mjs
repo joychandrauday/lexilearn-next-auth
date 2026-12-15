@@ -79,10 +79,16 @@ const NOTES = [
   { n: '41', file: 'owlprep-note-41-science-biology-draft-2026-12-16.md', topicKey: 'biology-human-body-health' },
   { n: '54', file: 'owlprep-note-54-mental-ability-syllogism-ranking-draft-2026-12-16.md', topicKey: 'syllogism-logical-deduction' },
   { n: '55', file: 'owlprep-note-55-world-geography-draft-2026-12-16.md', topicKey: 'world-geography' },
-  // 56 NO-TOPIC (LCM/HCF/divisibility): NOT imported until Joy decides new
-  // topic vs cross-link. 59/60 MULTI-TOPIC: also NOT imported (see report).
+  { n: '56', file: 'owlprep-note-56-math-lcm-hcf-divisibility-draft-2026-12-16.md', topicKey: 'lcm-hcf-divisibility' },
+  // 59/60 MULTI-TOPIC merges handled separately below (Joy decision 2026-12-16):
 ];
-const PUBLISH = new Set(['01', '03', '04', '05', '06', '09', '10', '11', '13', '15', '19', '20', '42', '43', '45', '46', '51', '53', '33', '34', '36', '38', '41', '54', '55', '44', '47', '52', '58']);
+const PUBLISH = new Set(['01', '03', '04', '05', '06', '09', '10', '11', '13', '15', '19', '20', '42', '43', '45', '46', '51', '53', '33', '34', '36', '38', '41', '54', '55', '44', '47', '52', '58', '56']);
+
+// Joy mapping decisions: 59 merges into Note 01's topic; 60 into Note 11's topic.
+const MERGES = [
+  { n: '59', file: 'owlprep-note-59-bangla-literature-modern-draft-2026-12-16.md', topicKey: 'literature-authors-works', heading: 'আধুনিক যুগ — গভীর অংশ (Note 59 সংযোজন)' },
+  { n: '60', file: 'owlprep-note-60-english-vocabulary-bank-draft-2026-12-16.md', topicKey: 'vocabulary-synonym-antonym', heading: 'ব্যাংক শব্দভাণ্ডার (Note 60 সংযোজন)' },
+];
 
 const TYPO_FIXES = [
   ['discussed about the mater.', 'discussed about the matter.'],
@@ -272,6 +278,41 @@ for (const p of parsed) {
     $or: [{ confidenceReviewedAt: null }, { confidenceReviewedAt: { $exists: false } }],
   });
   console.log(`  ${p.n} ${p.topicKey}: ${status.toUpperCase()} (low-unreviewed in topic: ${lowUnreviewed})`);
+}
+
+// ---- Multi-topic merges (59 -> 01 topic, 60 -> 11 topic): append + dedupe ----
+function dedupeLines(existingBody, appendBody) {
+  const norm = (s) => s.replace(/\s+/g, ' ').trim();
+  const seen = new Set(existingBody.split('\n').map(norm).filter(Boolean));
+  const kept = [];
+  for (const line of appendBody.split('\n')) {
+    const k = norm(line);
+    if (k && seen.has(k)) continue;
+    if (k) seen.add(k);
+    kept.push(line);
+  }
+  return kept.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+for (const merge of MERGES) {
+  const file = path.join(NOTES_DIR, merge.file);
+  if (!fs.existsSync(file)) { console.log(`  MERGE ${merge.n}: file missing — skipped`); continue; }
+  const rawText = fs.readFileSync(file, 'utf8');
+  const glitches = (rawText.match(/\uFFFD/g) || []).length;
+  const parsedMerge = parseDraft(rawText);
+  const doc = await TopicNote.findOne({ topicKey: merge.topicKey, categorySlug: null });
+  if (!doc) { console.log(`  MERGE ${merge.n}: target note not found for ${merge.topicKey} — skipped`); continue; }
+  const alreadyMerged = String(doc.noteBn || '').includes(`(Note ${merge.n} সংযোজন)`);
+  if (alreadyMerged) { console.log(`  MERGE ${merge.n} -> ${merge.topicKey}: already merged, skipping (idempotent)`); continue; }
+  const appended = dedupeLines(String(doc.noteBn || ''), parsedMerge.noteBn);
+  const newBody = `${String(doc.noteBn || '').trim()}\n\n${merge.heading}\n\n${appended}`;
+  const unionList = (existing, extra) => [...new Set([...(existing || []), ...extra].map((s) => String(s).trim()).filter(Boolean))];
+  const fatalistBefore = (String(doc.noteBn || '').match(/Fatalist/gi) || []).length;
+  await TopicNote.updateOne(
+    { _id: doc._id },
+    { $set: { noteBn: newBody, traps: unionList(doc.traps, parsedMerge.traps), tricks: unionList(doc.tricks, parsedMerge.tricks) } }
+  );
+  const fatalistAfter = (newBody.match(/Fatalist/gi) || []).length;
+  console.log(`  MERGE ${merge.n} -> ${merge.topicKey}: appended ${appended.length}ch (glitches in source: ${glitches}), Fatalist mentions ${fatalistBefore} -> ${fatalistAfter}`);
 }
 
 const publishedCount = await TopicNote.countDocuments({ status: 'published' });
