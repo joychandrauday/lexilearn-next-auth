@@ -99,9 +99,35 @@ export async function GET(req: NextRequest) {
         ? { sourceId: 1 }
         : { repeatCount: -1, sourceId: 1 };
 
+    // Repeat-sorted browsing shows one card per repeat group (variants of the
+    // same question collapse into their representative); paper/source mode
+    // keeps every occurrence.
+    const dedupe = sort !== 'source';
+    const dedupeStages: any[] = dedupe
+      ? [
+          { $addFields: { _groupKey: { $ifNull: ['$repeatGroupId', '$sourceId'] } } },
+          { $group: { _id: '$_groupKey', doc: { $first: '$$ROOT' } } },
+          { $replaceRoot: { newRoot: '$doc' } },
+          { $sort: sortSpec },
+        ]
+      : [];
     const [total, rawQuestions, stats] = await Promise.all([
-      QuestionBankItem.countDocuments(query),
-      QuestionBankItem.find(query).sort(sortSpec).skip(skip).limit(limit).lean(),
+      dedupe
+        ? QuestionBankItem.aggregate([
+            { $match: query },
+            ...dedupeStages,
+            { $count: 'n' },
+          ]).then((r: any[]) => r[0]?.n || 0)
+        : QuestionBankItem.countDocuments(query),
+      dedupe
+        ? QuestionBankItem.aggregate([
+            { $match: query },
+            { $sort: sortSpec },
+            ...dedupeStages,
+            { $skip: skip },
+            { $limit: limit },
+          ])
+        : QuestionBankItem.find(query).sort(sortSpec).skip(skip).limit(limit).lean(),
       QuestionBankItem.aggregate([
         { $match: { isPublished: true, verified: 'cross-checked' } },
         {

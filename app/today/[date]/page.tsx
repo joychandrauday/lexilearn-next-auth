@@ -224,7 +224,7 @@ export default async function TodayDatePage({
               <ThunderboltOutlined className="text-amber-500" /> আরও বিগত বছরের প্রশ্ন চাও?
             </p>
             <p className="text-[11px] text-gray-600 m-0 mt-1">
-              ৫,৯২৭টা প্রশ্নের ভাণ্ডার — টপিক, পরীক্ষা ও বছর অনুযায়ী ফিল্টার করে প্র্যাকটিস করো।
+              ৫,৪০০+ যাচাই করা প্রশ্নের ভাণ্ডার — টপিক, পরীক্ষা ও বছর অনুযায়ী ফিল্টার করে প্র্যাকটিস করো।
             </p>
           </div>
           <Link
