@@ -63,10 +63,19 @@ const NOTES = [
   { n: '49', file: 'owlprep-note-49-ethics-values-governance-draft-2026-12-16.md', topicKey: 'good-governance-concepts-principles' },
   { n: '50', file: 'owlprep-note-50-bangladesh-geography-rivers-environment-draft-2026-12-16.md', topicKey: 'bangladesh-geography-rivers' },
   { n: '57', file: 'owlprep-note-57-ict-cyber-security-modern-tech-draft-2026-12-16.md', topicKey: 'cyber-security-emerging-technology' },
-  // 59/60 MULTI-TOPIC: intentionally NOT imported until Joy decides mapping
-  // (59 overlaps Note 01's topic; 60 spans three topics — see report).
+  { n: '43', file: 'owlprep-note-43-math-profit-loss-discount-draft-2026-12-16.md', topicKey: 'profit-loss-discount' },
+  { n: '44', file: 'owlprep-note-44-math-time-work-draft-2026-12-16.md', topicKey: 'time-work-pipes' },
+  { n: '45', file: 'owlprep-note-45-math-interest-draft-2026-12-16.md', topicKey: 'interest' },
+  { n: '46', file: 'owlprep-note-46-math-speed-distance-draft-2026-12-16.md', topicKey: 'speed-distance-trains-boats' },
+  { n: '47', file: 'owlprep-note-47-math-average-ages-draft-2026-12-16.md', topicKey: 'average-age-partnership' },
+  { n: '51', file: 'owlprep-note-51-math-probability-permutation-draft-2026-12-16.md', topicKey: 'probability-permutation-combination' },
+  { n: '52', file: 'owlprep-note-52-data-interpretation-sufficiency-draft-2026-12-16.md', topicKey: 'series-sequences-data-interpretation' },
+  { n: '53', file: 'owlprep-note-53-ict-database-programming-draft-2026-12-16.md', topicKey: 'data-database-programming' },
+  { n: '58', file: 'owlprep-note-58-gk-sports-awards-draft-2026-12-16.md', topicKey: 'sports-awards-books-personalities-general-knowledge' },
+  // 56 NO-TOPIC (LCM/HCF/divisibility): NOT imported until Joy decides new
+  // topic vs cross-link. 59/60 MULTI-TOPIC: also NOT imported (see report).
 ];
-const PUBLISH = new Set(['01', '03', '04', '05', '06', '09', '10', '11', '13', '15', '19', '20', '42']);
+const PUBLISH = new Set(['01', '03', '04', '05', '06', '09', '10', '11', '13', '15', '19', '20', '42', '43', '45', '46', '51', '53']);
 
 const TYPO_FIXES = [
   ['discussed about the mater.', 'discussed about the matter.'],
