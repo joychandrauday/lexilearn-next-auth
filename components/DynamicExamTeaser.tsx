@@ -101,19 +101,19 @@ export default function DynamicExamTeaser() {
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="max-w-3xl mx-auto mb-10 bg-slate-900/80 border border-emerald-500/30 rounded-3xl p-4 sm:p-5 backdrop-blur-xl shadow-2xl relative overflow-hidden"
+      className="max-w-3xl mx-auto mb-10 bg-white/85 border border-emerald-200 rounded-3xl p-4 sm:p-5 backdrop-blur-xl shadow-xl shadow-emerald-900/10 relative overflow-hidden"
     >
       {/* Top Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-emerald-500/20">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-emerald-100">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="text-xs font-black uppercase tracking-wider text-emerald-300">
+          <span className="text-xs font-black uppercase tracking-wider text-emerald-700">
             আজকের সবচেয়ে বেশি রিপিট হওয়া পরীক্ষার ট্রিক
           </span>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-[11px] font-mono text-amber-300/90 bg-amber-500/10 px-2.5 py-0.5 rounded-full border border-amber-500/30 font-bold">
+          <span className="text-[11px] font-mono text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-200 font-bold">
             {currentPair.examTag}
           </span>
 
@@ -123,7 +123,7 @@ export default function DynamicExamTeaser() {
               type="button"
               onClick={handleShuffle}
               title="নতুন ট্রিক পরিবর্তন করুন"
-              className="w-6 h-6 flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white border-none cursor-pointer transition text-[11px]"
+              className="w-6 h-6 flex items-center justify-center rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 cursor-pointer transition text-[11px]"
             >
               <SyncOutlined />
             </button>
@@ -131,7 +131,7 @@ export default function DynamicExamTeaser() {
               type="button"
               onClick={handlePrev}
               title="পূর্ববর্তী ট্রিক"
-              className="w-6 h-6 flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white border-none cursor-pointer transition text-[10px]"
+              className="w-6 h-6 flex items-center justify-center rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 cursor-pointer transition text-[10px]"
             >
               <LeftOutlined />
             </button>
@@ -139,7 +139,7 @@ export default function DynamicExamTeaser() {
               type="button"
               onClick={handleNext}
               title="পরবর্তী ট্রিক"
-              className="w-6 h-6 flex items-center justify-center rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white border-none cursor-pointer transition text-[10px]"
+              className="w-6 h-6 flex items-center justify-center rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 cursor-pointer transition text-[10px]"
             >
               <RightOutlined />
             </button>
@@ -161,25 +161,25 @@ export default function DynamicExamTeaser() {
             {/* Card 1: Math Trick */}
             <div
               onClick={() => router.push(currentPair.mathTrick.redirectUrl)}
-              className="group cursor-pointer bg-slate-950/70 hover:bg-slate-950/90 p-3.5 rounded-2xl border border-slate-800 hover:border-amber-500/40 transition-all flex flex-col justify-between"
+              className="group cursor-pointer bg-amber-50/70 hover:bg-amber-50 p-3.5 rounded-2xl border border-amber-200 hover:border-amber-400 shadow-sm transition-all flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between text-xs font-bold text-amber-300 mb-1">
-                  <span className="truncate group-hover:text-amber-200 transition-colors">
+                <div className="flex items-center justify-between text-xs font-bold text-amber-800 mb-1">
+                  <span className="truncate group-hover:text-amber-900 transition-colors">
                     {currentPair.mathTrick.title}
                   </span>
-                  <span className="text-[10px] bg-amber-500/20 px-1.5 py-0.5 rounded text-amber-200 shrink-0 ml-1">
+                  <span className="text-[10px] bg-amber-500 px-1.5 py-0.5 rounded text-white shrink-0 ml-1">
                     {currentPair.mathTrick.tag}
                   </span>
                 </div>
-                <div className="font-mono text-xs text-emerald-300 bg-emerald-950/40 p-2 rounded-lg border border-emerald-500/20 my-1 text-center font-bold tracking-wide">
+                <div className="font-mono text-xs text-emerald-900 bg-emerald-100/70 p-2 rounded-lg border border-emerald-200 my-1 text-center font-bold tracking-wide">
                   {currentPair.mathTrick.formula}
                 </div>
-                <p className="text-[11px] text-gray-300 leading-normal m-0 line-clamp-2">
+                <p className="text-[11px] text-slate-600 leading-normal m-0 line-clamp-2">
                   {currentPair.mathTrick.explanation}
                 </p>
               </div>
-              <div className="mt-2 flex items-center justify-end text-[10px] text-amber-400/80 group-hover:text-amber-300 font-semibold gap-1">
+              <div className="mt-2 flex items-center justify-end text-[10px] text-amber-700 group-hover:text-amber-800 font-semibold gap-1">
                 <span>গণিত স্টুডিওতে প্র্যাকটিস</span>
                 <ArrowRightOutlined className="text-[9px] group-hover:translate-x-1 transition-transform" />
               </div>
@@ -188,25 +188,25 @@ export default function DynamicExamTeaser() {
             {/* Card 2: BCS Grammar / Trap */}
             <div
               onClick={() => router.push(currentPair.generalTrick.redirectUrl)}
-              className="group cursor-pointer bg-slate-950/70 hover:bg-slate-950/90 p-3.5 rounded-2xl border border-slate-800 hover:border-teal-500/40 transition-all flex flex-col justify-between"
+              className="group cursor-pointer bg-teal-50/70 hover:bg-teal-50 p-3.5 rounded-2xl border border-teal-200 hover:border-teal-400 shadow-sm transition-all flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between text-xs font-bold text-teal-300 mb-1">
-                  <span className="truncate group-hover:text-teal-200 transition-colors">
+                <div className="flex items-center justify-between text-xs font-bold text-teal-800 mb-1">
+                  <span className="truncate group-hover:text-teal-900 transition-colors">
                     {currentPair.generalTrick.title}
                   </span>
-                  <span className="text-[10px] bg-teal-500/20 px-1.5 py-0.5 rounded text-teal-200 shrink-0 ml-1">
+                  <span className="text-[10px] bg-teal-600 px-1.5 py-0.5 rounded text-white shrink-0 ml-1">
                     {currentPair.generalTrick.tag}
                   </span>
                 </div>
-                <div className="text-xs text-teal-200 bg-teal-950/40 p-2 rounded-lg border border-teal-500/20 my-1 font-semibold text-center tracking-wide">
+                <div className="text-xs text-teal-900 bg-teal-100/70 p-2 rounded-lg border border-teal-200 my-1 font-semibold text-center tracking-wide">
                   {currentPair.generalTrick.formula}
                 </div>
-                <p className="text-[11px] text-gray-300 leading-normal m-0 line-clamp-2">
+                <p className="text-[11px] text-slate-600 leading-normal m-0 line-clamp-2">
                   {currentPair.generalTrick.explanation}
                 </p>
               </div>
-              <div className="mt-2 flex items-center justify-end text-[10px] text-teal-400/80 group-hover:text-teal-300 font-semibold gap-1">
+              <div className="mt-2 flex items-center justify-end text-[10px] text-teal-700 group-hover:text-teal-800 font-semibold gap-1">
                 <span>ক্যাপসুলে বিস্তারিত জানুন</span>
                 <ArrowRightOutlined className="text-[9px] group-hover:translate-x-1 transition-transform" />
               </div>
@@ -216,7 +216,7 @@ export default function DynamicExamTeaser() {
       </div>
 
       {/* Footer Navigation Dots & Counter */}
-      <div className="flex items-center justify-between pt-2.5 mt-2 border-t border-emerald-500/10 text-[10px] text-slate-400">
+      <div className="flex items-center justify-between pt-2.5 mt-2 border-t border-emerald-100 text-[10px] text-slate-500">
         <span className="font-mono">
           ট্রিক {toBnDigits(currentIndex + 1)} / {toBnDigits(tricks.length)}
         </span>
@@ -233,12 +233,12 @@ export default function DynamicExamTeaser() {
               className={`h-1.5 rounded-full transition-all border-none cursor-pointer p-0 ${
                 idx === currentIndex
                   ? 'w-5 bg-emerald-400'
-                  : 'w-1.5 bg-white/20 hover:bg-white/40'
+                  : 'w-1.5 bg-slate-300 hover:bg-emerald-400'
               }`}
             />
           ))}
         </div>
-        <span className="text-emerald-400/80 font-medium hidden sm:inline">
+        <span className="text-emerald-600 font-medium hidden sm:inline">
           কার্ডে ক্লিক করে বিস্তারিত পড়ুন
         </span>
       </div>
