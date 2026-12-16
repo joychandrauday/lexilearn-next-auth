@@ -71,7 +71,9 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const isTransparent = isLanding && !isScrolled;
+  // Landing hero is now light-themed: a transparent header would wash out
+  // its white text, so the header stays solid (white/95 blur) everywhere.
+  const isTransparent = false && isLanding && !isScrolled;
 
   const preloadMenus = useCallback(() => {
     if (menusReady) return;

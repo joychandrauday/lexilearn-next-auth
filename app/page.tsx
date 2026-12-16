@@ -211,27 +211,24 @@ export default function LandingPage() {
   const activeMcq = MCQ_DEMOS[mcqIndex];
 
   return (
-    <div className="min-h-screen bg-slate-950 font-sans text-slate-800 selection:bg-emerald-500 selection:text-white relative">
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-800 selection:bg-emerald-500 selection:text-white relative">
       {/* 1. HERO SECTION WITH DYNAMIC ENTRANCE & GLOW */}
-      <section className="relative overflow-hidden -mt-9 md:-mt-[100px] pt-14 md:pt-32 pb-20 md:pb-32 bg-gradient-to-b from-slate-950 via-slate-900 to-emerald-950 text-white">
+      <section className="relative overflow-hidden -mt-9 md:-mt-[100px] pt-14 md:pt-32 pb-20 md:pb-32 bg-gradient-to-b from-emerald-50 via-white to-teal-50 text-slate-900">
         {/* Glow backdrop circles */}
         <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[380px] bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 right-4 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute top-1/3 left-6 w-60 h-60 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-6xl mx-auto px-4 relative z-10">
-          {/* Top Live Aspirant Ticker */}
-          <motion.div
+          {/* Plain line above the headline */}
+          <motion.p
             initial={{ opacity: 0, y: -15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="flex justify-center mb-6"
+            className="text-center text-xs sm:text-sm text-emerald-700 font-bold m-0 mb-6"
           >
-            <div className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-emerald-400/40 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-bold text-emerald-200 shadow-inner transition-colors">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              <span>৪৬তম ও ৪৭তম বিসিএস ও ২০২৬ ব্যাংক জব স্পেশাল</span>
-            </div>
-          </motion.div>
+            বিসিএস আর ব্যাংক চাকরির প্রস্তুতির জন্য
+          </motion.p>
 
           {/* Main Headline */}
           <motion.div
@@ -260,7 +257,7 @@ export default function LandingPage() {
                     type="primary"
                     size="large"
                     icon={<PlayCircleFilled className="text-amber-300 text-lg" />}
-                    className="bg-emerald-600 hover:!bg-emerald-500 font-black rounded-2xl h-14 px-8 text-sm sm:text-base border-0 shadow-2xl shadow-emerald-900/60 flex items-center gap-2"
+                    className="bg-emerald-600 hover:!bg-emerald-500 font-black rounded-2xl h-14 px-8 text-sm sm:text-base border-0 shadow-xl shadow-emerald-600/25 flex items-center gap-2"
                   >
                     সরাসরি প্র্যাকটিসে ঢুকুন (ফ্রি)
                     <ArrowRight className="w-4 h-4 ml-1" />
@@ -284,8 +281,8 @@ export default function LandingPage() {
                 <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
                   <Button
                     size="large"
-                    icon={<BookOpen className="w-4 h-4 text-emerald-300" />}
-                    className="bg-white/10 hover:!bg-white/20 !text-white font-bold rounded-2xl h-14 px-6 text-sm sm:text-base border-white/20 backdrop-blur-md flex items-center gap-2"
+                    icon={<BookOpen className="w-4 h-4 text-emerald-600" />}
+                    className="bg-white hover:!bg-emerald-50 !text-emerald-900 font-bold rounded-2xl h-14 px-6 text-sm sm:text-base border-emerald-200 shadow-sm flex items-center gap-2"
                   >
                     স্টাডি নোটবুক
                   </Button>
@@ -326,9 +323,9 @@ export default function LandingPage() {
               return (
                 <div
                   key={idx}
-                  className="bg-white/5 border border-white/10 backdrop-blur-md p-3 rounded-2xl flex items-center gap-2.5 justify-center text-center shadow-xs"
+                  className="bg-white/80 border border-emerald-100 backdrop-blur-md p-3 rounded-2xl flex items-center gap-2.5 justify-center text-center shadow-sm"
                 >
-                  <IconComp className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <IconComp className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span className="truncate">{item.text}</span>
                 </div>
               );
@@ -663,7 +660,7 @@ export default function LandingPage() {
                       className={`font-bold text-xs rounded-xl h-9 px-4 ${
                         savedToNotebook
                           ? 'bg-emerald-50 text-emerald-800 border-emerald-400'
-                          : 'bg-emerald-600 hover:!bg-emerald-500 !text-white border-0'
+                          : 'bg-gradient-to-r from-emerald-600 to-teal-500 hover:!from-emerald-500 hover:!to-teal-400 !text-white border-0 shadow-md shadow-emerald-600/25'
                       }`}
                     >
                       {savedToNotebook ? 'নোটবুকে সেভ হয়েছে!' : 'নোটবুকে সেভ করুন'}
@@ -1079,7 +1076,7 @@ export default function LandingPage() {
       </section>
 
       {/* 5. INTERACTIVE 5-MINUTE DAILY HABIT & EXAM CALCULATOR */}
-      <section className="py-16 md:py-24 bg-slate-900 text-white relative overflow-hidden">
+      <section className="py-16 md:py-24 bg-gradient-to-b from-white to-emerald-50/70 text-slate-900 relative overflow-hidden border-b border-gray-200">
         <div className="max-w-5xl mx-auto px-4 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -1107,8 +1104,8 @@ export default function LandingPage() {
                 onClick={() => setSelectedTargetExam(tab.id as any)}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   selectedTargetExam === tab.id
-                    ? 'bg-emerald-500 text-slate-950 font-black shadow-lg scale-105'
-                    : 'bg-white/10 text-white hover:bg-white/15'
+                    ? 'bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-black shadow-lg shadow-emerald-600/25 scale-105'
+                    : 'bg-white text-slate-600 border border-slate-200 hover:border-emerald-300 hover:text-emerald-700 shadow-sm'
                 }`}
               >
                 {tab.label}
@@ -1362,8 +1359,8 @@ export default function LandingPage() {
             className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs flex flex-col justify-between"
           >
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-slate-900 text-white flex items-center justify-center mb-4 shadow-sm">
-                <Clock className="w-6 h-6 text-emerald-400" />
+              <div className="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center mb-4 shadow-sm">
+                <Clock className="w-6 h-6 text-white" />
               </div>
               <h3 className="font-black text-lg text-slate-900 mb-2">পোমোডোরো ফোকাস টাইমার</h3>
               <p className="text-xs text-gray-600 leading-relaxed font-normal">
@@ -1409,133 +1406,15 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* FOUNDER & ENGINEERING ARCHITECTURE SECTION (JOY CHANDRA UDAY) */}
-      <section className="py-16 md:py-24 bg-white border-b border-gray-200 relative overflow-hidden">
-        <div className="max-w-5xl mx-auto px-4 relative z-10">
-          <div className="bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 rounded-3xl p-8 sm:p-12 text-white border border-emerald-500/20 shadow-2xl relative overflow-hidden">
-            {/* Background decorative glow */}
-            <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-60 h-60 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-              {/* Left Column: Founder Bio & Philosophy */}
-              <div className="lg:col-span-7 space-y-4">
-                <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight m-0">
-                  জয় চন্দ্র উদয় (Joy Chandra Uday)
-                </h2>
-
-                <p className="text-xs sm:text-sm text-emerald-200/90 font-medium m-0">
-                  সফটওয়্যার ইঞ্জিনিয়ার • কো-ফাউন্ডার (Co-Founder),{' '}
-                  <a
-                    href="https://g2gdigital.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-amber-300 hover:text-amber-200 underline underline-offset-4 font-bold transition-colors inline-flex items-center gap-1"
-                  >
-                    G2G Digital <ExternalLink className="w-3 h-3" />
-                  </a>
-                </p>
-
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
-                  নীলক্ষেতের ভারী গাইডবই বয়ে বেড়ানো ছাড়াই ছোট ছোট সেশনে বিগত বছরের প্রশ্ন দিয়ে প্র্যাকটিস করা যায় — <strong>{siteConfig.name}</strong> ঠিক এটাই করে।
-                </p>
-
-                {/* Backlink Action Buttons */}
-                <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                  <a
-                    href="https://joychandrauday-nexus.vercel.app/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all"
-                  >
-                    <Globe className="w-3.5 h-3.5" />
-                    <span>পোর্টফোলিও ওয়েবসাইট</span>
-                  </a>
-
-                  <a
-                    href="https://github.com/joychandrauday"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs transition-all"
-                  >
-                    <GithubOutlined className="text-sm" />
-                    <span>GitHub Profile</span>
-                  </a>
-
-                  <a
-                    href="https://www.linkedin.com/in/joychandraudayy/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs transition-all"
-                  >
-                    <LinkedinOutlined className="text-sm text-blue-400" />
-                    <span>LinkedIn</span>
-                  </a>
-                </div>
-              </div>
-
-              {/* Right Column: Engineering Principles & G2G Pillars */}
-              <div className="lg:col-span-5 bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-md space-y-4">
-                <h4 className="text-xs font-black uppercase tracking-wider text-emerald-300 border-b border-white/10 pb-2 m-0 flex items-center justify-between">
-                  <span>কীভাবে কাজ করে</span>
-                </h4>
-
-                <div className="space-y-3 text-xs">
-                  <div className="flex items-start gap-2.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" />
-                    <div>
-                      <span className="font-bold text-white block">প্রতিদিনের রিভিশন:</span>
-                      <span className="text-slate-400 leading-normal">
-                        ভুলে যাওয়া প্রশ্ন আবার সামনে আসে, তাই পড়াটা শেষ পর্যন্ত টিকে থাকে।
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-2.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-teal-400 mt-1.5 shrink-0" />
-                    <div>
-                      <span className="font-bold text-white block">Owl AI-কে জিজ্ঞেস করুন:</span>
-                      <span className="text-slate-400 leading-normal">
-                        সংবিধান, মুক্তিযুদ্ধ, বিগত বছরের ট্র্যাপ প্রশ্ন — সরাসরি জিজ্ঞেস করে উত্তর নাও।
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-2.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1.5 shrink-0" />
-                    <div>
-                      <span className="font-bold text-white block">ফলাফল নিজেই দেখা যায়:</span>
-                      <span className="text-slate-400 leading-normal">
-                        দিনে ৫ মিনিট করে পড়লে মাসে প্রায় আড়াই ঘণ্টা রিভিশন হয় — স্কোর আর স্ট্রিকে সেটা দেখা যায়।
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
-                  <span>অভিভাবক ব্র্যান্ড: <strong>{siteConfig.parentBrand}</strong></span>
-                  <a
-                    href="mailto:joychandraud@gmail.com"
-                    className="text-emerald-300 hover:text-emerald-200 font-semibold"
-                  >
-                    যোগাযোগ করুন →
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* 8. CALL TO ACTION FINALE */}
       <section className="py-16 md:py-24 max-w-5xl mx-auto px-4">
-        <div className="bg-gradient-to-r from-emerald-950 via-slate-950 to-emerald-900 text-white rounded-3xl p-8 sm:p-14 shadow-2xl relative overflow-hidden text-center">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
+        <div className="bg-gradient-to-r from-emerald-50 via-white to-amber-50 border border-emerald-200 text-slate-900 rounded-3xl p-8 sm:p-14 shadow-xl shadow-emerald-900/5 relative overflow-hidden text-center">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-400/15 rounded-full blur-2xl pointer-events-none" />
           <div className="relative z-10 max-w-2xl mx-auto">
-            <h2 className="text-2xl sm:text-4xl font-black text-white mb-4 tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-4xl font-black text-slate-900 mb-4 tracking-tight leading-tight">
               আজকের ১০ দিয়ে শুরু করো
             </h2>
-            <p className="text-xs sm:text-base text-emerald-100/80 font-normal mb-8 leading-relaxed">
+            <p className="text-xs sm:text-base text-slate-600 font-normal mb-8 leading-relaxed">
               প্রতিদিন ১০টা যাচাই করা প্রশ্ন। ৫ মিনিট লাগে। স্কোর আর স্ট্রিক সেভ থাকে।
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
@@ -1552,13 +1431,13 @@ export default function LandingPage() {
               <Link href="/profile">
                 <Button
                   size="large"
-                  className="bg-white/10 hover:!bg-white/20 !text-white font-bold rounded-2xl h-13 px-6 text-sm sm:text-base border-white/20"
+                  className="bg-white hover:!bg-emerald-50 !text-emerald-900 font-bold rounded-2xl h-13 px-6 text-sm sm:text-base border-emerald-200 shadow-sm"
                 >
                   আমার প্রোফাইল সেট করুন
                 </Button>
               </Link>
               <div className="w-full text-center">
-                <Link href="/prepare" className="text-sm font-bold text-emerald-200 hover:text-white underline underline-offset-4">
+                <Link href="/prepare" className="text-sm font-bold text-emerald-700 hover:text-emerald-900 underline underline-offset-4">
                   সব পরীক্ষার এক জায়গায় প্রস্তুতি দেখো →
                 </Link>
               </div>

@@ -59,6 +59,8 @@ const drawerSections = [
       { key: 'bangla-shobdo', label: 'বাংলা শব্দ উৎস', href: '/bangla/shobdo', icon: <GlobalOutlined className="text-cyan-600" /> },
       { key: 'bangla', label: 'বাংলা হাব ও বাগধারা', href: '/bangla', icon: <BookOutlined className="text-teal-600" /> },
       { key: 'focus-writing', label: 'ব্যাংক ফোকাস রাইটিং', href: '/focus-writing', icon: <BankOutlined className="text-emerald-700" /> },
+      { key: 'bcs-written', label: 'বিসিএস লিখিত প্রস্তুতি', href: '/prepare/bcs/written', icon: <BookOutlined className="text-indigo-600" /> },
+      { key: 'bank-written', label: 'ব্যাংক লিখিত প্রস্তুতি', href: '/prepare/bank/written', icon: <BankOutlined className="text-emerald-600" /> },
       { key: 'math', label: 'গণিত প্রস্তুতি', href: '/math', icon: <CalculatorOutlined className="text-blue-600" /> },
       { key: 'translation', label: 'অনুবাদ স্টুডিও', href: '/translation', icon: <ReadOutlined className="text-indigo-600" /> },
     ],
@@ -74,6 +76,7 @@ const drawerSections = [
       { key: 'question-bank', label: 'স্মার্ট প্রশ্নব্যাংক', href: '/question-bank', icon: <BookOutlined className="text-blue-500" /> },
       { key: 'daily-10', label: 'আজকের ১০ চ্যালেঞ্জ', href: '/daily-10', icon: <TrophyOutlined className="text-amber-600" /> },
       { key: 'packs', label: 'রিপিট রাডার প্যাক', href: '/packs', icon: <FireOutlined className="text-orange-500" /> },
+      { key: 'campaign', label: 'সার্ভাইভার ক্যাম্পেইন', href: '/campaign', icon: <ThunderboltFilled className="text-rose-500" /> },
     ],
   },
   {

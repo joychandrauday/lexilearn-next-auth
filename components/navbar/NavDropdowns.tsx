@@ -36,6 +36,33 @@ const prepDropdownItems: MenuProps['items'] = [
     ),
   },
   {
+    key: 'today',
+    icon: <CalendarOutlined className="text-teal-600 text-sm" />,
+    label: (
+      <Link href="/today" className="font-semibold text-gray-700 text-xs py-1 block">
+        আজকের দিন
+      </Link>
+    ),
+  },
+  {
+    key: 'bcs-written',
+    icon: <BookOutlined className="text-indigo-600 text-sm" />,
+    label: (
+      <Link href="/prepare/bcs/written" className="font-semibold text-gray-700 text-xs py-1 block">
+        বিসিএস লিখিত প্রস্তুতি
+      </Link>
+    ),
+  },
+  {
+    key: 'bank-written',
+    icon: <BankOutlined className="text-emerald-600 text-sm" />,
+    label: (
+      <Link href="/prepare/bank/written" className="font-semibold text-gray-700 text-xs py-1 block">
+        ব্যাংক লিখিত প্রস্তুতি
+      </Link>
+    ),
+  },
+  {
     key: 'bank-ad-routine',
     icon: <CalendarOutlined className="text-emerald-600 text-sm" />,
     label: (
@@ -192,6 +219,33 @@ const practiceDropdownItems: MenuProps['items'] = [
       </Link>
     ),
   },
+  {
+    key: 'daily-10',
+    icon: <TrophyOutlined className="text-amber-600 text-sm" />,
+    label: (
+      <Link href="/daily-10" className="font-semibold text-gray-700 text-xs py-1 block">
+        আজকের ১০
+      </Link>
+    ),
+  },
+  {
+    key: 'packs',
+    icon: <FireOutlined className="text-orange-500 text-sm" />,
+    label: (
+      <Link href="/packs" className="font-semibold text-gray-700 text-xs py-1 block">
+        রিপিট রাডার প্যাক
+      </Link>
+    ),
+  },
+  {
+    key: 'campaign',
+    icon: <ThunderboltFilled className="text-rose-500 text-sm" />,
+    label: (
+      <Link href="/campaign" className="font-semibold text-gray-700 text-xs py-1 block">
+        সার্ভাইভার ক্যাম্পেইন
+      </Link>
+    ),
+  },
 ];
 
 const resourceDropdownItems: MenuProps['items'] = [
@@ -255,6 +309,15 @@ const resourceDropdownItems: MenuProps['items'] = [
     label: (
       <Link href="/panic-sheet" className="font-semibold text-gray-700 text-xs py-1 block">
         পরীক্ষার রিভিশন শিট
+      </Link>
+    ),
+  },
+  {
+    key: 'circulars',
+    icon: <CalendarOutlined className="text-rose-500 text-sm" />,
+    label: (
+      <Link href="/circulars" className="font-semibold text-gray-700 text-xs py-1 block">
+        সার্কুলার ও শেষ তারিখ
       </Link>
     ),
   },

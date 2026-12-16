@@ -45,7 +45,10 @@ export default function MobileDrawer({ open, onClose, pathname, user }: Props) {
       links: [
         { key: 'dashboard', label: 'ড্যাশবোর্ড', href: '/dashboard', icon: <HomeOutlined /> },
         { key: 'daily-capsule', label: 'দৈনিক ক্যাপসুল', href: '/daily-capsule', icon: <ThunderboltOutlined /> },
+        { key: 'today', label: 'আজকের দিন', href: '/today', icon: <CalendarOutlined className="text-teal-600" /> },
         { key: 'prepare', label: 'এক জায়গায় সব পরীক্ষার প্রস্তুতি', href: '/prepare', icon: <BookOutlined className="text-[#0F766E]" /> },
+        { key: 'bcs-written', label: 'বিসিএস লিখিত প্রস্তুতি', href: '/prepare/bcs/written', icon: <BookOutlined className="text-indigo-600" /> },
+        { key: 'bank-written', label: 'ব্যাংক লিখিত প্রস্তুতি', href: '/prepare/bank/written', icon: <BankOutlined className="text-emerald-600" /> },
       ],
     },
     {
@@ -72,6 +75,9 @@ export default function MobileDrawer({ open, onClose, pathname, user }: Props) {
         { key: 'cloze', label: 'ক্লজ টেস্ট', href: '/cloze', icon: <ReadOutlined /> },
         { key: 'spelling', label: 'বানান শুদ্ধিকরণ', href: '/spelling', icon: <CheckCircleFilled /> },
         { key: 'question-bank', label: 'স্মার্ট প্রশ্নব্যাংক', href: '/question-bank', icon: <BookOutlined /> },
+        { key: 'daily-10', label: 'আজকের ১০', href: '/daily-10', icon: <TrophyOutlined className="text-amber-600" /> },
+        { key: 'packs', label: 'রিপিট রাডার প্যাক', href: '/packs', icon: <FireOutlined className="text-orange-500" /> },
+        { key: 'campaign', label: 'সার্ভাইভার ক্যাম্পেইন', href: '/campaign', icon: <ThunderboltFilled className="text-rose-500" /> },
       ],
     },
     {

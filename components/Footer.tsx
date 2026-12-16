@@ -1,71 +1,144 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { Facebook, Globe, Mail } from 'lucide-react';
 import { siteConfig } from '../lib/config/site';
-import { toBnDigits } from '../lib/bn-digits';
 
-const LINKS = [
-  { href: '/today', label: 'আজকের দিন' },
-  { href: '/daily-10', label: 'আজকের ১০' },
-  { href: '/question-bank', label: 'প্রশ্নব্যাংক' },
-  { href: '/circulars', label: 'সার্কুলার' },
-  { href: '/login', label: 'লগইন' },
+const COLUMNS: Array<{ title: string; links: Array<{ href: string; label: string }> }> = [
+  {
+    title: 'প্রস্তুতি',
+    links: [
+      { href: '/prepare/bank', label: 'ব্যাংক' },
+      { href: '/prepare/bcs', label: 'বিসিএস' },
+      { href: '/prepare/ntrca', label: 'এনটিআরসিএ' },
+      { href: '/prepare/primary', label: 'প্রাথমিক শিক্ষক' },
+      { href: '/prepare/govt', label: 'সরকারি চাকরি' },
+      { href: '/prepare/bcs/mock', label: 'ফুল মক টেস্ট' },
+    ],
+  },
+  {
+    title: 'অনুশীলন',
+    links: [
+      { href: '/today', label: 'আজকের দিন' },
+      { href: '/daily-10', label: 'আজকের ১০' },
+      { href: '/question-bank', label: 'প্রশ্নব্যাংক' },
+      { href: '/packs', label: 'প্যাক' },
+      { href: '/words', label: 'শব্দভাণ্ডার' },
+      { href: '/flashcards', label: 'ফ্ল্যাশকার্ড' },
+    ],
+  },
+  {
+    title: 'টুলস',
+    links: [
+      { href: '/focus-writing', label: 'ফোকাস রাইটিং' },
+      { href: '/translation', label: 'অনুবাদ স্টুডিও' },
+      { href: '/pomodoro', label: 'পোমোডোরো' },
+      { href: '/planner', label: 'স্টাডি প্ল্যানার' },
+      { href: '/notebook', label: 'নোটবুক' },
+      { href: '/mistakes', label: 'ভুলের খাতা' },
+    ],
+  },
+  {
+    title: 'তথ্য',
+    links: [
+      { href: '/circulars', label: 'সার্কুলার' },
+      { href: '/news-archive', label: 'সংবাদের আর্কাইভ' },
+      { href: '/feed', label: 'প্রস্তুতির ফিড' },
+      { href: '/about', label: 'আমাদের সম্পর্কে' },
+      { href: '/privacy', label: 'প্রাইভেসি নীতি' },
+      { href: '/terms', label: 'ব্যবহারের শর্তাবলি' },
+    ],
+  },
 ];
 
 export default function Footer() {
   return (
     <footer className="border-t border-gray-200 bg-white">
-      <div className="max-w-6xl mx-auto px-4 py-10">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
-          <div>
+      <div className="h-1 bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400" />
+      <div className="max-w-6xl mx-auto px-4 py-12">
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-8">
+          <div className="col-span-2">
             <Link href="/" className="flex items-center gap-2.5">
               <Image
                 src="/iconflat.png"
                 alt="OwlPrep লোগো"
-                width={32}
-                height={32}
+                width={36}
+                height={36}
                 className="object-contain"
               />
-              <span className="font-black text-gray-900 text-lg tracking-tight">
+              <span className="font-black text-gray-900 text-xl tracking-tight">
                 {siteConfig.name}
               </span>
             </Link>
-            <p className="text-sm text-gray-500 mt-2 mb-0">
-              বিসিএস আর ব্যাংক চাকরির প্রস্তুতি
+            <p className="text-sm text-gray-500 mt-3 leading-relaxed max-w-xs">
+              {siteConfig.subTagline} — বিগত বছরের যাচাই করা প্রশ্ন, ছোট রিভিশন সেশন আর Owl AI।
             </p>
+            <p className="text-xs font-bold text-gray-400 mt-2">
+              {siteConfig.parentBrand}-এর একটি পণ্য
+            </p>
+            <div className="flex items-center gap-2 mt-4">
+              <a
+                href={siteConfig.creator.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="ফেসবুক পেজ"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-700 hover:bg-emerald-600 hover:text-white transition"
+              >
+                <Facebook className="w-4 h-4" />
+              </a>
+              <a
+                href={`mailto:${siteConfig.links.supportEmail}`}
+                aria-label="ইমেইল"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-700 hover:bg-emerald-600 hover:text-white transition"
+              >
+                <Mail className="w-4 h-4" />
+              </a>
+              <a
+                href={siteConfig.links.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="ওয়েবসাইট"
+                className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-700 hover:bg-emerald-600 hover:text-white transition"
+              >
+                <Globe className="w-4 h-4" />
+              </a>
+            </div>
           </div>
 
-          <nav aria-label="ফুটার লিংক" className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {LINKS.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="text-sm font-bold text-gray-600 hover:text-emerald-700"
-              >
-                {l.label}
-              </Link>
-            ))}
-          </nav>
+          {COLUMNS.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <h3 className="text-xs font-black uppercase tracking-wider text-emerald-700 m-0 mb-3">
+                {col.title}
+              </h3>
+              <ul className="list-none p-0 m-0 space-y-2">
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      className="text-sm font-bold text-gray-600 hover:text-emerald-700 hover:translate-x-0.5 inline-block transition-all"
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-6 text-xs">
-          <a
-            href={siteConfig.creator.facebookUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-bold text-gray-500 hover:text-emerald-700"
-          >
-            ফেসবুক পেজ
-          </a>
-          <a
-            href={`mailto:${siteConfig.links.supportEmail}`}
-            className="font-bold text-gray-500 hover:text-emerald-700"
-          >
-            {siteConfig.links.supportEmail}
-          </a>
-        </div>
-
-        <div className="border-t border-gray-100 mt-6 pt-4 text-xs text-gray-400">
-          {`© ${toBnDigits(new Date().getFullYear())} ${siteConfig.name} by ${siteConfig.parentBrand} — সর্বস্বত্ব সংরক্ষিত।`}
+        <div className="border-t border-gray-100 mt-10 pt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-400">
+          <span>
+            © {new Date().getFullYear()} {siteConfig.name} by {siteConfig.parentBrand} — সর্বস্বত্ব সংরক্ষিত।
+          </span>
+          <span className="flex items-center gap-4">
+            <Link href="/privacy" className="font-bold text-gray-500 hover:text-emerald-700">প্রাইভেসি</Link>
+            <Link href="/terms" className="font-bold text-gray-500 hover:text-emerald-700">শর্তাবলি</Link>
+            <a
+              href={`mailto:${siteConfig.links.supportEmail}`}
+              className="font-bold text-gray-500 hover:text-emerald-700"
+            >
+              {siteConfig.links.supportEmail}
+            </a>
+          </span>
         </div>
       </div>
     </footer>

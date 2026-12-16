@@ -8,7 +8,7 @@ import { useSession } from 'next-auth/react';
 import {
   HomeOutlined,
   ReadOutlined,
-  TrophyOutlined,
+  BookOutlined,
   MenuOutlined,
   CalendarOutlined,
 } from '@ant-design/icons';
@@ -24,8 +24,8 @@ const BottomNavDrawer = dynamic(() => import('./navbar/BottomNavDrawer'), { ssr:
 const navItems = [
   { label: 'হোম', href: '/', icon: HomeOutlined },
   { label: 'ভোকাবুলারি', href: '/words', icon: ReadOutlined },
+  { label: 'প্রস্তুতি', href: '/prepare', icon: BookOutlined },
   { label: 'আজকের দিন', href: '/today', icon: CalendarOutlined },
-  { label: 'আজকের ১০', href: '/daily-10', icon: TrophyOutlined },
 ];
 
 export default function BottomNav() {
