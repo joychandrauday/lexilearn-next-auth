@@ -13,7 +13,7 @@
  *    published note; preserves previously linked resources.
  *  - Draft typo fix at import: Note 04 "discussed about the mater." -> "matter."
  *
- * Usage: node scripts/import-topic-notes.mjs [--dry-run] [--dir <path>]
+ * Usage: node scripts/import-topic-notes.mjs [--dry-run] [--dir <path>] [--only=61,62,...]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -85,9 +85,25 @@ const NOTES = [
   { n: '24', file: 'owlprep-note-24-international-organisations-draft-2026-12-16.md', topicKey: 'international-organisations' },
   { n: '28', file: 'owlprep-note-28-banking-gk-bangladesh-draft-2026-12-16.md', topicKey: 'bangladesh-gk' },
   { n: '30', file: 'owlprep-note-30-international-countries-capitals-geography-draft-2026-12-16.md', topicKey: 'countries-capitals-world-geography' },
+  // Batch 7 (61-70) lives in ../owlprep-notes-61-70-drafts-2026-12-16 — run with --dir + --only.
+  { n: '61', file: 'owlprep-note-61-english-articles-determiners-agreement-draft-2026-12-16.md', topicKey: 'grammar-articles-determiners-agreement' },
+  { n: '62', file: 'owlprep-note-62-current-affairs-bank-draft-2026-12-16.md', topicKey: 'current-affairs' },
+  { n: '63', file: 'owlprep-note-63-ict-technology-gk-draft-2026-12-16.md', topicKey: 'ict-technology' },
+  { n: '64', file: 'owlprep-note-64-bangla-literature-history-periodicals-poetics-draft-2026-12-16.md', topicKey: 'literature-history-periodicals-poetics' },
+  { n: '65', file: 'owlprep-note-65-international-history-politics-current-affairs-draft-2026-12-16.md', topicKey: 'international-history-politics-current-affairs' },
+  { n: '66', file: 'owlprep-note-66-quantitative-reasoning-draft-2026-12-16.md', topicKey: 'quantitative-reasoning' },
+  { n: '67', file: 'owlprep-note-67-population-society-culture-draft-2026-12-16.md', topicKey: 'population-society-culture' },
+  { n: '68', file: 'owlprep-note-68-values-professional-ethics-draft-2026-12-16.md', topicKey: 'values-professional-ethics' },
+  { n: '69', file: 'owlprep-note-69-geography-environment-bangladesh-draft-2026-12-16.md', topicKey: 'geography-environment-of-bangladesh' },
+  { n: '70', file: 'owlprep-note-70-number-system-digital-logic-draft-2026-12-16.md', topicKey: 'number-system-digital-logic' },
   // 59/60 MULTI-TOPIC merges handled separately below (Joy decision 2026-12-16):
 ];
-const PUBLISH = new Set(['01', '03', '04', '05', '06', '09', '10', '11', '13', '15', '19', '20', '42', '43', '45', '46', '51', '53', '33', '34', '36', '38', '41', '54', '55', '44', '47', '52', '58', '56', '22', '24', '28', '30', '31', '32', '37', '48', '49', '50']);
+const PUBLISH = new Set(['01', '03', '04', '05', '06', '09', '10', '11', '13', '15', '19', '20', '42', '43', '45', '46', '51', '53', '33', '34', '36', '38', '41', '54', '55', '44', '47', '52', '58', '56', '22', '24', '28', '30', '31', '32', '37', '48', '49', '50', '61', '63', '64', '66', '68', '70']);
+
+// --only=61,62,... limits a run to those notes (single importer, same lock).
+const onlyArg = argv.find((a) => a.startsWith('--only='));
+const ONLY = onlyArg ? new Set(onlyArg.slice('--only='.length).split(',').map((s) => s.trim()).filter(Boolean)) : null;
+const ACTIVE_NOTES = ONLY ? NOTES.filter((n) => ONLY.has(n.n)) : NOTES;
 
 // Joy mapping decisions: 59 merges into Note 01's topic; 60 into Note 11's topic.
 const MERGES = [
@@ -198,7 +214,7 @@ function loadEnvLocal() {
 }
 
 // Validate mapping first
-for (const note of NOTES) {
+for (const note of ACTIVE_NOTES) {
   if (!topicByKey.has(note.topicKey)) {
     console.error(`UNKNOWN topicKey for note ${note.n}: ${note.topicKey}`);
     process.exit(1);
@@ -209,9 +225,9 @@ for (const note of NOTES) {
   }
 }
 console.log(`Notes dir: ${NOTES_DIR}`);
-console.log(`Plan: import ${NOTES.length} drafts; publish approved: ${[...PUBLISH].join(', ')}${dryRun ? ' (DRY RUN)' : ''}`);
+console.log(`Plan: import ${ACTIVE_NOTES.length} drafts; publish approved: ${[...PUBLISH].join(', ')}${dryRun ? ' (DRY RUN)' : ''}`);
 
-const parsed = NOTES.map((note) => {
+const parsed = ACTIVE_NOTES.map((note) => {
   const topic = topicByKey.get(note.topicKey);
   const raw = fs.readFileSync(path.join(NOTES_DIR, note.file), 'utf8');
   const glitches = (raw.match(/\uFFFD/g) || []).length;
@@ -298,7 +314,7 @@ function dedupeLines(existingBody, appendBody) {
   }
   return kept.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
-for (const merge of MERGES) {
+for (const merge of ONLY ? [] : MERGES) {
   const file = path.join(NOTES_DIR, merge.file);
   if (!fs.existsSync(file)) { console.log(`  MERGE ${merge.n}: file missing — skipped`); continue; }
   const rawText = fs.readFileSync(file, 'utf8');
