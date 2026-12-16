@@ -14,6 +14,7 @@ export interface PrepareSubject {
   key: string;
   canonical: string;
   labelBn: string;
+  labelEn?: string;
   order: number;
 }
 
@@ -23,7 +24,18 @@ export interface PrepareTopic {
   subjectKey: string;
   canonical: string;
   labelBn: string;
+  labelEn?: string;
   order: number;
+}
+
+/** User-facing topic name: English (Joy decision 2026-12-16), Bengali fallback. */
+export function topicDisplayLabel(topic?: PrepareTopic | null, fallback?: string): string {
+  return topic?.labelEn || topic?.canonical || topic?.labelBn || fallback || topic?.key || '';
+}
+
+/** User-facing subject name in English (canonical), Bengali fallback. */
+export function subjectDisplayLabelEn(subject?: PrepareSubject | null, fallback?: string): string {
+  return subject?.labelEn || subject?.canonical || subject?.labelBn || fallback || subject?.key || '';
 }
 
 export const PREPARE_SUBJECTS: PrepareSubject[] = taxonomyJson.subjects as PrepareSubject[];

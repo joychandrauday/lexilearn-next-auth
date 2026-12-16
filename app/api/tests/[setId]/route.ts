@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectDb } from '../../../../lib/db';
 import TestSet from '../../../../lib/models/TestSet';
 import { ensureTestSet, getSetQuestionDocs } from '../../../../lib/prepare/test-sets';
-import { getPrepareSubject, getPrepareTopic, subjectKeyForCanonical, topicKeyForBankRow } from '../../../../lib/prepare/taxonomy';
+import { getPrepareSubject, getPrepareTopic, topicDisplayLabel, subjectKeyForCanonical, topicKeyForBankRow } from '../../../../lib/prepare/taxonomy';
 import { getSeedBlueprint, getTrack } from '../../../../lib/prepare/blueprints';
 
 export const dynamic = 'force-dynamic';
@@ -43,7 +43,7 @@ export async function GET(
         subjectKey,
         subjectLabelBn: subjectKey ? getPrepareSubject(subjectKey)?.labelBn || d.subjectLabelBn : d.subjectLabelBn,
         topicKey,
-        topicLabelBn: topicKey ? getPrepareTopic(topicKey)?.labelBn || d.topicLabelBn : d.topicLabelBn,
+        topicLabelBn: topicKey ? topicDisplayLabel(getPrepareTopic(topicKey), d.topicLabelBn) : d.topicLabelBn,
         isPractice: Boolean(d.isPractice),
         repeatCount: d.repeatGroupId && Array.isArray(d.examTags) && d.examTags.length > 0 ? d.examTags.length : d.repeatCount || 1,
       };

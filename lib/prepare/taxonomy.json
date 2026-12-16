@@ -4,73 +4,85 @@
       "key": "bangla",
       "canonical": "Bangla",
       "labelBn": "বাংলা",
-      "order": 1
+      "order": 1,
+      "labelEn": "Bangla"
     },
     {
       "key": "english",
       "canonical": "English",
       "labelBn": "ইংরেজি",
-      "order": 2
+      "order": 2,
+      "labelEn": "English"
     },
     {
       "key": "math",
       "canonical": "Mathematics",
       "labelBn": "গণিত",
-      "order": 3
+      "order": 3,
+      "labelEn": "Mathematics"
     },
     {
       "key": "mental-ability",
       "canonical": "Mental Ability & Analytical",
       "labelBn": "মেধা ও বিশ্লেষণী দক্ষতা",
-      "order": 4
+      "order": 4,
+      "labelEn": "Mental Ability & Analytical"
     },
     {
       "key": "bangladesh-affairs",
       "canonical": "Bangladesh Affairs",
       "labelBn": "বাংলাদেশ বিষয়াবলি",
-      "order": 5
+      "order": 5,
+      "labelEn": "Bangladesh Affairs"
     },
     {
       "key": "international-affairs",
       "canonical": "International Affairs",
       "labelBn": "আন্তর্জাতিক বিষয়াবলি",
-      "order": 6
+      "order": 6,
+      "labelEn": "International Affairs"
     },
     {
       "key": "general-knowledge",
       "canonical": "General Knowledge",
       "labelBn": "সাধারণ জ্ঞান",
-      "order": 7
+      "order": 7,
+      "labelEn": "General Knowledge"
     },
     {
       "key": "banking-gk",
       "canonical": "Banking & GK",
       "labelBn": "ব্যাংকিং ও সাধারণ জ্ঞান",
-      "order": 8
+      "order": 8,
+      "labelEn": "Banking & GK"
     },
     {
       "key": "ict",
       "canonical": "ICT",
       "labelBn": "তথ্য ও যোগাযোগ প্রযুক্তি",
-      "order": 9
+      "order": 9,
+      "labelEn": "ICT"
     },
     {
       "key": "general-science",
       "canonical": "General Science",
       "labelBn": "সাধারণ বিজ্ঞান",
-      "order": 10
+      "order": 10,
+      "labelEn": "General Science"
     },
     {
       "key": "geography-environment",
       "canonical": "Geography & Environment",
       "labelBn": "ভূগোল ও পরিবেশ",
-      "order": 11
+      "order": 11,
+      "labelEn": "Geography & Environment"
     },
     {
       "key": "ethics-governance",
       "canonical": "Ethics & Governance",
       "labelBn": "নৈতিকতা ও সুশাসন",
-      "order": 12
+      "order": 12,
+      "labelEn": "Ethics & Governance"
     }
   ],
   "topics": [
@@ -80,7 +92,8 @@
       "subjectKey": "bangla",
       "canonical": "Grammar & Sentence",
       "labelBn": "ব্যাকরণ ও বাক্য",
-      "order": 1
+      "order": 1,
+      "labelEn": "Grammar & Sentence"
     },
     {
       "key": "literature-ancient-medieval",
@@ -88,7 +101,8 @@
       "subjectKey": "bangla",
       "canonical": "Literature: Ancient & Medieval",
       "labelBn": "সাহিত্য: প্রাচীন ও মধ্যযুগ",
-      "order": 2
+      "order": 2,
+      "labelEn": "Literature: Ancient & Medieval"
     },
     {
       "key": "literature-authors-works",
@@ -96,7 +110,8 @@
       "subjectKey": "bangla",
       "canonical": "Literature: Authors & Works",
       "labelBn": "সাহিত্য: লেখক ও রচনা",
-      "order": 3
+      "order": 3,
+      "labelEn": "Literature: Authors & Works"
     },
     {
       "key": "literature-history-periodicals-poetics",
@@ -104,7 +119,8 @@
       "subjectKey": "bangla",
       "canonical": "Literature: History, Periodicals & Poetics",
       "labelBn": "সাহিত্য: ইতিহাস, পত্রিকা ও কাব্যতত্ত্ব",
-      "order": 4
+      "order": 4,
+      "labelEn": "Literature: History, Periodicals & Poetics"
     },
     {
       "key": "other-bangla",
@@ -112,7 +128,8 @@
       "subjectKey": "bangla",
       "canonical": "Other",
       "labelBn": "অন্যান্য",
-      "order": 5
+      "order": 5,
+      "labelEn": "Other"
     },
     {
       "key": "phonetics-letters-spelling",
@@ -120,7 +137,8 @@
       "subjectKey": "bangla",
       "canonical": "Phonetics, Letters & Spelling",
       "labelBn": "ধ্বনি, বর্ণ ও বানান",
-      "order": 6
+      "order": 6,
+      "labelEn": "Phonetics, Letters & Spelling"
     },
     {
       "key": "vocabulary-idioms",
@@ -128,7 +146,8 @@
       "subjectKey": "bangla",
       "canonical": "Vocabulary & Idioms",
       "labelBn": "শব্দভাণ্ডার ও বাগধারা",
-      "order": 7
+      "order": 7,
+      "labelEn": "Vocabulary & Idioms"
     },
     {
       "key": "word-formation-sandhi-samas-prefix-suffix",
@@ -136,7 +155,8 @@
       "subjectKey": "bangla",
       "canonical": "Word Formation (Sandhi, Samas, Prefix & Suffix)",
       "labelBn": "শব্দগঠন (সন্ধি, সমাস, উপসর্গ ও প্রত্যয়)",
-      "order": 8
+      "order": 8,
+      "labelEn": "Word Formation (Sandhi, Samas, Prefix & Suffix)"
     },
     {
       "key": "analogy-sentence-completion",
@@ -144,7 +164,8 @@
       "subjectKey": "english",
       "canonical": "Analogy & Sentence Completion",
       "labelBn": "সাদৃশ্য ও বাক্য পূরণ",
-      "order": 1
+      "order": 1,
+      "labelEn": "Analogy & Sentence Completion"
     },
     {
       "key": "comprehension-translation",
@@ -152,7 +173,8 @@
       "subjectKey": "english",
       "canonical": "Comprehension & Translation",
       "labelBn": "অনুধাবন ও অনুবাদ",
-      "order": 2
+      "order": 2,
+      "labelEn": "Comprehension & Translation"
     },
     {
       "key": "grammar-articles-determiners-agreement",
@@ -160,7 +182,8 @@
       "subjectKey": "english",
       "canonical": "Grammar: Articles, Determiners & Agreement",
       "labelBn": "ব্যাকরণ: Article, Determiner ও Agreement",
-      "order": 3
+      "order": 3,
+      "labelEn": "Grammar: Articles, Determiners & Agreement"
     },
     {
       "key": "grammar-parts-of-speech-sentence-structure",
@@ -168,7 +191,8 @@
       "subjectKey": "english",
       "canonical": "Grammar: Parts of Speech & Sentence Structure",
       "labelBn": "ব্যাকরণ: পদ ও বাক্যগঠন",
-      "order": 4
+      "order": 4,
+      "labelEn": "Grammar: Parts of Speech & Sentence Structure"
     },
     {
       "key": "grammar-prepositions",
@@ -176,7 +200,8 @@
       "subjectKey": "english",
       "canonical": "Grammar: Prepositions",
       "labelBn": "ব্যাকরণ: Preposition",
-      "order": 5
+      "order": 5,
+      "labelEn": "Grammar: Prepositions"
     },
     {
       "key": "grammar-tense-voice-narration",
@@ -184,7 +209,8 @@
       "subjectKey": "english",
       "canonical": "Grammar: Tense, Voice & Narration",
       "labelBn": "ব্যাকরণ: Tense, Voice ও Narration",
-      "order": 6
+      "order": 6,
+      "labelEn": "Grammar: Tense, Voice & Narration"
     },
     {
       "key": "literature-authors-works-quotations",
@@ -192,7 +218,8 @@
       "subjectKey": "english",
       "canonical": "Literature: Authors, Works & Quotations",
       "labelBn": "সাহিত্য: লেখক, রচনা ও উদ্ধৃতি",
-      "order": 7
+      "order": 7,
+      "labelEn": "Literature: Authors, Works & Quotations"
     },
     {
       "key": "other-english",
@@ -200,7 +227,8 @@
       "subjectKey": "english",
       "canonical": "Other",
       "labelBn": "অন্যান্য",
-      "order": 8
+      "order": 8,
+      "labelEn": "Other"
     },
     {
       "key": "spelling-word-formation",
@@ -208,7 +236,8 @@
       "subjectKey": "english",
       "canonical": "Spelling & Word Formation",
       "labelBn": "বানান ও শব্দগঠন",
-      "order": 9
+      "order": 9,
+      "labelEn": "Spelling & Word Formation"
     },
     {
       "key": "vocabulary-idioms-phrases-one-word-substitution",
@@ -216,7 +245,8 @@
       "subjectKey": "english",
       "canonical": "Vocabulary: Idioms, Phrases & One-word Substitution",
       "labelBn": "শব্দভাণ্ডার: Idiom, Phrase ও এক কথায় প্রকাশ",
-      "order": 10
+      "order": 10,
+      "labelEn": "Vocabulary: Idioms, Phrases & One-word Substitution"
     },
     {
       "key": "vocabulary-synonym-antonym",
@@ -224,7 +254,8 @@
       "subjectKey": "english",
       "canonical": "Vocabulary: Synonym & Antonym",
       "labelBn": "শব্দভাণ্ডার: সমার্থক ও বিপরীত শব্দ",
-      "order": 11
+      "order": 11,
+      "labelEn": "Vocabulary: Synonym & Antonym"
     },
     {
       "key": "algebra-sets-functions",
@@ -232,7 +263,8 @@
       "subjectKey": "math",
       "canonical": "Algebra, Sets & Functions",
       "labelBn": "বীজগণিত, সেট ও ফাংশন",
-      "order": 1
+      "order": 1,
+      "labelEn": "Algebra, Sets & Functions"
     },
     {
       "key": "average-age-partnership",
@@ -240,7 +272,8 @@
       "subjectKey": "math",
       "canonical": "Average, Age & Partnership",
       "labelBn": "গড় ও বয়স",
-      "order": 2
+      "order": 2,
+      "labelEn": "Average, Age & Partnership"
     },
     {
       "key": "geometry-mensuration-trigonometry",
@@ -248,7 +281,8 @@
       "subjectKey": "math",
       "canonical": "Geometry, Mensuration & Trigonometry",
       "labelBn": "জ্যামিতি, পরিমাপ ও ত্রিকোণমিতি",
-      "order": 3
+      "order": 3,
+      "labelEn": "Geometry, Mensuration & Trigonometry"
     },
     {
       "key": "interest",
@@ -256,7 +290,8 @@
       "subjectKey": "math",
       "canonical": "Interest",
       "labelBn": "সুদ",
-      "order": 4
+      "order": 4,
+      "labelEn": "Interest"
     },
     {
       "key": "number-system-arithmetic-basics",
@@ -264,7 +299,8 @@
       "subjectKey": "math",
       "canonical": "Number System & Arithmetic Basics",
       "labelBn": "সংখ্যা পদ্ধতি ও পাটিগণিতের মূল",
-      "order": 5
+      "order": 5,
+      "labelEn": "Number System & Arithmetic Basics"
     },
     {
       "key": "other-math",
@@ -272,7 +308,8 @@
       "subjectKey": "math",
       "canonical": "Other",
       "labelBn": "অন্যান্য",
-      "order": 6
+      "order": 6,
+      "labelEn": "Other"
     },
     {
       "key": "percentage",
@@ -280,7 +317,8 @@
       "subjectKey": "math",
       "canonical": "Percentage",
       "labelBn": "শতকরা",
-      "order": 7
+      "order": 7,
+      "labelEn": "Percentage"
     },
     {
       "key": "probability-permutation-combination",
@@ -288,7 +326,8 @@
       "subjectKey": "math",
       "canonical": "Probability, Permutation & Combination",
       "labelBn": "সম্ভাবনা, বিন্যাস ও সমাবেশ",
-      "order": 8
+      "order": 8,
+      "labelEn": "Probability, Permutation & Combination"
     },
     {
       "key": "profit-loss-discount",
@@ -296,7 +335,8 @@
       "subjectKey": "math",
       "canonical": "Profit, Loss & Discount",
       "labelBn": "লাভ, ক্ষতি ও ছাড়",
-      "order": 9
+      "order": 9,
+      "labelEn": "Profit, Loss & Discount"
     },
     {
       "key": "ratio-proportion-mixture",
@@ -304,7 +344,8 @@
       "subjectKey": "math",
       "canonical": "Ratio, Proportion & Mixture",
       "labelBn": "অনুপাত, সমানুপাত ও মিশ্রণ",
-      "order": 10
+      "order": 10,
+      "labelEn": "Ratio, Proportion & Mixture"
     },
     {
       "key": "series-sequences-data-interpretation",
@@ -312,7 +353,8 @@
       "subjectKey": "math",
       "canonical": "Series, Sequences & Data Interpretation",
       "labelBn": "ধারা, ক্রম ও তথ্য ব্যাখ্যা",
-      "order": 11
+      "order": 11,
+      "labelEn": "Series, Sequences & Data Interpretation"
     },
     {
       "key": "speed-distance-trains-boats",
@@ -320,7 +362,8 @@
       "subjectKey": "math",
       "canonical": "Speed, Distance, Trains & Boats",
       "labelBn": "গতি, দূরত্ব, ট্রেন ও নৌকা",
-      "order": 12
+      "order": 12,
+      "labelEn": "Speed, Distance, Trains & Boats"
     },
     {
       "key": "time-work-pipes",
@@ -328,7 +371,8 @@
       "subjectKey": "math",
       "canonical": "Time, Work & Pipes",
       "labelBn": "সময়, কাজ ও নল-চৌবাচ্চা",
-      "order": 13
+      "order": 13,
+      "labelEn": "Time, Work & Pipes"
     },
     {
       "key": "lcm-hcf-divisibility",
@@ -336,7 +380,8 @@
       "subjectKey": "math",
       "canonical": "LCM, HCF & Divisibility",
       "labelBn": "ল.সা.গু, গ.সা.গু ও বিভাজ্যতা",
-      "order": 14
+      "order": 14,
+      "labelEn": "LCM, HCF & Divisibility"
     },
     {
       "key": "analogy-classification",
@@ -344,7 +389,8 @@
       "subjectKey": "mental-ability",
       "canonical": "Analogy & Classification",
       "labelBn": "সাদৃশ্য ও শ্রেণিবিভাগ",
-      "order": 1
+      "order": 1,
+      "labelEn": "Analogy & Classification"
     },
     {
       "key": "blood-relation-family",
@@ -352,7 +398,8 @@
       "subjectKey": "mental-ability",
       "canonical": "Blood Relation & Family",
       "labelBn": "রক্তসম্পর্ক ও পরিবার",
-      "order": 2
+      "order": 2,
+      "labelEn": "Blood Relation & Family"
     },
     {
       "key": "clock-calendar-mirror",
@@ -360,7 +407,8 @@
       "subjectKey": "mental-ability",
       "canonical": "Clock, Calendar & Mirror",
       "labelBn": "ঘড়ি, ক্যালেন্ডার ও আয়না",
-      "order": 3
+      "order": 3,
+      "labelEn": "Clock, Calendar & Mirror"
     },
     {
       "key": "coding-decoding",
@@ -368,7 +416,8 @@
       "subjectKey": "mental-ability",
       "canonical": "Coding-Decoding",
       "labelBn": "কোডিং-ডিকোডিং",
-      "order": 4
+      "order": 4,
+      "labelEn": "Coding-Decoding"
     },
     {
       "key": "data-sufficiency",
@@ -376,7 +425,8 @@
       "subjectKey": "mental-ability",
       "canonical": "Data Sufficiency",
       "labelBn": "তথ্য পর্যাপ্ততা",
-      "order": 5
+      "order": 5,
+      "labelEn": "Data Sufficiency"
     },
     {
       "key": "direction-distance",
@@ -384,7 +434,8 @@
       "subjectKey": "mental-ability",
       "canonical": "Direction & Distance",
       "labelBn": "দিক ও দূরত্ব",
-      "order": 6
+      "order": 6,
+      "labelEn": "Direction & Distance"
     },
     {
       "key": "number-letter-series",
@@ -392,7 +443,8 @@
       "subjectKey": "mental-ability",
       "canonical": "Number & Letter Series",
       "labelBn": "সংখ্যা ও বর্ণ ধারা",
-      "order": 7
+      "order": 7,
+      "labelEn": "Number & Letter Series"
     },
     {
       "key": "quantitative-reasoning",
@@ -400,7 +452,8 @@
       "subjectKey": "mental-ability",
       "canonical": "Quantitative Reasoning",
       "labelBn": "পরিমাণগত যুক্তি",
-      "order": 8
+      "order": 8,
+      "labelEn": "Quantitative Reasoning"
     },
     {
       "key": "ranking-order-seating-puzzle",
@@ -408,7 +461,8 @@
       "subjectKey": "mental-ability",
       "canonical": "Ranking, Order, Seating & Puzzle",
       "labelBn": "ক্রম, বসার বিন্যাস ও ধাঁধা",
-      "order": 9
+      "order": 9,
+      "labelEn": "Ranking, Order, Seating & Puzzle"
     },
     {
       "key": "syllogism-logical-deduction",
@@ -416,7 +470,8 @@
       "subjectKey": "mental-ability",
       "canonical": "Syllogism & Logical Deduction",
       "labelBn": "সিলজিজম ও যৌক্তিক অনুমান",
-      "order": 10
+      "order": 10,
+      "labelEn": "Syllogism & Logical Deduction"
     },
     {
       "key": "verbal-general-reasoning",
@@ -424,7 +479,8 @@
       "subjectKey": "mental-ability",
       "canonical": "Verbal & General Reasoning",
       "labelBn": "মৌখিক ও সাধারণ যুক্তি",
-      "order": 11
+      "order": 11,
+      "labelEn": "Verbal & General Reasoning"
     },
     {
       "key": "constitution-law-government",
@@ -432,7 +488,8 @@
       "subjectKey": "bangladesh-affairs",
       "canonical": "Constitution, Law & Government",
       "labelBn": "সংবিধান, আইন ও সরকার",
-      "order": 1
+      "order": 1,
+      "labelEn": "Constitution, Law & Government"
     },
     {
       "key": "economy-agriculture-industry",
@@ -440,7 +497,8 @@
       "subjectKey": "bangladesh-affairs",
       "canonical": "Economy, Agriculture & Industry",
       "labelBn": "অর্থনীতি, কৃষি ও শিল্প",
-      "order": 2
+      "order": 2,
+      "labelEn": "Economy, Agriculture & Industry"
     },
     {
       "key": "geography-environment-of-bangladesh",
@@ -448,7 +506,8 @@
       "subjectKey": "bangladesh-affairs",
       "canonical": "Geography & Environment of Bangladesh",
       "labelBn": "বাংলাদেশের ভূগোল ও পরিবেশ",
-      "order": 3
+      "order": 3,
+      "labelEn": "Geography & Environment of Bangladesh"
     },
     {
       "key": "history-ancient-medieval-bengal",
@@ -456,7 +515,8 @@
       "subjectKey": "bangladesh-affairs",
       "canonical": "History: Ancient & Medieval Bengal",
       "labelBn": "ইতিহাস: প্রাচীন ও মধ্যযুগীয় বাংলা",
-      "order": 4
+      "order": 4,
+      "labelEn": "History: Ancient & Medieval Bengal"
     },
     {
       "key": "institutions-infrastructure-current-affairs",
@@ -464,7 +524,8 @@
       "subjectKey": "bangladesh-affairs",
       "canonical": "Institutions, Infrastructure & Current Affairs",
       "labelBn": "প্রতিষ্ঠান, অবকাঠামো ও সাম্প্রতিক",
-      "order": 5
+      "order": 5,
+      "labelEn": "Institutions, Infrastructure & Current Affairs"
     },
     {
       "key": "language-movement-liberation-war",
@@ -472,7 +533,8 @@
       "subjectKey": "bangladesh-affairs",
       "canonical": "Language Movement & Liberation War",
       "labelBn": "ভাষা আন্দোলন ও মুক্তিযুদ্ধ",
-      "order": 6
+      "order": 6,
+      "labelEn": "Language Movement & Liberation War"
     },
     {
       "key": "national-symbols-awards-personalities",
@@ -480,7 +542,8 @@
       "subjectKey": "bangladesh-affairs",
       "canonical": "National Symbols, Awards & Personalities",
       "labelBn": "জাতীয় প্রতীক, পুরস্কার ও ব্যক্তিত্ব",
-      "order": 7
+      "order": 7,
+      "labelEn": "National Symbols, Awards & Personalities"
     },
     {
       "key": "other-bangladesh-affairs",
@@ -488,7 +551,8 @@
       "subjectKey": "bangladesh-affairs",
       "canonical": "Other",
       "labelBn": "অন্যান্য",
-      "order": 8
+      "order": 8,
+      "labelEn": "Other"
     },
     {
       "key": "population-society-culture",
@@ -496,7 +560,8 @@
       "subjectKey": "bangladesh-affairs",
       "canonical": "Population, Society & Culture",
       "labelBn": "জনসংখ্যা, সমাজ ও সংস্কৃতি",
-      "order": 9
+      "order": 9,
+      "labelEn": "Population, Society & Culture"
     },
     {
       "key": "awards-sports-culture-personalities",
@@ -504,7 +569,8 @@
       "subjectKey": "international-affairs",
       "canonical": "Awards, Sports, Culture & Personalities",
       "labelBn": "পুরস্কার, খেলাধুলা, সংস্কৃতি ও ব্যক্তিত্ব",
-      "order": 1
+      "order": 1,
+      "labelEn": "Awards, Sports, Culture & Personalities"
     },
     {
       "key": "countries-capitals-world-geography",
@@ -512,7 +578,8 @@
       "subjectKey": "international-affairs",
       "canonical": "Countries, Capitals & World Geography",
       "labelBn": "রাষ্ট্র, রাজধানী ও বিশ্ব ভূগোল",
-      "order": 2
+      "order": 2,
+      "labelEn": "Countries, Capitals & World Geography"
     },
     {
       "key": "current-affairs-recent-events",
@@ -520,7 +587,8 @@
       "subjectKey": "international-affairs",
       "canonical": "Current Affairs & Recent Events",
       "labelBn": "সাম্প্রতিক ঘটনাবলি",
-      "order": 3
+      "order": 3,
+      "labelEn": "Current Affairs & Recent Events"
     },
     {
       "key": "environment-climate-global-issues",
@@ -528,7 +596,8 @@
       "subjectKey": "international-affairs",
       "canonical": "Environment, Climate & Global Issues",
       "labelBn": "পরিবেশ, জলবায়ু ও বৈশ্বিক ইস্যু",
-      "order": 4
+      "order": 4,
+      "labelEn": "Environment, Climate & Global Issues"
     },
     {
       "key": "global-economy-trade-development",
@@ -536,7 +605,8 @@
       "subjectKey": "international-affairs",
       "canonical": "Global Economy, Trade & Development",
       "labelBn": "বৈশ্বিক অর্থনীতি, বাণিজ্য ও উন্নয়ন",
-      "order": 5
+      "order": 5,
+      "labelEn": "Global Economy, Trade & Development"
     },
     {
       "key": "global-politics-diplomacy",
@@ -544,7 +614,8 @@
       "subjectKey": "international-affairs",
       "canonical": "Global Politics & Diplomacy",
       "labelBn": "বৈশ্বিক রাজনীতি ও কূটনীতি",
-      "order": 6
+      "order": 6,
+      "labelEn": "Global Politics & Diplomacy"
     },
     {
       "key": "international-organisations",
@@ -552,7 +623,8 @@
       "subjectKey": "international-affairs",
       "canonical": "International Organisations",
       "labelBn": "আন্তর্জাতিক সংস্থা",
-      "order": 7
+      "order": 7,
+      "labelEn": "International Organisations"
     },
     {
       "key": "world-history-wars",
@@ -560,7 +632,8 @@
       "subjectKey": "international-affairs",
       "canonical": "World History & Wars",
       "labelBn": "বিশ্ব ইতিহাস ও যুদ্ধ",
-      "order": 8
+      "order": 8,
+      "labelEn": "World History & Wars"
     },
     {
       "key": "bangladesh-constitution-government-institutions",
@@ -568,7 +641,8 @@
       "subjectKey": "general-knowledge",
       "canonical": "Bangladesh: Constitution, Government & Institutions",
       "labelBn": "বাংলাদেশ: সংবিধান, সরকার ও প্রতিষ্ঠান",
-      "order": 1
+      "order": 1,
+      "labelEn": "Bangladesh: Constitution, Government & Institutions"
     },
     {
       "key": "bangladesh-geography-society-culture",
@@ -576,7 +650,8 @@
       "subjectKey": "general-knowledge",
       "canonical": "Bangladesh: Geography, Society & Culture",
       "labelBn": "বাংলাদেশ: ভূগোল, সমাজ ও সংস্কৃতি",
-      "order": 2
+      "order": 2,
+      "labelEn": "Bangladesh: Geography, Society & Culture"
     },
     {
       "key": "bangladesh-history-liberation-war",
@@ -584,7 +659,8 @@
       "subjectKey": "general-knowledge",
       "canonical": "Bangladesh: History & Liberation War",
       "labelBn": "বাংলাদেশ: ইতিহাস ও মুক্তিযুদ্ধ",
-      "order": 3
+      "order": 3,
+      "labelEn": "Bangladesh: History & Liberation War"
     },
     {
       "key": "education-health-everyday-knowledge",
@@ -592,7 +668,8 @@
       "subjectKey": "general-knowledge",
       "canonical": "Education, Health & Everyday Knowledge",
       "labelBn": "শিক্ষা, স্বাস্থ্য ও দৈনন্দিন জ্ঞান",
-      "order": 4
+      "order": 4,
+      "labelEn": "Education, Health & Everyday Knowledge"
     },
     {
       "key": "general-science",
@@ -600,7 +677,8 @@
       "subjectKey": "general-knowledge",
       "canonical": "General Science",
       "labelBn": "সাধারণ বিজ্ঞান",
-      "order": 5
+      "order": 5,
+      "labelEn": "General Science"
     },
     {
       "key": "ict-technology",
@@ -608,7 +686,8 @@
       "subjectKey": "general-knowledge",
       "canonical": "ICT & Technology",
       "labelBn": "আইসিটি ও প্রযুক্তি",
-      "order": 6
+      "order": 6,
+      "labelEn": "ICT & Technology"
     },
     {
       "key": "international-countries-organisations",
@@ -616,7 +695,8 @@
       "subjectKey": "general-knowledge",
       "canonical": "International: Countries & Organisations",
       "labelBn": "আন্তর্জাতিক: রাষ্ট্র ও সংস্থা",
-      "order": 7
+      "order": 7,
+      "labelEn": "International: Countries & Organisations"
     },
     {
       "key": "international-history-politics-current-affairs",
@@ -624,7 +704,8 @@
       "subjectKey": "general-knowledge",
       "canonical": "International: History, Politics & Current Affairs",
       "labelBn": "আন্তর্জাতিক: ইতিহাস, রাজনীতি ও সাম্প্রতিক",
-      "order": 8
+      "order": 8,
+      "labelEn": "International: History, Politics & Current Affairs"
     },
     {
       "key": "other-general-knowledge",
@@ -632,7 +713,8 @@
       "subjectKey": "general-knowledge",
       "canonical": "Other",
       "labelBn": "অন্যান্য",
-      "order": 9
+      "order": 9,
+      "labelEn": "Other"
     },
     {
       "key": "sports-awards-books-personalities-general-knowledge",
@@ -640,7 +722,8 @@
       "subjectKey": "general-knowledge",
       "canonical": "Sports, Awards, Books & Personalities",
       "labelBn": "খেলাধুলা, পুরস্কার, বই ও ব্যক্তিত্ব",
-      "order": 10
+      "order": 10,
+      "labelEn": "Sports, Awards, Books & Personalities"
     },
     {
       "key": "bangladesh-bank-monetary-policy",
@@ -648,7 +731,8 @@
       "subjectKey": "banking-gk",
       "canonical": "Bangladesh Bank & Monetary Policy",
       "labelBn": "বাংলাদেশ ব্যাংক ও মুদ্রানীতি",
-      "order": 1
+      "order": 1,
+      "labelEn": "Bangladesh Bank & Monetary Policy"
     },
     {
       "key": "bangladesh-gk",
@@ -656,7 +740,8 @@
       "subjectKey": "banking-gk",
       "canonical": "Bangladesh GK",
       "labelBn": "বাংলাদেশ সাধারণ জ্ঞান",
-      "order": 2
+      "order": 2,
+      "labelEn": "Bangladesh GK"
     },
     {
       "key": "banking-terms-instruments-operations",
@@ -664,7 +749,8 @@
       "subjectKey": "banking-gk",
       "canonical": "Banking Terms, Instruments & Operations",
       "labelBn": "ব্যাংকিং পরিভাষা, হাতিয়ার ও কার্যক্রম",
-      "order": 3
+      "order": 3,
+      "labelEn": "Banking Terms, Instruments & Operations"
     },
     {
       "key": "current-affairs",
@@ -672,7 +758,8 @@
       "subjectKey": "banking-gk",
       "canonical": "Current Affairs",
       "labelBn": "সাম্প্রতিক ঘটনাবলি",
-      "order": 4
+      "order": 4,
+      "labelEn": "Current Affairs"
     },
     {
       "key": "economy-finance-markets",
@@ -680,7 +767,8 @@
       "subjectKey": "banking-gk",
       "canonical": "Economy, Finance & Markets",
       "labelBn": "অর্থনীতি, অর্থ ও বাজার",
-      "order": 5
+      "order": 5,
+      "labelEn": "Economy, Finance & Markets"
     },
     {
       "key": "international-gk",
@@ -688,7 +776,8 @@
       "subjectKey": "banking-gk",
       "canonical": "International GK",
       "labelBn": "আন্তর্জাতিক সাধারণ জ্ঞান",
-      "order": 6
+      "order": 6,
+      "labelEn": "International GK"
     },
     {
       "key": "science-ict-technology",
@@ -696,7 +785,8 @@
       "subjectKey": "banking-gk",
       "canonical": "Science, ICT & Technology",
       "labelBn": "বিজ্ঞান, আইসিটি ও প্রযুক্তি",
-      "order": 7
+      "order": 7,
+      "labelEn": "Science, ICT & Technology"
     },
     {
       "key": "sports-awards-books-personalities-banking-gk",
@@ -704,7 +794,8 @@
       "subjectKey": "banking-gk",
       "canonical": "Sports, Awards, Books & Personalities",
       "labelBn": "খেলাধুলা, পুরস্কার, বই ও ব্যক্তিত্ব",
-      "order": 8
+      "order": 8,
+      "labelEn": "Sports, Awards, Books & Personalities"
     },
     {
       "key": "abbreviations-full-forms",
@@ -712,7 +803,8 @@
       "subjectKey": "ict",
       "canonical": "Abbreviations & Full Forms",
       "labelBn": "সংক্ষিপ্ত রূপ ও পূর্ণ রূপ",
-      "order": 1
+      "order": 1,
+      "labelEn": "Abbreviations & Full Forms"
     },
     {
       "key": "cyber-security-emerging-technology",
@@ -720,7 +812,8 @@
       "subjectKey": "ict",
       "canonical": "Cyber Security & Emerging Technology",
       "labelBn": "সাইবার নিরাপত্তা ও উদীয়মান প্রযুক্তি",
-      "order": 2
+      "order": 2,
+      "labelEn": "Cyber Security & Emerging Technology"
     },
     {
       "key": "data-database-programming",
@@ -728,7 +821,8 @@
       "subjectKey": "ict",
       "canonical": "Data, Database & Programming",
       "labelBn": "ডেটা, ডেটাবেস ও প্রোগ্রামিং",
-      "order": 3
+      "order": 3,
+      "labelEn": "Data, Database & Programming"
     },
     {
       "key": "hardware-devices",
@@ -736,7 +830,8 @@
       "subjectKey": "ict",
       "canonical": "Hardware & Devices",
       "labelBn": "হার্ডওয়্যার ও ডিভাইস",
-      "order": 4
+      "order": 4,
+      "labelEn": "Hardware & Devices"
     },
     {
       "key": "networking-internet",
@@ -744,7 +839,8 @@
       "subjectKey": "ict",
       "canonical": "Networking & Internet",
       "labelBn": "নেটওয়ার্কিং ও ইন্টারনেট",
-      "order": 5
+      "order": 5,
+      "labelEn": "Networking & Internet"
     },
     {
       "key": "number-system-digital-logic",
@@ -752,7 +848,8 @@
       "subjectKey": "ict",
       "canonical": "Number System & Digital Logic",
       "labelBn": "সংখ্যা পদ্ধতি ও ডিজিটাল লজিক",
-      "order": 6
+      "order": 6,
+      "labelEn": "Number System & Digital Logic"
     },
     {
       "key": "software-operating-system-applications",
@@ -760,7 +857,8 @@
       "subjectKey": "ict",
       "canonical": "Software, Operating System & Applications",
       "labelBn": "সফটওয়্যার, অপারেটিং সিস্টেম ও অ্যাপ্লিকেশন",
-      "order": 7
+      "order": 7,
+      "labelEn": "Software, Operating System & Applications"
     },
     {
       "key": "biology-human-body-health",
@@ -768,7 +866,8 @@
       "subjectKey": "general-science",
       "canonical": "Biology: Human Body & Health",
       "labelBn": "জীববিজ্ঞান: মানবদেহ ও স্বাস্থ্য",
-      "order": 1
+      "order": 1,
+      "labelEn": "Biology: Human Body & Health"
     },
     {
       "key": "biology-plants-animals-microbes",
@@ -776,7 +875,8 @@
       "subjectKey": "general-science",
       "canonical": "Biology: Plants, Animals & Microbes",
       "labelBn": "জীববিজ্ঞান: উদ্ভিদ, প্রাণী ও অণুজীব",
-      "order": 2
+      "order": 2,
+      "labelEn": "Biology: Plants, Animals & Microbes"
     },
     {
       "key": "chemistry",
@@ -784,7 +884,8 @@
       "subjectKey": "general-science",
       "canonical": "Chemistry",
       "labelBn": "রসায়ন",
-      "order": 3
+      "order": 3,
+      "labelEn": "Chemistry"
     },
     {
       "key": "earth-space-astronomy",
@@ -792,7 +893,8 @@
       "subjectKey": "general-science",
       "canonical": "Earth, Space & Astronomy",
       "labelBn": "পৃথিবী, মহাকাশ ও জ্যোতির্বিজ্ঞান",
-      "order": 4
+      "order": 4,
+      "labelEn": "Earth, Space & Astronomy"
     },
     {
       "key": "environment-climate-disaster",
@@ -800,7 +902,8 @@
       "subjectKey": "general-science",
       "canonical": "Environment, Climate & Disaster",
       "labelBn": "পরিবেশ, জলবায়ু ও দুর্যোগ",
-      "order": 5
+      "order": 5,
+      "labelEn": "Environment, Climate & Disaster"
     },
     {
       "key": "everyday-science-inventions-technology",
@@ -808,7 +911,8 @@
       "subjectKey": "general-science",
       "canonical": "Everyday Science, Inventions & Technology",
       "labelBn": "দৈনন্দিন বিজ্ঞান, আবিষ্কার ও প্রযুক্তি",
-      "order": 6
+      "order": 6,
+      "labelEn": "Everyday Science, Inventions & Technology"
     },
     {
       "key": "physics",
@@ -816,7 +920,8 @@
       "subjectKey": "general-science",
       "canonical": "Physics",
       "labelBn": "পদার্থবিজ্ঞান",
-      "order": 7
+      "order": 7,
+      "labelEn": "Physics"
     },
     {
       "key": "bangladesh-geography-rivers",
@@ -824,7 +929,8 @@
       "subjectKey": "geography-environment",
       "canonical": "Bangladesh Geography & Rivers",
       "labelBn": "বাংলাদেশের ভূগোল ও নদ-নদী",
-      "order": 1
+      "order": 1,
+      "labelEn": "Bangladesh Geography & Rivers"
     },
     {
       "key": "climate-weather-atmosphere",
@@ -832,7 +938,8 @@
       "subjectKey": "geography-environment",
       "canonical": "Climate, Weather & Atmosphere",
       "labelBn": "জলবায়ু, আবহাওয়া ও বায়ুমণ্ডল",
-      "order": 2
+      "order": 2,
+      "labelEn": "Climate, Weather & Atmosphere"
     },
     {
       "key": "environment-pollution-conservation",
@@ -840,7 +947,8 @@
       "subjectKey": "geography-environment",
       "canonical": "Environment, Pollution & Conservation",
       "labelBn": "পরিবেশ, দূষণ ও সংরক্ষণ",
-      "order": 3
+      "order": 3,
+      "labelEn": "Environment, Pollution & Conservation"
     },
     {
       "key": "natural-hazards-disaster-management",
@@ -848,7 +956,8 @@
       "subjectKey": "geography-environment",
       "canonical": "Natural Hazards & Disaster Management",
       "labelBn": "প্রাকৃতিক দুর্যোগ ও ব্যবস্থাপনা",
-      "order": 4
+      "order": 4,
+      "labelEn": "Natural Hazards & Disaster Management"
     },
     {
       "key": "resources-energy-agriculture",
@@ -856,7 +965,8 @@
       "subjectKey": "geography-environment",
       "canonical": "Resources, Energy & Agriculture",
       "labelBn": "সম্পদ, জ্বালানি ও কৃষি",
-      "order": 5
+      "order": 5,
+      "labelEn": "Resources, Energy & Agriculture"
     },
     {
       "key": "world-geography",
@@ -864,7 +974,8 @@
       "subjectKey": "geography-environment",
       "canonical": "World Geography",
       "labelBn": "বিশ্ব ভূগোল",
-      "order": 6
+      "order": 6,
+      "labelEn": "World Geography"
     },
     {
       "key": "corruption-integrity-anti-corruption",
@@ -872,7 +983,8 @@
       "subjectKey": "ethics-governance",
       "canonical": "Corruption, Integrity & Anti-corruption",
       "labelBn": "দুর্নীতি, সততা ও দুর্নীতি প্রতিরোধ",
-      "order": 1
+      "order": 1,
+      "labelEn": "Corruption, Integrity & Anti-corruption"
     },
     {
       "key": "ethics-concepts-theories-philosophers",
@@ -880,7 +992,8 @@
       "subjectKey": "ethics-governance",
       "canonical": "Ethics: Concepts, Theories & Philosophers",
       "labelBn": "নৈতিকতা: ধারণা, তত্ত্ব ও দার্শনিক",
-      "order": 2
+      "order": 2,
+      "labelEn": "Ethics: Concepts, Theories & Philosophers"
     },
     {
       "key": "good-governance-concepts-principles",
@@ -888,7 +1001,8 @@
       "subjectKey": "ethics-governance",
       "canonical": "Good Governance: Concepts & Principles",
       "labelBn": "সুশাসন: ধারণা ও নীতি",
-      "order": 3
+      "order": 3,
+      "labelEn": "Good Governance: Concepts & Principles"
     },
     {
       "key": "laws-policies-international-instruments",
@@ -896,7 +1010,8 @@
       "subjectKey": "ethics-governance",
       "canonical": "Laws, Policies & International Instruments",
       "labelBn": "আইন, নীতি ও আন্তর্জাতিক দলিল",
-      "order": 4
+      "order": 4,
+      "labelEn": "Laws, Policies & International Instruments"
     },
     {
       "key": "public-administration-institutions",
@@ -904,7 +1019,8 @@
       "subjectKey": "ethics-governance",
       "canonical": "Public Administration & Institutions",
       "labelBn": "জনপ্রশাসন ও প্রতিষ্ঠান",
-      "order": 5
+      "order": 5,
+      "labelEn": "Public Administration & Institutions"
     },
     {
       "key": "values-professional-ethics",
@@ -912,7 +1028,8 @@
       "subjectKey": "ethics-governance",
       "canonical": "Values & Professional Ethics",
       "labelBn": "মূল্যবোধ ও পেশাগত নৈতিকতা",
-      "order": 6
+      "order": 6,
+      "labelEn": "Values & Professional Ethics"
     }
   ]
 }

@@ -11,7 +11,7 @@ import {
   sourceSubjectKeys,
 } from '../../../../lib/prepare/blueprints';
 import { getBlueprintForTrack, getCategoryTopics, getMasteryByTopic } from '../../../../lib/prepare/queries';
-import { getPrepareSubject, getPrepareTopic } from '../../../../lib/prepare/taxonomy';
+import { getPrepareSubject, getPrepareTopic, topicDisplayLabel } from '../../../../lib/prepare/taxonomy';
 import { toBnDigits } from '../../../../lib/bn-digits';
 import { auth } from '../../../../lib/auth';
 
@@ -122,7 +122,7 @@ export default async function SubjectPage({
                   </span>
                   <span className="flex-1 min-w-0">
                     <span className="block font-black text-slate-900 group-hover:text-[#0F766E] truncate">
-                      {getPrepareTopic(t.topicKey)?.labelBn || t.topicKey}
+                      {topicDisplayLabel(getPrepareTopic(t.topicKey), t.topicKey)}
                     </span>
                     <span className="block text-xs text-slate-500 mt-0.5">
                       {toBnDigits(t.papersContaining)}টা পেপারে {toBnDigits(t.questionCount)}টা প্রশ্ন · গড়ে পেপারপ্রতি{' '}

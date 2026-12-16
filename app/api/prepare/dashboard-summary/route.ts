@@ -3,7 +3,7 @@ import { connectDb } from '../../../../lib/db';
 import TestAttempt from '../../../../lib/models/TestAttempt';
 import { getRequestUserEmail } from '../../../../lib/request-user';
 import { getDueRevisionCount, getWeakestTopics } from '../../../../lib/prepare/queries';
-import { getPrepareTopic } from '../../../../lib/prepare/taxonomy';
+import { getPrepareTopic, topicDisplayLabel } from '../../../../lib/prepare/taxonomy';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,7 +29,7 @@ export async function GET(req: NextRequest) {
 
     const weakest = weakestRaw.map((w) => ({
       topicKey: w.topicKey,
-      labelBn: getPrepareTopic(w.topicKey)?.labelBn || w.topicKey,
+      labelBn: topicDisplayLabel(getPrepareTopic(w.topicKey), w.topicKey),
       accuracy: w.accuracy,
       attempts: w.attempts,
     }));

@@ -9,6 +9,7 @@ import {
   bankCategoryForPrepareSlug,
   getPrepareSubject,
   getPrepareTopic,
+  topicDisplayLabel,
 } from '../../../../../lib/prepare/taxonomy';
 import { toBnDigits } from '../../../../../lib/bn-digits';
 
@@ -58,7 +59,7 @@ export default async function TopicOgImage({
   }
 
   const fonts = loadFonts();
-  const title = topicObj?.labelBn || 'OwlPrep প্রস্তুতি';
+  const title = topicDisplayLabel(topicObj, 'OwlPrep প্রস্তুতি');
   const kicker = `${cat?.labelBn || ''} প্রস্তুতি${subj ? ` · ${subj.labelBn}` : ''}`;
 
   return new ImageResponse(

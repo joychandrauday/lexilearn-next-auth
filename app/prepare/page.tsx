@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PREPARE_CATEGORIES, getTracksForCategory } from '../../lib/prepare/blueprints';
-import { getPrepareTopic } from '../../lib/prepare/taxonomy';
+import { getPrepareTopic, topicDisplayLabel } from '../../lib/prepare/taxonomy';
 import { getCategoryStats, getPublishableCount, getDueRevisionCount, getWeakestTopics, getCategoryTopics } from '../../lib/prepare/queries';
 import { toBnDigits } from '../../lib/bn-digits';
 import { auth } from '../../lib/auth';
@@ -75,7 +75,7 @@ export default async function PrepareLandingPage() {
             <div className="mt-3 flex flex-wrap gap-2">
               {weakest.map((w) => (
                 <span key={w.topicKey} className="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">
-                  {getPrepareTopic(w.topicKey)?.labelBn || w.topicKey} · নির্ভুলতা {w.accuracy !== null ? `${toBnDigits(w.accuracy)}%` : 'তথ্য কম'} ({toBnDigits(w.attempts)}টা প্রশ্নে)
+                  {topicDisplayLabel(getPrepareTopic(w.topicKey), w.topicKey)} · নির্ভুলতা {w.accuracy !== null ? `${toBnDigits(w.accuracy)}%` : 'তথ্য কম'} ({toBnDigits(w.attempts)}টা প্রশ্নে)
                 </span>
               ))}
             </div>

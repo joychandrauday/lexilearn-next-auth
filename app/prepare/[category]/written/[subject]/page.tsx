@@ -198,7 +198,7 @@ export default async function WrittenSubjectPage({
                   href={`/prepare/${category}/${t.subjectKeyShown}/${t.key}`}
                   className="block text-sm font-bold text-slate-800 hover:text-[#0F766E] border border-slate-100 rounded-xl px-3.5 py-2.5 hover:border-[#0F766E]"
                 >
-                  {t.labelBn} →
+                  {t.labelEn || t.canonical} →
                 </Link>
               </li>
             ))}

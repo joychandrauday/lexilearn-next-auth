@@ -3,7 +3,7 @@ import { connectDb } from '../../../../lib/db';
 import TestAttempt from '../../../../lib/models/TestAttempt';
 import { ensureTestSet, getSetQuestionDocs } from '../../../../lib/prepare/test-sets';
 import { scoreAttempt, overtimeSeconds } from '../../../../lib/prepare/scoring';
-import { getPrepareSubject, subjectKeyForCanonical, topicKeyForBankRow } from '../../../../lib/prepare/taxonomy';
+import { getPrepareSubject, getPrepareTopic, topicDisplayLabel, subjectKeyForCanonical, topicKeyForBankRow } from '../../../../lib/prepare/taxonomy';
 import { getRequestUserEmail } from '../../../../lib/request-user';
 import { recordAttempts } from '../../../../lib/attempts';
 import { addMistakeToVault } from '../../../../lib/mistakes';
@@ -89,7 +89,7 @@ export async function POST(req: NextRequest) {
         subjectKey,
         subjectLabelBn: labelBn,
         topicKey,
-        topicLabelBn: doc.topicLabelBn || '',
+        topicLabelBn: topicKey ? topicDisplayLabel(getPrepareTopic(topicKey), doc.topicLabelBn || '') : doc.topicLabelBn || '',
         isPractice: Boolean(doc.isPractice),
         exam: doc.isPractice ? null : doc.exam,
         year: doc.isPractice ? null : doc.year,
