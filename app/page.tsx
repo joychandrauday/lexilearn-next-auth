@@ -221,10 +221,11 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: -15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="flex items-center gap-3 text-xs sm:text-sm font-bold tracking-wide text-emerald-800 m-0 mb-5"
+            className="flex items-center justify-center gap-3 text-xs sm:text-sm font-bold tracking-wide text-emerald-800 m-0 mb-6"
           >
             <span className="h-px w-8 bg-emerald-800 shrink-0" aria-hidden />
             বিসিএস আর ব্যাংক চাকরির প্রস্তুতির জন্য
+            <span className="h-px w-8 bg-emerald-800 shrink-0" aria-hidden />
           </motion.p>
 
           {/* Main Headline */}
@@ -232,7 +233,7 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="max-w-3xl"
+            className="text-center max-w-4xl mx-auto"
           >
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight mb-6 leading-[1.15] text-stone-900">
               পড়ার পর ভুলে যাওয়ার ভয়?{' '}
@@ -241,13 +242,13 @@ export default function LandingPage() {
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-stone-600 font-normal max-w-2xl mb-8 leading-relaxed">
+            <p className="text-base sm:text-lg text-stone-600 font-normal max-w-2xl mx-auto mb-8 leading-relaxed">
               নীলক্ষেতের ৫০০ পৃষ্ঠার গাইডবই মুখস্থের দিন শেষ। ফেসবুক ডুমস্ক্রলিংয়ের অপরাধবোধ ভুলে দিনে মাত্র ৫ মিনিটে
               রিভিশন দিন মোস্ট-রিপিটেড ম্যাথ শর্টকাট, সম্পাদকীয় ভোকাব আর মনে রাখার কৌশল—যা সত্যি সত্যি পরীক্ষার হলে কাজে লাগবে।
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-3 mb-5">
+            <div className="flex flex-wrap items-center justify-center gap-3 mb-5">
               <Link href="/feed">
                 <Button
                   type="primary"
@@ -271,7 +272,7 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-bold mb-10">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-bold mb-10">
               <Link href="/math" className="text-emerald-800 underline underline-offset-4 decoration-emerald-800/40 hover:decoration-emerald-800">
                 গণিত শর্টকাট ও সূত্র →
               </Link>
@@ -289,7 +290,7 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-3 max-w-5xl border-t border-stone-200 pt-6 text-sm font-semibold text-stone-700"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-3 max-w-5xl mx-auto border-t border-stone-200 pt-6 text-sm font-semibold text-stone-700"
           >
             {[
               { icon: ShieldCheck, text: 'বিগত বছরের বিসিএস প্যাটার্ন' },
@@ -301,10 +302,10 @@ export default function LandingPage() {
               return (
                 <div
                   key={idx}
-                  className="bg-white/80 border border-emerald-100 backdrop-blur-md p-3 rounded-2xl flex items-center gap-2.5 justify-center text-center shadow-sm"
+                  className="flex items-center justify-center gap-2.5 text-center"
                 >
-                  <IconComp className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span className="truncate">{item.text}</span>
+                  <IconComp className="w-4 h-4 text-emerald-800 shrink-0" />
+                  <span>{item.text}</span>
                 </div>
               );
             })}
@@ -358,7 +359,7 @@ export default function LandingPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="max-w-3xl mb-10"
+            className="text-center max-w-3xl mx-auto mb-10"
           >
             <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight mb-4">
               কেন {siteConfig.nameBn}?
