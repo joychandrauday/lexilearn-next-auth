@@ -120,7 +120,7 @@ const NOTES = [
   { n: '90', file: 'owlprep-note-90-analogy-classification-draft-2026-12-16.md', topicKey: 'analogy-classification' },
   // 59/60 MULTI-TOPIC merges handled separately below (Joy decision 2026-12-16):
 ];
-const PUBLISH = new Set(['01', '03', '04', '05', '06', '09', '10', '11', '13', '15', '19', '20', '42', '43', '45', '46', '51', '53', '33', '34', '36', '38', '41', '54', '55', '44', '47', '52', '58', '56', '22', '24', '28', '30', '31', '32', '37', '48', '49', '50', '61', '63', '64', '66', '68', '70', '62', '65', '67', '69', '72', '74', '77', '80', '81', '82', '83', '87', '88']);
+const PUBLISH = new Set(['01', '03', '04', '05', '06', '09', '10', '11', '13', '15', '19', '20', '42', '43', '45', '46', '51', '53', '33', '34', '36', '38', '41', '54', '55', '44', '47', '52', '58', '56', '22', '24', '28', '30', '31', '32', '37', '48', '49', '50', '61', '63', '64', '66', '68', '70', '62', '65', '67', '69', '72', '74', '77', '80', '81', '82', '83', '87', '88', '71', '73', '75', '76', '78', '79', '84', '85', '86']);
 
 // --only=61,62,... limits a run to those notes (single importer, same lock).
 const onlyArg = argv.find((a) => a.startsWith('--only='));
@@ -128,9 +128,13 @@ const ONLY = onlyArg ? new Set(onlyArg.slice('--only='.length).split(',').map((s
 const ACTIVE_NOTES = ONLY ? NOTES.filter((n) => ONLY.has(n.n)) : NOTES;
 
 // Joy mapping decisions: 59 merges into Note 01's topic; 60 into Note 11's topic.
+// Batch 9 small topics merge (Joy decision 2026-12-16): 89 -> Note 62 topic,
+// 90 -> Note 54 topic. merge.dir (absolute) overrides NOTES_DIR per entry.
 const MERGES = [
   { n: '59', file: 'owlprep-note-59-bangla-literature-modern-draft-2026-12-16.md', topicKey: 'literature-authors-works', heading: 'আধুনিক যুগ — গভীর অংশ (Note 59 সংযোজন)' },
   { n: '60', file: 'owlprep-note-60-english-vocabulary-bank-draft-2026-12-16.md', topicKey: 'vocabulary-synonym-antonym', heading: 'ব্যাংক শব্দভাণ্ডার (Note 60 সংযোজন)' },
+  { n: '89', file: 'owlprep-note-89-current-affairs-recent-events-draft-2026-12-16.md', topicKey: 'current-affairs', heading: 'সাম্প্রতিক ঘটনাবলি (Note 89 সংযোজন)', dir: path.resolve(REPO_ROOT, '..', 'owlprep-notes-81-90-drafts-2026-12-16') },
+  { n: '90', file: 'owlprep-note-90-analogy-classification-draft-2026-12-16.md', topicKey: 'syllogism-logical-deduction', heading: 'সাদৃশ্য ও শ্রেণিবিভাগ (Note 90 সংযোজন)', dir: path.resolve(REPO_ROOT, '..', 'owlprep-notes-81-90-drafts-2026-12-16') },
 ];
 
 const TYPO_FIXES = [
@@ -336,8 +340,8 @@ function dedupeLines(existingBody, appendBody) {
   }
   return kept.join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
-for (const merge of ONLY ? [] : MERGES) {
-  const file = path.join(NOTES_DIR, merge.file);
+for (const merge of MERGES.filter((m) => !ONLY || ONLY.has(m.n))) {
+  const file = path.join(merge.dir || NOTES_DIR, merge.file);
   if (!fs.existsSync(file)) { console.log(`  MERGE ${merge.n}: file missing — skipped`); continue; }
   const rawText = fs.readFileSync(file, 'utf8');
   const glitches = (rawText.match(/\uFFFD/g) || []).length;
