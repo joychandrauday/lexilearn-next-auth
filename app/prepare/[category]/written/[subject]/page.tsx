@@ -13,7 +13,12 @@ import { toBnDigits } from '../../../../../lib/bn-digits';
 
 export const dynamic = 'force-dynamic';
 
-const WRITTEN_TRACKS = ['bcs-written-general', 'bcs-written-technical'] as const;
+const WRITTEN_TRACKS_BY_CATEGORY: Record<string, readonly string[]> = {
+  bcs: ['bcs-written-general', 'bcs-written-technical'],
+  // Bank: BB AD (General) written only — verified from the official
+  // syllabus notice; other bank written patterns vary by circular.
+  bank: ['bb-ad-written'],
+};
 
 // Practice tools linked per written subject (existing site tools only).
 const SUBJECT_TOOLS: Record<string, Array<{ labelBn: string; href: string; desc: string }>> = {
@@ -40,6 +45,34 @@ const SUBJECT_TOOLS: Record<string, Array<{ labelBn: string; href: string; desc:
   'post-related': [
     { labelBn: 'ফোকাস রাইটিং অনুশীলন', href: '/focus-writing', desc: 'সাধারণ লেখার কাঠামো অনুশীলন (পদ-সংশ্লিষ্ট সিলেবাস ক্যাডারভেদে BPSC বিস্তারিত সিলেবাসে)' },
   ],
+  'focus-writing-english': [
+    { labelBn: 'Focus Writing অনুশীলন', href: '/focus-writing', desc: 'English essay/focus writing topics' },
+    { labelBn: 'Translation Studio', href: '/translation', desc: 'Bangla↔English translation practice' },
+  ],
+  'focus-writing-bangla': [
+    { labelBn: 'ফোকাস রাইটিং অনুশীলন', href: '/focus-writing', desc: 'বাংলা ফোকাস রচনার টপিক ব্যাংক' },
+    { labelBn: 'অনুবাদ স্টুডিও', href: '/translation', desc: 'বাংলা↔ইংরেজি অনুবাদ অনুশীলন' },
+  ],
+  'translation-bn-en': [
+    { labelBn: 'অনুবাদ স্টুডিও', href: '/translation', desc: 'বাংলা থেকে ইংরেজি অনুবাদ অনুশীলন' },
+    { labelBn: 'Focus Writing অনুশীলন', href: '/focus-writing', desc: 'লেখার গঠন অনুশীলন' },
+  ],
+  'analytical-writing': [
+    { labelBn: 'ফোকাস রাইটিং অনুশীলন', href: '/focus-writing', desc: 'যুক্তি ব্যাখ্যা করে লেখার অনুশীলন' },
+  ],
+  'bangla-grammar': [
+    { labelBn: 'ফোকাস রাইটিং অনুশীলন', href: '/focus-writing', desc: 'বাংলা লেখার অনুশীলন' },
+  ],
+  'english-proficiency': [
+    { labelBn: 'Translation Studio', href: '/translation', desc: 'ইংরেজি বাক্য গঠন অনুশীলন' },
+    { labelBn: 'Focus Writing অনুশীলন', href: '/focus-writing', desc: 'English writing practice' },
+  ],
+  'banking-gk': [
+    { labelBn: 'ফোকাস রাইটিং অনুশীলন', href: '/focus-writing', desc: 'ব্যাংকিং বিষয়ে লেখার অনুশীলন' },
+  ],
+  'general-knowledge': [
+    { labelBn: 'ফোকাস রাইটিং অনুশীলন', href: '/focus-writing', desc: 'সমসাময়িক বিষয়ে লেখার টপিক ব্যাংক' },
+  ],
 };
 
 export async function generateMetadata({
@@ -65,12 +98,13 @@ export default async function WrittenSubjectPage({
   const { category, subject } = await params;
   const { track: trackParam } = await searchParams;
   const cat = getCategory(category);
-  if (!cat || category !== 'bcs') notFound();
+  const tracksForCategory = WRITTEN_TRACKS_BY_CATEGORY[category] || [];
+  if (!cat || tracksForCategory.length === 0) notFound();
 
   const selected =
-    trackParam && (WRITTEN_TRACKS as readonly string[]).includes(trackParam)
+    trackParam && tracksForCategory.includes(trackParam)
       ? trackParam
-      : 'bcs-written-general';
+      : tracksForCategory[0];
   const { blueprint } = await getBlueprintForTrack(selected).catch(() => ({ blueprint: null }));
   if (!blueprint) notFound();
   const section = blueprint.subjects.find((s) => s.subjectKey === subject);
@@ -82,8 +116,8 @@ export default async function WrittenSubjectPage({
     getTopicsForSubject(k).map((t) => ({ ...t, subjectKeyShown: k }))
   );
   const tools = SUBJECT_TOOLS[subject] || SUBJECT_TOOLS['post-related'];
-  const otherTrack = selected === 'bcs-written-general' ? 'bcs-written-technical' : 'bcs-written-general';
-  const otherTrackLabel = getTrack(otherTrack)?.labelBn || otherTrack;
+  const otherTrack = tracksForCategory.find((t) => t !== selected) || null;
+  const otherTrackLabel = otherTrack ? getTrack(otherTrack)?.labelBn || otherTrack : '';
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8 sm:py-10">
@@ -102,17 +136,23 @@ export default async function WrittenSubjectPage({
           {section.labelBn} — লিখিত ({toBnDigits(section.marks)} নম্বর)
         </h1>
         <p className="m-0 mt-2 text-sm text-slate-600 leading-relaxed">
-          {track?.labelBn} · মোট লিখিত {toBnDigits(blueprint.totalMarks)} নম্বর, গড় পাস{' '}
-          {toBnDigits(blueprint.passMark || 0)} (৫০%)। এই বিষয়ের নম্বর বণ্টন BPSC-এর অফিসিয়াল পেজ থেকে যাচাই করা
-          (নিচে সূত্র)।
+          {track?.labelBn} · মোট লিখিত {toBnDigits(blueprint.totalMarks)} নম্বর
+          {blueprint.passMark ? (
+            <>
+              , গড় পাস {toBnDigits(blueprint.passMark)} (৫০%)
+            </>
+          ) : null}
+          । এই বিষয়ের নম্বর বণ্টন সরকারি বিজ্ঞপ্তি/অফিসিয়াল পেজ থেকে যাচাই করা (নিচে সূত্র)।
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link
-            href={`/prepare/${category}/written/${subject}?track=${otherTrack}`}
-            className="text-xs font-bold px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-[#0F766E]"
-          >
-            অন্য ট্র্যাক: {otherTrackLabel} →
-          </Link>
+          {otherTrack && (
+            <Link
+              href={`/prepare/${category}/written/${subject}?track=${otherTrack}`}
+              className="text-xs font-bold px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-[#0F766E]"
+            >
+              অন্য ট্র্যাক: {otherTrackLabel} →
+            </Link>
+          )}
           <Link
             href={`/prepare/${category}/written`}
             className="text-xs font-bold px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:border-[#0F766E]"
@@ -171,9 +211,14 @@ export default async function WrittenSubjectPage({
         <a href={blueprint.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-[#0F766E] hover:underline">
           {blueprint.sourceName}
         </a>{' '}
-        · {formatLastCheckedBn(blueprint.lastCheckedAt)} · ব্লুপ্রিন্ট সংস্করণ {toBnDigits(blueprint.version)} ·
-        মৌখিক পরীক্ষা ১০০ নম্বর (৪৭তম বিসিএস থেকে; SRO 412-I/2024, গেজেট ১১ ডিসেম্বর ২০২৪ — BPSC পেজে পুরনো ২০০
-        নম্বরের বিবরণ এখনো আছে)।
+        · {formatLastCheckedBn(blueprint.lastCheckedAt)} · ব্লুপ্রিন্ট সংস্করণ {toBnDigits(blueprint.version)}
+        {category === 'bcs' && (
+          <>
+            {' '}· মৌখিক পরীক্ষা ১০০ নম্বর (৪৭তম বিসিএস থেকে; SRO 412-I/2024, গেজেট ১১ ডিসেম্বর ২০২৪ — BPSC পেজে
+            পুরনো ২০০ নম্বরের বিবরণ এখনো আছে)।
+          </>
+        )}
+        {blueprint.sourceNoteBn && <span className="block mt-1">{blueprint.sourceNoteBn}</span>}
       </p>
     </div>
   );

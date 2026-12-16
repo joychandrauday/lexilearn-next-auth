@@ -8,6 +8,7 @@
   ],
   "tracks": [
     { "categorySlug": "bank", "slug": "bb-ad", "labelBn": "বাংলাদেশ ব্যাংক সহকারী পরিচালক (AD)" },
+    { "categorySlug": "bank", "slug": "bb-ad-written", "labelBn": "বাংলাদেশ ব্যাংক সহকারী পরিচালক (AD) লিখিত", "stage": "written" },
     { "categorySlug": "bank", "slug": "combined-senior-officer", "labelBn": "সমন্বিত সিনিয়র অফিসার" },
     { "categorySlug": "bank", "slug": "combined-officer-general", "labelBn": "সমন্বিত অফিসার (সাধারণ)" },
     { "categorySlug": "bank", "slug": "combined-officer-cash", "labelBn": "সমন্বিত অফিসার (ক্যাশ)" },
@@ -67,6 +68,33 @@
       "sourceUrl": "https://www.bb.org.bd/",
       "sourceNoteBn": "বাংলাদেশ ব্যাংক সহকারী পরিচালক প্রিলিমিনারি প্যাটার্ন অনুযায়ী।",
       "lastCheckedAt": "2026-12-15",
+      "isCurrent": true
+    },
+    {
+      "kind": "written",
+      "trackSlug": "bb-ad-written",
+      "categorySlug": "bank",
+      "version": 1,
+      "effectiveFrom": "2026-05-04",
+      "totalMarks": 200,
+      "totalQuestions": 0,
+      "durationMinutes": 0,
+      "negativeMark": 0,
+      "subjects": [
+        { "subjectKey": "focus-writing-english", "labelBn": "Focus Writing in English", "marks": 30, "questionCount": 0, "topicSubjectKeys": ["english"] },
+        { "subjectKey": "focus-writing-bangla", "labelBn": "Focus Writing in Bangla", "marks": 30, "questionCount": 0, "topicSubjectKeys": ["bangla"] },
+        { "subjectKey": "general-knowledge", "labelBn": "General Knowledge", "marks": 10, "questionCount": 0, "topicSubjectKeys": ["general-knowledge"] },
+        { "subjectKey": "math", "labelBn": "Mathematics (SSC Level)", "marks": 30, "questionCount": 0, "topicSubjectKeys": ["math"] },
+        { "subjectKey": "translation-bn-en", "labelBn": "Bangla to English Translation", "marks": 20, "questionCount": 0, "topicSubjectKeys": ["english"] },
+        { "subjectKey": "analytical-writing", "labelBn": "Analytical Reasoning, Critical Thinking and Argumentative Writing", "marks": 40, "questionCount": 0, "topicSubjectKeys": ["mental-ability"] },
+        { "subjectKey": "bangla-grammar", "labelBn": "বাংলা ব্যাকরণ", "marks": 10, "questionCount": 0, "topicSubjectKeys": ["bangla"] },
+        { "subjectKey": "english-proficiency", "labelBn": "English Language Proficiency", "marks": 20, "questionCount": 0, "topicSubjectKeys": ["english"] },
+        { "subjectKey": "banking-gk", "labelBn": "Financial and Banking Knowledge", "marks": 10, "questionCount": 0, "topicSubjectKeys": ["banking-gk"] }
+      ],
+      "sourceName": "Bangladesh Bank — Assistant Director Syllabus Notice 38/2026 (erecruitment.bb.org.bd)",
+      "sourceUrl": "https://erecruitment.bb.org.bd/career/20260504_bb_38.pdf",
+      "sourceNoteBn": "বাংলাদেশ ব্যাংক বিজ্ঞপ্তি নং ৩৮/২০২৬ (০৪ মে ২০২৬)-এর Written Test টেবিল অনুযায়ী মোট ২০০ নম্বর (যাচাই: ১৬ ডিসেম্বর ২০২৬, অফিসিয়াল PDF সরাসরি পড়া হয়েছে)। বিজ্ঞপ্তিতে লিখিত পরীক্ষার সময়সীমা ছাপা নেই — তাই এখানে কোনো সময় দাবি করা হয়নি। অন্য ব্যাংক/সমন্বিত নিয়োগের লিখিত প্যাটার্ন আলাদা হতে পারে।",
+      "lastCheckedAt": "2026-12-16",
       "isCurrent": true
     },
     {

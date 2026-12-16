@@ -56,20 +56,30 @@ export default async function WrittenHubPage({
 
   const isBank = category === 'bank';
 
-  // BCS written blueprints (official BPSC page; seed fallback until DB seeded).
-  const bcsWritten = isBank
-    ? []
-    : (
-        await Promise.all(
-          ['bcs-written-general', 'bcs-written-technical'].map((slug) =>
-            getBlueprintForTrack(slug).catch(() => ({ blueprint: null }))
-          )
-        )
-      ).map((r, i) =>
-        r.blueprint
-          ? { ...r.blueprint, titleBn: i === 0 ? 'সাধারণ ক্যাডার' : 'কারিগরি/পেশাগত ক্যাডার' }
-          : null
-      ).filter(Boolean) as any[];
+  // Written blueprints from official documents:
+  // - BCS: BPSC official exam page (general/technical 900 each).
+  // - Bank: BB AD (General) syllabus notice 38/2026 (erecruitment.bb.org.bd PDF).
+  const writtenSlugs = isBank
+    ? (['bb-ad-written'] as const)
+    : (['bcs-written-general', 'bcs-written-technical'] as const);
+  const writtenBlueprints = (
+    await Promise.all(
+      writtenSlugs.map((slug) =>
+        getBlueprintForTrack(slug).catch(() => ({ blueprint: null }))
+      )
+    )
+  ).map((r, i) =>
+    r.blueprint
+      ? {
+          ...r.blueprint,
+          titleBn: isBank
+            ? 'বাংলাদেশ ব্যাংক AD (General)'
+            : i === 0
+              ? 'সাধারণ ক্যাডার'
+              : 'কারিগরি/পেশাগত ক্যাডার',
+        }
+      : null
+  ).filter(Boolean) as any[];
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8 sm:py-10">
@@ -87,14 +97,14 @@ export default async function WrittenHubPage({
         </h1>
         <p className="m-0 mt-2 text-sm text-slate-600 leading-relaxed">
           {isBank
-            ? 'ব্যাংক লিখিত পরীক্ষায় (সাধারণত ২০০ নম্বর) প্রিলিমিনারির পরের ধাপ হলো লেখা: ফোকাস রাইটিং, অনুবাদ, অনুধাবন ও যুক্তিভিত্তিক লেখা। নির্দিষ্ট ধারা ও নম্বর বণ্টন সংশ্লিষ্ট সার্কুলারের বিজ্ঞপ্তি অনুযায়ী বদলায় — বিজ্ঞপ্তি অনুযায়ী নিজের ট্র্যাকের বণ্টন যাচাই করে নাও।'
+            ? 'ব্যাংক লিখিত পরীক্ষায় প্রিলিমিনারির পরের ধাপ হলো লেখা: ফোকাস রাইটিং, অনুবাদ, যুক্তিভিত্তিক লেখা ও গণিত। নিচে বাংলাদেশ ব্যাংক AD (General)-এর অফিসিয়াল বিজ্ঞপ্তি অনুযায়ী যাচাই করা বণ্টন দেওয়া হলো; অন্যান্য ব্যাংক/সমন্বিত নিয়োগের প্যাটার্ন নিজ নিজ সার্কুলার অনুযায়ী বদলায়।'
             : 'বিসিএস লিখিত পরীক্ষা (মোট ৯০০ নম্বর) ক্যাডার ও বিষয় অনুযায়ী সাজানো হয়। এই পেজ লেখার অনুশীলনের রিসোর্সগুলো এক জায়গায় রাখে; পূর্ণ বিষয়ভিত্তিক লিখিত মক পরবর্তী ধাপে যুক্ত হলে এখানেই আসবে।'}
         </p>
       </header>
 
-      {!isBank && bcsWritten.length > 0 && (
+      {writtenBlueprints.length > 0 && (
         <section className="mt-6 space-y-4">
-          {bcsWritten.map((bp: any) => (
+          {writtenBlueprints.map((bp: any) => (
             <article key={bp.trackSlug} className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6">
               <h2 className="m-0 text-base font-black text-slate-900">
                 লিখিত নম্বর বণ্টন — {bp.titleBn} (মোট {toBnDigits(bp.totalMarks)} নম্বর)
@@ -121,7 +131,7 @@ export default async function WrittenHubPage({
                 })}
               </div>
               <p className="m-0 mt-4 text-[11px] text-slate-400 leading-relaxed">
-                গড় পাস নম্বর {toBnDigits(bp.passMark || 0)} (৫০%) · সূত্র:{' '}
+                {bp.passMark ? <>গড় পাস নম্বর {toBnDigits(bp.passMark)} (৫০%) · </> : null}সূত্র:{' '}
                 <a href={bp.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-[#0F766E] hover:underline">
                   {bp.sourceName}
                 </a>{' '}
@@ -129,21 +139,23 @@ export default async function WrittenHubPage({
               </p>
             </article>
           ))}
-          <p className="m-0 text-xs text-slate-500 leading-relaxed">
-            সাধারণ ও কারিগরি/পেশাগত — দুই ক্যাডারের জন্যই লিখিত মোট ৯০০ নম্বর; পার্থক্য শুধু বাংলা (২০০ বনাম ১০০), সাধারণ বিজ্ঞান ও
-            প্রযুক্তির বদলে পদ-সংশ্লিষ্ট বিষয় (২০০)। উভয় ক্যাডারের জন্য পছন্দক্রম দিলে পদ-সংশ্লিষ্ট বিষয়ের অতিরিক্ত ২০০ নম্বরের
-            পরীক্ষা হয় (মোট ১১০০; BPSC অফিসিয়াল পেজ অনুযায়ী)। মৌখিক পরীক্ষা ৪৭তম বিসিএস থেকে ১০০ নম্বর (SRO
-            412-I/2024, গেজেট ১১ ডিসেম্বর ২০২৪ — BPSC পেজে পুরনো ২০০ নম্বরের বিবরণ এখনো রয়েছে)। বিষয়ের নামে ক্লিক
-            করলে বিষয়ভিত্তিক পেজ খুলবে।
-          </p>
+          {!isBank && (
+            <p className="m-0 text-xs text-slate-500 leading-relaxed">
+              সাধারণ ও কারিগরি/পেশাগত — দুই ক্যাডারের জন্যই লিখিত মোট ৯০০ নম্বর; পার্থক্য শুধু বাংলা (২০০ বনাম ১০০), সাধারণ বিজ্ঞান ও
+              প্রযুক্তির বদলে পদ-সংশ্লিষ্ট বিষয় (২০০)। উভয় ক্যাডারের জন্য পছন্দক্রম দিলে পদ-সংশ্লিষ্ট বিষয়ের অতিরিক্ত ২০০ নম্বরের
+              পরীক্ষা হয় (মোট ১১০০; BPSC অফিসিয়াল পেজ অনুযায়ী)। মৌখিক পরীক্ষা ৪৭তম বিসিএস থেকে ১০০ নম্বর (SRO
+              412-I/2024, গেজেট ১১ ডিসেম্বর ২০২৪ — BPSC পেজে পুরনো ২০০ নম্বরের বিবরণ এখনো রয়েছে)। বিষয়ের নামে ক্লিক
+              করলে বিষয়ভিত্তিক পেজ খুলবে।
+            </p>
+          )}
+          {isBank && (
+            <p className="m-0 text-xs text-slate-500 leading-relaxed">
+              উপরের বণ্টন বাংলাদেশ ব্যাংক AD (General)-এর অফিসিয়াল সিলেবাস বিজ্ঞপ্তি (৩৮/২০২৬, ০৪ মে ২০২৬) অনুযায়ী
+              যাচাই করা। বিজ্ঞপ্তিতে লিখিত পরীক্ষার সময়সীমা ছাপা নেই। অন্যান্য ব্যাংক/সমন্বিত নিয়োগের লিখিত প্যাটার্ন
+              আলাদা হতে পারে — নিজের সার্কুলার যাচাই করে নাও। বিষয়ের নামে ক্লিক করলে বিষয়ভিত্তিক পেজ খুলবে।
+            </p>
+          )}
         </section>
-      )}
-
-      {isBank && (
-        <p className="m-0 mt-4 text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2.5">
-          ব্যাংক লিখিতের ধারাভিত্তিক নম্বর বণ্টন এখনো অফিসিয়াল বিজ্ঞপ্তি থেকে যাচাই করা হয়নি — তাই যাচাই ছাড়া কোনো বণ্টন এখানে
-          প্রকাশ করা হয়নি। অফিসিয়াল বিজ্ঞপ্তি নিশ্চিত হলেই সূত্রসহ ব্লুপ্রিন্ট যুক্ত হবে।
-        </p>
       )}
 
       {focusCount > 0 && (
