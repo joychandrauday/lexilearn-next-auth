@@ -144,9 +144,7 @@ export default function LectureSheet({
   return (
     <div className="space-y-4">
       {/* Lecture header band */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-800 via-emerald-700 to-teal-500 text-white p-6 sm:p-8 shadow-md">
-        <div className="absolute -top-10 -right-6 w-44 h-44 rounded-full bg-white/10 blur-2xl pointer-events-none" />
-        <div className="absolute -bottom-14 -left-4 w-40 h-40 rounded-full bg-emerald-300/20 blur-2xl pointer-events-none" />
+      <div className="relative overflow-hidden rounded-2xl bg-teal-800 text-white p-6 sm:p-8">
         <div className="relative">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-black px-2.5 py-1 rounded-full bg-white/20 border border-white/30">

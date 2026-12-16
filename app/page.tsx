@@ -211,13 +211,9 @@ export default function LandingPage() {
   const activeMcq = MCQ_DEMOS[mcqIndex];
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-800 selection:bg-emerald-500 selection:text-white relative">
-      {/* 1. HERO SECTION WITH DYNAMIC ENTRANCE & GLOW */}
-      <section className="relative overflow-hidden -mt-9 md:-mt-[100px] pt-14 md:pt-32 pb-20 md:pb-32 bg-gradient-to-b from-emerald-50 via-white to-teal-50 text-slate-900">
-        {/* Glow backdrop circles */}
-        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[380px] bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 right-4 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute top-1/3 left-6 w-60 h-60 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
+    <div className="min-h-screen bg-stone-50 font-sans text-stone-800 selection:bg-emerald-800 selection:text-white relative">
+      {/* 1. HERO BANNER */}
+      <section className="relative overflow-hidden -mt-9 md:-mt-[100px] pt-14 md:pt-32 pb-20 md:pb-32 bg-stone-50 text-stone-900 border-b border-stone-200">
 
         <div className="max-w-6xl mx-auto px-4 relative z-10">
           {/* Plain line above the headline */}
@@ -225,8 +221,9 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: -15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-center text-xs sm:text-sm text-emerald-700 font-bold m-0 mb-6"
+            className="flex items-center gap-3 text-xs sm:text-sm font-bold tracking-wide text-emerald-800 m-0 mb-5"
           >
+            <span className="h-px w-8 bg-emerald-800 shrink-0" aria-hidden />
             বিসিএস আর ব্যাংক চাকরির প্রস্তুতির জন্য
           </motion.p>
 
@@ -235,70 +232,51 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-center max-w-4xl mx-auto"
+            className="max-w-3xl"
           >
-            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight mb-6 leading-[1.18] text-white">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight mb-6 leading-[1.15] text-stone-900">
               পড়ার পর ভুলে যাওয়ার ভয়?{' '}
-              <span className="text-emerald-300">
+              <span className="text-emerald-800">
                 এবার প্রস্তুতি হবে টু-দ্য-পয়েন্ট ও স্ট্রেস-ফ্রি
               </span>
             </h1>
 
-            <p className="text-sm sm:text-lg md:text-xl text-emerald-100/90 font-normal max-w-3xl mx-auto mb-10 leading-relaxed">
+            <p className="text-base sm:text-lg text-stone-600 font-normal max-w-2xl mb-8 leading-relaxed">
               নীলক্ষেতের ৫০০ পৃষ্ঠার গাইডবই মুখস্থের দিন শেষ। ফেসবুক ডুমস্ক্রলিংয়ের অপরাধবোধ ভুলে দিনে মাত্র ৫ মিনিটে
               রিভিশন দিন মোস্ট-রিপিটেড ম্যাথ শর্টকাট, সম্পাদকীয় ভোকাব আর মনে রাখার কৌশল—যা সত্যি সত্যি পরীক্ষার হলে কাজে লাগবে।
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-12">
+            <div className="flex flex-wrap items-center gap-3 mb-5">
               <Link href="/feed">
-                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-                  <Button
-                    type="primary"
-                    size="large"
-                    icon={<PlayCircleFilled className="text-amber-300 text-lg" />}
-                    className="bg-emerald-600 hover:!bg-emerald-500 font-black rounded-2xl h-14 px-8 text-sm sm:text-base border-0 shadow-xl shadow-emerald-600/25 flex items-center gap-2"
-                  >
-                    সরাসরি প্র্যাকটিসে ঢুকুন (ফ্রি)
-                    <ArrowRight className="w-4 h-4 ml-1" />
-                  </Button>
-                </motion.div>
-              </Link>
-
-              <Link href="/math">
-                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-                  <Button
-                    size="large"
-                    icon={<ThunderboltFilled className="text-amber-400 text-base" />}
-                    className="bg-amber-500/20 hover:!bg-amber-500/30 !text-amber-200 font-bold rounded-2xl h-14 px-7 text-sm sm:text-base border-amber-400/40 backdrop-blur-md flex items-center gap-2"
-                  >
-                    গণিত শর্টকাট ও সূত্র
-                  </Button>
-                </motion.div>
-              </Link>
-
-              <Link href="/notebook">
-                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-                  <Button
-                    size="large"
-                    icon={<BookOpen className="w-4 h-4 text-emerald-600" />}
-                    className="bg-white hover:!bg-emerald-50 !text-emerald-900 font-bold rounded-2xl h-14 px-6 text-sm sm:text-base border-emerald-200 shadow-sm flex items-center gap-2"
-                  >
-                    স্টাডি নোটবুক
-                  </Button>
-                </motion.div>
+                <Button
+                  type="primary"
+                  size="large"
+                  icon={<PlayCircleFilled className="text-white text-lg" />}
+                  className="bg-emerald-800 hover:!bg-emerald-700 font-bold rounded-lg h-12 px-6 text-sm sm:text-base border-0 flex items-center gap-2"
+                >
+                  সরাসরি প্র্যাকটিসে ঢুকুন (ফ্রি)
+                  <ArrowRight className="w-4 h-4 ml-1" />
+                </Button>
               </Link>
 
               <Link href="/prepare">
-                <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-                  <Button
-                    size="large"
-                    icon={<GraduationCap className="w-4 h-4 text-emerald-300" />}
-                    className="bg-emerald-500/20 hover:!bg-emerald-500/30 !text-emerald-100 font-bold rounded-2xl h-14 px-6 text-sm sm:text-base border border-emerald-300/40 backdrop-blur-md flex items-center gap-2"
-                  >
-                    সব পরীক্ষার প্রস্তুতি (মক টেস্টসহ)
-                  </Button>
-                </motion.div>
+                <Button
+                  size="large"
+                  icon={<GraduationCap className="w-4 h-4 text-emerald-800" />}
+                  className="bg-white hover:!bg-stone-100 !text-stone-800 font-bold rounded-lg h-12 px-6 text-sm sm:text-base border-stone-300 flex items-center gap-2"
+                >
+                  সব পরীক্ষার প্রস্তুতি (মক টেস্টসহ)
+                </Button>
+              </Link>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-bold mb-10">
+              <Link href="/math" className="text-emerald-800 underline underline-offset-4 decoration-emerald-800/40 hover:decoration-emerald-800">
+                গণিত শর্টকাট ও সূত্র →
+              </Link>
+              <Link href="/notebook" className="text-stone-700 underline underline-offset-4 decoration-stone-300 hover:decoration-stone-600">
+                স্টাডি নোটবুক →
               </Link>
             </div>
           </motion.div>
@@ -311,10 +289,10 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto text-xs font-semibold text-emerald-200/90"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-3 max-w-5xl border-t border-stone-200 pt-6 text-sm font-semibold text-stone-700"
           >
             {[
-              { icon: ShieldCheck, text: '৪৪-৪৬তম বিসিএস প্যাটার্ন' },
+              { icon: ShieldCheck, text: 'বিগত বছরের বিসিএস প্যাটার্ন' },
               { icon: Award, text: 'বাংলাদেশ ব্যাংক ও কম্বাইন্ড ৮ ব্যাংক' },
               { icon: BookmarkCheck, text: '৫ সেকেন্ডের অপশন টেস্ট শর্টকাট' },
               { icon: Brain, text: 'বিগত বছরের প্রশ্ন দিয়ে প্র্যাকটিস' },
@@ -400,7 +378,7 @@ export default function LandingPage() {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="p-6 rounded-3xl bg-slate-50 border border-gray-200 hover:border-emerald-300 hover:shadow-md transition-all flex items-start gap-4"
             >
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-700 flex items-center justify-center text-white shrink-0 shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-600 flex items-center justify-center text-white shrink-0 shadow-sm">
                 <Zap className="w-6 h-6" />
               </div>
               <div>
@@ -422,7 +400,7 @@ export default function LandingPage() {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="p-6 rounded-3xl bg-slate-50 border border-gray-200 hover:border-emerald-300 hover:shadow-md transition-all flex items-start gap-4"
             >
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-teal-600 to-cyan-700 flex items-center justify-center text-white shrink-0 shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-teal-600 flex items-center justify-center text-white shrink-0 shadow-sm">
                 <Brain className="w-6 h-6" />
               </div>
               <div>
@@ -444,7 +422,7 @@ export default function LandingPage() {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="p-6 rounded-3xl bg-slate-50 border border-gray-200 hover:border-emerald-300 hover:shadow-md transition-all flex items-start gap-4"
             >
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-white shrink-0 shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-amber-500 flex items-center justify-center text-white shrink-0 shadow-sm">
                 <Layers className="w-6 h-6" />
               </div>
               <div>
@@ -466,7 +444,7 @@ export default function LandingPage() {
               transition={{ duration: 0.5, delay: 0.4 }}
               className="p-6 rounded-3xl bg-slate-50 border border-gray-200 hover:border-emerald-300 hover:shadow-md transition-all flex items-start gap-4"
             >
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white shrink-0 shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-indigo-600 flex items-center justify-center text-white shrink-0 shadow-sm">
                 <Bot className="w-6 h-6" />
               </div>
               <div>
@@ -484,34 +462,7 @@ export default function LandingPage() {
       </section>
 
       {/* 3. LIVE INTERACTIVE SIMULATOR (MAKE IT FEEL LIKE USING RIGHT HERE) */}
-      <section className="relative py-16 md:py-24 overflow-hidden bg-gradient-to-b from-slate-100 via-emerald-50/70 to-slate-50 border-b border-gray-200">
-        {/* Rich backdrop: blueprint grid + floating glow orbs */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-60"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(15,118,110,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(15,118,110,.08) 1px, transparent 1px)',
-            backgroundSize: '44px 44px',
-          }}
-        />
-        <motion.div
-          aria-hidden
-          animate={{ y: [0, -14, 0] }}
-          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -top-10 left-[8%] w-56 h-56 rounded-full bg-emerald-400/25 blur-3xl pointer-events-none"
-        />
-        <motion.div
-          aria-hidden
-          animate={{ y: [0, 12, 0] }}
-          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-1/3 -right-10 w-64 h-64 rounded-full bg-amber-300/30 blur-3xl pointer-events-none"
-        />
-        <motion.div
-          aria-hidden
-          animate={{ y: [0, -8, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute bottom-0 left-[30%] w-48 h-48 rounded-full bg-indigo-400/20 blur-3xl pointer-events-none"
-        />
+      <section className="relative py-16 md:py-24 bg-slate-50 border-b border-gray-200">
         <div className="relative max-w-5xl mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -519,13 +470,13 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="text-center max-w-2xl mx-auto mb-10"
           >
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-black px-3 py-1.5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-md shadow-emerald-600/25 mb-4">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-black px-3 py-1.5 rounded-full bg-emerald-600 text-white shadow-sm mb-4">
               <Sparkles className="w-3.5 h-3.5" />
               লাইভ ডেমো — লগইন লাগবে না
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-slate-900 mb-2 tracking-tight">
               এখনই সাইটটির{' '}
-              <span className="bg-gradient-to-r from-emerald-600 via-teal-500 to-amber-500 bg-clip-text text-transparent">
+              <span className="text-emerald-600">
                 মূল ফিচারগুলো
               </span>{' '}
               চালিয়ে দেখুন
@@ -551,7 +502,7 @@ export default function LandingPage() {
 
           {/* Interactive Navigation Pills */}
           <div className="flex items-center justify-center mb-8">
-            <div className="flex items-center gap-1.5 p-1.5 rounded-full bg-white/70 backdrop-blur-md border border-white shadow-lg shadow-emerald-900/5 overflow-x-auto no-scrollbar max-w-full">
+            <div className="flex items-center gap-1.5 p-1.5 rounded-full bg-white border border-slate-200 shadow-sm overflow-x-auto no-scrollbar max-w-full">
               {DEMO_TABS.map((tab) => {
                 const IconComp = tab.icon;
                 const isActive = activeDemo === tab.id;
@@ -561,7 +512,7 @@ export default function LandingPage() {
                     onClick={() => setActiveDemo(tab.id as any)}
                     className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
                       isActive
-                        ? 'bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-md shadow-emerald-600/30 scale-105'
+                        ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25 scale-105'
                         : 'text-gray-600 hover:text-emerald-700 hover:bg-white'
                     }`}
                   >
@@ -587,7 +538,6 @@ export default function LandingPage() {
                   whileHover={{ y: -4 }}
                   className="bg-white rounded-3xl border border-emerald-100 p-6 shadow-2xl shadow-emerald-900/10 ring-1 ring-emerald-50 relative overflow-hidden"
                 >
-                  <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400" />
                   <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
                     <div className="flex items-center gap-2">
                       <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-xs">
@@ -598,16 +548,16 @@ export default function LandingPage() {
                         <span className="text-[10px] text-gray-400">ক্যাপসুল {toBnDigits(reelIndex + 1)} / {toBnDigits(REEL_DEMOS.length)}</span>
                       </div>
                     </div>
-                    <span className="text-[10px] font-black px-2.5 py-1 rounded-full bg-gradient-to-r from-cyan-500 to-teal-500 text-white shadow-sm">
+                    <span className="text-[10px] font-black px-2.5 py-1 rounded-full bg-cyan-600 text-white shadow-sm">
                       ভোকাবুলারি
                     </span>
                   </div>
 
                   {/* Word Content */}
-                  <div className="bg-gradient-to-br from-emerald-50 via-white to-amber-50 p-5 rounded-2xl border border-emerald-100 mb-4 shadow-inner">
+                  <div className="bg-emerald-50 p-5 rounded-2xl border border-emerald-100 mb-4">
                     <div className="flex items-center justify-between mb-2">
                       <div>
-                        <span className="text-4xl font-black block tracking-tight bg-gradient-to-r from-slate-900 via-emerald-900 to-teal-700 bg-clip-text text-transparent">{activeReel.word}</span>
+                        <span className="text-4xl font-black block tracking-tight text-slate-900">{activeReel.word}</span>
                         <span className="inline-block mt-1.5 text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-600 text-white uppercase tracking-widest shadow-sm">
                           {activeReel.pos}
                         </span>
@@ -633,7 +583,7 @@ export default function LandingPage() {
                         {activeReel.meaning}
                       </div>
 
-                      <div className="bg-amber-50/90 border border-amber-200 p-3 rounded-xl flex items-start gap-2 text-xs">
+                      <div className="bg-amber-50 border border-amber-200 p-3 rounded-xl flex items-start gap-2 text-xs">
                         <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                         <div>
                           <span className="font-bold text-amber-950 block text-[11px]">মনে রাখার কৌশল:</span>
@@ -641,12 +591,12 @@ export default function LandingPage() {
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-1.5 pt-2">
+                      <div className="flex items-center flex-wrap gap-1.5 pt-2">
                         <span className="text-[10px] font-bold text-gray-400">বিগত পরীক্ষা:</span>
                         {activeReel.exams.map((ex, idx) => (
-                          <Tag key={idx} color="purple" className="text-[10px] font-bold rounded-md m-0">
+                          <span key={idx} className="text-[10px] font-black px-2 py-0.5 rounded-full bg-violet-600 text-white shadow-sm">
                             {ex}
-                          </Tag>
+                          </span>
                         ))}
                       </div>
                     </div>
@@ -660,7 +610,7 @@ export default function LandingPage() {
                       className={`font-bold text-xs rounded-xl h-9 px-4 ${
                         savedToNotebook
                           ? 'bg-emerald-50 text-emerald-800 border-emerald-400'
-                          : 'bg-gradient-to-r from-emerald-600 to-teal-500 hover:!from-emerald-500 hover:!to-teal-400 !text-white border-0 shadow-md shadow-emerald-600/25'
+                          : 'bg-emerald-600 hover:!bg-emerald-500 !text-white border-0 shadow-md shadow-emerald-600/25'
                       }`}
                     >
                       {savedToNotebook ? 'নোটবুকে সেভ হয়েছে!' : 'নোটবুকে সেভ করুন'}
@@ -689,7 +639,7 @@ export default function LandingPage() {
                         }}
                         className={`h-2 rounded-full transition-all cursor-pointer ${
                           idx === reelIndex
-                            ? 'w-7 bg-gradient-to-r from-emerald-500 to-teal-400 shadow-sm'
+                            ? 'w-7 bg-emerald-500 shadow-sm'
                             : 'w-2 bg-slate-300 hover:bg-emerald-400'
                         }`}
                       />
@@ -709,9 +659,8 @@ export default function LandingPage() {
                   whileHover={{ y: -4 }}
                   className="bg-white rounded-3xl border border-indigo-100 p-6 shadow-2xl shadow-indigo-900/10 ring-1 ring-indigo-50 relative overflow-hidden"
                 >
-                  <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-500 via-violet-400 to-fuchsia-400" />
                   <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
-                    <span className="bg-gradient-to-r from-indigo-600 to-violet-500 text-white text-[10px] font-black px-2.5 py-1 rounded-lg shadow-sm">
+                    <span className="bg-indigo-600 text-white text-[10px] font-black px-2.5 py-1 rounded-lg shadow-sm">
                       {activeMcq.exam}
                     </span>
                     <span className="text-xs text-gray-400 font-bold">{activeMcq.topic}</span>
@@ -798,7 +747,7 @@ export default function LandingPage() {
                       অন্য প্রশ্ন ট্রাই করুন ({toBnDigits(mcqIndex + 1)}/{toBnDigits(MCQ_DEMOS.length)}) &rarr;
                     </button>
                     {selectedOption !== null && activeMcq.options[selectedOption]?.correct && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-1 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-sm">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-1 rounded-full bg-emerald-600 text-white shadow-sm">
                         <CheckCircle2 className="w-3.5 h-3.5" /> সঠিক উত্তর!
                       </span>
                     )}
@@ -825,10 +774,9 @@ export default function LandingPage() {
                   whileHover={{ y: -4 }}
                   className="bg-white rounded-3xl border border-violet-100 p-6 shadow-2xl shadow-violet-900/10 ring-1 ring-violet-50 relative overflow-hidden"
                 >
-                  <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-violet-500 via-indigo-400 to-fuchsia-400" />
                   <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white">
+                      <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center text-white">
                         <Bot className="w-4 h-4" />
                       </div>
                       <div>
@@ -836,7 +784,7 @@ export default function LandingPage() {
                         <span className="text-[10px] text-emerald-600 font-medium">নিচে প্রশ্ন লিখুন, সরাসরি উত্তর পাবেন</span>
                       </div>
                     </div>
-                    <span className="text-[10px] font-black px-2.5 py-1 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white shadow-sm">
+                    <span className="text-[10px] font-black px-2.5 py-1 rounded-full bg-violet-600 text-white shadow-sm">
                       লাইভ এআই
                     </span>
                   </div>
@@ -880,7 +828,7 @@ export default function LandingPage() {
                       onClick={() => handleAskLiveAi()}
                       disabled={!customAiQuery.trim()}
                       icon={<Send className="w-3.5 h-3.5" />}
-                      className="bg-indigo-600 hover:!bg-indigo-500 font-bold rounded-xl text-xs h-9 px-4 shrink-0"
+                      className="bg-indigo-600 hover:!bg-indigo-700 font-bold rounded-xl text-xs h-9 px-4 shrink-0 shadow-md shadow-indigo-600/25"
                     >
                       জিজ্ঞাসা করুন
                     </Button>
@@ -944,7 +892,7 @@ export default function LandingPage() {
                   </div>
 
                   <div className="space-y-2 mb-4">
-                    <div className="p-3 rounded-xl bg-gradient-to-r from-teal-50/80 to-emerald-50/40 border border-teal-200 flex items-center justify-between transition-all hover:shadow-md hover:-translate-y-0.5">
+                    <div className="p-3 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-between transition-all hover:shadow-md hover:-translate-y-0.5">
                       <div>
                         <span className="font-black text-xs text-teal-950 block">Causative Verbs এর নিয়ম</span>
                         <span className="text-[11px] text-teal-700">Make/Have/Let + V1; কিন্তু Get + to + V1</span>
@@ -952,7 +900,7 @@ export default function LandingPage() {
                       <Tag color="cyan" className="text-[9px] font-bold m-0">ইংরেজি</Tag>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-gradient-to-r from-amber-50/80 to-orange-50/40 border border-amber-200 flex items-center justify-between transition-all hover:shadow-md hover:-translate-y-0.5">
+                    <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between transition-all hover:shadow-md hover:-translate-y-0.5">
                       <div>
                         <span className="font-black text-xs text-amber-950 block">সংবিধানের ২৭ ও ৩৯ নম্বর অনুচ্ছেদ</span>
                         <span className="text-[11px] text-amber-800">আইনের দৃষ্টিতে সমতা ও বাক-স্বাধীনতা</span>
@@ -960,7 +908,7 @@ export default function LandingPage() {
                       <Tag color="gold" className="text-[9px] font-bold m-0">জিকে</Tag>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-gradient-to-r from-rose-50/80 to-pink-50/40 border border-rose-200 flex items-center justify-between transition-all hover:shadow-md hover:-translate-y-0.5">
+                    <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between transition-all hover:shadow-md hover:-translate-y-0.5">
                       <div>
                         <span className="font-black text-xs text-rose-950 block">অকাল কুষ্মাণ্ড (বাগধারা)</span>
                         <span className="text-[11px] text-rose-800">অপদার্থ ব্যক্তি | বিসিএস</span>
@@ -1043,7 +991,7 @@ export default function LandingPage() {
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-emerald-50/80 to-teal-50/60 border border-emerald-300 shadow-sm"
+              className="p-6 sm:p-8 rounded-3xl bg-emerald-50 border border-emerald-200 shadow-sm"
             >
               <div className="flex items-center gap-2 mb-4">
                 <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold">
@@ -1076,7 +1024,7 @@ export default function LandingPage() {
       </section>
 
       {/* 5. INTERACTIVE 5-MINUTE DAILY HABIT & EXAM CALCULATOR */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-white to-emerald-50/70 text-slate-900 relative overflow-hidden border-b border-gray-200">
+      <section className="py-16 md:py-24 bg-emerald-50 text-slate-900 relative overflow-hidden border-b border-gray-200">
         <div className="max-w-5xl mx-auto px-4 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -1104,7 +1052,7 @@ export default function LandingPage() {
                 onClick={() => setSelectedTargetExam(tab.id as any)}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   selectedTargetExam === tab.id
-                    ? 'bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-black shadow-lg shadow-emerald-600/25 scale-105'
+                    ? 'bg-emerald-600 text-white font-black shadow-md shadow-emerald-600/25 scale-105'
                     : 'bg-white text-slate-600 border border-slate-200 hover:border-emerald-300 hover:text-emerald-700 shadow-sm'
                 }`}
               >
@@ -1408,8 +1356,7 @@ export default function LandingPage() {
 
       {/* 8. CALL TO ACTION FINALE */}
       <section className="py-16 md:py-24 max-w-5xl mx-auto px-4">
-        <div className="bg-gradient-to-r from-emerald-50 via-white to-amber-50 border border-emerald-200 text-slate-900 rounded-3xl p-8 sm:p-14 shadow-xl shadow-emerald-900/5 relative overflow-hidden text-center">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-400/15 rounded-full blur-2xl pointer-events-none" />
+        <div className="bg-emerald-50 border border-emerald-200 text-slate-900 rounded-3xl p-8 sm:p-14 shadow-sm relative overflow-hidden text-center">
           <div className="relative z-10 max-w-2xl mx-auto">
             <h2 className="text-2xl sm:text-4xl font-black text-slate-900 mb-4 tracking-tight leading-tight">
               আজকের ১০ দিয়ে শুরু করো

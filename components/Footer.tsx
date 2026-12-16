@@ -53,7 +53,6 @@ const COLUMNS: Array<{ title: string; links: Array<{ href: string; label: string
 export default function Footer() {
   return (
     <footer className="border-t border-gray-200 bg-white">
-      <div className="h-1 bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400" />
       <div className="max-w-6xl mx-auto px-4 py-12">
         <div className="grid grid-cols-2 md:grid-cols-6 gap-8">
           <div className="col-span-2">
