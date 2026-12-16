@@ -104,7 +104,12 @@ export default async function WrittenHubPage({
                   const pct = Math.max(3, Math.round((s.marks / bp.totalMarks) * 100));
                   return (
                     <div key={s.subjectKey} className="flex items-center gap-3">
-                      <div className="w-44 sm:w-56 shrink-0 text-sm font-bold text-slate-800">{s.labelBn}</div>
+                      <Link
+                        href={`/prepare/${category}/written/${s.subjectKey}?track=${bp.trackSlug}`}
+                        className="w-44 sm:w-56 shrink-0 text-sm font-bold text-slate-800 hover:text-[#0F766E] hover:underline"
+                      >
+                        {s.labelBn}
+                      </Link>
                       <div className="flex-1 h-4 bg-slate-100 rounded-md overflow-hidden">
                         <div className="h-full bg-[#0F766E]" style={{ width: `${pct}%` }} />
                       </div>
@@ -127,7 +132,9 @@ export default async function WrittenHubPage({
           <p className="m-0 text-xs text-slate-500 leading-relaxed">
             সাধারণ ও কারিগরি/পেশাগত — দুই ক্যাডারের জন্যই লিখিত মোট ৯০০ নম্বর; পার্থক্য শুধু বাংলা (২০০ বনাম ১০০), সাধারণ বিজ্ঞান ও
             প্রযুক্তির বদলে পদ-সংশ্লিষ্ট বিষয় (২০০)। উভয় ক্যাডারের জন্য পছন্দক্রম দিলে পদ-সংশ্লিষ্ট বিষয়ের অতিরিক্ত ২০০ নম্বরের
-            পরীক্ষা হয় (BPSC অফিসিয়াল পেজ অনুযায়ী)।
+            পরীক্ষা হয় (মোট ১১০০; BPSC অফিসিয়াল পেজ অনুযায়ী)। মৌখিক পরীক্ষা ৪৭তম বিসিএস থেকে ১০০ নম্বর (SRO
+            412-I/2024, গেজেট ১১ ডিসেম্বর ২০২৪ — BPSC পেজে পুরনো ২০০ নম্বরের বিবরণ এখনো রয়েছে)। বিষয়ের নামে ক্লিক
+            করলে বিষয়ভিত্তিক পেজ খুলবে।
           </p>
         </section>
       )}
