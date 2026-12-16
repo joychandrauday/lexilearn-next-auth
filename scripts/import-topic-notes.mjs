@@ -107,9 +107,20 @@ const NOTES = [
   { n: '78', file: 'owlprep-note-78-world-history-wars-draft-2026-12-16.md', topicKey: 'world-history-wars' },
   { n: '79', file: 'owlprep-note-79-biology-plants-animals-microbes-draft-2026-12-16.md', topicKey: 'biology-plants-animals-microbes' },
   { n: '80', file: 'owlprep-note-80-abbreviations-full-forms-draft-2026-12-16.md', topicKey: 'abbreviations-full-forms' },
+  // Batch 9 (81-90) lives in ../owlprep-notes-81-90-drafts-2026-12-16 — run with --dir + --only.
+  { n: '81', file: 'owlprep-note-81-global-economy-trade-development-draft-2026-12-16.md', topicKey: 'global-economy-trade-development' },
+  { n: '82', file: 'owlprep-note-82-environment-climate-global-issues-draft-2026-12-16.md', topicKey: 'environment-climate-global-issues' },
+  { n: '83', file: 'owlprep-note-83-environment-climate-disaster-draft-2026-12-16.md', topicKey: 'environment-climate-disaster' },
+  { n: '84', file: 'owlprep-note-84-education-health-everyday-draft-2026-12-16.md', topicKey: 'education-health-everyday-knowledge' },
+  { n: '85', file: 'owlprep-note-85-ethics-concepts-theories-philosophers-draft-2026-12-16.md', topicKey: 'ethics-concepts-theories-philosophers' },
+  { n: '86', file: 'owlprep-note-86-national-symbols-awards-personalities-draft-2026-12-16.md', topicKey: 'national-symbols-awards-personalities' },
+  { n: '87', file: 'owlprep-note-87-earth-space-astronomy-draft-2026-12-16.md', topicKey: 'earth-space-astronomy' },
+  { n: '88', file: 'owlprep-note-88-everyday-science-inventions-technology-draft-2026-12-16.md', topicKey: 'everyday-science-inventions-technology' },
+  { n: '89', file: 'owlprep-note-89-current-affairs-recent-events-draft-2026-12-16.md', topicKey: 'current-affairs-recent-events' },
+  { n: '90', file: 'owlprep-note-90-analogy-classification-draft-2026-12-16.md', topicKey: 'analogy-classification' },
   // 59/60 MULTI-TOPIC merges handled separately below (Joy decision 2026-12-16):
 ];
-const PUBLISH = new Set(['01', '03', '04', '05', '06', '09', '10', '11', '13', '15', '19', '20', '42', '43', '45', '46', '51', '53', '33', '34', '36', '38', '41', '54', '55', '44', '47', '52', '58', '56', '22', '24', '28', '30', '31', '32', '37', '48', '49', '50', '61', '63', '64', '66', '68', '70', '62', '65', '67', '69', '72', '74', '77', '80']);
+const PUBLISH = new Set(['01', '03', '04', '05', '06', '09', '10', '11', '13', '15', '19', '20', '42', '43', '45', '46', '51', '53', '33', '34', '36', '38', '41', '54', '55', '44', '47', '52', '58', '56', '22', '24', '28', '30', '31', '32', '37', '48', '49', '50', '61', '63', '64', '66', '68', '70', '62', '65', '67', '69', '72', '74', '77', '80', '81', '82', '83', '87', '88']);
 
 // --only=61,62,... limits a run to those notes (single importer, same lock).
 const onlyArg = argv.find((a) => a.startsWith('--only='));
