@@ -12,14 +12,14 @@ for (const line of fs.readFileSync(path.join(ROOT, '.env.local'), 'utf8').split(
 }
 const EXPECTED = [
   ['grammar-articles-determiners-agreement', 'published'],
-  ['current-affairs', 'draft'],
+  ['current-affairs', 'published'],
   ['ict-technology', 'published'],
   ['literature-history-periodicals-poetics', 'published'],
-  ['international-history-politics-current-affairs', 'draft'],
+  ['international-history-politics-current-affairs', 'published'],
   ['quantitative-reasoning', 'published'],
-  ['population-society-culture', 'draft'],
+  ['population-society-culture', 'published'],
   ['values-professional-ethics', 'published'],
-  ['geography-environment-of-bangladesh', 'draft'],
+  ['geography-environment-of-bangladesh', 'published'],
   ['number-system-digital-logic', 'published'],
 ];
 const ANNOTATIONS = [
