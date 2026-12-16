@@ -71,7 +71,7 @@ export default function Footer() {
             <p className="text-sm text-gray-500 mt-3 leading-relaxed max-w-xs">
               {siteConfig.subTagline} — বিগত বছরের যাচাই করা প্রশ্ন, ছোট রিভিশন সেশন আর Owl AI।
             </p>
-            <p className="text-xs font-bold text-gray-400 mt-2">
+            <p className="text-xs font-bold text-gray-600 mt-2">
               {siteConfig.parentBrand}-এর একটি পণ্য
             </p>
             <div className="flex items-center gap-2 mt-4">
@@ -124,7 +124,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="border-t border-gray-100 mt-10 pt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-400">
+        <div className="border-t border-gray-100 mt-10 pt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-600">
           <span>
             © {new Date().getFullYear()} {siteConfig.name} by {siteConfig.parentBrand} — সর্বস্বত্ব সংরক্ষিত।
           </span>

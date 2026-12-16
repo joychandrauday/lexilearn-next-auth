@@ -168,7 +168,7 @@ export default function DynamicExamTeaser() {
                   <span className="truncate group-hover:text-amber-900 transition-colors">
                     {currentPair.mathTrick.title}
                   </span>
-                  <span className="text-[10px] bg-amber-500 px-1.5 py-0.5 rounded text-white shrink-0 ml-1">
+                  <span className="text-[10px] bg-amber-700 px-1.5 py-0.5 rounded text-white shrink-0 ml-1">
                     {currentPair.mathTrick.tag}
                   </span>
                 </div>
@@ -195,7 +195,7 @@ export default function DynamicExamTeaser() {
                   <span className="truncate group-hover:text-teal-900 transition-colors">
                     {currentPair.generalTrick.title}
                   </span>
-                  <span className="text-[10px] bg-teal-600 px-1.5 py-0.5 rounded text-white shrink-0 ml-1">
+                  <span className="text-[10px] bg-teal-700 px-1.5 py-0.5 rounded text-white shrink-0 ml-1">
                     {currentPair.generalTrick.tag}
                   </span>
                 </div>
@@ -238,7 +238,7 @@ export default function DynamicExamTeaser() {
             />
           ))}
         </div>
-        <span className="text-emerald-600 font-medium hidden sm:inline">
+        <span className="text-emerald-700 font-medium hidden sm:inline">
           কার্ডে ক্লিক করে বিস্তারিত পড়ুন
         </span>
       </div>

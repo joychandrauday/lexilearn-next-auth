@@ -125,7 +125,7 @@ export default function TodayBanner() {
         </div>
 
         <div className="flex items-center justify-between gap-2 pt-1">
-          <span className="text-[10px] text-gray-400 font-bold">
+          <span className="text-[10px] text-gray-600 font-bold">
             {meta.join(' · ') || 'আজকের সেট তৈরি'}
           </span>
           <Link

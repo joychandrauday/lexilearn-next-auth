@@ -106,7 +106,7 @@ export default function SmartAuthPrompt() {
       width={460}
     >
       <div className="p-2">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center mx-auto mb-4 text-xl shadow-lg">
+        <div className="w-12 h-12 rounded-2xl bg-emerald-700 text-white flex items-center justify-center mx-auto mb-4 text-xl">
           <ThunderboltFilled />
         </div>
 
@@ -137,7 +137,7 @@ export default function SmartAuthPrompt() {
             htmlType="submit"
             loading={submitting}
             block
-            className="bg-emerald-600 hover:!bg-emerald-500 text-white font-black rounded-xl h-11 text-xs border-0 shadow-md"
+            className="bg-emerald-700 hover:!bg-emerald-600 text-white font-black rounded-xl h-11 text-xs border-0"
           >
             ইমেইল সেভ করো
           </Button>
@@ -145,7 +145,7 @@ export default function SmartAuthPrompt() {
 
         <div className="flex items-center my-4">
           <div className="flex-1 border-t border-gray-100" />
-          <span className="px-3 text-[10px] font-bold text-gray-400 uppercase">অথবা</span>
+          <span className="px-3 text-[10px] font-bold text-gray-600 uppercase">অথবা</span>
           <div className="flex-1 border-t border-gray-100" />
         </div>
 
@@ -163,13 +163,13 @@ export default function SmartAuthPrompt() {
         </Button>
 
         {/* Footer notes */}
-        <div className="flex items-center justify-between pt-2 border-t border-gray-100 text-[11px] text-gray-400">
+        <div className="flex items-center justify-between pt-2 border-t border-gray-100 text-[11px] text-gray-600">
           <span className="flex items-center gap-1">
-            <SafetyCertificateOutlined className="text-emerald-600" /> ১০০% স্প্যামমুক্ত নিশ্চয়তা
+            <SafetyCertificateOutlined className="text-emerald-700" /> ১০০% স্প্যামমুক্ত নিশ্চয়তা
           </span>
           <button
             onClick={handleDismiss}
-            className="text-gray-400 hover:text-gray-600 font-medium underline"
+            className="text-gray-600 hover:text-gray-800 font-medium underline"
           >
             পরে মনে করিয়ে দিন
           </button>

@@ -379,7 +379,7 @@ export default function LandingPage() {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="p-6 rounded-3xl bg-slate-50 border border-gray-200 hover:border-emerald-300 hover:shadow-md transition-all flex items-start gap-4"
             >
-              <div className="w-12 h-12 rounded-2xl bg-emerald-600 flex items-center justify-center text-white shrink-0 shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-700 flex items-center justify-center text-white shrink-0 shadow-sm">
                 <Zap className="w-6 h-6" />
               </div>
               <div>
@@ -471,13 +471,13 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="text-center max-w-2xl mx-auto mb-10"
           >
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-black px-3 py-1.5 rounded-full bg-emerald-600 text-white shadow-sm mb-4">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-black px-3 py-1.5 rounded-full bg-emerald-700 text-white shadow-sm mb-4">
               <Sparkles className="w-3.5 h-3.5" />
               লাইভ ডেমো — লগইন লাগবে না
             </span>
             <h2 className="text-2xl sm:text-4xl font-black text-slate-900 mb-2 tracking-tight">
               এখনই সাইটটির{' '}
-              <span className="text-emerald-600">
+              <span className="text-emerald-700">
                 মূল ফিচারগুলো
               </span>{' '}
               চালিয়ে দেখুন
@@ -487,7 +487,7 @@ export default function LandingPage() {
             </p>
             <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/80 border border-emerald-200 text-emerald-800 shadow-sm">
-                <Zap className="w-3.5 h-3.5 text-emerald-600" /> ১-মিনিটের শব্দ রিলস
+                <Zap className="w-3.5 h-3.5 text-emerald-700" /> ১-মিনিটের শব্দ রিলস
               </span>
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/80 border border-indigo-200 text-indigo-800 shadow-sm">
                 <Target className="w-3.5 h-3.5 text-indigo-600" /> BCS MCQ চ্যালেঞ্জ
@@ -513,7 +513,7 @@ export default function LandingPage() {
                     onClick={() => setActiveDemo(tab.id as any)}
                     className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
                       isActive
-                        ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25 scale-105'
+                        ? 'bg-emerald-700 text-white shadow-md shadow-emerald-600/25 scale-105'
                         : 'text-gray-600 hover:text-emerald-700 hover:bg-white'
                     }`}
                   >
@@ -541,15 +541,15 @@ export default function LandingPage() {
                 >
                   <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-xs">
+                      <div className="w-8 h-8 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-xs">
                         <Zap className="w-4 h-4" />
                       </div>
                       <div>
                         <span className="font-black text-xs text-gray-900 block">{siteConfig.bot.name} রিলস ক্যাপসুল</span>
-                        <span className="text-[10px] text-gray-400">ক্যাপসুল {toBnDigits(reelIndex + 1)} / {toBnDigits(REEL_DEMOS.length)}</span>
+                        <span className="text-[10px] text-gray-600">ক্যাপসুল {toBnDigits(reelIndex + 1)} / {toBnDigits(REEL_DEMOS.length)}</span>
                       </div>
                     </div>
-                    <span className="text-[10px] font-black px-2.5 py-1 rounded-full bg-cyan-600 text-white shadow-sm">
+                    <span className="text-[10px] font-black px-2.5 py-1 rounded-full bg-cyan-700 text-white shadow-sm">
                       ভোকাবুলারি
                     </span>
                   </div>
@@ -559,7 +559,7 @@ export default function LandingPage() {
                     <div className="flex items-center justify-between mb-2">
                       <div>
                         <span className="text-4xl font-black block tracking-tight text-slate-900">{activeReel.word}</span>
-                        <span className="inline-block mt-1.5 text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-600 text-white uppercase tracking-widest shadow-sm">
+                        <span className="inline-block mt-1.5 text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-700 text-white uppercase tracking-widest shadow-sm">
                           {activeReel.pos}
                         </span>
                       </div>
@@ -568,7 +568,7 @@ export default function LandingPage() {
                         icon={<Volume2 className="w-4 h-4 text-white" />}
                         loading={isPronouncing}
                         onClick={() => handlePronounce(activeReel.word)}
-                        className="bg-emerald-600 hover:!bg-emerald-500 !text-white border-0 shadow-xs flex items-center justify-center"
+                        className="bg-emerald-700 hover:!bg-emerald-600 !text-white border-0 shadow-xs flex items-center justify-center"
                         title="উচ্চারণ শুনুন"
                       />
                     </div>
@@ -593,7 +593,7 @@ export default function LandingPage() {
                       </div>
 
                       <div className="flex items-center flex-wrap gap-1.5 pt-2">
-                        <span className="text-[10px] font-bold text-gray-400">বিগত পরীক্ষা:</span>
+                        <span className="text-[10px] font-bold text-gray-600">বিগত পরীক্ষা:</span>
                         {activeReel.exams.map((ex, idx) => (
                           <span key={idx} className="text-[10px] font-black px-2 py-0.5 rounded-full bg-violet-600 text-white shadow-sm">
                             {ex}
@@ -611,7 +611,7 @@ export default function LandingPage() {
                       className={`font-bold text-xs rounded-xl h-9 px-4 ${
                         savedToNotebook
                           ? 'bg-emerald-50 text-emerald-800 border-emerald-400'
-                          : 'bg-emerald-600 hover:!bg-emerald-500 !text-white border-0 shadow-md shadow-emerald-600/25'
+                          : 'bg-emerald-700 hover:!bg-emerald-600 !text-white border-0 shadow-md shadow-emerald-600/25'
                       }`}
                     >
                       {savedToNotebook ? 'নোটবুকে সেভ হয়েছে!' : 'নোটবুকে সেভ করুন'}
@@ -664,7 +664,7 @@ export default function LandingPage() {
                     <span className="bg-indigo-600 text-white text-[10px] font-black px-2.5 py-1 rounded-lg shadow-sm">
                       {activeMcq.exam}
                     </span>
-                    <span className="text-xs text-gray-400 font-bold">{activeMcq.topic}</span>
+                    <span className="text-xs text-gray-600 font-bold">{activeMcq.topic}</span>
                   </div>
 
                   <h3 className="font-bold text-sm sm:text-base text-slate-900 mb-4 leading-snug">
@@ -684,7 +684,7 @@ export default function LandingPage() {
                         } else if (isSelected && !opt.correct) {
                           style = 'bg-rose-50 border-rose-400 text-rose-950 font-bold';
                         } else {
-                          style = 'bg-gray-50 border-gray-200 text-gray-400 opacity-60';
+                          style = 'bg-gray-50 border-gray-200 text-gray-600';
                         }
                       }
 
@@ -705,7 +705,7 @@ export default function LandingPage() {
                             <div className="relative z-10 flex items-center gap-1.5 text-xs font-bold">
                               <span>{toBnDigits(opt.percent)}%</span>
                               {opt.correct ? (
-                                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                                <CheckCircle2 className="w-4 h-4 text-emerald-700" />
                               ) : isSelected ? (
                                 <XCircle className="w-4 h-4 text-rose-500" />
                               ) : null}
@@ -737,7 +737,7 @@ export default function LandingPage() {
                     </motion.div>
                   )}
 
-                  <div className="flex justify-between items-center text-xs text-gray-400 pt-1">
+                  <div className="flex justify-between items-center text-xs text-gray-600 pt-1">
                     <button
                       onClick={() => {
                         setMcqIndex((prev) => (prev + 1) % MCQ_DEMOS.length);
@@ -748,14 +748,14 @@ export default function LandingPage() {
                       অন্য প্রশ্ন ট্রাই করুন ({toBnDigits(mcqIndex + 1)}/{toBnDigits(MCQ_DEMOS.length)}) &rarr;
                     </button>
                     {selectedOption !== null && activeMcq.options[selectedOption]?.correct && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-1 rounded-full bg-emerald-600 text-white shadow-sm">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-1 rounded-full bg-emerald-700 text-white shadow-sm">
                         <CheckCircle2 className="w-3.5 h-3.5" /> সঠিক উত্তর!
                       </span>
                     )}
                     {selectedOption !== null && (
                       <button
                         onClick={() => setSelectedOption(null)}
-                        className="text-gray-400 hover:text-gray-600 cursor-pointer"
+                        className="text-gray-500 hover:text-gray-700 cursor-pointer"
                       >
                         রিসেট
                       </button>
@@ -782,7 +782,7 @@ export default function LandingPage() {
                       </div>
                       <div>
                         <span className="font-black text-xs text-gray-900 block">{siteConfig.bot.name}-কে জিজ্ঞেস করুন</span>
-                        <span className="text-[10px] text-emerald-600 font-medium">নিচে প্রশ্ন লিখুন, সরাসরি উত্তর পাবেন</span>
+                        <span className="text-[10px] text-emerald-700 font-medium">নিচে প্রশ্ন লিখুন, সরাসরি উত্তর পাবেন</span>
                       </div>
                     </div>
                     <span className="text-[10px] font-black px-2.5 py-1 rounded-full bg-violet-600 text-white shadow-sm">
@@ -898,7 +898,7 @@ export default function LandingPage() {
                         <span className="font-black text-xs text-teal-950 block">Causative Verbs এর নিয়ম</span>
                         <span className="text-[11px] text-teal-700">Make/Have/Let + V1; কিন্তু Get + to + V1</span>
                       </div>
-                      <Tag color="cyan" className="text-[9px] font-bold m-0">ইংরেজি</Tag>
+                      <Tag color="cyan" style={{ color: '#0e7490', backgroundColor: '#ecfeff', borderColor: '#a5f3fc' }} className="text-[9px] font-bold m-0">ইংরেজি</Tag>
                     </div>
 
                     <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between transition-all hover:shadow-md hover:-translate-y-0.5">
@@ -920,7 +920,7 @@ export default function LandingPage() {
 
                   <div className="flex items-center justify-between pt-1">
                     <span className="text-xs text-gray-500 font-medium flex items-center gap-1">
-                      <Printer className="w-3.5 h-3.5 text-gray-400" /> পরীক্ষার আগে ১-ক্লিক প্রিন্ট শিট
+                      <Printer className="w-3.5 h-3.5 text-gray-500" /> পরীক্ষার আগে ১-ক্লিক প্রিন্ট শিট
                     </span>
                     <Link href="/notebook">
                       <Button className="bg-teal-700 hover:!bg-teal-600 !text-white font-bold rounded-xl text-xs h-9 px-4 border-0">
@@ -995,7 +995,7 @@ export default function LandingPage() {
               className="p-6 sm:p-8 rounded-3xl bg-emerald-50 border border-emerald-200 shadow-sm"
             >
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
                 <h3 className="font-black text-lg text-emerald-950 m-0">{siteConfig.nameBn} প্রস্তুতি</h3>
@@ -1003,19 +1003,19 @@ export default function LandingPage() {
 
               <ul className="space-y-3.5 text-xs sm:text-sm text-emerald-950 leading-relaxed pl-1 font-medium">
                 <li className="flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 mt-2 shrink-0" />
                   <span>স্মার্টফোনে ছোট ছোট কার্ডে পড়া আর সঙ্গে সঙ্গে উত্তর মিলিয়ে দেখা।</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 mt-2 shrink-0" />
                   <span>ফোন স্ক্রলের সময়টা বিগত বছরের প্রশ্ন প্র্যাকটিসে কাজে লাগে।</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 mt-2 shrink-0" />
                   <span>ভুলে যাওয়া প্রশ্ন আবার রিভিশনে সামনে আসে।</span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 mt-2 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-700 mt-2 shrink-0" />
                   <span>বিগত বছরের প্রশ্নব্যাংক — অধ্যায় ধরে আসল পরীক্ষার প্রশ্ন প্র্যাকটিস করা যায়।</span>
                 </li>
               </ul>
@@ -1033,10 +1033,10 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="text-center max-w-2xl mx-auto mb-10"
           >
-            <h2 className="text-2xl sm:text-4xl font-black text-white mb-2 tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-black text-slate-900 mb-2 tracking-tight">
               সকাল, দুপুর, রাত — তিন ধাপে ছোট রিভিশন
             </h2>
-            <p className="text-xs sm:text-sm text-emerald-100/70 font-normal">
+            <p className="text-xs sm:text-sm text-slate-600 font-normal">
               পরীক্ষা বেছে নিলে নিচের তিন ধাপের কাজ বদলে যাবে।
             </p>
           </motion.div>
@@ -1053,7 +1053,7 @@ export default function LandingPage() {
                 onClick={() => setSelectedTargetExam(tab.id as any)}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   selectedTargetExam === tab.id
-                    ? 'bg-emerald-600 text-white font-black shadow-md shadow-emerald-600/25 scale-105'
+                    ? 'bg-emerald-700 text-white font-black shadow-md shadow-emerald-600/25 scale-105'
                     : 'bg-white text-slate-600 border border-slate-200 hover:border-emerald-300 hover:text-emerald-700 shadow-sm'
                 }`}
               >
@@ -1069,22 +1069,22 @@ export default function LandingPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="bg-white/5 border border-white/10 p-6 rounded-3xl backdrop-blur-md relative"
+              className="bg-white border border-amber-200 p-6 rounded-3xl shadow-sm relative"
             >
-              <div className="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold mb-4 border border-amber-400/30">
+              <div className="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold mb-4 border border-amber-200">
                 <Clock className="w-5 h-5" />
               </div>
-              <span className="text-[11px] font-black uppercase tracking-wider text-amber-300 block mb-1">
+              <span className="text-[11px] font-black uppercase tracking-wider text-amber-700 block mb-1">
                 সকাল ৮:০০ • ঘুম থেকে উঠে
               </span>
-              <h3 className="font-black text-base text-white mb-2">
+              <h3 className="font-black text-base text-slate-900 mb-2">
                 {selectedTargetExam === 'bcs'
                   ? '৩টি বিসিএস ভোকাব ও সম্পাদকীয় শব্দ (২ মিনিট)'
                   : selectedTargetExam === 'bank'
                   ? '৪টি হাই-ফ্রিকোয়েন্সি ব্যাংক ভোকাব (২ মিনিট)'
                   : '৩টি বাংলা প্রমিত বানান ও বাগধারা (২ মিনিট)'}
               </h3>
-              <p className="text-xs text-gray-300 leading-relaxed font-normal m-0">
+              <p className="text-xs text-slate-600 leading-relaxed font-normal m-0">
                 নাস্তার টেবিলে বা বাসে বসে ৩টি সম্পাদকীয় ভোকাব ও ব্যাকরণ ট্র্যাপ পড়ে নিন। কোনো ভারী বই খোলার প্রয়োজন নেই।
               </p>
             </motion.div>
@@ -1095,22 +1095,22 @@ export default function LandingPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="bg-white/5 border border-white/10 p-6 rounded-3xl backdrop-blur-md relative"
+              className="bg-white border border-emerald-200 p-6 rounded-3xl shadow-sm relative"
             >
-              <div className="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold mb-4 border border-emerald-400/30">
+              <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold mb-4 border border-emerald-200">
                 <Target className="w-5 h-5" />
               </div>
-              <span className="text-[11px] font-black uppercase tracking-wider text-emerald-300 block mb-1">
+              <span className="text-[11px] font-black uppercase tracking-wider text-emerald-700 block mb-1">
                 দুপুর ২:০০ • লাঞ্চ ব্রেকে
               </span>
-              <h3 className="font-black text-base text-white mb-2">
+              <h3 className="font-black text-base text-slate-900 mb-2">
                 {selectedTargetExam === 'bcs'
                   ? '৩টি বিসিএস ব্যাকরণ ও জিকে MCQ (২ মিনিট)'
                   : selectedTargetExam === 'bank'
                   ? '৩টি ম্যাথ শর্টকাট ও ক্রিটিক্যাল রিজনিং (২ মিনিট)'
                   : '৩টি প্রাইমারি বিগত প্রশ্ন ও প্যাডাগজি (২ মিনিট)'}
               </h3>
-              <p className="text-xs text-gray-300 leading-relaxed font-normal m-0">
+              <p className="text-xs text-slate-600 leading-relaxed font-normal m-0">
                 সহপাঠীদের সাথে ভোটে অংশ নিন, তৎক্ষণাৎ ভোট পার্সেন্টেজ দেখুন এবং ভেরিফায়েড ব্যাখ্যা পড়ে নিয়মটি আয়ত্ত করুন।
               </p>
             </motion.div>
@@ -1121,16 +1121,16 @@ export default function LandingPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
-              className="bg-white/5 border border-white/10 p-6 rounded-3xl backdrop-blur-md relative"
+              className="bg-white border border-teal-200 p-6 rounded-3xl shadow-sm relative"
             >
-              <div className="w-10 h-10 rounded-2xl bg-teal-500/20 text-teal-300 flex items-center justify-center font-bold mb-4 border border-teal-400/30">
+              <div className="w-10 h-10 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold mb-4 border border-teal-200">
                 <RotateCcw className="w-5 h-5" />
               </div>
-              <span className="text-[11px] font-black uppercase tracking-wider text-teal-300 block mb-1">
+              <span className="text-[11px] font-black uppercase tracking-wider text-teal-700 block mb-1">
                 রাত ১০:০০ • ঘুমানোর আগে
               </span>
-              <h3 className="font-black text-base text-white mb-2">ভুলের খাতা ও রিভিশন (১ মিনিট)</h3>
-              <p className="text-xs text-gray-300 leading-relaxed font-normal m-0">
+              <h3 className="font-black text-base text-slate-900 mb-2">ভুলের খাতা ও রিভিশন (১ মিনিট)</h3>
+              <p className="text-xs text-slate-600 leading-relaxed font-normal m-0">
                 আজকের দিনের যে প্রশ্নে খটকা লেগেছিল তা ১ নজরে দেখে নিশ্চিন্তে ঘুমান। আপনার ব্রেন রাতে তা স্মৃতিতে সাজিয়ে নেবে।
               </p>
             </motion.div>
@@ -1158,7 +1158,7 @@ export default function LandingPage() {
             className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs flex flex-col justify-between"
           >
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center mb-4 shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-700 text-white flex items-center justify-center mb-4 shadow-sm">
                 <Play className="w-6 h-6" />
               </div>
               <h3 className="font-black text-lg text-slate-900 mb-2">প্রস্তুতি ক্যাপসুল ফিড</h3>
@@ -1242,10 +1242,10 @@ export default function LandingPage() {
             className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs flex flex-col justify-between"
           >
             <div>
-              <div className="w-12 h-12 rounded-2xl bg-cyan-600 text-white flex items-center justify-center mb-4 shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-cyan-700 text-white flex items-center justify-center mb-4 shadow-sm">
                 <Globe className="w-6 h-6" />
               </div>
-              <Tag color="cyan" className="font-bold text-[10px] rounded-md mb-2">
+              <Tag color="cyan" style={{ color: '#0e7490', backgroundColor: '#ecfeff', borderColor: '#a5f3fc' }} className="font-bold text-[10px] rounded-md mb-2">
                 শব্দতত্ত্ব ও ব্যুৎপত্তি
               </Tag>
               <h3 className="font-black text-lg text-slate-900 mb-2">১৬০+ বাংলা শব্দ উৎস (কোন দেশি শব্দ)</h3>
@@ -1347,7 +1347,7 @@ export default function LandingPage() {
                 key={idx}
                 className="bg-white border border-gray-200 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-slate-800 shadow-2xs flex items-center gap-2"
               >
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                <ShieldCheck className="w-4 h-4 text-emerald-700" />
                 <span>{exam}</span>
               </span>
             ))}

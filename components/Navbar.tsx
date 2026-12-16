@@ -244,11 +244,11 @@ export default function Navbar() {
                       : 'text-gray-900 group-hover:text-emerald-700'
                   }`}
                 >
-                  Owl<span className="text-emerald-500">Prep</span>
+                  Owl<span className="text-emerald-700">Prep</span>
                 </span>
                 <span
                   className={`text-[10px] font-bold uppercase tracking-wider mt-0.5 transition-colors ${
-                    isTransparent ? 'text-emerald-200/80' : 'text-gray-400'
+                    isTransparent ? 'text-emerald-200/80' : 'text-gray-600'
                   }`}
                 >
                   by {siteConfig.parentBrand}
@@ -314,7 +314,7 @@ export default function Navbar() {
                 className={`inline-flex items-center justify-center gap-2 px-[15px] py-1 h-9 border border-solid border-transparent text-white text-sm leading-[1.5714] cursor-pointer select-none transition-all duration-200 ${
                   isTransparent
                     ? 'bg-emerald-500/90 hover:!bg-emerald-400 border-0'
-                    : 'bg-emerald-600 hover:!bg-emerald-700'
+                    : 'bg-emerald-700 hover:!bg-emerald-800'
                 } rounded-xl font-bold shadow-xs text-xs`}
               >
                 <PlusOutlined />

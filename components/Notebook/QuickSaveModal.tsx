@@ -318,7 +318,7 @@ export default function QuickSaveModal({
             type="primary"
             loading={submitting}
             onClick={handleSubmit}
-            className="bg-emerald-600 hover:!bg-emerald-500 font-bold rounded-xl text-xs px-5 shadow-xs"
+            className="bg-emerald-700 hover:!bg-emerald-600 font-bold rounded-xl text-xs px-5"
           >
             নোটবুকে সেভ করুন
           </Button>

@@ -404,7 +404,7 @@ export default function AIChatBot() {
       {/* Floating Minimal AI Button (Positioned safely above BottomNav on mobile) */}
       <button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 flex items-center gap-2 bg-gradient-to-tr from-emerald-600 via-teal-600 to-emerald-700 text-white p-2.5 md:px-3.5 md:py-2.5 rounded-full shadow-[0_8px_25px_rgba(5,150,105,0.35)] hover:shadow-[0_12px_30px_rgba(5,150,105,0.5)] hover:scale-105 active:scale-95 transition-all duration-300 font-bold border border-white/25 group cursor-pointer"
+        className="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 flex items-center gap-2 bg-emerald-700 text-white p-2.5 md:px-3.5 md:py-2.5 rounded-full shadow-md hover:shadow-lg hover:scale-105 active:scale-95 transition-all duration-300 font-bold border border-emerald-800 group cursor-pointer"
         aria-label={`Open ${siteConfig.bot.name}`}
       >
         <div className="relative w-6 h-6 flex items-center justify-center group-hover:rotate-12 transition-transform">

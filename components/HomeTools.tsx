@@ -59,7 +59,7 @@ function ToolCard({
 }
 
 function PreviewLoading({ label }: { label: string }) {
-  return <p className="text-xs text-[#8A978F] m-0 py-3">{label}</p>;
+  return <p className="text-xs text-gray-600 m-0 py-3">{label}</p>;
 }
 
 // ------------------------------------------------------------------ capsule
@@ -101,7 +101,7 @@ function CapsulePreview() {
             <span className={`text-xl font-black ${INK} capitalize leading-tight text-center line-clamp-2`}>
               {word.word}
             </span>
-            <span className="text-[10px] text-[#8A978F] mt-1">শব্দটা আজকের ক্যাপসুলের</span>
+            <span className="text-[10px] text-gray-600 mt-1">শব্দটা আজকের ক্যাপসুলের</span>
           </div>
           {/* back: meaning */}
           <div
@@ -254,7 +254,7 @@ function PanicPreview() {
           </li>
         ))}
       </ul>
-      <p className="text-[11px] text-[#8A978F] m-0 mt-2">
+      <p className="text-[11px] text-gray-600 m-0 mt-2">
         শেষ মুহূর্তের মোট {toBnDigits(words.length)}টা শব্দ — বাকিগুলো ভেতরে।
       </p>
     </div>
@@ -359,7 +359,7 @@ function PlannerPreview() {
             </span>
             <span
               className={`text-[12px] leading-snug line-clamp-2 ${
-                t.isCompleted ? 'text-[#8A978F] line-through' : `${INK} font-bold`
+                t.isCompleted ? 'text-gray-600 line-through' : `${INK} font-bold`
               }`}
             >
               {t.title}
@@ -367,7 +367,7 @@ function PlannerPreview() {
           </li>
         ))}
       </ul>
-      <p className="text-[11px] text-[#8A978F] m-0 mt-2">
+      <p className="text-[11px] text-gray-600 m-0 mt-2">
         আজকের {toBnDigits(doneCount)}/{toBnDigits(tasks.length)}টা সম্পন্ন
       </p>
     </div>
@@ -399,7 +399,7 @@ function MockPreview() {
           if (answered && isCorrect) cls = 'border-[#0F766E] bg-[#0F766E]/10 text-[#0F766E] font-bold';
           else if (answered && isPicked && !isCorrect)
             cls = 'border-red-400 bg-red-50 text-red-700 font-bold';
-          else if (answered) cls = 'border-[#E9E0CB] text-[#8A978F] opacity-60';
+          else if (answered) cls = 'border-[#E9E0CB] text-gray-600 opacity-60';
           return (
             <span
               key={k}
@@ -432,7 +432,7 @@ function MockPreview() {
             </span>
           )
         ) : (
-          <span className="text-[#8A978F]">উত্তর দিতে অপশনে চাপ দাও।</span>
+          <span className="text-gray-600">উত্তর দিতে অপশনে চাপ দাও।</span>
         )}
       </p>
     </div>
@@ -549,7 +549,7 @@ function FocusPreview() {
       <p className={`text-[15px] font-black ${INK} leading-snug m-0 mt-1.5 line-clamp-3`}>
         {todayTopic.titleBn || todayTopic.title}
       </p>
-      <p className="text-[11px] text-[#8A978F] m-0 mt-2">
+      <p className="text-[11px] text-gray-600 m-0 mt-2">
         {toBnDigits(topics.length)}টি টপিক থেকে প্রতিদিন একটা বদলায়।
       </p>
     </div>
