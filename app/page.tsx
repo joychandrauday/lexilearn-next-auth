@@ -487,42 +487,93 @@ export default function LandingPage() {
       </section>
 
       {/* 3. LIVE INTERACTIVE SIMULATOR (MAKE IT FEEL LIKE USING RIGHT HERE) */}
-      <section className="py-16 md:py-24 bg-gradient-to-b from-slate-100 to-slate-50 border-b border-gray-200">
-        <div className="max-w-5xl mx-auto px-4">
+      <section className="relative py-16 md:py-24 overflow-hidden bg-gradient-to-b from-slate-100 via-emerald-50/70 to-slate-50 border-b border-gray-200">
+        {/* Rich backdrop: blueprint grid + floating glow orbs */}
+        <div
+          className="absolute inset-0 pointer-events-none opacity-60"
+          style={{
+            backgroundImage:
+              'linear-gradient(rgba(15,118,110,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(15,118,110,.08) 1px, transparent 1px)',
+            backgroundSize: '44px 44px',
+          }}
+        />
+        <motion.div
+          aria-hidden
+          animate={{ y: [0, -14, 0] }}
+          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -top-10 left-[8%] w-56 h-56 rounded-full bg-emerald-400/25 blur-3xl pointer-events-none"
+        />
+        <motion.div
+          aria-hidden
+          animate={{ y: [0, 12, 0] }}
+          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute top-1/3 -right-10 w-64 h-64 rounded-full bg-amber-300/30 blur-3xl pointer-events-none"
+        />
+        <motion.div
+          aria-hidden
+          animate={{ y: [0, -8, 0] }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute bottom-0 left-[30%] w-48 h-48 rounded-full bg-indigo-400/20 blur-3xl pointer-events-none"
+        />
+        <div className="relative max-w-5xl mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center max-w-2xl mx-auto mb-10"
           >
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-black px-3 py-1.5 rounded-full bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-md shadow-emerald-600/25 mb-4">
+              <Sparkles className="w-3.5 h-3.5" />
+              লাইভ ডেমো — লগইন লাগবে না
+            </span>
             <h2 className="text-2xl sm:text-4xl font-black text-slate-900 mb-2 tracking-tight">
-              এখনই সাইটটির মূল ফিচারগুলো চালিয়ে দেখুন
+              এখনই সাইটটির{' '}
+              <span className="bg-gradient-to-r from-emerald-600 via-teal-500 to-amber-500 bg-clip-text text-transparent">
+                মূল ফিচারগুলো
+              </span>{' '}
+              চালিয়ে দেখুন
             </h2>
             <p className="text-xs sm:text-sm text-gray-500 font-medium">
               লগইন করার আগেই অভিজ্ঞতা নিন কীভাবে {siteConfig.nameBn} আপনার প্রতিদিনের প্রস্তুতি বদলে দেয়।
             </p>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/80 border border-emerald-200 text-emerald-800 shadow-sm">
+                <Zap className="w-3.5 h-3.5 text-emerald-600" /> ১-মিনিটের শব্দ রিলস
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/80 border border-indigo-200 text-indigo-800 shadow-sm">
+                <Target className="w-3.5 h-3.5 text-indigo-600" /> BCS MCQ চ্যালেঞ্জ
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/80 border border-violet-200 text-violet-800 shadow-sm">
+                <Bot className="w-3.5 h-3.5 text-violet-600" /> লাইভ Owl AI
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/80 border border-amber-200 text-amber-800 shadow-sm">
+                <Printer className="w-3.5 h-3.5 text-amber-600" /> ১-ক্লিক প্রিন্ট শিট
+              </span>
+            </div>
           </motion.div>
 
           {/* Interactive Navigation Pills */}
-          <div className="flex items-center justify-center gap-2 mb-8 overflow-x-auto no-scrollbar pb-2">
-            {DEMO_TABS.map((tab) => {
-              const IconComp = tab.icon;
-              const isActive = activeDemo === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveDemo(tab.id as any)}
-                  className={`px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
-                    isActive
-                      ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-700/20 scale-105'
-                      : 'bg-white text-gray-700 hover:bg-slate-200 border border-gray-200'
-                  }`}
-                >
-                  <IconComp className="w-4 h-4" />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
+          <div className="flex items-center justify-center mb-8">
+            <div className="flex items-center gap-1.5 p-1.5 rounded-full bg-white/70 backdrop-blur-md border border-white shadow-lg shadow-emerald-900/5 overflow-x-auto no-scrollbar max-w-full">
+              {DEMO_TABS.map((tab) => {
+                const IconComp = tab.icon;
+                const isActive = activeDemo === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveDemo(tab.id as any)}
+                    className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
+                      isActive
+                        ? 'bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-md shadow-emerald-600/30 scale-105'
+                        : 'text-gray-600 hover:text-emerald-700 hover:bg-white'
+                    }`}
+                  >
+                    <IconComp className="w-4 h-4" />
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Dynamic Interactive Card Container */}
@@ -536,8 +587,10 @@ export default function LandingPage() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.3 }}
-                  className="bg-white rounded-3xl border border-gray-200 p-6 shadow-xl relative overflow-hidden"
+                  whileHover={{ y: -4 }}
+                  className="bg-white rounded-3xl border border-emerald-100 p-6 shadow-2xl shadow-emerald-900/10 ring-1 ring-emerald-50 relative overflow-hidden"
                 >
+                  <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-400 to-amber-400" />
                   <div className="flex items-center justify-between mb-4 pb-3 border-b border-gray-100">
                     <div className="flex items-center gap-2">
                       <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-xs">
@@ -548,17 +601,17 @@ export default function LandingPage() {
                         <span className="text-[10px] text-gray-400">ক্যাপসুল {toBnDigits(reelIndex + 1)} / {toBnDigits(REEL_DEMOS.length)}</span>
                       </div>
                     </div>
-                    <Tag color="cyan" className="font-bold text-[10px] m-0 border-0 rounded-md">
+                    <span className="text-[10px] font-black px-2.5 py-1 rounded-full bg-gradient-to-r from-cyan-500 to-teal-500 text-white shadow-sm">
                       ভোকাবুলারি
-                    </Tag>
+                    </span>
                   </div>
 
                   {/* Word Content */}
-                  <div className="bg-gradient-to-br from-slate-50 via-emerald-50/30 to-teal-50/20 p-5 rounded-2xl border border-emerald-100 mb-4">
+                  <div className="bg-gradient-to-br from-emerald-50 via-white to-amber-50 p-5 rounded-2xl border border-emerald-100 mb-4 shadow-inner">
                     <div className="flex items-center justify-between mb-2">
                       <div>
-                        <span className="text-3xl font-black text-slate-900 block tracking-tight">{activeReel.word}</span>
-                        <span className="text-xs font-bold text-emerald-700 uppercase tracking-widest">
+                        <span className="text-4xl font-black block tracking-tight bg-gradient-to-r from-slate-900 via-emerald-900 to-teal-700 bg-clip-text text-transparent">{activeReel.word}</span>
+                        <span className="inline-block mt-1.5 text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-600 text-white uppercase tracking-widest shadow-sm">
                           {activeReel.pos}
                         </span>
                       </div>
@@ -626,6 +679,25 @@ export default function LandingPage() {
                       পরবর্তী ক্যাপসুল &rarr;
                     </Button>
                   </div>
+
+                  {/* Capsule progress dots */}
+                  <div className="flex items-center justify-center gap-1.5 mt-4">
+                    {REEL_DEMOS.map((_, idx) => (
+                      <button
+                        key={idx}
+                        aria-label={`ক্যাপসুল ${idx + 1}`}
+                        onClick={() => {
+                          setReelIndex(idx);
+                          setSavedToNotebook(false);
+                        }}
+                        className={`h-2 rounded-full transition-all cursor-pointer ${
+                          idx === reelIndex
+                            ? 'w-7 bg-gradient-to-r from-emerald-500 to-teal-400 shadow-sm'
+                            : 'w-2 bg-slate-300 hover:bg-emerald-400'
+                        }`}
+                      />
+                    ))}
+                  </div>
                 </motion.div>
               )}
 
@@ -637,10 +709,12 @@ export default function LandingPage() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.3 }}
-                  className="bg-white rounded-3xl border border-gray-200 p-6 shadow-xl"
+                  whileHover={{ y: -4 }}
+                  className="bg-white rounded-3xl border border-indigo-100 p-6 shadow-2xl shadow-indigo-900/10 ring-1 ring-indigo-50 relative overflow-hidden"
                 >
+                  <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-500 via-violet-400 to-fuchsia-400" />
                   <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
-                    <span className="bg-indigo-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-lg">
+                    <span className="bg-gradient-to-r from-indigo-600 to-violet-500 text-white text-[10px] font-black px-2.5 py-1 rounded-lg shadow-sm">
                       {activeMcq.exam}
                     </span>
                     <span className="text-xs text-gray-400 font-bold">{activeMcq.topic}</span>
@@ -726,6 +800,11 @@ export default function LandingPage() {
                     >
                       অন্য প্রশ্ন ট্রাই করুন ({toBnDigits(mcqIndex + 1)}/{toBnDigits(MCQ_DEMOS.length)}) &rarr;
                     </button>
+                    {selectedOption !== null && activeMcq.options[selectedOption]?.correct && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-1 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-sm">
+                        <CheckCircle2 className="w-3.5 h-3.5" /> সঠিক উত্তর!
+                      </span>
+                    )}
                     {selectedOption !== null && (
                       <button
                         onClick={() => setSelectedOption(null)}
@@ -746,8 +825,10 @@ export default function LandingPage() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.3 }}
-                  className="bg-white rounded-3xl border border-gray-200 p-6 shadow-xl"
+                  whileHover={{ y: -4 }}
+                  className="bg-white rounded-3xl border border-violet-100 p-6 shadow-2xl shadow-violet-900/10 ring-1 ring-violet-50 relative overflow-hidden"
                 >
+                  <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-violet-500 via-indigo-400 to-fuchsia-400" />
                   <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
                     <div className="flex items-center gap-2">
                       <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white">
@@ -758,9 +839,9 @@ export default function LandingPage() {
                         <span className="text-[10px] text-emerald-600 font-medium">নিচে প্রশ্ন লিখুন, সরাসরি উত্তর পাবেন</span>
                       </div>
                     </div>
-                    <Tag color="purple" className="text-[10px] font-bold rounded-md m-0 border-0">
+                    <span className="text-[10px] font-black px-2.5 py-1 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white shadow-sm">
                       লাইভ এআই
-                    </Tag>
+                    </span>
                   </div>
 
                   {/* Preset Quick Chips */}
@@ -866,7 +947,7 @@ export default function LandingPage() {
                   </div>
 
                   <div className="space-y-2 mb-4">
-                    <div className="p-3 rounded-xl bg-teal-50/60 border border-teal-200 flex items-center justify-between">
+                    <div className="p-3 rounded-xl bg-gradient-to-r from-teal-50/80 to-emerald-50/40 border border-teal-200 flex items-center justify-between transition-all hover:shadow-md hover:-translate-y-0.5">
                       <div>
                         <span className="font-black text-xs text-teal-950 block">Causative Verbs এর নিয়ম</span>
                         <span className="text-[11px] text-teal-700">Make/Have/Let + V1; কিন্তু Get + to + V1</span>
@@ -874,7 +955,7 @@ export default function LandingPage() {
                       <Tag color="cyan" className="text-[9px] font-bold m-0">ইংরেজি</Tag>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-amber-50/60 border border-amber-200 flex items-center justify-between">
+                    <div className="p-3 rounded-xl bg-gradient-to-r from-amber-50/80 to-orange-50/40 border border-amber-200 flex items-center justify-between transition-all hover:shadow-md hover:-translate-y-0.5">
                       <div>
                         <span className="font-black text-xs text-amber-950 block">সংবিধানের ২৭ ও ৩৯ নম্বর অনুচ্ছেদ</span>
                         <span className="text-[11px] text-amber-800">আইনের দৃষ্টিতে সমতা ও বাক-স্বাধীনতা</span>
@@ -882,10 +963,10 @@ export default function LandingPage() {
                       <Tag color="gold" className="text-[9px] font-bold m-0">জিকে</Tag>
                     </div>
 
-                    <div className="p-3 rounded-xl bg-rose-50/60 border border-rose-200 flex items-center justify-between">
+                    <div className="p-3 rounded-xl bg-gradient-to-r from-rose-50/80 to-pink-50/40 border border-rose-200 flex items-center justify-between transition-all hover:shadow-md hover:-translate-y-0.5">
                       <div>
                         <span className="font-black text-xs text-rose-950 block">অকাল কুষ্মাণ্ড (বাগধারা)</span>
-                        <span className="text-[11px] text-rose-800">অপদার্থ ব্যক্তি | ৪০তম বিসিএস</span>
+                        <span className="text-[11px] text-rose-800">অপদার্থ ব্যক্তি | বিসিএস</span>
                       </div>
                       <Tag color="volcano" className="text-[9px] font-bold m-0">বাংলা</Tag>
                     </div>
