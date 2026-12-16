@@ -36,7 +36,7 @@ async function main() {
   // 1. Blueprints
   const bpErrors = validateAllSeedBlueprints();
   check('blueprint validation (sums + sources)', bpErrors.length === 0, bpErrors.join('; '));
-  check('10 blueprints seeded (8 prelim + 2 BCS written)', SEED_BLUEPRINTS.length === 10, String(SEED_BLUEPRINTS.length));
+  check('11 blueprints seeded (8 prelim + 2 BCS written + 1 BB AD written)', SEED_BLUEPRINTS.length === 11, String(SEED_BLUEPRINTS.length));
   const writtenGeneral = SEED_BLUEPRINTS.find((b) => b.trackSlug === 'bcs-written-general');
   const writtenTech = SEED_BLUEPRINTS.find((b) => b.trackSlug === 'bcs-written-technical');
   check('BCS written general = 900 (200/200/200/100/100/100)', !!writtenGeneral && writtenGeneral.subjects.reduce((s, x) => s + x.marks, 0) === 900 && writtenGeneral.subjects[0].marks === 200 && writtenGeneral.kind === 'written');
