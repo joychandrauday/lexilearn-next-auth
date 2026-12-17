@@ -287,7 +287,7 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
   return (
     <div
       id={post._id}
-      className="w-full max-w-xl h-full max-h-[640px] bg-white rounded-3xl border border-gray-200/90 shadow-xl flex flex-col justify-between overflow-hidden relative transition-all"
+      className="w-full max-w-xl max-h-full sm:max-h-[640px] bg-white rounded-3xl border border-gray-200/90 shadow-xl flex flex-col overflow-hidden relative transition-all"
     >
       {/* Top Header Badge */}
       <div className="px-5 pt-4 pb-2 flex items-center justify-between border-b border-gray-100 bg-slate-50/70 shrink-0">
@@ -355,10 +355,16 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
       </div>
 
       {/* Main Content Area (Scrollable if needed, nicely padded) */}
-      <div className="flex-1 px-5 py-4 overflow-y-auto no-scrollbar space-y-3">
+      <div className="min-h-0 flex-1 px-5 py-4 overflow-y-auto no-scrollbar space-y-3">
         <h3 className="font-black text-base sm:text-lg text-gray-900 m-0 leading-snug">
           {post.title}
         </h3>
+        {post.type === 'exam_mcq' &&
+          post.content?.trim() &&
+          post.content.trim() !== post.title?.trim() &&
+          post.content.trim() !== post.mcqData?.question?.trim() && (
+            <p className="text-xs text-gray-600 leading-relaxed m-0">{post.content.trim()}</p>
+          )}
 
         {/* 1. VOCABULARY CARD */}
         {hasVocab && (

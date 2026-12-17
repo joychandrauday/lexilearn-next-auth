@@ -110,10 +110,35 @@ export async function GET(req: NextRequest) {
       : [];
     const postById = new Map(pagePosts.map((post: any) => [String(post._id), post]));
 
+    const hasRenderableBody = (post: any): boolean => {
+      if (post.type === 'exam_mcq') {
+        return !!(
+          post.mcqData?.question?.trim() &&
+          Array.isArray(post.mcqData?.options) &&
+          post.mcqData.options.length > 0
+        );
+      }
+      if (post.type === 'vocab_card' || post.type === 'daily_editorial') {
+        return !!(
+          post.vocabData &&
+          (post.vocabData.word?.trim() ||
+            post.vocabData.bangla?.trim() ||
+            post.vocabData.meaning?.trim())
+        );
+      }
+      if (post.type === 'micro_lesson') {
+        return (post.content?.trim().length || 0) >= 60;
+      }
+      if (post.type === 'user_progress') {
+        return !!(post.progressData || post.content?.trim());
+      }
+      return !!(post.content?.trim());
+    };
+
     const paginated = pageIds
       .map((id) => {
         const post: any = postById.get(id);
-        if (!post) return null;
+        if (!post || !hasRenderableBody(post)) return null;
         return {
           ...post,
           _score: scoreById.get(id),
