@@ -17,7 +17,7 @@ import { GithubOutlined, LinkedinOutlined, PlayCircleFilled } from '@ant-design/
 import { siteConfig } from '../../lib/config/site';
 
 export const metadata: Metadata = {
-  title: 'আমাদের সম্পর্কে (About Us) & প্রতিষ্ঠাতা | OwlPrep by Grow With Owl',
+  title: 'আমাদের সম্পর্কে ও প্রতিষ্ঠাতা',
   description:
     'OwlPrep হলো বাংলাদেশি চাকরিপ্রার্থীদের জন্য একটি বৈজ্ঞানিক স্পেসড-রিপিটিশন ও এআই লার্নিং প্ল্যাটফর্ম। আর্কিটেক্ট ও নির্মাতা: Joy Chandra Uday (Co-Founder, G2G Digital).',
   alternates: {
@@ -27,17 +27,17 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-800 py-12 px-4 sm:px-6">
+    <div className="min-h-screen bg-white font-sans text-ink py-12 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto space-y-12">
         {/* Header Hero */}
         <div className="text-center space-y-4">
-          <div className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs font-black uppercase tracking-wider px-4 py-1 rounded-full">
+          <div className="inline-flex items-center gap-2 bg-primary-tint text-primary border border-teal-200 text-xs font-black uppercase tracking-wider px-4 py-1 rounded-full">
             <span>আমাদের লক্ষ্য ও দর্শন</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
             রাতজাগা স্বপ্নবাজদের জন্য{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600">
+            <span className="text-primary">
               স্মার্ট প্রস্তুতি ব্যবস্থা
             </span>
           </h1>
@@ -78,33 +78,31 @@ export default function AboutPage() {
         </div>
 
         {/* FOUNDER & ARCHITECT SECTION */}
-        <div className="bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 rounded-3xl p-8 sm:p-12 text-white border border-emerald-500/20 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-
+        <div className="bg-cream rounded-3xl p-8 sm:p-12 border border-line shadow-sm relative overflow-hidden">
           <div className="relative z-10 space-y-6">
-            <div className="inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full">
-              <Code2 className="w-3.5 h-3.5 text-amber-300" />
+            <div className="inline-flex items-center gap-2 bg-primary-tint text-primary border border-teal-200 text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full">
+              <Code2 className="w-3.5 h-3.5 text-primary" />
               <span>প্রতিষ্ঠাতা ও সিস্টেম আর্কিটেক্ট</span>
             </div>
 
             <div className="space-y-1">
-              <h2 className="text-2xl sm:text-3xl font-black text-white m-0">
+              <h2 className="text-2xl sm:text-3xl font-black text-ink m-0">
                 {siteConfig.creator.name} ({siteConfig.creator.nameBn})
               </h2>
-              <p className="text-xs sm:text-sm text-emerald-300 font-medium">
+              <p className="text-xs sm:text-sm text-muted font-medium">
                 Software Engineer • Co-Founder,{' '}
                 <a
                   href={siteConfig.creator.companyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-amber-300 hover:text-amber-200 font-bold underline underline-offset-4 inline-flex items-center gap-1"
+                  className="text-primary hover:text-primary-dark font-bold underline underline-offset-4 inline-flex items-center gap-1"
                 >
                   {siteConfig.creator.company} <ExternalLink className="w-3 h-3" />
                 </a>
               </p>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+            <p className="text-xs sm:text-sm text-muted leading-relaxed font-normal">
               জয় চন্দ্র উদয় একজন সফটওয়্যার ইঞ্জিনিয়ার। তিনি <strong>G2G Digital</strong>-এর কো-ফাউন্ডার। মুখস্থবিদ্যার বদলে বিগত বছরের প্রশ্ন দিয়ে প্র্যাকটিস করানোই <strong>{siteConfig.fullName}</strong> বানানোর কারণ।
             </p>
 
@@ -114,7 +112,7 @@ export default function AboutPage() {
                 href={siteConfig.creator.portfolioUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-xs shadow-sm transition-all"
               >
                 <Globe className="w-4 h-4" />
                 <span>পোর্টফোলিও (Nexus Portfolio)</span>
@@ -124,7 +122,7 @@ export default function AboutPage() {
                 href={siteConfig.creator.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:border-primary text-ink border border-line font-bold text-xs transition-all"
               >
                 <GithubOutlined className="text-sm" />
                 <span>GitHub (@joychandrauday)</span>
@@ -134,9 +132,9 @@ export default function AboutPage() {
                 href={siteConfig.creator.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:border-primary text-ink border border-line font-bold text-xs transition-all"
               >
-                <LinkedinOutlined className="text-sm text-blue-400" />
+                <LinkedinOutlined className="text-sm text-primary" />
                 <span>LinkedIn Profile</span>
               </a>
 
@@ -144,7 +142,7 @@ export default function AboutPage() {
                 href={siteConfig.creator.companyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40 font-bold text-xs transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:border-accent text-ink border border-line font-bold text-xs transition-all"
               >
                 <span>G2G Digital Website</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -159,8 +157,8 @@ export default function AboutPage() {
             <Button
               type="primary"
               size="large"
-              icon={<PlayCircleFilled className="text-amber-300" />}
-              className="bg-emerald-600 hover:!bg-emerald-500 font-black rounded-2xl h-14 px-8 text-sm sm:text-base border-0 shadow-xl"
+              icon={<PlayCircleFilled />}
+              className="font-black rounded-2xl h-14 px-8 text-sm sm:text-base border-0 shadow-sm"
             >
               প্রস্তুতি ফিড শুরু করুন
             </Button>

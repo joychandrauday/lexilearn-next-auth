@@ -14,6 +14,14 @@ export const metadata: Metadata = {
     siteName: 'OwlPrep by Grow With Owl',
     locale: 'bn_BD',
     type: 'website',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'OwlPrep — বিসিএস ও ব্যাংক প্রস্তুতি',
+      },
+    ],
   },
 };
 

@@ -62,7 +62,7 @@ export default function CreatePostModal({
         type: postType,
         author: {
           name: userName || 'BCS Aspirant',
-          email: userEmail || 'user@lexilearn.com',
+          email: userEmail || '',
           role: 'user',
         },
       };

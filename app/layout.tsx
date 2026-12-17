@@ -128,7 +128,7 @@ const jsonLd = {
 };
 
 export const viewport = {
-  themeColor: '#059669',
+  themeColor: '#0F766E',
   width: 'device-width',
   initialScale: 1,
 };
@@ -150,7 +150,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-gray-50 text-gray-900 min-h-screen flex flex-col font-sans">
+      <body className="bg-white text-ink min-h-screen flex flex-col font-sans">
         <Providers>
           <Navbar />
           <main className="flex-1 pb-20 md:pb-6">{children}</main>

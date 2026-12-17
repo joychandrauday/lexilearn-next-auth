@@ -17,7 +17,7 @@ export async function generateMetadata({
   const { category } = await params;
   const cat = getCategory(category);
   return {
-    title: cat ? `${cat.labelBn} লিখিত পরীক্ষার প্রস্তুতি | OwlPrep` : 'লিখিত প্রস্তুতি | OwlPrep',
+    title: cat ? `${cat.labelBn} লিখিত পরীক্ষার প্রস্তুতি` : 'লিখিত প্রস্তুতি',
     description: 'লিখিত পরীক্ষার লেখার অনুশীলন: ফোকাস রাইটিং টপিক, অনুবাদ স্টুডিও এবং যুক্তিভিত্তিক লেখার গাইড।',
   };
 }

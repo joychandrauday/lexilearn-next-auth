@@ -9,12 +9,11 @@ export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://growwithowl.com';
-  const currentDate = new Date().toISOString();
 
-  // Today pages: last 30 days + next 7 days (each date is indexable).
+  // Today pages: last 30 days + today only. Future dates are not indexable yet.
   const today = todayDhaka();
   const todayPages: MetadataRoute.Sitemap = [{ url: `${baseUrl}/today/archive`, priority: 0.8, changeFrequency: 'weekly' as const }];
-  for (let i = -30; i <= 7; i++) {
+  for (let i = -30; i <= 0; i++) {
     todayPages.push({
       url: `${baseUrl}/today/${addDays(today, i)}`,
       priority: i === 0 ? 0.95 : 0.75,
@@ -27,7 +26,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/words', priority: 0.95, changeFrequency: 'daily' as const },
     { url: '/bangla/shobdo', priority: 0.9, changeFrequency: 'daily' as const },
     { url: '/bangla/baghdhara', priority: 0.9, changeFrequency: 'daily' as const },
-    { url: '/high-frequency-333', priority: 0.9, changeFrequency: 'weekly' as const },
     { url: '/feed', priority: 0.9, changeFrequency: 'hourly' as const },
     { url: '/question-bank', priority: 0.9, changeFrequency: 'daily' as const },
     { url: '/prepare', priority: 0.95, changeFrequency: 'daily' as const },
@@ -41,11 +39,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/packs', priority: 0.9, changeFrequency: 'daily' as const },
     { url: '/battle', priority: 0.85, changeFrequency: 'always' as const },
     { url: '/pomodoro', priority: 0.85, changeFrequency: 'weekly' as const },
-    { url: '/planner', priority: 0.8, changeFrequency: 'weekly' as const },
-    { url: '/notebook', priority: 0.8, changeFrequency: 'daily' as const },
-    { url: '/panic-sheet', priority: 0.75, changeFrequency: 'weekly' as const },
-    { url: '/mistakes', priority: 0.7, changeFrequency: 'weekly' as const },
-    { url: '/my-words', priority: 0.7, changeFrequency: 'weekly' as const },
     { url: '/about', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/privacy', priority: 0.5, changeFrequency: 'yearly' as const },
     { url: '/terms', priority: 0.5, changeFrequency: 'yearly' as const },
@@ -69,13 +62,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       subjectUrls.add(`${baseUrl}/prepare/${cat}/${sk}`);
       preparePages.push({
         url: `${baseUrl}/prepare/${cat}/${sk}/${tk}`,
-        lastModified: currentDate,
         changeFrequency: 'weekly' as const,
         priority: 0.7,
       });
     }
     for (const url of subjectUrls) {
-      preparePages.push({ url, lastModified: currentDate, changeFrequency: 'weekly' as const, priority: 0.8 });
+      preparePages.push({ url, changeFrequency: 'weekly' as const, priority: 0.8 });
     }
   } catch {
     // DB unavailable at generation time — static routes still served.
@@ -85,7 +77,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...todayPages,
     ...routes.map((route) => ({
       url: `${baseUrl}${route.url}`,
-      lastModified: currentDate,
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     })),

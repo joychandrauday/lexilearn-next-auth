@@ -25,6 +25,7 @@ import {
   SettingOutlined,
 } from '@ant-design/icons';
 import { Button, Tag, Modal, Form, Input, Select, Progress } from 'antd';
+import { dhakaDateLabelFromStr } from '../../lib/date-dhaka';
 
 const { Option } = Select;
 const { TextArea } = Input;
@@ -54,7 +55,6 @@ export default function StudyPlannerPage() {
   const [loading, setLoading] = useState(true);
   const [routine, setRoutine] = useState<any>(null);
   const [weeklyHistory, setWeeklyHistory] = useState<any[]>([]);
-  const [countdowns, setCountdowns] = useState<any[]>([]);
   const [totalFocusMinutes, setTotalFocusMinutes] = useState(0);
   // Today's snapshot (single source: /api/user/progress — same as streak)
   const [dueCount, setDueCount] = useState<number | null>(null);
@@ -95,7 +95,6 @@ export default function StudyPlannerPage() {
       if (res.data.success) {
         setRoutine(res.data.routine);
         setWeeklyHistory(res.data.weeklyHistory || []);
-        setCountdowns(res.data.countdowns || []);
         setTotalFocusMinutes(res.data.totalFocusMinutes || 0);
         if (res.data.routine?.dailyReflection) {
           setReflectionText(res.data.routine.dailyReflection);
@@ -235,6 +234,26 @@ export default function StudyPlannerPage() {
     }
   };
 
+  // Create the explicit starter plan (never seeded silently)
+  const handleCreateStarterPlan = async () => {
+    if (!activeEmail) return;
+    setLoading(true);
+    try {
+      const res = await axios.post('/api/study-planner', {
+        action: 'create-starter-plan',
+        userEmail: activeEmail,
+      });
+      if (res.data.success) {
+        setRoutine(res.data.routine);
+        toast.success(res.data.message);
+      }
+    } catch (err: any) {
+      toast.error(err?.response?.data?.error || 'প্ল্যান তৈরি করা যায়নি');
+    } finally {
+      setLoading(false);
+    }
+  };
+
   // Add Custom Task
   const handleAddTask = async (values: any) => {
     setAddingTask(true);
@@ -352,31 +371,6 @@ export default function StudyPlannerPage() {
               বিসিএস ও ব্যাংক প্রস্তুতির প্রতিটি দিনকে নিখুঁতভাবে সাজান। সকাল, দুপুর ও রাতের নির্ধারিত পড়াশোনা সম্পন্ন করে আনব্রোকেন ডিসিপ্লিন গড়ে তুলুন।
             </p>
           </div>
-
-          {/* Live Exam Countdowns Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-            {countdowns.map((exam, idx) => (
-              <div
-                key={idx}
-                className="bg-white/10 border border-white/15 rounded-2xl p-3.5 backdrop-blur-md flex items-center justify-between"
-              >
-                <div>
-                  <span className="text-[10px] font-bold text-teal-300 uppercase tracking-wider block">
-                    {exam.cadreCategory}
-                  </span>
-                  <span className="font-bold text-xs text-white block mt-0.5">
-                    {exam.name}
-                  </span>
-                </div>
-                <div className="text-right">
-                  <span className="text-xl sm:text-2xl font-black text-amber-400 leading-none block">
-                    {exam.daysLeft}
-                  </span>
-                  <span className="text-[10px] text-slate-300 font-medium">দিন বাকি</span>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -394,7 +388,7 @@ export default function StudyPlannerPage() {
             )}
           </div>
           <p className="text-xs text-slate-500 mt-1">
-            আজকের ক্যাপসুল, রিভিশন আর কুইজ — এক জায়গায়। স্ট্রিকের একমাত্র উৎস /api/user/progress।
+            আজকের ক্যাপসুল, রিভিশন আর কুইজ — এক জায়গায়। আপনার স্ট্রিক এখানেই আপডেট হয়।
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-4">
             <Link href="/daily-capsule" className="block rounded-2xl border border-slate-200 bg-slate-50 p-3 hover:border-teal-400 hover:bg-teal-50 transition">
@@ -532,6 +526,22 @@ export default function StudyPlannerPage() {
             {loading ? (
               <div className="bg-white rounded-3xl border border-slate-200 p-6">
                 <LoadingSkeleton rows={3} label="রুটিন লোড হচ্ছে..." />
+              </div>
+            ) : !routine || (routine.tasks || []).length === 0 ? (
+              <div className="py-16 px-4 text-center bg-white rounded-3xl border border-slate-200 space-y-3">
+                <BookOutlined className="text-3xl text-slate-400" />
+                <h4 className="text-sm font-black text-slate-800 m-0">আজকের প্ল্যান এখনো তৈরি হয়নি</h4>
+                <p className="text-xs text-slate-500 m-0">
+                  শুরুর প্ল্যান নিন অথবা নিজের পড়ার লক্ষ্য যোগ করুন।
+                </p>
+                <div className="flex flex-wrap justify-center gap-2 pt-1">
+                  <Button type="primary" onClick={handleCreateStarterPlan} className="font-bold rounded-xl">
+                    আজকের প্ল্যান তৈরি করুন
+                  </Button>
+                  <Button onClick={() => setAddTaskModalOpen(true)} className="rounded-xl font-bold">
+                    নিজে টাস্ক যোগ করুন
+                  </Button>
+                </div>
               </div>
             ) : filteredTasks.length === 0 ? (
               <div className="py-16 text-center bg-white rounded-3xl border border-slate-200 space-y-2">
@@ -741,9 +751,7 @@ export default function StudyPlannerPage() {
 
               <div className="grid grid-cols-7 gap-1.5 pt-1">
                 {weeklyHistory.map((day, i) => {
-                  const dayName = new Date(day.date).toLocaleDateString('bn-BD', {
-                    weekday: 'narrow',
-                  });
+                  const dayName = dhakaDateLabelFromStr(day.date, { weekday: 'narrow' });
                   const isDone = day.isAllCompleted;
                   const ratio = day.totalTasks > 0 ? day.completedCount / day.totalTasks : 0;
 

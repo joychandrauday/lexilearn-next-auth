@@ -11,12 +11,14 @@ import {
   CloseOutlined,
 } from '@ant-design/icons';
 import { signIn, useSession } from 'next-auth/react';
+import { usePathname } from 'next/navigation';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { siteConfig, getStoredUserEmail, setStoredUserEmail } from '../../lib/config/site';
 
 export default function SmartAuthPrompt() {
   const { data: session, status } = useSession();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -24,6 +26,20 @@ export default function SmartAuthPrompt() {
   useEffect(() => {
     // If already authenticated via NextAuth, no prompt needed
     if (status === 'authenticated') return;
+
+    // Never interrupt a timed test or a focused tool with the timed prompt.
+    const suppressedPrefixes = [
+      '/quiz',
+      '/battle',
+      '/pomodoro',
+      '/cloze',
+      '/campaign',
+      '/flashcards',
+      '/high-frequency-333',
+      '/bank-ad-60/mocks',
+      '/login',
+    ];
+    if (pathname && suppressedPrefixes.some((prefix) => pathname.startsWith(prefix))) return;
 
     if (typeof window !== 'undefined') {
       const savedEmail = getStoredUserEmail();
@@ -55,7 +71,7 @@ export default function SmartAuthPrompt() {
         window.removeEventListener(siteConfig.events.legacyRequestAuth, handleTriggerEvent);
       };
     }
-  }, [status]);
+  }, [status, pathname]);
 
   const handleDismiss = () => {
     setOpen(false);
@@ -171,7 +187,7 @@ export default function SmartAuthPrompt() {
             onClick={handleDismiss}
             className="text-gray-600 hover:text-gray-800 font-medium underline"
           >
-            পরে মনে করিয়ে দিন
+            আজ আর দেখাব না
           </button>
         </div>
       </div>

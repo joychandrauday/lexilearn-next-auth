@@ -45,7 +45,7 @@ const StudyRoutineSchema = new Schema<IStudyRoutine>(
   {
     userEmail: { type: String, required: true, index: true },
     date: { type: String, required: true, index: true },
-    targetExam: { type: String, default: '47th BCS Preliminary' },
+    targetExam: { type: String, default: '' },
     tasks: [StudyTaskSchema],
     completedCount: { type: Number, default: 0 },
     totalTasks: { type: Number, default: 0 },

@@ -1,5 +1,6 @@
 import { NextResponse, NextRequest } from 'next/server';
 import { connectDb } from '../../../lib/db';
+import { auth } from '../../../lib/auth';
 import BengaliWordSource from '../../../lib/models/BengaliWordsOrigin';
 
 function escapeRegex(str: string) {
@@ -69,6 +70,12 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+    const session = await auth();
+    const userEmail = session?.user?.email?.toLowerCase().trim();
+    if (!userEmail) {
+        return NextResponse.json({ error: 'শব্দ যোগ করতে লগইন করুন' }, { status: 401 });
+    }
+
     await connectDb();
 
     try {
@@ -86,7 +93,6 @@ export async function POST(req: NextRequest) {
             );
         }
 
-        const userEmail = data.userEmail?.trim() || 'community@lexilearn.com';
         const examList = Array.isArray(data.exam) && data.exam.length > 0 ? data.exam : ['others'];
         const examTag = data.examTag?.trim();
         const meaning = data.meaning?.trim() || '';

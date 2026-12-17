@@ -21,6 +21,7 @@ export interface IFeedPost extends Document {
     correctAnswer: string;
     explanation: string;
     userVotes?: Record<string, number>;
+    votedBy?: string[];
   };
   vocabData?: {
     word: string;
@@ -84,6 +85,7 @@ const FeedPostSchema = new Schema<IFeedPost>(
       correctAnswer: { type: String },
       explanation: { type: String },
       userVotes: { type: Map, of: Number, default: {} },
+      votedBy: { type: [String], default: [] },
     },
     vocabData: {
       word: { type: String },

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { connectDb } from '../../../lib/db';
+import { auth } from '../../../lib/auth';
 import Word, { IWord } from '../../../lib/models/Word';
 import mongoose from 'mongoose';
 import { fetchDict, fetchSynAnt, translateBN } from '../../../services/fetchWord';
@@ -135,11 +136,16 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   try {
+    const session = await auth();
+    const sessionEmail = session?.user?.email?.toLowerCase().trim();
+    if (!sessionEmail) {
+      return NextResponse.json({ success: false, message: 'শব্দ যোগ করতে লগইন করুন' }, { status: 401 });
+    }
+
     await connectDb();
     const body = await req.json();
     const {
       word,
-      userEmail,
       intensity,
       exam,
       examTag,
@@ -152,7 +158,7 @@ export async function POST(req: Request) {
     }
 
     const lower = word.trim().toLowerCase();
-    const currentUser = userEmail || 'community@lexilearn.com';
+    const currentUser = sessionEmail;
     const tagToAdd = examTag ? examTag.trim() : exam ? `${exam.toUpperCase()} Exam` : 'BCS & Bank Exam';
 
     // 1. REUSE EXISTING WORD IF ALREADY PRESENT
@@ -275,12 +281,19 @@ export async function POST(req: Request) {
 
 export async function DELETE(req: Request) {
   try {
+    const session = await auth();
+    const sessionEmail = session?.user?.email?.toLowerCase().trim();
+    if (!sessionEmail) {
+      return NextResponse.json({ success: false, message: 'লগইন আবশ্যক' }, { status: 401 });
+    }
+
     await connectDb();
     const body = await req.json();
-    const { wordId, userEmail } = body;
+    const { wordId } = body;
+    const userEmail = sessionEmail;
 
-    if (!wordId || !userEmail) {
-      return NextResponse.json({ success: false, message: 'wordId ও userEmail আবশ্যক' }, { status: 400 });
+    if (!wordId) {
+      return NextResponse.json({ success: false, message: 'wordId আবশ্যক' }, { status: 400 });
     }
 
     const word = await Word.findById(wordId);

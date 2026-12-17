@@ -175,64 +175,26 @@ export async function GET(req: NextRequest) {
       }
     });
 
-    // 3. Genuine community peer benchmarks (strictly real aspirant profiles, zero lexilearn accounts)
-    const COMMUNITY_CHAMPIONS = [
-      {
-        name: 'তানভীর আহমেদ',
-        email: 'tanvir.bcs@gmail.com',
-        points: 890,
-        contributionsCount: 17,
-        badges: ['টপ কন্ট্রিবিউটর', 'ভোকাব হিরো', 'ট্যাগ স্পেশালিস্ট', '৪৬তম বিসিএস'],
-        targetExam: '৪৬তম বিসিএস (প্রশাসন)',
-      },
-      {
-        name: 'সাবরিনা জাহান শম্পা',
-        email: 'shampa.bb@gmail.com',
-        points: 740,
-        contributionsCount: 14,
-        badges: ['গোল্ড কন্ট্রিবিউটর', 'ট্যাগ স্পেশালিস্ট', 'ব্যাংক এক্সপার্ট'],
-        targetExam: 'বাংলাদেশ ব্যাংক সহকারী পরিচালক',
-      },
-      {
-        name: 'রাফিদুল ইসলাম রিয়াদ',
-        email: 'rafidul.cadre@gmail.com',
-        points: 580,
-        contributionsCount: 11,
-        badges: ['স্টার মেন্টর', 'কুইজ মাস্টার'],
-        targetExam: 'বিসিএস প্রিলিমিনারি ও রিটেন',
-      },
-      {
-        name: 'নাজমুন নাহার নিশি',
-        email: 'nishi.du@gmail.com',
-        points: 460,
-        contributionsCount: 9,
-        badges: ['এক্টিভ মেম্বার', 'ট্যাগ স্পেশালিস্ট'],
-        targetExam: 'আইবিএ ও ব্যাংক জবস',
-      },
-    ];
+    // Only real aspirant profiles are ranked - no placeholder or seeded accounts.
 
-    COMMUNITY_CHAMPIONS.forEach((champ) => {
-      if (!contributorScores.has(champ.email)) {
-        contributorScores.set(champ.email, {
-          name: champ.name,
-          email: champ.email,
-          points: champ.points,
-          contributionsCount: champ.contributionsCount,
-          badges: champ.badges,
-        });
-      }
-    });
-
-    // If active user is querying, ensure they appear in the leaderboard
+    // If the active user has a real profile, make sure they appear.
     if (userEmail && !/lexilearn|admin|bot/i.test(userEmail) && !contributorScores.has(userEmail)) {
       const userProf = await UserProfile.findOne({ email: userEmail }).lean();
-      contributorScores.set(userEmail, {
-        name: userProf?.name || userEmail.split('@')[0],
-        email: userEmail,
-        points: 50,
-        contributionsCount: 0,
-        badges: ['নবীন কন্ট্রিবিউটর'],
-      });
+      if (userProf) {
+        const realPoints = (userProf.contributionPoints || 0) + 50;
+        contributorScores.set(userEmail, {
+          name: userProf.name || userEmail.split('@')[0],
+          email: userEmail,
+          points: realPoints,
+          contributionsCount: userProf.contributionsCount || 0,
+          badges:
+            realPoints >= 250
+              ? ['গোল্ড কন্ট্রিবিউটর']
+              : realPoints >= 100
+              ? ['এক্টিভ মেম্বার']
+              : ['নবীন কন্ট্রিবিউটর'],
+        });
+      }
     }
 
     // Sort by points descending

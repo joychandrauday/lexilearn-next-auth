@@ -4,13 +4,29 @@
 
 :root {
   --font-hind-siliguri: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* OwlPrep design tokens - the only colour source for new UI */
+  --color-primary: #0f766e;
+  --color-primary-dark: #0b5a54;
+  --color-primary-tint: #e6f2f0;
+  --color-accent: #c5a880;
+  --color-bg: #ffffff;
+  --color-bg-cream: #fff9ee;
+  --color-surface: #ffffff;
+  --color-line: #e3e8e5;
+  --color-ink: #1a2e2a;
+  --color-muted: #5b6b66;
+  --color-success: #15803d;
+  --color-danger: #b91c1c;
+  --color-warning-bg: #fef3c7;
+  --color-warning-text: #92400e;
 }
 
 html,
 body {
   font-family: var(--font-hind-siliguri), system-ui, -apple-system, sans-serif;
-  background-color: #f8fafc;
-  color: #0f172a;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -64,4 +80,20 @@ body {
 
 * {
   scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

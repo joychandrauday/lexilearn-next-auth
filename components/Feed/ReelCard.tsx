@@ -151,6 +151,11 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
 
   // Like handler
   const handleLike = async () => {
+    if (!session?.user?.email) {
+      triggerAuthRequest();
+      toast.info('লাইক করতে লগইন করুন');
+      return;
+    }
     const nextState = !isLiked;
     setIsLiked(nextState);
     setLikes((prev) => (nextState ? prev + 1 : Math.max(0, prev - 1)));
@@ -158,7 +163,6 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
     try {
       await axios.post(`/api/feed/${post._id}/react`, {
         action: 'like',
-        userEmail: session?.user?.email || userEmail,
       });
     } catch {
       setIsLiked(!nextState);
@@ -186,11 +190,14 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
     setSelectedOption(idx);
     setShowExplanation(true);
 
+    // Guests can reveal the answer locally; votes are persisted only for
+    // logged-in users (one vote per user).
+    if (!session?.user?.email) return;
+
     try {
       await axios.post(`/api/feed/${post._id}/react`, {
         action: 'vote',
         optionIndex: idx,
-        userEmail: session?.user?.email || userEmail,
       });
     } catch {
       // silent
@@ -256,7 +263,7 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
   const totalVotes = Object.values(votes).reduce((a, b) => a + (Number(b) || 0), 0);
 
   const getVotePercent = (idx: number) => {
-    if (totalVotes === 0) return 25;
+    if (totalVotes === 0) return 0;
     const count = Number((votes as any)[String(idx)]) || 0;
     return Math.round((count / totalVotes) * 100);
   };
@@ -358,12 +365,14 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
               />
             </div>
 
-            <div className="flex items-baseline gap-2 pt-1 border-t border-emerald-100/60">
-              <span className="font-bold text-gray-600 text-xs shrink-0">বাংলা অর্থ:</span>
-              <span className="font-black text-emerald-900 text-base sm:text-lg">
-                {post.vocabData.bangla}
-              </span>
-            </div>
+            {post.vocabData.bangla?.trim() && (
+              <div className="flex items-baseline gap-2 pt-1 border-t border-emerald-100/60">
+                <span className="font-bold text-gray-600 text-xs shrink-0">বাংলা অর্থ:</span>
+                <span className="font-black text-emerald-900 text-base sm:text-lg">
+                  {post.vocabData.bangla}
+                </span>
+              </div>
+            )}
 
             {post.vocabData.meaning && (
               <div className="text-xs text-gray-700 leading-relaxed font-medium">
@@ -391,8 +400,8 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
             {post.vocabData.examTags && post.vocabData.examTags.length > 0 && (
               <div className="flex flex-wrap items-center gap-1 pt-1">
                 <span className="text-[10px] font-bold text-gray-400">বিগত পরীক্ষা:</span>
-                {post.vocabData.examTags.map((et, idx) => (
-                  <Tag key={idx} color="purple" className="text-[10px] font-bold rounded-md m-0">
+                {Array.from(new Set(post.vocabData.examTags)).map((et) => (
+                  <Tag key={et} color="purple" className="text-[10px] font-bold rounded-md m-0">
                     {et}
                   </Tag>
                 ))}
@@ -442,7 +451,7 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
 
                     {answered && (
                       <div className="relative z-10 flex items-center gap-1.5 text-xs font-bold">
-                        <span>{percent}%</span>
+                        {totalVotes > 0 && <span>{percent}%</span>}
                         {isCorrect ? (
                           <CheckCircleFilled className="text-emerald-600" />
                         ) : isSelected ? (
@@ -527,11 +536,11 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
         {/* Tags */}
         {post.tags && post.tags.length > 0 && (
           <div className="flex flex-wrap gap-1 pt-1">
-            {post.tags.map((tag, idx) => (
+            {Array.from(new Set(post.tags)).map((tag) => (
               <span
-                key={idx}
+                key={tag}
                 onClick={() => onTagClick?.(tag)}
-                className="text-[10px] font-bold text-gray-500 hover:text-emerald-700 bg-gray-100 hover:bg-emerald-50 px-2 py-0.5 rounded-md cursor-pointer transition-colors"
+                className="text-[10px] font-bold text-gray-500 hover:text-emerald-700 bg-gray-100 hover:bg-emerald-50 px-2 py-0.5 rounded-md cursor-pointer transition-colors whitespace-normal break-words max-w-full"
               >
                 #{tag}
               </span>

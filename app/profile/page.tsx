@@ -379,7 +379,7 @@ export default function ProfilePage() {
                   rows={2}
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
-                  placeholder="যেমন: লক্ষ্য: ৪৭তম বিসিএস প্রশাসন ক্যাডার, নিয়মিত অধ্যবসায়ই সাফল্যের চাবিকাঠি।"
+                  placeholder="যেমন: লক্ষ্য: বিসিএস প্রশাসন ক্যাডার, নিয়মিত অধ্যবসায়ই সাফল্যের চাবিকাঠি।"
                   className="rounded-xl p-2.5 text-xs font-medium"
                 />
               </div>

@@ -1,6 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  async redirects() {
+    return [
+      // Legacy typo URL seen in the wild and in old sitemaps.
+      { source: '/bangla/bagdhhara', destination: '/bangla/baghdhara', permanent: true },
+    ];
+  },
   experimental: {
     // Tree-shake the big icon/component libraries (Lighthouse: unused JS / bootup time).
     optimizePackageImports: ['antd', '@ant-design/icons', 'lucide-react'],

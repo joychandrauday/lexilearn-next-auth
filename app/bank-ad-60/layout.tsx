@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import BankAdNav from '@/components/bank-ad/BankAdNav';
 
 export const metadata: Metadata = {
-  title: 'বাংলাদেশ ব্যাংক AD ৬০ দিনের স্টাডি প্ল্যান ও ট্র্যাকার | PrepOwl',
+  title: 'বাংলাদেশ ব্যাংক AD ৬০ দিনের স্টাডি প্ল্যান ও ট্র্যাকার',
   description:
     'বাংলাদেশ ব্যাংক সহকারী পরিচালক (AD) পরীক্ষার ২৪০টি নির্ধারিত স্টাডি ব্লক, ১৪০টি টপিক সিলেবাস, ২৫টি মক টেস্ট এবং মিসটেক ভল্ট সমন্বিত ইন্টারেক্টিভ প্রস্তুতি ড্যাশবোর্ড।',
 };

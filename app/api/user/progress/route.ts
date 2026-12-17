@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectDb } from '../../../../lib/db';
+import { auth } from '../../../../lib/auth';
 import UserProgress from '../../../../lib/models/UserProgress';
 import UserProfile from '../../../../lib/models/UserProfile';
 import { todayDhaka, yesterdayDhaka } from '../../../../lib/date-dhaka';
@@ -15,11 +16,11 @@ function getYesterdayString(): string {
 
 export async function GET(req: NextRequest) {
   try {
-    const { searchParams } = req.nextUrl;
-    const email = searchParams.get('user');
+    const session = await auth();
+    const email = session?.user?.email?.toLowerCase().trim();
 
     if (!email) {
-      return NextResponse.json({ error: 'User email required' }, { status: 400 });
+      return NextResponse.json({ error: 'লগইন আবশ্যক' }, { status: 401 });
     }
 
     await connectDb();
@@ -32,13 +33,13 @@ export async function GET(req: NextRequest) {
       const wordsCount = await Word.countDocuments({ userEmail: email });
       progress = await UserProgress.create({
         userEmail: email,
-        streak: 1,
-        longestStreak: 1,
+        streak: 0,
+        longestStreak: 0,
         lastActiveDate: today,
         todayDate: today,
         todayReviewsCount: 0,
         wordsLearnedCount: wordsCount,
-        xp: 50, // Welcome bonus
+        xp: 0,
       });
     } else {
       // Check if day changed
@@ -84,12 +85,16 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json();
-    const { userEmail, xpEarned = 10, reviewCompleted = true } = body;
-
+    const session = await auth();
+    const userEmail = session?.user?.email?.toLowerCase().trim();
     if (!userEmail) {
-      return NextResponse.json({ error: 'userEmail is required' }, { status: 400 });
+      return NextResponse.json({ error: 'লগইন আবশ্যক' }, { status: 401 });
     }
+
+    const body = await req.json();
+    const { xpEarned = 10, reviewCompleted = true } = body;
+    // XP is server-bounded: the client cannot grant itself arbitrary points.
+    const xpAward = Math.min(Math.max(Number(xpEarned) || 10, 0), 20);
 
     await connectDb();
     const today = getTodayString();
@@ -105,7 +110,7 @@ export async function POST(req: NextRequest) {
         lastActiveDate: today,
         todayDate: today,
         todayReviewsCount: reviewCompleted ? 1 : 0,
-        xp: xpEarned,
+        xp: xpAward,
         level: 1,
       });
     } else {
@@ -135,7 +140,7 @@ export async function POST(req: NextRequest) {
       }
 
       // Add XP & calculate level
-      progress.xp = (progress.xp || 0) + xpEarned;
+      progress.xp = (progress.xp || 0) + xpAward;
       progress.level = Math.floor(progress.xp / 100) + 1;
     }
 
@@ -146,7 +151,7 @@ export async function POST(req: NextRequest) {
       { email: userEmail },
       {
         $set: { streakCount: progress.streak, lastActiveAt: new Date() },
-        $inc: { contributionPoints: xpEarned },
+        $inc: { contributionPoints: xpAward },
       }
     ).catch(() => {});
 

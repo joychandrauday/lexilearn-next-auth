@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectDb } from '../../../../../lib/db';
+import { auth } from '../../../../../lib/auth';
 import Word from '../../../../../lib/models/Word';
 
 export async function POST(
@@ -10,7 +11,14 @@ export async function POST(
     await connectDb();
     const { id } = await params;
     const body = await req.json();
-    const { action, userEmail, examTag, mnemonic } = body;
+    const { action, examTag, mnemonic } = body;
+
+    const session = await auth();
+    const userEmail = session?.user?.email?.toLowerCase().trim();
+    if (!userEmail) {
+      return NextResponse.json({ success: false, message: 'লগইন আবশ্যক' }, { status: 401 });
+    }
+    const isAdmin = String((session?.user as any)?.role || '').toUpperCase() === 'ADMIN';
 
     const word = await Word.findById(id);
     if (!word) {
@@ -56,10 +64,9 @@ export async function POST(
         );
       }
 
-      const cleanEmail = (userEmail || 'community@lexilearn.com').toLowerCase().trim();
-      const isSystemOrAdmin = /admin|lexilearn|bot/i.test(cleanEmail);
+      const cleanEmail = userEmail;
 
-      if (isSystemOrAdmin) {
+      if (isAdmin) {
         existingTags.push(cleanTag);
         word.examTags = existingTags;
         word.frequencyCount = Math.max(existingTags.length, (word.frequencyCount || 1) + 1);
@@ -97,10 +104,6 @@ export async function POST(
     }
 
     if (action === 'toggle-save') {
-      if (!userEmail) {
-        return NextResponse.json({ success: false, message: 'লগইন আবশ্যক' }, { status: 401 });
-      }
-
       const savedList = Array.isArray(word.savedBy) ? word.savedBy : [];
       const isSaved = savedList.includes(userEmail);
 

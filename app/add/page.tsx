@@ -92,7 +92,10 @@ function AddWordContent() {
     examTag?: string;
     mnemonic?: string;
   }) => {
-    const userEmail = session?.user?.email || 'community@lexilearn.com';
+    if (!session?.user?.email) {
+      toast.error('শব্দ যোগ করতে লগইন করুন');
+      return;
+    }
     setEnglishLoading(true);
     try {
       const res = await axios.post('/api/words', {
@@ -101,7 +104,6 @@ function AddWordContent() {
         exam: values.exam,
         examTag: values.examTag?.trim() || undefined,
         mnemonic: values.mnemonic?.trim() || undefined,
-        userEmail,
       });
 
       if (res.data?.success) {
@@ -130,7 +132,10 @@ function AddWordContent() {
     exam?: string[];
     examTag?: string;
   }) => {
-    const userEmail = session?.user?.email || 'community@lexilearn.com';
+    if (!session?.user?.email) {
+      toast.error('শব্দ যোগ করতে লগইন করুন');
+      return;
+    }
     setBanglaLoading(true);
     try {
       const res = await axios.post('/api/wordsource', {
@@ -139,7 +144,6 @@ function AddWordContent() {
         meaning: values.meaning?.trim() || undefined,
         exam: values.exam && values.exam.length > 0 ? values.exam : ['others'],
         examTag: values.examTag?.trim() || undefined,
-        userEmail,
       });
 
       if (res.data?.success) {

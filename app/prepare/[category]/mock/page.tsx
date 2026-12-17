@@ -20,7 +20,7 @@ export async function generateMetadata({
   const { category } = await params;
   const cat = getCategory(category);
   return {
-    title: cat ? `${cat.labelBn} ফুল মক টেস্ট — আসল পরীক্ষার মতো | OwlPrep` : 'ফুল মক টেস্ট | OwlPrep',
+    title: cat ? `${cat.labelBn} ফুল মক টেস্ট — আসল পরীক্ষার মতো` : 'ফুল মক টেস্ট',
     description: 'আসল পরীক্ষার হুবহু নম্বর বণ্টন, সময় ও নেগেটিভ মার্কিংসহ ফুল মক টেস্ট। সেট ১, ২, ৩ — সবার জন্য একই সেট।',
   };
 }
