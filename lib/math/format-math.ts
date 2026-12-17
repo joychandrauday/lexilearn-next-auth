@@ -112,22 +112,22 @@ export function formatLatexToPlainMath(formula: string): string {
     .replace(/\\sqrt\{([^}]+)\}/g, '√($1)')
     .replace(/\\sqrt\s*([0-9a-zA-Z]+)/g, '√$1');
 
-  // Fractions (run twice to handle simple nested cases)
-  for (let i = 0; i < 2; i++) {
-    out = out.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1 / $2)');
-  }
-
   // Permutation / Combination shorthand like ^{n}P_r or ^{10}C_2
   out = out.replace(/\^\{([^{}]+)\}([PC])_\{?([^{}\s,.)]+)\}?/g, (_, n, op, r) => {
     return `${toSuperscript(n)}${op}${toSubscript(r)}`;
   });
 
-  // General superscripts & subscripts
+  // General superscripts & subscripts (run before \frac so \frac{Q_{cheaper}}{Q_{dearer}} flattens cleanly)
   out = out
     .replace(/\^\{([^{}]+)\}/g, (_, s) => toSuperscript(s))
     .replace(/\^([0-9n])/g, (_, s) => toSuperscript(s))
     .replace(/_\{([^{}]+)\}/g, (_, s) => toSubscript(s))
     .replace(/_([0-9nrx])/g, (_, s) => toSubscript(s));
+
+  // Fractions (run twice to handle nested cases)
+  for (let i = 0; i < 2; i++) {
+    out = out.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1 / $2)');
+  }
 
   return out.replace(/\s{2,}/g, '  ').trim();
 }
