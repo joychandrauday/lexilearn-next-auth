@@ -171,13 +171,13 @@ export default function MistakeVaultPage() {
         </div>
       ) : !session?.user ? (
         <div className="bg-white rounded-3xl p-10 text-center border border-gray-100 shadow-sm">
-          <SafetyCertificateOutlined className="text-5xl text-rose-500 mb-3" />
+          <SafetyCertificateOutlined className="text-5xl text-primary mb-3" />
           <h3 className="text-2xl font-black text-gray-800 mb-2">লগইন প্রয়োজন</h3>
           <p className="text-gray-500 text-sm mb-6 max-w-sm mx-auto">
-            তোমার ব্যক্তিগত ভুল প্রশ্নগুলো সেভ রাখতে লগইন বা রেজিস্ট্রেশন করো — স্কোর, স্ট্রিক আর নোটবুকও সেভ থাকবে।
+            আপনার ব্যক্তিগত ভুল প্রশ্নগুলো সেভ রাখতে লগইন বা রেজিস্ট্রেশন করুন — স্কোর, স্ট্রিক আর নোটবুকও সেভ থাকবে।
           </p>
-          <Button type="primary" href="/login" size="large" className="bg-rose-600 rounded-xl font-bold">
-            লগইন / রেজিস্ট্রেশন করো
+          <Button type="primary" href="/login" size="large" className="rounded-xl font-bold">
+            লগইন / রেজিস্ট্রেশন করুন
           </Button>
         </div>
       ) : loading ? (
@@ -195,7 +195,7 @@ export default function MistakeVaultPage() {
               ? 'দারুণ প্রস্তুতি! কুইজে যে প্রশ্নগুলো ভুল করবেন, সেগুলো এখানে রিভিশনের জন্য জমা হবে।'
               : 'ভুলগুলো পড়ে "আয়ত্ত হয়েছে" চিহ্নিত করলে এখানে দেখতে পাবেন।'}
           </p>
-          <Button type="primary" href="/quiz" size="large" className="bg-rose-600 rounded-xl font-bold">
+          <Button type="primary" href="/quiz" size="large" className="rounded-xl font-bold">
             কুইজ দিতে যান
           </Button>
         </div>
