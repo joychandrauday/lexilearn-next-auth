@@ -347,23 +347,25 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
         {/* 1. VOCABULARY CARD */}
         {post.vocabData && (
           <div className="bg-gradient-to-br from-slate-50 via-emerald-50/30 to-teal-50/20 p-4 rounded-2xl border border-emerald-100/70 space-y-2.5">
-            <div className="flex items-center justify-between">
-              <div>
-                <span className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight block">
-                  {post.vocabData.word}
-                </span>
-                <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">
-                  {post.vocabData.partOfSpeech || 'Word'}
-                </span>
+            {post.vocabData.word && (
+              <div className="flex items-center justify-between">
+                <div>
+                  <span className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight block">
+                    {post.vocabData.word}
+                  </span>
+                  <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">
+                    {post.vocabData.partOfSpeech || 'Word'}
+                  </span>
+                </div>
+                <Button
+                  shape="circle"
+                  icon={<SoundOutlined />}
+                  loading={speaking}
+                  onClick={() => handlePronounce(post.vocabData?.word || '')}
+                  className="bg-emerald-600 hover:!bg-emerald-500 !text-white border-0 shadow-xs"
+                />
               </div>
-              <Button
-                shape="circle"
-                icon={<SoundOutlined />}
-                loading={speaking}
-                onClick={() => handlePronounce(post.vocabData?.word || '')}
-                className="bg-emerald-600 hover:!bg-emerald-500 !text-white border-0 shadow-xs"
-              />
-            </div>
+            )}
 
             {post.vocabData.bangla?.trim() && (
               <div className="flex items-baseline gap-2 pt-1 border-t border-emerald-100/60">

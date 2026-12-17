@@ -142,21 +142,21 @@ export default function MistakeVaultPage() {
           onClick={() => setActiveTab('unresolved')}
           className={`px-5 py-2 rounded-xl text-sm font-bold transition-all ${
             activeTab === 'unresolved'
-              ? 'bg-rose-600 text-white shadow-sm'
+              ? 'bg-ink text-white shadow-sm'
               : 'text-gray-600 hover:bg-gray-100'
           }`}
         >
-          সমাধান হয়নি ({activeTab === 'unresolved' ? mistakes.length : ''})
+          সমাধান হয়নি{activeTab === 'unresolved' && ` (${toBnDigits(mistakes.length)})`}
         </button>
         <button
           onClick={() => setActiveTab('resolved')}
           className={`px-5 py-2 rounded-xl text-sm font-bold transition-all ${
             activeTab === 'resolved'
-              ? 'bg-emerald-600 text-white shadow-sm'
+              ? 'bg-primary text-white shadow-sm'
               : 'text-gray-600 hover:bg-gray-100'
           }`}
         >
-          আয়ত্ত হয়েছে ({activeTab === 'resolved' ? mistakes.length : ''})
+          আয়ত্ত হয়েছে{activeTab === 'resolved' && ` (${toBnDigits(mistakes.length)})`}
         </button>
       </div>
 

@@ -427,7 +427,7 @@ export default function StudyPlannerPage() {
               <div className="text-xs">
                 <span className="font-black block sm:inline">আপনি গেস্ট মোডে স্টাডি প্ল্যানার ব্যবহার করছেন।</span>
                 <span className="text-amber-700 ml-0 sm:ml-1 font-medium">
-                  তোমার রুটিন, স্ট্রিক আর অর্জিত XP সেভ রাখতে লগইন বা রেজিস্ট্রেশন করো।
+                  আপনার রুটিন, স্ট্রিক আর অর্জিত XP সেভ রাখতে লগইন বা রেজিস্ট্রেশন করুন।
                 </span>
               </div>
             </div>

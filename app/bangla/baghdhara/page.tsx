@@ -33,7 +33,7 @@ import {
 } from '@ant-design/icons';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
-import { formatBanglaNumber } from '../../../lib/format';
+import { toBnDigits } from '../../../lib/bn-digits';
 
 interface IBaghdharaItem {
   _id: string;
@@ -325,7 +325,7 @@ export default function BaghdharaPage() {
                 বাংলা বাগধারা কোষ
               </h1>
               <p className="text-emerald-100 text-base md:text-lg max-w-xl">
-                বিসিএস, ব্যাংক ও সরকারি চাকরির বিগত পরীক্ষার গুরুত্বপূর্ণ {total > 0 ? `${formatBanglaNumber(total)}টি` : 'সব'} বাগধারা অর্থসহ শিখুন,
+                বিসিএস, ব্যাংক ও সরকারি চাকরির বিগত পরীক্ষার গুরুত্বপূর্ণ {total > 0 ? `${toBnDigits(total)}টি` : 'সব'} বাগধারা অর্থসহ শিখুন,
                 ফ্ল্যাশ কার্ডে ঝালাই করে নিন এবং কুইজে অংশ নিয়ে প্রস্তুতি যাচাই করুন।
               </p>
             </div>

@@ -20,7 +20,7 @@ import { isAdminEmail } from '../../../lib/config/admin';
 import WordByLanguageModal from './WordByLanguageModal';
 import { toast } from 'sonner';
 import { triggerAuthRequest } from '../../../lib/config/site';
-import { formatBanglaNumber } from '../../../lib/format';
+import { toBnDigits } from '../../../lib/bn-digits';
 
 const POPULAR_LANGUAGES = [
   'পর্তুগিজ',
@@ -424,14 +424,14 @@ const WordSourceManager = () => {
 
             <div className="text-xs text-gray-500 flex items-center gap-2">
               <span className="bg-emerald-50 text-emerald-800 font-bold px-2.5 py-1 rounded-lg border border-emerald-100">
-                ✓ {formatBanglaNumber(pagination.total)} টি শব্দ তালিকাভুক্ত
+                ✓ {toBnDigits(pagination.total)} টি শব্দ তালিকাভুক্ত
               </span>
             </div>
           </div>
 
           <Table
             dataSource={data}
-            columns={columns}
+            columns={session?.user?.email ? columns : columns.filter((c) => c.key !== 'action')}
             rowKey="_id"
             loading={loading}
             pagination={{

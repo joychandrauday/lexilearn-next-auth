@@ -64,6 +64,24 @@ behind main and must not be deployed.
   `lastCheckedAt`; no verified official notice URL is available in this session, and writing
   to the production database would need a backup first.
 
+## Second pass (18 Dec 2026, on current main)
+
+Re-applied the whole audit fix set on top of `origin/main` after discovering the earlier
+checkout was 55 commits behind, plus:
+
+- Admin API surface (`/api/admin/*` except login) and `/admin` gated by an authenticated
+  admin identity in `proxy.ts`.
+- Production data fixes (backup in `/tmp/opencode/backups/2026-12-17T19-31-59-910Z/`):
+  BB AD circular inserted (`/circulars` now shows it with 27 Dec 2026 deadline), feed
+  engagement normalized to real counts (118 posts), LexiLearn bot author renamed (120
+  posts), 17 silently seeded notebook notes removed.
+- Note: the feed engagement reset ran once before that backup (same database), because
+  the local dev DB turned out to be the production DB; no other write happened before
+  the backup.
+- Planner register unified to আপনি, unique planner title, unique metadata for public
+  routes, mistakes tab counts no longer render `()`, শব্দ উৎস hides the action column for
+  guests, Bangla number formatting reuses the existing `lib/bn-digits`.
+
 ## Verification
 
 - `npx tsc --noEmit`: passes.
