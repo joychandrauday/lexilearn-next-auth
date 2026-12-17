@@ -349,39 +349,36 @@ export default function DailyCapsulePage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 font-sans pb-24">
+    <div className="min-h-screen bg-white text-ink font-sans pb-24">
       {/* HERO BANNER */}
-      <section className="bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 text-white pt-8 pb-14 px-4 relative overflow-hidden border-b border-emerald-900/40">
-        <div className="absolute inset-0 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none" />
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-
+      <section className="bg-cream text-ink pt-8 pb-14 px-4 relative overflow-hidden border-b border-line">
         <div className="max-w-5xl mx-auto space-y-6 relative z-10">
           {/* Top Status & Date Pill */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-black px-3.5 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+              <span className="bg-primary-tint text-primary border border-teal-200 text-xs font-black px-3.5 py-1 rounded-full flex items-center gap-1.5">
                 <img src="/iconflat.png" alt="" className="w-4 h-4 object-contain" />
                 <span>দৈনিক ক্যাপসুল</span>
               </span>
-              <span className="text-slate-400 text-xs flex items-center gap-1 bg-white/5 border border-white/10 px-3 py-1 rounded-full">
-                <CalendarOutlined className="text-emerald-400" />
+              <span className="text-muted text-xs flex items-center gap-1 bg-white border border-line px-3 py-1 rounded-full">
+                <CalendarOutlined className="text-primary" />
                 {capsule?.date || todayDhaka()}
               </span>
             </div>
 
             <div className="flex items-center gap-2.5">
               {/* Study Streak Badge */}
-              <div className="bg-amber-500/15 border border-amber-500/30 px-3.5 py-1 rounded-full flex items-center gap-1.5 text-xs text-amber-300 font-bold shadow-sm">
-                <FireOutlined className="text-amber-400 text-sm animate-bounce" />
+              <div className="bg-warning-bg border border-amber-200 px-3.5 py-1 rounded-full flex items-center gap-1.5 text-xs text-warning-text font-bold">
+                <FireOutlined className="text-warning-text text-sm" />
                 <span>{capsuleStreak} দিনের স্টাডি স্ট্রিক</span>
               </div>
 
               {isCompleted ? (
-                <span className="bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-black px-3 py-1 rounded-full flex items-center gap-1">
-                  <CheckCircleFilled className="text-emerald-400" /> আজকের ক্যাপসুল সম্পন্ন
+                <span className="bg-primary-tint border border-teal-200 text-primary text-xs font-black px-3 py-1 rounded-full flex items-center gap-1">
+                  <CheckCircleFilled className="text-primary" /> আজকের ক্যাপসুল সম্পন্ন
                 </span>
               ) : (
-                <span className="bg-white/10 text-slate-300 text-xs font-semibold px-3 py-1 rounded-full border border-white/10">
+                <span className="bg-white text-muted text-xs font-semibold px-3 py-1 rounded-full border border-line">
                   অসম্পূর্ণ ক্যাপসুল
                 </span>
               )}
@@ -390,7 +387,7 @@ export default function DailyCapsulePage() {
                 size="small"
                 icon={<ShareAltOutlined />}
                 onClick={() => setShareModalOpen(true)}
-                className="bg-white/10 hover:!bg-white/20 !text-white border-white/20 rounded-full text-xs font-bold"
+                className="bg-white hover:!bg-primary-tint !text-ink border-line rounded-full text-xs font-bold"
               >
                 শেয়ার
               </Button>
@@ -399,21 +396,21 @@ export default function DailyCapsulePage() {
 
           {/* Headline */}
           <div className="space-y-2">
-            <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight m-0">
+            <h1 className="text-2xl sm:text-4xl font-black text-ink tracking-tight m-0">
               {capsule?.title || 'ডেইলি এক্সাম ক্যাপসুল ও সম্পাদকীয় ডাইজেস্ট'}
             </h1>
-            <p className="text-slate-300 text-xs sm:text-sm max-w-3xl leading-relaxed m-0 font-normal">
+            <p className="text-muted text-xs sm:text-sm max-w-3xl leading-relaxed m-0 font-normal">
               জাতীয় দৈনিকের ৫টি হাই-ইল্ড সম্পাদকীয় ভোকাবুলারি, ৫টি বিগত ও সাম্প্রতিক পরীক্ষার স্ট্যান্ডার্ড MCQ এবং ৫টি র‍্যাপিড ফ্যাক্টস—বিসিএস ও ব্যাংক জবের সেরা দৈনিক প্রস্তুতি।
             </p>
           </div>
 
           {/* Quote of the Day */}
           {capsule?.quoteOfTheDay && (
-            <div className="bg-white/5 border border-white/10 rounded-2xl p-4 backdrop-blur-md flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold text-lg shrink-0">
+            <div className="bg-white border border-line rounded-2xl p-4 flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-warning-bg text-warning-text flex items-center justify-center font-bold text-lg shrink-0">
                 <BulbOutlined />
               </div>
-              <p className="text-xs sm:text-sm text-slate-200 italic m-0 font-medium">
+              <p className="text-xs sm:text-sm text-ink italic m-0 font-medium">
                 &ldquo;{capsule.quoteOfTheDay}&rdquo;
               </p>
             </div>
@@ -424,39 +421,39 @@ export default function DailyCapsulePage() {
             {countdowns.map((exam, idx) => (
               <div
                 key={idx}
-                className="bg-white/10 border border-white/15 rounded-2xl p-3.5 backdrop-blur-md flex items-center justify-between shadow-xs"
+                className="bg-white border border-line rounded-2xl p-3.5 flex items-center justify-between"
               >
                 <div>
-                  <span className="text-[10px] font-black text-emerald-400 uppercase tracking-wider block">
+                  <span className="text-[10px] font-black text-primary uppercase tracking-wider block">
                     {exam.badge}
                   </span>
-                  <span className="font-bold text-xs text-white block mt-0.5">
+                  <span className="font-bold text-xs text-ink block mt-0.5">
                     {exam.name}
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="text-2xl font-black text-amber-400 leading-none block font-mono">
+                  <span className="text-2xl font-black text-warning-text leading-none block font-mono">
                     {exam.daysLeft}
                   </span>
-                  <span className="text-[10px] text-slate-300 font-medium">দিন বাকি</span>
+                  <span className="text-[10px] text-muted font-medium">দিন বাকি</span>
                 </div>
               </div>
             ))}
           </div>
 
           {/* Progress Tracker Bar */}
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-3 backdrop-blur-md">
-            <div className="flex items-center justify-between text-xs text-slate-300 mb-1.5 font-bold">
+          <div className="bg-white border border-line rounded-2xl p-3">
+            <div className="flex items-center justify-between text-xs text-ink mb-1.5 font-bold">
               <span className="flex items-center gap-1.5">
-                <StarFilled className="text-amber-400" /> আজকের ক্যাপসুল প্রস্তুতি প্রগ্রেস
+                <StarFilled className="text-warning-text" /> আজকের ক্যাপসুল প্রস্তুতি প্রগ্রেস
               </span>
-              <span className="text-emerald-400 font-mono">{overallProgress}%</span>
+              <span className="text-primary font-mono">{overallProgress}%</span>
             </div>
             <Progress
               percent={overallProgress}
               showInfo={false}
-              strokeColor={{ '0%': '#10b981', '100%': '#34d399' }}
-              trailColor="rgba(255,255,255,0.15)"
+              strokeColor="#0f766e"
+              trailColor="#e6f2f0"
               size={['100%', 8]}
             />
           </div>
@@ -989,21 +986,21 @@ export default function DailyCapsulePage() {
             {activeTab === 'facts' && (
               <div className="space-y-4">
                 {/* Header Banner */}
-                <div className="bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 text-white p-5 rounded-3xl border border-purple-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
+                <div className="bg-cream text-ink p-5 rounded-3xl border border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-center gap-3.5">
-                    <div className="w-11 h-11 rounded-2xl bg-purple-500/20 border border-purple-400/30 text-purple-300 flex items-center justify-center font-bold text-xl shrink-0 shadow-inner">
+                    <div className="w-11 h-11 rounded-2xl bg-primary-tint border border-teal-200 text-primary flex items-center justify-center font-bold text-xl shrink-0">
                       <ThunderboltFilled />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <h4 className="font-black text-white text-base m-0 tracking-tight">
+                        <h4 className="font-black text-ink text-base m-0 tracking-tight">
                           হাই-ইল্ড র‍্যাপিড এক্সাম বুলেটস (Exam Harvester)
                         </h4>
-                        <Tag color="purple" className="text-[10px] font-black border-none rounded-md m-0">
+                        <span className="text-[10px] font-black bg-primary-tint text-primary border border-teal-200 px-2 py-0.5 rounded-md">
                           ভেরিফায়েড
-                        </Tag>
+                        </span>
                       </div>
-                      <p className="text-xs text-purple-200/90 m-0 mt-0.5">
+                      <p className="text-xs text-muted m-0 mt-0.5">
                         সংবিধান, মুক্তিযুদ্ধ, অর্থনৈতিক সমীক্ষা ও আন্তর্জাতিক চুক্তি বিষয়ক একঝলক পরীক্ষার প্রয়োগ।
                       </p>
                     </div>
@@ -1015,7 +1012,7 @@ export default function DailyCapsulePage() {
                     icon={<ThunderboltOutlined spin={scrapingNew} />}
                     loading={scrapingNew}
                     onClick={handleTriggerScraper}
-                    className="bg-purple-600 hover:!bg-purple-500 !text-white font-black rounded-2xl h-10 px-5 border-none text-xs shadow-md shrink-0 cursor-pointer"
+                    className="bg-primary hover:!bg-primary-dark !text-white font-black rounded-2xl h-10 px-5 border-none text-xs shrink-0 cursor-pointer"
                   >
                     {scrapingNew ? 'স্ক্র্যাপিং চলছে...' : 'নতুন বুলেট স্ক্র্যাপ করুন'}
                   </Button>
@@ -1210,28 +1207,28 @@ export default function DailyCapsulePage() {
             )}
 
             {/* COMPLETION & REWARD BANNER */}
-            <div className="bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-950 text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 border border-emerald-500/30 relative overflow-hidden">
+            <div className="bg-cream text-ink p-6 sm:p-8 rounded-3xl flex flex-col sm:flex-row items-center justify-between gap-6 border border-line relative overflow-hidden">
               <div className="space-y-2 text-center sm:text-left z-10">
                 <div className="flex items-center justify-center sm:justify-start gap-2">
-                  <TrophyOutlined className="text-amber-400 text-lg" />
-                  <span className="text-xs font-black text-emerald-300 uppercase tracking-wider">
+                  <TrophyOutlined className="text-warning-text text-lg" />
+                  <span className="text-xs font-black text-primary uppercase tracking-wider">
                     ডেইলি স্টাডি মাইলস্টোন
                   </span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-white m-0">
+                <h3 className="text-xl sm:text-2xl font-black text-ink m-0">
                   {isCompleted
                     ? 'চমৎকার! আজকের ডেইলি ক্যাপসুল সম্পন্ন হয়েছে'
                     : 'আজকের ক্যাপসুল রিভিশন সম্পন্ন করে +২৫ XP সংগ্রহ করুন'}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-300 max-w-xl m-0 leading-relaxed font-normal">
-                  প্রতিদিন ১০ মিনিট করে পড়ার অভ্যাস পড়াটা মনে রাখতে সাহায্য করে, আর লিডারবোর্ডে তোমার অবস্থান দেখা যায়।
+                <p className="text-xs sm:text-sm text-muted max-w-xl m-0 leading-relaxed font-normal">
+                  প্রতিদিন ১০ মিনিট করে পড়ার অভ্যাস পড়াটা মনে রাখতে সাহায্য করে, আর লিডারবোর্ডে আপনার অবস্থান দেখা যায়।
                 </p>
               </div>
 
               <div className="shrink-0 z-10">
                 {isCompleted ? (
-                  <div className="bg-emerald-500/20 border border-emerald-400/40 px-6 py-3 rounded-2xl flex items-center gap-2 text-emerald-300 font-bold text-sm">
-                    <CheckCircleFilled className="text-emerald-400 text-lg" />
+                  <div className="bg-primary-tint border border-teal-200 px-6 py-3 rounded-2xl flex items-center gap-2 text-primary font-bold text-sm">
+                    <CheckCircleFilled className="text-primary text-lg" />
                     <span>স্ট্রিক সচল ({capsuleStreak} দিন)</span>
                   </div>
                 ) : (
@@ -1241,7 +1238,7 @@ export default function DailyCapsulePage() {
                     icon={<CheckCircleFilled />}
                     loading={completing}
                     onClick={handleCompleteCapsule}
-                    className="bg-emerald-500 hover:!bg-emerald-400 !text-slate-950 font-black rounded-2xl h-12 px-8 border-none text-sm shadow-lg hover:shadow-emerald-500/20 cursor-pointer"
+                    className="bg-primary hover:!bg-primary-dark !text-white font-black rounded-2xl h-12 px-8 border-none text-sm cursor-pointer"
                   >
                     ক্যাপসুল সম্পন্ন করুন (+২৫ XP)
                   </Button>
