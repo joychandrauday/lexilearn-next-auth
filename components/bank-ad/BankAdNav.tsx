@@ -108,26 +108,26 @@ export default function BankAdNav() {
   return (
     <>
       {/* Top Mission Command Bar (Desktop & Mobile Header) */}
-      <header className="w-full bg-slate-900 border-b border-slate-800 text-slate-100 shadow-md">
+      <header className="w-full bg-white border-b border-line text-ink">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
           <div className="flex items-center justify-between gap-3">
             {/* Brand & Breadcrumbs */}
             <div className="flex items-center gap-2.5 sm:gap-3">
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-medium text-muted hover:text-ink hover:bg-primary-tint transition"
                 title="মূল ড্যাশবোর্ডে ফিরুন"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">মূল ড্যাশবোর্ড</span>
               </Link>
-              <ChevronRight className="w-3.5 h-3.5 text-slate-600 hidden sm:inline" />
+              <ChevronRight className="w-3.5 h-3.5 text-line hidden sm:inline" />
               <div className="flex items-center gap-2">
-                <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="flex h-2 w-2 rounded-full bg-primary" />
                 <div>
-                  <h1 className="text-xs sm:text-base font-bold text-white flex items-center gap-1.5">
+                  <h1 className="text-xs sm:text-base font-bold text-ink flex items-center gap-1.5">
                     <span>বাংলাদেশ ব্যাংক AD</span>
-                    <span className="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                    <span className="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded-md bg-primary-tint text-primary border border-teal-200">
                       ৬০ দিন
                     </span>
                   </h1>
@@ -137,27 +137,27 @@ export default function BankAdNav() {
 
             {/* Quick Metrics Pills */}
             <div className="flex items-center gap-2 text-xs">
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 font-bold text-amber-400">
-                <Flame className="w-3.5 h-3.5 fill-amber-400" />
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-bg border border-amber-200 font-bold text-warning-text">
+                <Flame className="w-3.5 h-3.5 fill-amber-600 text-warning-text" />
                 <span>Day {currentDay}</span>
                 {stats?.isTodayDayOff ? (
-                  <span className="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30 text-[10px] font-bold">
+                  <span className="px-1.5 py-0.5 rounded bg-rose-100 text-danger border border-rose-200 text-[10px] font-bold">
                     Day Off
                   </span>
                 ) : (
-                  <span className="text-slate-500 hidden sm:inline">({daysRemaining} দিন বাকি)</span>
+                  <span className="text-muted hidden sm:inline">({daysRemaining} দিন বাকি)</span>
                 )}
               </div>
 
-              <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">
-                <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+              <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cream border border-line text-muted">
+                <Sparkles className="w-3.5 h-3.5 text-primary" />
                 <span>
-                  টার্গেট: <strong className="text-white">{stats?.targetPreliNetScore || 70}+</strong>
+                  টার্গেট: <strong className="text-ink">{stats?.targetPreliNetScore || 70}+</strong>
                 </span>
               </div>
 
-              <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-emerald-400 font-semibold">
-                <span className="hidden sm:inline text-slate-400 font-normal">অগ্রগতি:</span>
+              <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-tint border border-teal-200 text-primary font-semibold">
+                <span className="hidden sm:inline text-muted font-normal">অগ্রগতি:</span>
                 <span>{stats?.routineProgressPercent || 0}%</span>
               </div>
             </div>
@@ -165,7 +165,7 @@ export default function BankAdNav() {
         </div>
 
         {/* Desktop Navigation Sub-Tabs Bar */}
-        <div className="hidden md:block bg-slate-950/90 border-t border-slate-800/80 backdrop-blur-md sticky top-0 z-30">
+        <div className="hidden md:block bg-cream border-t border-line sticky top-0 z-30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <nav className="flex space-x-1 sm:space-x-2 py-2 overflow-x-auto no-scrollbar">
               {navItems.map((item) => {
@@ -176,11 +176,11 @@ export default function BankAdNav() {
                     href={item.href}
                     className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
                       item.active
-                        ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                        : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                        ? 'bg-primary text-white shadow-xs'
+                        : 'text-muted hover:text-ink hover:bg-white'
                     }`}
                   >
-                    <Icon className={`w-4 h-4 ${item.active ? 'text-white' : 'text-slate-400'}`} />
+                    <Icon className={`w-4 h-4 ${item.active ? 'text-white' : 'text-muted'}`} />
                     <span>{item.label}</span>
                   </Link>
                 );
@@ -191,7 +191,7 @@ export default function BankAdNav() {
       </header>
 
       {/* Mobile Sticky Bottom Navigation Bar (Visible on mobile screens) */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-slate-950/95 border-t border-slate-800/90 backdrop-blur-lg px-2 py-1.5 shadow-2xl safe-area-pb">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 border-t border-line backdrop-blur-md px-2 py-1.5 shadow-sm safe-area-pb">
         <div className="flex items-center justify-around">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -201,13 +201,13 @@ export default function BankAdNav() {
                 href={item.href}
                 className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-[10px] font-semibold transition-all ${
                   item.active
-                    ? 'text-indigo-400 scale-105'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'text-primary'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 <div
                   className={`p-1.5 rounded-xl transition ${
-                    item.active ? 'bg-indigo-600/20 text-indigo-400' : 'text-slate-400'
+                    item.active ? 'bg-primary-tint text-primary' : 'text-muted'
                   }`}
                 >
                   <Icon className="w-4 h-4" />

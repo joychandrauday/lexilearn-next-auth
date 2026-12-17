@@ -65,29 +65,29 @@ export default function StudyTimerModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-sm p-6 shadow-2xl relative text-slate-100">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in">
+      <div className="bg-white border border-line rounded-2xl w-full max-w-sm p-6 shadow-xl relative text-ink">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition"
+          className="absolute top-4 right-4 text-muted hover:text-ink p-1 rounded-lg hover:bg-primary-tint transition"
         >
           <X className="w-5 h-5" />
         </button>
 
         <div className="text-center space-y-2">
-          <div className="inline-flex p-3 rounded-2xl bg-indigo-500/10 text-indigo-400 mb-1 border border-indigo-500/20">
+          <div className="inline-flex p-3 rounded-2xl bg-primary-tint text-primary mb-1 border border-teal-200">
             <Clock className="w-6 h-6" />
           </div>
-          <h3 className="text-base font-semibold text-white line-clamp-1">{blockTitle}</h3>
-          <p className="text-xs text-slate-400">নিবিষ্ট চিত্তে প্রস্তুতি নিন, কোনো বিভ্রান্তি ছাড়া।</p>
+          <h3 className="text-base font-semibold text-ink line-clamp-1">{blockTitle}</h3>
+          <p className="text-xs text-muted">নিবিষ্ট চিত্তে প্রস্তুতি নিন, কোনো বিভ্রান্তি ছাড়া।</p>
         </div>
 
         {/* Timer Display */}
         <div className="my-8 text-center">
-          <div className="text-5xl font-mono font-extrabold tracking-wider text-white">
+          <div className="text-5xl font-mono font-extrabold tracking-wider text-ink">
             {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
           </div>
-          <p className="text-xs text-slate-500 mt-2">
+          <p className="text-xs text-muted mt-2">
             অতিক্রান্ত হয়েছে: {Math.floor(totalSecondsSpent / 60)} মিনিট {totalSecondsSpent % 60} সেকেন্ড
           </p>
         </div>
@@ -103,8 +103,8 @@ export default function StudyTimerModal({
               }}
               className={`px-2.5 py-1 rounded-lg border transition ${
                 defaultMinutes === m
-                  ? 'bg-indigo-600/30 border-indigo-500/50 text-indigo-300'
-                  : 'bg-slate-800/80 border-slate-700 text-slate-400 hover:text-white'
+                  ? 'bg-primary-tint border-primary text-primary font-semibold'
+                  : 'bg-white border-line text-muted hover:text-ink hover:border-primary'
               }`}
             >
               {m}মি
@@ -118,8 +118,8 @@ export default function StudyTimerModal({
             onClick={() => setIsRunning(!isRunning)}
             className={`flex-1 py-3 px-4 rounded-xl font-semibold flex items-center justify-center gap-2 transition ${
               isRunning
-                ? 'bg-amber-600 hover:bg-amber-500 text-white'
-                : 'bg-indigo-600 hover:bg-indigo-500 text-white'
+                ? 'bg-amber-600 hover:bg-amber-700 text-white'
+                : 'bg-primary hover:bg-primary-dark text-white'
             }`}
           >
             {isRunning ? (
@@ -141,7 +141,7 @@ export default function StudyTimerModal({
               setSecondsLeft(defaultMinutes * 60);
               setTotalSecondsSpent(0);
             }}
-            className="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
+            className="p-3 rounded-xl bg-cream border border-line hover:bg-primary-tint text-ink transition"
             title="রিসেট"
           >
             <RotateCcw className="w-4 h-4" />
@@ -149,7 +149,7 @@ export default function StudyTimerModal({
 
           <button
             onClick={handleFinish}
-            className="p-3 rounded-xl bg-emerald-600/30 hover:bg-emerald-600 border border-emerald-500/40 text-emerald-300 hover:text-white transition"
+            className="p-3 rounded-xl bg-primary-tint hover:bg-primary border border-teal-200 text-primary hover:text-white transition"
             title="লগ করুন ও শেষ করুন"
           >
             <Check className="w-4 h-4" />

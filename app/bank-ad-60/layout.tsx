@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function BankAdLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-white text-ink flex flex-col selection:bg-primary selection:text-white">
       <BankAdNav />
       <div className="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 pb-24 md:pb-8">
         {children}
