@@ -92,11 +92,17 @@ const CATEGORY_PROMPTS = [
   },
 ];
 
-export default function AIChatBot() {
+export default function AIChatBot({
+  initialOpen = false,
+  initialPrompt = null,
+}: {
+  initialOpen?: boolean;
+  initialPrompt?: string | null;
+} = {}) {
   const pathname = usePathname();
   const { data: session } = useSession();
 
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(initialOpen);
   const [activeTab, setActiveTab] = useState(0);
   const [messages, setMessages] = useState<Message[]>([DEFAULT_WELCOME_MESSAGE]);
   const [input, setInput] = useState('');
@@ -165,6 +171,19 @@ export default function AIChatBot() {
       setTimeout(scrollToBottom, 100);
     }
   }, [messages, isOpen]);
+
+  // Fire initialPrompt once if mounted from a deferred trigger event
+  const initialPromptSentRef = useRef(false);
+  useEffect(() => {
+    if (initialPrompt && !initialPromptSentRef.current) {
+      initialPromptSentRef.current = true;
+      setIsOpen(true);
+      const t = setTimeout(() => {
+        handleSend(initialPrompt);
+      }, 150);
+      return () => clearTimeout(t);
+    }
+  }, [initialPrompt]);
 
   // Global event listener to open Owl AI from anywhere in the app
   useEffect(() => {

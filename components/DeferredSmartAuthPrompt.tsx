@@ -2,27 +2,40 @@
 
 import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { siteConfig, getStoredUserEmail } from '../lib/config/site';
 
-// SmartAuthPrompt imports antd (Modal/Input/Button) + axios on every page,
-// even though the prompt itself only appears for eligible visitors after
-// load. Defer it to idle time (same pattern as DeferredAIChatBot) so it does
-// not compete with hydration/LCP on the initial render.
+// Load SmartAuthPrompt (antd Modal/Input/Button + axios) only when an explicit
+// auth-request event fires or right before its 12s guest prompt window, and
+// skip loading it completely for returning/dismissed visitors.
 const SmartAuthPrompt = dynamic(() => import('./Auth/SmartAuthPrompt'), { ssr: false });
 
 export default function DeferredSmartAuthPrompt() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const ric = (window as any).requestIdleCallback as
-      | ((cb: () => void, opts?: { timeout: number }) => number)
-      | undefined;
-    if (ric) {
-      const id = ric(() => setReady(true), { timeout: 3000 });
-      return () => (window as any).cancelIdleCallback?.(id);
+    if (ready) return;
+
+    const handleTrigger = () => setReady(true);
+    window.addEventListener(siteConfig.events.requestAuth, handleTrigger);
+    window.addEventListener(siteConfig.events.legacyRequestAuth, handleTrigger);
+
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const savedEmail = getStoredUserEmail();
+    const dismissedUntil =
+      localStorage.getItem(siteConfig.storageKeys.authDismissedUntil) ||
+      localStorage.getItem(siteConfig.storageKeys.legacyAuthDismissedUntil);
+    const recentlyDismissed = dismissedUntil && Date.now() < Number(dismissedUntil);
+
+    if (!savedEmail && !recentlyDismissed) {
+      timer = setTimeout(() => setReady(true), 10000);
     }
-    const t = setTimeout(() => setReady(true), 2500);
-    return () => clearTimeout(t);
-  }, []);
+
+    return () => {
+      window.removeEventListener(siteConfig.events.requestAuth, handleTrigger);
+      window.removeEventListener(siteConfig.events.legacyRequestAuth, handleTrigger);
+      if (timer) clearTimeout(timer);
+    };
+  }, [ready]);
 
   if (!ready) return null;
   return <SmartAuthPrompt />;
