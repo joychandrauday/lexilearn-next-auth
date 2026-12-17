@@ -153,20 +153,20 @@ export default function ProfilePage() {
   if (!activeEmail && !loading) {
     return (
       <div className="max-w-md mx-auto px-4 py-20 text-center font-sans">
-        <div className="w-16 h-16 rounded-3xl bg-emerald-100 flex items-center justify-center mx-auto mb-4 text-emerald-700">
+        <div className="w-16 h-16 rounded-3xl bg-primary-tint border border-teal-200 flex items-center justify-center mx-auto mb-4 text-primary">
           <UserOutlined className="text-2xl" />
         </div>
-        <h2 className="text-2xl font-black text-gray-900 mb-2">আপনার প্রোফাইল</h2>
-        <p className="text-xs text-gray-500 mb-6">
-          প্রোফাইল দেখতে লগইন বা রেজিস্ট্রেশন করো — তোমার স্কোর, স্ট্রিক, নোটবুক আর ভুলের খাতা সেভ থাকবে।
+        <h1 className="text-2xl font-black text-ink mb-2">আপনার প্রোফাইল</h1>
+        <p className="text-xs text-muted mb-6">
+          প্রোফাইল দেখতে লগইন বা রেজিস্ট্রেশন করুন — আপনার স্কোর, স্ট্রিক, নোটবুক ও ভুলের খাতা সংরক্ষিত থাকবে।
         </p>
         <Link href="/login?callbackUrl=/profile">
           <Button
             type="primary"
             icon={<UserOutlined />}
-            className="bg-emerald-600 font-bold rounded-xl h-11 px-8 text-xs"
+            className="bg-primary hover:!bg-primary-dark font-bold rounded-xl h-11 px-8 text-xs border-0"
           >
-            লগইন / রেজিস্ট্রেশন করো
+            লগইন / রেজিস্ট্রেশন করুন
           </Button>
         </Link>
       </div>
@@ -174,42 +174,42 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 font-sans">
+    <div className="max-w-4xl mx-auto px-4 py-8 font-sans text-ink">
       {loading ? (
-        <div className="py-24 text-center bg-white rounded-3xl border border-gray-100 shadow-sm">
+        <div className="py-24 text-center bg-white rounded-3xl border border-line">
           <Spin size="large" />
-          <p className="mt-3 text-xs text-gray-400 font-bold">প্রোফাইল লোড হচ্ছে...</p>
+          <p className="mt-3 text-xs text-muted font-bold">প্রোফাইল লোড হচ্ছে...</p>
         </div>
       ) : (
         <div className="space-y-6">
           {/* Top Profile Hero Card */}
-          <div className="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white p-6 md:p-8 rounded-3xl shadow-xl relative overflow-hidden">
+          <div className="bg-cream text-ink p-6 md:p-8 rounded-3xl border border-line relative overflow-hidden">
             <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
               <div className="flex items-center gap-4">
                 {image ? (
                   <img
                     src={image}
                     alt={name}
-                    className="w-16 h-16 md:w-20 md:h-20 rounded-2xl border-2 border-emerald-400/60 object-cover shadow-md"
+                    className="w-16 h-16 md:w-20 md:h-20 rounded-2xl border-2 border-primary/40 object-cover"
                   />
                 ) : (
                   <Avatar
                     icon={<UserOutlined />}
-                    className="bg-emerald-600 border-2 border-emerald-400/60 shrink-0"
+                    className="bg-primary border-2 border-primary/40 shrink-0"
                     size={64}
                   />
                 )}
                 <div>
                   <div className="flex items-center gap-2">
-                    <h1 className="text-xl md:text-2xl font-black text-white m-0 tracking-tight">
+                    <h1 className="text-xl md:text-2xl font-black text-ink m-0 tracking-tight">
                       {name || 'শিক্ষার্থী'}
                     </h1>
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-300 bg-emerald-500/20 border border-emerald-400/30 px-2 py-0.5 rounded-full">
-                      <CheckCircleFilled className="text-emerald-400" /> ভেরিফাইড
+                    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-primary bg-primary-tint border border-teal-200 px-2 py-0.5 rounded-full">
+                      <CheckCircleFilled className="text-primary" /> ভেরিফাইড
                     </span>
                   </div>
-                  <p className="text-xs text-gray-300 font-mono m-0 mt-0.5">{email}</p>
-                  <p className="text-xs text-emerald-200/90 m-0 mt-1.5 font-medium">{bio}</p>
+                  <p className="text-xs text-muted font-mono m-0 mt-0.5">{email}</p>
+                  <p className="text-xs text-ink m-0 mt-1.5 font-medium">{bio}</p>
                 </div>
               </div>
 
@@ -219,7 +219,7 @@ export default function ProfilePage() {
                   icon={<SaveOutlined />}
                   loading={saving}
                   onClick={handleSaveProfile}
-                  className="bg-emerald-600 hover:!bg-emerald-500 font-black rounded-xl h-11 px-6 text-xs shadow-md border-0"
+                  className="bg-primary hover:!bg-primary-dark font-black rounded-xl h-11 px-6 text-xs border-0"
                 >
                   পরিবর্তন সংরক্ষণ করুন
                 </Button>
@@ -227,32 +227,32 @@ export default function ProfilePage() {
             </div>
 
             {/* Aspirant Telemetry Stats */}
-            <div className="grid grid-cols-4 gap-2.5 mt-6 pt-5 border-t border-white/10">
-              <div className="bg-white/5 backdrop-blur-sm p-3 rounded-2xl border border-white/10 text-center">
-                <span className="text-[11px] text-gray-400 block">সংরক্ষিত শব্দ</span>
-                <span className="text-lg md:text-xl font-black text-white">{stats.savedWordsCount}টি</span>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-6 pt-5 border-t border-line">
+              <div className="bg-white p-3 rounded-2xl border border-line text-center">
+                <span className="text-[11px] text-muted block">সংরক্ষিত শব্দ</span>
+                <span className="text-lg md:text-xl font-black text-ink">{stats.savedWordsCount}টি</span>
               </div>
-              <div className="bg-white/5 backdrop-blur-sm p-3 rounded-2xl border border-white/10 text-center">
-                <span className="text-[11px] text-gray-400 block">নোটবুক টপিক</span>
-                <span className="text-lg md:text-xl font-black text-emerald-400">{stats.notebookItemsCount}টি</span>
+              <div className="bg-white p-3 rounded-2xl border border-line text-center">
+                <span className="text-[11px] text-muted block">নোটবুক টপিক</span>
+                <span className="text-lg md:text-xl font-black text-primary">{stats.notebookItemsCount}টি</span>
               </div>
-              <div className="bg-white/5 backdrop-blur-sm p-3 rounded-2xl border border-white/10 text-center">
-                <span className="text-[11px] text-gray-400 block">স্টাডি স্ট্রিক</span>
-                <span className="text-lg md:text-xl font-black text-amber-300">{stats.streak} দিন</span>
+              <div className="bg-white p-3 rounded-2xl border border-line text-center">
+                <span className="text-[11px] text-muted block">স্টাডি স্ট্রিক</span>
+                <span className="text-lg md:text-xl font-black text-warning-text">{stats.streak} দিন</span>
               </div>
-              <div className="bg-white/5 backdrop-blur-sm p-3 rounded-2xl border border-white/10 text-center">
-                <span className="text-[11px] text-gray-400 block">লার্নিং লেভেল</span>
-                <span className="text-lg md:text-xl font-black text-teal-300">লেভেল {stats.level}</span>
+              <div className="bg-white p-3 rounded-2xl border border-line text-center">
+                <span className="text-[11px] text-muted block">লার্নিং লেভেল</span>
+                <span className="text-lg md:text-xl font-black text-primary">লেভেল {stats.level}</span>
               </div>
             </div>
           </div>
 
           {/* Profile Form Details */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-100 shadow-xs">
-            <h3 className="text-base font-black text-gray-900 mb-5 flex items-center gap-2">
-              <EditOutlined className="text-emerald-600" />
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-line">
+            <h2 className="text-base font-black text-ink mb-5 flex items-center gap-2">
+              <EditOutlined className="text-primary" />
               <span>ব্যক্তিগত ও প্রস্তুতি তথ্য হালনাগাদ</span>
-            </h3>
+            </h2>
 
             <form onSubmit={handleSaveProfile} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -289,7 +289,7 @@ export default function ProfilePage() {
                     onChange={(val) => setTargetExam(val)}
                     className="w-full text-xs"
                     options={[
-                      { label: '৪৭তম বিসিএস প্রিলিমিনারি ও রিটেন', value: '৪৭তম বিসিএস (BCS)' },
+                      { label: 'বিসিএস প্রিলিমিনারি ও রিটেন (BCS)', value: 'বিসিএস প্রিলিমিনারি (BCS)' },
                       { label: 'বাংলাদেশ ব্যাংক সহকারী পরিচালক (AD)', value: 'বাংলাদেশ ব্যাংক এডি (BB AD)' },
                       { label: 'সমন্বিত ৮ ব্যাংক সিনিয়র অফিসার', value: 'সমন্বিত ব্যাংক (Combined Bank)' },
                       { label: 'সরকারি প্রাথমিক বিদ্যালয় সহকারী শিক্ষক', value: 'প্রাইমারি শিক্ষক নিয়োগ' },
@@ -402,7 +402,7 @@ export default function ProfilePage() {
                   htmlType="submit"
                   icon={<SaveOutlined />}
                   loading={saving}
-                  className="bg-emerald-600 hover:!bg-emerald-500 font-bold rounded-xl h-11 px-8 text-xs shadow-md"
+                  className="bg-primary hover:!bg-primary-dark font-bold rounded-xl h-11 px-8 text-xs border-0"
                 >
                   সংরক্ষণ করুন
                 </Button>
