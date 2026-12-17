@@ -22,7 +22,20 @@ export default function TodayBanner() {
 
   useEffect(() => {
     if (!pathname || pathname.startsWith('/today')) return;
-    if (pathname === '/pomodoro' || pathname.startsWith('/bank-ad-60')) return;
+    // Never interrupt a timed test, a focus tool or an active duel.
+    const suppressed = [
+      '/pomodoro',
+      '/bank-ad-60',
+      '/daily-10',
+      '/quiz',
+      '/battle',
+      '/cloze',
+      '/campaign',
+      '/flashcards',
+      '/high-frequency-333',
+      '/login',
+    ];
+    if (suppressed.some((prefix) => pathname.startsWith(prefix))) return;
     try {
       if (localStorage.getItem(storageKey)) return;
     } catch {
@@ -87,7 +100,7 @@ export default function TodayBanner() {
     <div
       role="dialog"
       aria-label="আজকের দিন"
-      className="fixed z-40 inset-x-3 bottom-[76px] md:inset-x-auto md:right-4 md:bottom-6 md:w-96"
+      className="fixed z-40 inset-x-3 bottom-[150px] md:inset-x-auto md:right-4 md:bottom-24 md:w-96"
     >
       <div className="bg-white rounded-t-3xl md:rounded-3xl border border-emerald-200 shadow-2xl px-4 pt-2 pb-4 space-y-2">
         {/* sheet handle */}

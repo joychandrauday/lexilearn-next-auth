@@ -371,35 +371,35 @@ export default function BattleArenaPage() {
   const oppPlayer = isChallenger ? duel?.opponent : duel?.challenger;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 py-8 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-white text-ink py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         {/* TOP BREADCRUMB / NAV */}
-        <div className="flex items-center justify-between pb-6 border-b border-slate-800 mb-6">
+        <div className="flex items-center justify-between pb-6 border-b border-line mb-6">
           <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="text-slate-400 hover:text-emerald-400 text-sm font-medium transition-colors"
+              className="text-muted hover:text-primary text-sm font-medium transition-colors"
             >
-              Home
+              হোম
             </Link>
-            <span className="text-slate-600">/</span>
-            <span className="text-emerald-400 text-sm font-semibold flex items-center gap-1.5">
-              <ThunderboltOutlined className="text-amber-400" /> 1-vs-1 Aspirant Duel
+            <span className="text-line">/</span>
+            <span className="text-primary text-sm font-semibold flex items-center gap-1.5">
+              <ThunderboltOutlined className="text-warning-text" /> ১ vs ১ প্রার্থী ডুয়েল
             </span>
           </div>
 
           <div className="flex items-center gap-3">
             <button
               onClick={() => setShowLeaderboardModal(true)}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-amber-500/30 text-amber-300 hover:bg-slate-800 text-xs font-semibold transition"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cream border border-amber-200 text-warning-text hover:bg-slate-100 text-xs font-semibold transition"
             >
-              <TrophyOutlined /> Top Gladiators
+              <TrophyOutlined /> শীর্ষ প্রতিযোগী
             </button>
             <Link
               href="/question-bank"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-xs font-medium transition"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cream border border-line text-muted hover:text-ink text-xs font-medium transition"
             >
-              <BookOutlined /> Question Bank
+              <BookOutlined /> প্রশ্নব্যাংক
             </Link>
           </div>
         </div>
@@ -412,36 +412,35 @@ export default function BattleArenaPage() {
             className="space-y-8"
           >
             {/* HERO BANNER */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950/40 to-slate-900 border border-indigo-500/20 p-6 sm:p-10 shadow-2xl">
-              <div className="absolute top-0 right-0 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="relative overflow-hidden rounded-3xl bg-cream border border-line p-6 sm:p-10 shadow-sm">
               <div className="relative z-10 max-w-2xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-semibold mb-4">
-                  <ThunderboltOutlined className="text-amber-400" /> Real-Time Competitive Exam Sparring
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-tint border border-line text-primary text-xs font-semibold mb-4">
+                  <ThunderboltOutlined className="text-warning-text" /> রিয়েল-টাইম প্রতিযোগিতামূলক প্রস্তুতি
                 </div>
-                <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
-                  1-vs-1 Aspirant Quiz Duel
+                <h1 className="text-3xl sm:text-4xl font-black text-ink tracking-tight leading-tight">
+                  ১ vs ১ প্রার্থী কুইজ ডুয়েল
                 </h1>
-                <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
-                  Test your real-time recall speed under exam pressure. Compete 1-on-1 over 5 past BCS & Bank questions with instant score tracking and Mistake Vault integration.
+                <p className="mt-3 text-sm sm:text-base text-muted leading-relaxed">
+                  পরীক্ষার চাপে আপনার দ্রুত মনে করার ক্ষমতা যাচাই করুন। বিগত বিসিএস ও ব্যাংকের ৫টি প্রশ্নে এক বনাম এক প্রতিযোগিতা করুন — স্কোর আর ভুলের খাতা সাথে সাথে আপডেট হবে।
                 </p>
 
                 {/* Subject Selector */}
                 <div className="mt-6 flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-semibold text-slate-400 mr-2">Focus Domain:</span>
+                  <span className="text-xs font-semibold text-muted mr-2">বিষয়:</span>
                   {[
-                    { id: 'all', label: 'Mixed BCS/Bank' },
-                    { id: 'english', label: 'English' },
-                    { id: 'bangladesh', label: 'Bangladesh Affairs' },
-                    { id: 'international', label: 'International' },
-                    { id: 'math', label: 'Math & Mental' },
+                    { id: 'all', label: 'মিশ্র বিসিএস/ব্যাংক' },
+                    { id: 'english', label: 'ইংরেজি' },
+                    { id: 'bangladesh', label: 'বাংলাদেশ বিষয়াবলি' },
+                    { id: 'international', label: 'আন্তর্জাতিক' },
+                    { id: 'math', label: 'গণিত ও মানসিক' },
                   ].map((sub) => (
                     <button
                       key={sub.id}
                       onClick={() => setSelectedSubject(sub.id)}
                       className={`px-3 py-1 rounded-lg text-xs font-semibold transition ${
                         selectedSubject === sub.id
-                          ? 'bg-emerald-500 text-slate-950 font-bold shadow-lg shadow-emerald-500/20'
-                          : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 border border-slate-700/60'
+                          ? 'bg-primary text-white font-bold shadow-lg '
+                          : 'bg-slate-100 text-muted hover:bg-slate-100 border border-line'
                       }`}
                     >
                       {sub.label}
@@ -454,90 +453,90 @@ export default function BattleArenaPage() {
             {/* ACTION CARDS */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Option 1: Quick Match */}
-              <div className="rounded-2xl bg-slate-900/90 border border-emerald-500/30 p-6 flex flex-col justify-between hover:border-emerald-500/60 transition shadow-xl">
+              <div className="rounded-2xl bg-white border border-line p-6 flex flex-col justify-between hover:border-primary transition shadow-xl">
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-xl mb-4">
+                  <div className="w-12 h-12 rounded-xl bg-primary-tint border border-line flex items-center justify-center text-primary text-xl mb-4">
                     <ThunderboltOutlined />
                   </div>
-                  <h3 className="text-lg font-bold text-white">Instant Quick Match</h3>
-                  <p className="mt-2 text-xs text-slate-400 leading-relaxed">
-                    Auto-match with an active candidate queue or an adaptive AI sparring partner in 3 seconds.
+                  <h3 className="text-lg font-bold text-ink">ইনস্ট্যান্ট কুইক ম্যাচ</h3>
+                  <p className="mt-2 text-xs text-muted leading-relaxed">
+                    অপেক্ষমাণ প্রার্থীর সাথে অথবা একটি অভিযোজিত এআই স্পারিং পার্টনারের সাথে সাথে সাথে ম্যাচ হয়ে যান।
                   </p>
                 </div>
                 <button
                   onClick={handleQuickMatch}
                   disabled={loading}
-                  className="mt-6 w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-bold text-sm hover:from-emerald-400 hover:to-teal-400 transition shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2"
+                  className="mt-6 w-full py-3 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primary-dark transition shadow-lg  flex items-center justify-center gap-2"
                 >
-                  {loading ? <Spin size="small" /> : <><ThunderboltOutlined /> Quick Match Now</>}
+                  {loading ? <Spin size="small" /> : <><ThunderboltOutlined /> এখনই ম্যাচ করুন</>}
                 </button>
               </div>
 
               {/* Option 2: Create Custom Room */}
-              <div className="rounded-2xl bg-slate-900/90 border border-indigo-500/30 p-6 flex flex-col justify-between hover:border-indigo-500/60 transition shadow-xl">
+              <div className="rounded-2xl bg-white border border-line p-6 flex flex-col justify-between hover:border-primary transition shadow-xl">
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 text-xl mb-4">
+                  <div className="w-12 h-12 rounded-xl bg-primary-tint border border-line flex items-center justify-center text-primary text-xl mb-4">
                     <TeamOutlined />
                   </div>
-                  <h3 className="text-lg font-bold text-white">Create Duel Room</h3>
-                  <p className="mt-2 text-xs text-slate-400 leading-relaxed">
-                    Generate a 6-character room code to challenge a friend, batchmate, or study partner directly.
+                  <h3 className="text-lg font-bold text-ink">ডুয়েল রুম তৈরি করুন</h3>
+                  <p className="mt-2 text-xs text-muted leading-relaxed">
+                    বন্ধু, ব্যাচমেট বা স্টাডি পার্টনারকে সরাসরি চ্যালেঞ্জ করতে ৬ অক্ষরের রুম কোড তৈরি করুন।
                   </p>
                 </div>
                 <button
                   onClick={handleCreateRoom}
                   disabled={loading}
-                  className="mt-6 w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition shadow-lg shadow-indigo-600/20 flex items-center justify-center gap-2"
+                  className="mt-6 w-full py-3 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-sm transition shadow-lg  flex items-center justify-center gap-2"
                 >
-                  {loading ? <Spin size="small" /> : <><FireOutlined /> Create Room Code</>}
+                  {loading ? <Spin size="small" /> : <><FireOutlined /> রুম কোড তৈরি করুন</>}
                 </button>
               </div>
 
               {/* Option 3: Join Room */}
-              <div className="rounded-2xl bg-slate-900/90 border border-amber-500/30 p-6 flex flex-col justify-between hover:border-amber-500/60 transition shadow-xl">
+              <div className="rounded-2xl bg-white border border-amber-200 p-6 flex flex-col justify-between hover:border-accent transition shadow-xl">
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 text-xl mb-4">
+                  <div className="w-12 h-12 rounded-xl bg-warning-bg border border-amber-500/20 flex items-center justify-center text-warning-text text-xl mb-4">
                     <UserOutlined />
                   </div>
-                  <h3 className="text-lg font-bold text-white">Join with Code</h3>
-                  <p className="mt-2 text-xs text-slate-400 leading-relaxed">
-                    Enter the 6-character room code sent by your peer to enter their active arena.
+                  <h3 className="text-lg font-bold text-ink">কোড দিয়ে জয়েন করুন</h3>
+                  <p className="mt-2 text-xs text-muted leading-relaxed">
+                    সহপাঠীর পাঠানো ৬ অক্ষরের রুম কোড দিয়ে তার চলমান অ্যারেনায় ঢুকুন।
                   </p>
                   <input
                     type="text"
                     maxLength={6}
                     value={inputRoomCode}
                     onChange={(e) => setInputRoomCode(e.target.value.toUpperCase())}
-                    placeholder="E.g. A9K2L1"
-                    className="mt-4 w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-center tracking-widest text-sm focus:border-amber-400 outline-none"
+                    placeholder="যেমন: A9K2L1"
+                    className="mt-4 w-full px-3 py-2 rounded-lg bg-white border border-line text-ink font-mono text-center tracking-widest text-sm focus:border-amber-400 outline-none"
                   />
                 </div>
                 <button
                   onClick={handleJoinRoom}
                   disabled={loading || !inputRoomCode.trim()}
-                  className="mt-4 w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="mt-4 w-full py-3 rounded-xl bg-white border border-line text-ink font-bold text-sm hover:border-primary transition flex items-center justify-center gap-2 disabled:opacity-50"
                 >
-                  {loading ? <Spin size="small" /> : <><ArrowRightOutlined /> Enter Arena</>}
+                  {loading ? <Spin size="small" /> : <><ArrowRightOutlined /> অ্যারেনায় ঢুকুন</>}
                 </button>
               </div>
             </div>
 
             {/* DUEL RULES & REWARDS */}
-            <div className="rounded-2xl bg-slate-900/60 border border-slate-800 p-6">
-              <h4 className="text-sm font-bold text-slate-300 uppercase tracking-wider mb-4 flex items-center gap-2">
-                <SafetyCertificateOutlined className="text-emerald-400" /> Duel Arena Guidelines
+            <div className="rounded-2xl bg-white border border-line p-6">
+              <h4 className="text-sm font-bold text-muted uppercase tracking-wider mb-4 flex items-center gap-2">
+                <SafetyCertificateOutlined className="text-primary" /> ডুয়েল অ্যারেনার নিয়মাবলি
               </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-400">
-                <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-                  <div className="text-white font-semibold mb-1">প্রতি প্রশ্নে ১৫ সেকেন্ড</div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-muted">
+                <div className="p-3 rounded-xl bg-cream border border-line">
+                  <div className="text-ink font-semibold mb-1">প্রতি প্রশ্নে ১৫ সেকেন্ড</div>
                   দ্রুত উত্তর দিলে মূল ১০ পয়েন্টের ওপর সর্বোচ্চ ৫ পয়েন্ট বোনাস মেলে।
                 </div>
-                <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-                  <div className="text-white font-semibold mb-1">জয়ে +৩০ XP ও রেটিং</div>
+                <div className="p-3 rounded-xl bg-cream border border-line">
+                  <div className="text-ink font-semibold mb-1">জয়ে +৩০ XP ও রেটিং</div>
                   জিতলে +৩০ XP আর রেটিং বাড়ে। হেরে গেলেও +১০ XP থাকে।
                 </div>
-                <div className="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80">
-                  <div className="text-white font-semibold mb-1">ভুলের খাতায় সেভ</div>
+                <div className="p-3 rounded-xl bg-cream border border-line">
+                  <div className="text-ink font-semibold mb-1">ভুলের খাতায় সেভ</div>
                   প্রতিটি ভুল উত্তর সঙ্গে সঙ্গে তোমার ভুলের খাতায় যোগ করা যায়।
                 </div>
               </div>
@@ -550,22 +549,22 @@ export default function BattleArenaPage() {
           <motion.div
             initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="rounded-3xl bg-slate-900 border border-slate-800 p-8 text-center max-w-lg mx-auto space-y-6 shadow-2xl"
+            className="rounded-3xl bg-cream border border-line p-8 text-center max-w-lg mx-auto space-y-6 shadow-2xl"
           >
-            <div className="w-16 h-16 mx-auto rounded-full bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-2xl animate-pulse">
+            <div className="w-16 h-16 mx-auto rounded-full bg-primary-tint border border-line flex items-center justify-center text-primary text-2xl animate-pulse">
               <TeamOutlined />
             </div>
 
             <div>
-              <h2 className="text-2xl font-black text-white">Duel Room Created!</h2>
-              <p className="mt-1 text-xs text-slate-400">
+              <h2 className="text-2xl font-black text-ink">ডুয়েল রুম তৈরি হয়েছে!</h2>
+              <p className="mt-1 text-xs text-muted">
                 Share this code with your sparring partner to enter the battle.
               </p>
             </div>
 
             {/* Room Code Badge */}
-            <div className="p-4 rounded-2xl bg-slate-950 border border-indigo-500/30 flex items-center justify-center gap-4">
-              <span className="font-mono text-3xl font-black tracking-widest text-indigo-300">
+            <div className="p-4 rounded-2xl bg-white border border-line flex items-center justify-center gap-4">
+              <span className="font-mono text-3xl font-black tracking-widest text-primary">
                 {duel.roomCode}
               </span>
               <button
@@ -573,28 +572,28 @@ export default function BattleArenaPage() {
                   navigator.clipboard.writeText(duel.roomCode);
                   toast.success('Room code copied to clipboard!');
                 }}
-                className="p-2 rounded-lg bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 transition"
+                className="p-2 rounded-lg bg-primary/30 hover:bg-primary/50 text-primary transition"
                 title="Copy Room Code"
               >
                 <CopyOutlined />
               </button>
             </div>
 
-            <div className="flex items-center justify-center gap-2 text-xs text-slate-400">
+            <div className="flex items-center justify-center gap-2 text-xs text-muted">
               <Spin size="small" />
-              <span>Waiting for opponent to join...</span>
+              <span>প্রতিপক্ষ জয়েন করার অপেক্ষায়...</span>
             </div>
 
-            <div className="pt-4 border-t border-slate-800 flex items-center justify-between gap-3">
+            <div className="pt-4 border-t border-line flex items-center justify-between gap-3">
               <button
                 onClick={handleResetToLobby}
-                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition"
+                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-700 text-muted text-xs font-semibold transition"
               >
                 Cancel Room
               </button>
               <button
                 onClick={handleQuickMatch}
-                className="px-4 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/40 hover:bg-emerald-500/30 text-emerald-300 text-xs font-bold transition flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-primary-tint border border-emerald-500/40 hover:bg-emerald-500/30 text-primary text-xs font-bold transition flex items-center gap-1.5"
               >
                 <RobotOutlined /> Switch to AI Sparring Partner
               </button>
@@ -611,19 +610,19 @@ export default function BattleArenaPage() {
             className="space-y-6"
           >
             {/* DUEL SCOREBOARD HEADER */}
-            <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-6 shadow-xl">
+            <div className="rounded-2xl bg-cream border border-line p-4 sm:p-6 shadow-xl">
               <div className="grid grid-cols-3 items-center">
                 {/* Left: You */}
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold text-sm">
+                  <div className="w-10 h-10 rounded-full bg-primary-tint border border-emerald-500/40 flex items-center justify-center text-primary font-bold text-sm">
                     {myPlayer?.name?.charAt(0) || 'Y'}
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-emerald-400 flex items-center gap-1">
-                      {myPlayer?.name || 'You'} <span className="text-slate-500 font-normal">(You)</span>
+                    <div className="text-xs font-bold text-primary flex items-center gap-1">
+                      {myPlayer?.name || 'আপনি'} <span className="text-muted font-normal">(আপনি)</span>
                     </div>
-                    <div className="text-xl sm:text-2xl font-black text-white">
-                      {myPlayer?.score || 0} <span className="text-xs font-normal text-slate-400">pts</span>
+                    <div className="text-xl sm:text-2xl font-black text-ink">
+                      {myPlayer?.score || 0} <span className="text-xs font-normal text-muted">পয়েন্ট</span>
                     </div>
                   </div>
                 </div>
@@ -633,7 +632,7 @@ export default function BattleArenaPage() {
                   <div className="text-xs font-black tracking-widest text-slate-500 uppercase">VS</div>
                   <div
                     className={`text-2xl sm:text-3xl font-black font-mono transition-colors ${
-                      timeLeft <= 5 ? 'text-rose-400 animate-pulse' : 'text-amber-400'
+                      timeLeft <= 5 ? 'text-rose-400 animate-pulse' : 'text-warning-text'
                     }`}
                   >
                     00:{timeLeft < 10 ? `0${timeLeft}` : timeLeft}
@@ -646,7 +645,7 @@ export default function BattleArenaPage() {
                 {/* Right: Opponent */}
                 <div className="flex items-center justify-end gap-3 text-right">
                   <div>
-                    <div className="text-xs font-bold text-indigo-400 flex items-center justify-end gap-1">
+                    <div className="text-xs font-bold text-primary flex items-center justify-end gap-1">
                       {oppPlayer?.name || 'Opponent'}
                       {duel.isBotOpponent && (
                         <Tag color="cyan" className="text-[10px] m-0 px-1 py-0">
@@ -654,18 +653,18 @@ export default function BattleArenaPage() {
                         </Tag>
                       )}
                     </div>
-                    <div className="text-xl sm:text-2xl font-black text-white">
-                      {oppPlayer?.score || 0} <span className="text-xs font-normal text-slate-400">pts</span>
+                    <div className="text-xl sm:text-2xl font-black text-ink">
+                      {oppPlayer?.score || 0} <span className="text-xs font-normal text-muted">পয়েন্ট</span>
                     </div>
                   </div>
-                  <div className="w-10 h-10 rounded-full bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400 font-bold text-sm">
+                  <div className="w-10 h-10 rounded-full bg-primary-tint border border-line flex items-center justify-center text-primary font-bold text-sm">
                     {duel.isBotOpponent ? <RobotOutlined /> : oppPlayer?.name?.charAt(0) || 'O'}
                   </div>
                 </div>
               </div>
 
               {/* Progress bar countdown */}
-              <div className="mt-4 w-full bg-slate-950 rounded-full h-1.5 overflow-hidden">
+              <div className="mt-4 w-full bg-white rounded-full h-1.5 overflow-hidden">
                 <div
                   className={`h-full transition-all duration-1000 ${
                     timeLeft <= 5 ? 'bg-rose-500' : 'bg-emerald-400'
@@ -676,24 +675,24 @@ export default function BattleArenaPage() {
             </div>
 
             {/* QUESTION CARD */}
-            <div className="rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-8 shadow-2xl">
+            <div className="rounded-3xl bg-cream border border-line p-6 sm:p-8 shadow-2xl">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold">
+                  <span className="px-2.5 py-1 rounded-md bg-primary-tint border border-line text-primary text-xs font-bold">
                     {currentQ.subject}
                   </span>
                   {currentQ.topic && (
-                    <span className="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs">
+                    <span className="px-2.5 py-1 rounded-md bg-slate-100 text-muted text-xs">
                       {currentQ.topic}
                     </span>
                   )}
                 </div>
-                <span className="px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-semibold">
+                <span className="px-2.5 py-1 rounded-md bg-warning-bg border border-amber-500/20 text-warning-text text-xs font-semibold">
                   {currentQ.examTag}
                 </span>
               </div>
 
-              <h2 className="text-lg sm:text-xl font-bold text-white leading-relaxed">
+              <h2 className="text-lg sm:text-xl font-bold text-ink leading-relaxed">
                 {currentQ.questionText}
               </h2>
 
@@ -703,7 +702,7 @@ export default function BattleArenaPage() {
                   const isSelected = selectedOption === opt;
                   const isCorrect = opt.trim().toLowerCase() === currentQ.correctAnswer.trim().toLowerCase();
 
-                  let btnStyle = 'bg-slate-950/80 border-slate-800 text-slate-200 hover:border-slate-700 hover:bg-slate-800/50';
+                  let btnStyle = 'bg-white/80 border-line text-slate-200 hover:border-line hover:bg-slate-100/50';
 
                   if (hasSubmittedCurrent) {
                     if (isCorrect) {
@@ -711,7 +710,7 @@ export default function BattleArenaPage() {
                     } else if (isSelected && !isCorrect) {
                       btnStyle = 'bg-rose-950/60 border-rose-500 text-rose-200 font-bold';
                     } else {
-                      btnStyle = 'bg-slate-950/40 border-slate-900 text-slate-500 opacity-50';
+                      btnStyle = 'bg-white/40 border-slate-900 text-slate-500 opacity-50';
                     }
                   }
 
@@ -723,13 +722,13 @@ export default function BattleArenaPage() {
                       className={`p-4 rounded-2xl border text-left text-sm font-medium transition flex items-center justify-between gap-3 ${btnStyle}`}
                     >
                       <div className="flex items-center gap-3">
-                        <span className="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-xs font-bold text-slate-400">
+                        <span className="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-xs font-bold text-muted">
                           {String.fromCharCode(65 + i)}
                         </span>
                         <span>{opt}</span>
                       </div>
                       {hasSubmittedCurrent && isCorrect && (
-                        <CheckCircleFilled className="text-emerald-400 text-base" />
+                        <CheckCircleFilled className="text-primary text-base" />
                       )}
                       {hasSubmittedCurrent && isSelected && !isCorrect && (
                         <CloseCircleFilled className="text-rose-400 text-base" />
@@ -744,7 +743,7 @@ export default function BattleArenaPage() {
                 <motion.div
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="mt-6 p-4 sm:p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-3"
+                  className="mt-6 p-4 sm:p-5 rounded-2xl bg-white border border-line space-y-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -759,8 +758,8 @@ export default function BattleArenaPage() {
                       )}
 
                       {roundResult.botAnswer && (
-                        <span className="text-xs text-slate-400">
-                          Opponent chose: <strong className="text-indigo-300">{roundResult.botAnswer.selectedOption}</strong>{' '}
+                        <span className="text-xs text-muted">
+                          Opponent chose: <strong className="text-primary">{roundResult.botAnswer.selectedOption}</strong>{' '}
                           ({roundResult.botAnswer.isCorrect ? '✅ Correct' : '❌ Wrong'})
                         </span>
                       )}
@@ -785,15 +784,15 @@ export default function BattleArenaPage() {
                     )}
                   </div>
 
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    <strong className="text-emerald-400">Explanation: </strong>
+                  <p className="text-xs text-muted leading-relaxed">
+                    <strong className="text-primary">ব্যাখ্যা: </strong>
                     {roundResult.explanation || 'Review the correct answer to reinforce pattern recognition.'}
                   </p>
 
                   <div className="pt-2 flex justify-end">
                     <button
                       onClick={handleNextQuestion}
-                      className="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition flex items-center gap-2 shadow-lg shadow-emerald-500/20"
+                      className="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs transition flex items-center gap-2 shadow-lg "
                     >
                       {currentQuestionIndex + 1 < duel.questions.length ? 'Next Question →' : 'View Duel Results →'}
                     </button>
@@ -812,8 +811,8 @@ export default function BattleArenaPage() {
             className="space-y-8"
           >
             {/* RESULT BANNER */}
-            <div className="rounded-3xl bg-slate-900 border border-slate-800 p-8 sm:p-10 text-center shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-1/2 translate-x-1/2 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="rounded-3xl bg-cream border border-line p-8 sm:p-10 text-center shadow-2xl relative overflow-hidden">
+              <div className="absolute top-0 right-1/2 translate-x-1/2 w-96 h-96 bg-warning-bg rounded-full blur-3xl pointer-events-none" />
 
               {/* Determine Outcome */}
               {(() => {
@@ -824,9 +823,9 @@ export default function BattleArenaPage() {
 
                 return (
                   <div className="relative z-10 max-w-lg mx-auto">
-                    <div className="w-20 h-20 mx-auto rounded-full flex items-center justify-center text-4xl mb-4 border shadow-xl bg-slate-950">
+                    <div className="w-20 h-20 mx-auto rounded-full flex items-center justify-center text-4xl mb-4 border shadow-xl bg-white">
                       {won ? (
-                        <CrownOutlined className="text-amber-400" />
+                        <CrownOutlined className="text-warning-text" />
                       ) : draw ? (
                         <SafetyCertificateOutlined className="text-blue-400" />
                       ) : (
@@ -834,10 +833,10 @@ export default function BattleArenaPage() {
                       )}
                     </div>
 
-                    <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+                    <h2 className="text-3xl sm:text-4xl font-black text-ink tracking-tight">
                       {won ? 'জয়ী হয়েছ!' : draw ? 'ম্যাচ ড্র হয়েছে!' : 'ভালো চেষ্টা করেছ!'}
                     </h2>
-                    <p className="mt-2 text-sm text-slate-300">
+                    <p className="mt-2 text-sm text-muted">
                       {won
                         ? 'Sensational recall speed! You outscored your rival in today’s duel.'
                         : draw
@@ -846,23 +845,23 @@ export default function BattleArenaPage() {
                     </p>
 
                     {/* Final Score Board */}
-                    <div className="mt-6 p-4 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-around">
+                    <div className="mt-6 p-4 rounded-2xl bg-white border border-line flex items-center justify-around">
                       <div className="text-center">
-                        <div className="text-xs text-emerald-400 font-bold">{myPlayer?.name || 'You'}</div>
-                        <div className="text-3xl font-black text-white">{myScore}</div>
-                        <div className="text-[11px] text-slate-400">Total Score</div>
+                        <div className="text-xs text-primary font-bold">{myPlayer?.name || 'You'}</div>
+                        <div className="text-3xl font-black text-ink">{myScore}</div>
+                        <div className="text-[11px] text-muted">মোট স্কোর</div>
                       </div>
-                      <div className="text-xl font-bold text-slate-600">VS</div>
+                      <div className="text-xl font-bold text-line">VS</div>
                       <div className="text-center">
-                        <div className="text-xs text-indigo-400 font-bold">{oppPlayer?.name || 'Opponent'}</div>
-                        <div className="text-3xl font-black text-white">{oppScore}</div>
-                        <div className="text-[11px] text-slate-400">Total Score</div>
+                        <div className="text-xs text-primary font-bold">{oppPlayer?.name || 'Opponent'}</div>
+                        <div className="text-3xl font-black text-ink">{oppScore}</div>
+                        <div className="text-[11px] text-muted">মোট স্কোর</div>
                       </div>
                     </div>
 
                     {/* XP Bonus Badge */}
-                    <div className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
-                      <ThunderboltOutlined className="text-amber-400" />
+                    <div className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-tint border border-line text-primary text-xs font-bold">
+                      <ThunderboltOutlined className="text-warning-text" />
                       {won ? '+30 Contribution XP & +20 Duel Rating Earned' : '+10 Contribution XP (Participation Reward)'}
                     </div>
 
@@ -870,19 +869,19 @@ export default function BattleArenaPage() {
                     <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                       <button
                         onClick={handleQuickMatch}
-                        className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-bold text-sm hover:from-emerald-400 hover:to-teal-400 transition shadow-lg shadow-emerald-500/20"
+                        className="px-6 py-3 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primary-dark transition shadow-lg "
                       >
                         Play Another Duel
                       </button>
                       <button
                         onClick={handleResetToLobby}
-                        className="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm transition"
+                        className="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-700 text-muted font-bold text-sm transition"
                       >
                         Back to Lobby
                       </button>
                       <button
                         onClick={() => setShowLeaderboardModal(true)}
-                        className="px-5 py-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/20 font-bold text-sm transition flex items-center gap-1.5"
+                        className="px-5 py-3 rounded-xl bg-warning-bg border border-amber-200 text-warning-text hover:bg-warning-bg font-bold text-sm transition flex items-center gap-1.5"
                       >
                         <TrophyOutlined /> View Leaderboard
                       </button>
@@ -893,9 +892,9 @@ export default function BattleArenaPage() {
             </div>
 
             {/* QUESTION REVIEW & 1-CLICK MISTAKE VAULT SYNC */}
-            <div className="rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-4">
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <BookOutlined className="text-indigo-400" /> Question Breakdown & Mistake Vault Sync
+            <div className="rounded-2xl bg-cream border border-line p-6 space-y-4">
+              <h3 className="text-base font-bold text-ink flex items-center gap-2">
+                <BookOutlined className="text-primary" /> Question Breakdown & Mistake Vault Sync
               </h3>
 
               <div className="space-y-4">
@@ -908,15 +907,15 @@ export default function BattleArenaPage() {
                       key={idx}
                       className={`p-4 rounded-2xl border transition ${
                         isCorrect
-                          ? 'bg-slate-950/60 border-slate-800/80'
+                          ? 'bg-cream border-line'
                           : 'bg-rose-950/20 border-rose-500/30'
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-bold text-slate-400">Q{idx + 1}.</span>
-                          <span className="text-xs text-slate-300 font-medium">{q.subject}</span>
-                          <span className="text-[11px] text-amber-400">({q.examTag})</span>
+                          <span className="text-xs font-bold text-muted">Q{idx + 1}.</span>
+                          <span className="text-xs text-muted font-medium">{q.subject}</span>
+                          <span className="text-[11px] text-warning-text">({q.examTag})</span>
                         </div>
 
                         {!isCorrect && (
@@ -938,24 +937,24 @@ export default function BattleArenaPage() {
                         )}
                       </div>
 
-                      <div className="text-sm font-semibold text-white mb-2">{q.questionText}</div>
+                      <div className="text-sm font-semibold text-ink mb-2">{q.questionText}</div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                        <div className="p-2 rounded-lg bg-slate-950 border border-slate-800">
-                          <span className="text-slate-500">Your Answer: </span>
-                          <strong className={isCorrect ? 'text-emerald-400' : 'text-rose-400'}>
+                        <div className="p-2 rounded-lg bg-white border border-line">
+                          <span className="text-muted">আপনার উত্তর: </span>
+                          <strong className={isCorrect ? 'text-primary' : 'text-rose-400'}>
                             {myAns?.selectedOption || 'Not answered'}
                           </strong>
                         </div>
-                        <div className="p-2 rounded-lg bg-slate-950 border border-slate-800">
-                          <span className="text-slate-500">Correct Answer: </span>
-                          <strong className="text-emerald-400">{q.correctAnswer}</strong>
+                        <div className="p-2 rounded-lg bg-white border border-line">
+                          <span className="text-muted">সঠিক উত্তর: </span>
+                          <strong className="text-primary">{q.correctAnswer}</strong>
                         </div>
                       </div>
 
                       {q.explanation && (
-                        <div className="mt-2 text-xs text-slate-400 leading-relaxed border-t border-slate-800/50 pt-2">
-                          <strong className="text-slate-300">Explanation: </strong>
+                        <div className="mt-2 text-xs text-muted leading-relaxed border-t border-line/50 pt-2">
+                          <strong className="text-muted">ব্যাখ্যা: </strong>
                           {q.explanation}
                         </div>
                       )}
@@ -970,9 +969,9 @@ export default function BattleArenaPage() {
         {/* ----------------- LEADERBOARD MODAL ----------------- */}
         <Modal
           title={
-            <div className="flex items-center gap-2 text-white">
-              <TrophyOutlined className="text-amber-400" />
-              <span>Aspirant Duel Gladiators (Top Ranks)</span>
+            <div className="flex items-center gap-2 text-ink">
+              <TrophyOutlined className="text-warning-text" />
+              <span>প্রার্থী ডুয়েল শীর্ষ প্রতিযোগী</span>
             </div>
           }
           open={showLeaderboardModal}
@@ -986,7 +985,7 @@ export default function BattleArenaPage() {
           }}
         >
           <div className="py-2 space-y-4 text-slate-200">
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-muted">
               Ranked by competitive rating, duel wins, and candidate win percentage.
             </p>
 
@@ -1006,18 +1005,18 @@ export default function BattleArenaPage() {
                       <span
                         className={`w-6 h-6 rounded-full flex items-center justify-center font-bold text-xs ${
                           item.rank === 1
-                            ? 'bg-amber-500 text-slate-950'
+                            ? 'bg-amber-400 text-ink'
                             : item.rank === 2
-                            ? 'bg-slate-300 text-slate-950'
+                            ? 'bg-slate-200 text-ink'
                             : item.rank === 3
-                            ? 'bg-amber-700 text-white'
-                            : 'bg-slate-800 text-slate-400'
+                            ? 'bg-amber-100 text-warning-text'
+                            : 'bg-slate-100 text-muted'
                         }`}
                       >
                         {item.rank}
                       </span>
                       <div>
-                        <div className="font-bold text-white flex items-center gap-1.5">
+                        <div className="font-bold text-ink flex items-center gap-1.5">
                           {item.name}
                           {item.badges.length > 0 && (
                             <Tag color="purple" className="text-[10px] m-0 px-1 py-0">
@@ -1025,14 +1024,14 @@ export default function BattleArenaPage() {
                             </Tag>
                           )}
                         </div>
-                        <div className="text-[11px] text-slate-400">
+                        <div className="text-[11px] text-muted">
                           {item.duelWins}W - {item.duelLosses}L ({item.winRate}% Win Rate)
                         </div>
                       </div>
                     </div>
 
                     <div className="text-right">
-                      <div className="font-mono font-bold text-amber-300">{item.duelRating} pts</div>
+                      <div className="font-mono font-bold text-warning-text">{item.duelRating} pts</div>
                       <div className="text-[10px] text-slate-500">+{item.xp} XP</div>
                     </div>
                   </div>
