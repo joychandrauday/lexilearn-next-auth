@@ -249,13 +249,13 @@ export default function QuizPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-8 font-sans">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-emerald-700 via-teal-800 to-slate-900 rounded-3xl p-8 mb-6 text-white shadow-xl flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-cream border border-line rounded-3xl p-8 mb-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span className="bg-emerald-500/20 text-emerald-300 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block border border-emerald-400/20">
+          <span className="bg-primary-tint text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block border border-teal-200">
             বিসিএস ও ব্যাংক মডেল টেস্ট
           </span>
-          <h1 className="text-3xl md:text-4xl font-black mb-1">নেগেটিভ মার্কিং কুইজ</h1>
-          <p className="text-emerald-100/80 text-sm max-w-md font-normal">
+          <h1 className="text-3xl md:text-4xl font-black mb-1 text-ink">নেগেটিভ মার্কিং কুইজ</h1>
+          <p className="text-muted text-sm max-w-md font-normal">
             আসল পরীক্ষার আদলে প্রস্তুতি নিন। প্রতিটি সঠিক উত্তরে +১.০ এবং ভুল উত্তরে -০.২৫ নম্বর
             কাটা হবে।
           </p>
@@ -276,8 +276,8 @@ export default function QuizPage() {
             ]}
           />
 
-          <div className="flex items-center justify-between bg-white/10 px-3 py-1.5 rounded-xl text-xs">
-            <span className="text-emerald-200 font-semibold">নেগেটিভ মার্কিং (-০.২৫)</span>
+          <div className="flex items-center justify-between bg-white border border-line px-3 py-1.5 rounded-xl text-xs">
+            <span className="text-muted font-semibold">নেগেটিভ মার্কিং (-০.২৫)</span>
             <Switch
               size="small"
               checked={negativeMarking}
@@ -432,7 +432,7 @@ export default function QuizPage() {
                   <span className="text-xs text-gray-400 font-semibold italic">
                     পদ: {currentQ?.word.partOfSpeech || 'General'}
                   </span>
-                  <span className="bg-purple-50 text-purple-700 text-[10px] font-bold px-2 py-0.5 rounded-md border border-purple-200">
+                  <span className="bg-primary-tint text-primary text-[10px] font-bold px-2 py-0.5 rounded-md border border-teal-200">
                     {currentQ?.word.exam ? `${currentQ.word.exam.toUpperCase()} প্রিলিমিনারি` : 'বিসিএস ও ব্যাংক'}
                   </span>
                   <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
