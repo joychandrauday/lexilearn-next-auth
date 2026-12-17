@@ -39,6 +39,7 @@ export default function MistakeVaultPage() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'unresolved' | 'resolved'>('unresolved');
   const [dueCount, setDueCount] = useState(0);
+  const [tabCounts, setTabCounts] = useState({ unresolved: 0, resolved: 0 });
 
   const fetchMistakes = useCallback(async () => {
     if (!session?.user?.email) {
@@ -56,6 +57,10 @@ export default function MistakeVaultPage() {
       });
       setMistakes(res.data.mistakes || []);
       setDueCount(res.data.dueCount || 0);
+      setTabCounts({
+        unresolved: res.data.unresolvedCount || 0,
+        resolved: res.data.resolvedCount || 0,
+      });
     } catch {
       toast.error('ভুল ব্যাংক লোড করা যায়নি');
     } finally {
@@ -146,7 +151,7 @@ export default function MistakeVaultPage() {
               : 'text-gray-600 hover:bg-gray-100'
           }`}
         >
-          সমাধান হয়নি{activeTab === 'unresolved' && ` (${toBnDigits(mistakes.length)})`}
+          সমাধান হয়নি ({toBnDigits(tabCounts.unresolved)})
         </button>
         <button
           onClick={() => setActiveTab('resolved')}
@@ -156,7 +161,7 @@ export default function MistakeVaultPage() {
               : 'text-gray-600 hover:bg-gray-100'
           }`}
         >
-          আয়ত্ত হয়েছে{activeTab === 'resolved' && ` (${toBnDigits(mistakes.length)})`}
+          আয়ত্ত হয়েছে ({toBnDigits(tabCounts.resolved)})
         </button>
       </div>
 

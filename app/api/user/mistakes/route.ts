@@ -22,9 +22,10 @@ export async function GET(req: NextRequest) {
     await connectDb();
     const now = new Date();
 
-    const [items, unresolvedCount, dueCount] = await Promise.all([
+    const [items, unresolvedCount, resolvedCount, dueCount] = await Promise.all([
       MistakeVault.find({ userEmail, isResolved: resolved }).lean(),
       MistakeVault.countDocuments({ userEmail, isResolved: false }),
+      MistakeVault.countDocuments({ userEmail, isResolved: true }),
       MistakeVault.countDocuments({
         userEmail,
         isResolved: false,
@@ -49,7 +50,7 @@ export async function GET(req: NextRequest) {
         return new Date(b.lastFailedAt).getTime() - new Date(a.lastFailedAt).getTime();
       });
 
-    return NextResponse.json({ mistakes, unresolvedCount, dueCount });
+    return NextResponse.json({ mistakes, unresolvedCount, resolvedCount, dueCount });
   } catch (error: any) {
     console.error('GET /api/user/mistakes error:', error);
     return NextResponse.json({ error: error.message || 'Server error' }, { status: 500 });

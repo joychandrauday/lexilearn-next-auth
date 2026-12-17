@@ -202,23 +202,39 @@ https://growwithowl.com/daily-10
 
   // ---------------------------------------------------------------- loading
   if (loading) {
+    // The header shell is rendered immediately (also during SSR) so the H1
+    // paints without waiting for the client-side question fetch.
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center gap-3">
-        <Spin size="large" tip="আজকের ১০ তৈরি হচ্ছে..." />
-        {stalled ? (
-          <>
-            <p className="text-xs text-gray-500 m-0">লোড হতে সময় লাগছে…</p>
-            <Button
-              onClick={() => {
-                setStalled(false);
-                load();
-              }}
-              className="rounded-xl font-bold"
-            >
-              আবার চেষ্টা করো
-            </Button>
-          </>
-        ) : null}
+      <div className="min-h-screen bg-gray-50 pb-20">
+        <section className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 text-white pt-8 pb-14 px-4">
+          <div className="max-w-2xl mx-auto space-y-3">
+            <p className="text-[11px] font-bold text-emerald-300 m-0">{todayDhaka()}</p>
+            <h1 className="text-2xl sm:text-3xl font-black m-0">আজকের ১০</h1>
+            <p className="text-emerald-200 text-xs m-0">
+              সবার জন্য একই ১০টা প্রশ্ন · প্রস্তুতি লোড হচ্ছে…
+            </p>
+          </div>
+        </section>
+
+        <div className="max-w-2xl mx-auto px-4 -mt-8">
+          <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm flex flex-col items-center justify-center gap-3">
+            <Spin size="large" tip="আজকের ১০ তৈরি হচ্ছে..." />
+            {stalled ? (
+              <>
+                <p className="text-xs text-gray-500 m-0">লোড হতে সময় লাগছে…</p>
+                <Button
+                  onClick={() => {
+                    setStalled(false);
+                    load();
+                  }}
+                  className="rounded-xl font-bold"
+                >
+                  আবার চেষ্টা করো
+                </Button>
+              </>
+            ) : null}
+          </div>
+        </div>
       </div>
     );
   }

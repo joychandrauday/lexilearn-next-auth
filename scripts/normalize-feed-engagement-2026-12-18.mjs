@@ -60,8 +60,21 @@ async function main() {
     { $set: { 'author.email': 'mentor@growwithowl.com' } }
   );
 
+  // Retire the LexiLearn domain on all remaining author emails.
+  let domainFixed = 0;
+  const legacyAuthors = await posts
+    .find({ 'author.email': { $regex: '@lexilearn\\.com$' } })
+    .project({ 'author.email': 1 })
+    .toArray();
+  for (const doc of legacyAuthors) {
+    const nextEmail = String(doc.author.email).replace(/@lexilearn\.com$/i, '@growwithowl.com');
+    await posts.updateOne({ _id: doc._id }, { $set: { 'author.email': nextEmail } });
+    domainFixed++;
+  }
+
   console.log(`Normalized engagement on ${changed} posts.`);
   console.log(`Renamed bot author email on ${renamed.modifiedCount} posts.`);
+  console.log(`Migrated LexiLearn author domains on ${domainFixed} posts.`);
   await mongoose.disconnect();
 }
 

@@ -307,8 +307,9 @@ export default function Navbar() {
 
           {/* Right: Quick Add + Streak + Profile */}
           <div className="flex items-center gap-2">
-            {/* Quick Add Word Button (visible on lg+) */}
-            <Link href="/add" className="hidden lg:inline-block">
+            {/* Quick Add Word Button (visible on lg+, hidden where the page has its own add CTA) */}
+            {pathname !== '/bangla/shobdo' && (
+              <Link href="/add" className="hidden lg:inline-block">
               <button
                 type="button"
                 className={`inline-flex items-center justify-center gap-2 px-[15px] py-1 h-9 border border-solid border-transparent text-white text-sm leading-[1.5714] cursor-pointer select-none transition-all duration-200 ${
@@ -321,6 +322,7 @@ export default function Navbar() {
                 শব্দ যোগ
               </button>
             </Link>
+            )}
 
             {/* Daily Streak Badge */}
             {streak !== null && streak > 0 && (

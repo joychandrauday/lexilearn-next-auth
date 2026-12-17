@@ -268,6 +268,22 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
     return Math.round((count / totalVotes) * 100);
   };
 
+  const hasVocab = !!(
+    post.vocabData &&
+    (post.vocabData.word?.trim() ||
+      post.vocabData.bangla?.trim() ||
+      post.vocabData.meaning?.trim() ||
+      post.vocabData.mnemonic?.trim() ||
+      post.vocabData.exampleSentence?.trim() ||
+      (post.vocabData.examTags && post.vocabData.examTags.length > 0))
+  );
+  const hasMcq = !!(
+    post.mcqData &&
+    post.mcqData.question?.trim() &&
+    Array.isArray(post.mcqData.options) &&
+    post.mcqData.options.length > 0
+  );
+
   return (
     <div
       id={post._id}
@@ -345,7 +361,7 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
         </h3>
 
         {/* 1. VOCABULARY CARD */}
-        {post.vocabData && (
+        {hasVocab && (
           <div className="bg-gradient-to-br from-slate-50 via-emerald-50/30 to-teal-50/20 p-4 rounded-2xl border border-emerald-100/70 space-y-2.5">
             {post.vocabData.word?.trim() && (
               <div className="flex items-center justify-between">
@@ -413,7 +429,7 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
         )}
 
         {/* 2. MCQ CHALLENGE */}
-        {post.mcqData && (
+        {hasMcq && (
           <div className="bg-slate-50/90 p-4 rounded-2xl border border-gray-200/80 space-y-3">
             <h4 className="font-bold text-sm text-gray-900 m-0 leading-relaxed">
               {post.mcqData.question}

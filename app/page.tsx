@@ -217,24 +217,14 @@ export default function LandingPage() {
 
         <div className="max-w-6xl mx-auto px-4 relative z-10">
           {/* Plain line above the headline */}
-          <motion.p
-            initial={{ opacity: 0, y: -15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="flex items-center justify-center gap-3 text-xs sm:text-sm font-bold tracking-wide text-emerald-800 m-0 mb-6"
-          >
+          <p className="flex items-center justify-center gap-3 text-xs sm:text-sm font-bold tracking-wide text-emerald-800 m-0 mb-6">
             <span className="h-px w-8 bg-emerald-800 shrink-0" aria-hidden />
             বিসিএস আর ব্যাংক চাকরির প্রস্তুতির জন্য
             <span className="h-px w-8 bg-emerald-800 shrink-0" aria-hidden />
-          </motion.p>
+          </p>
 
           {/* Main Headline */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-center max-w-4xl mx-auto"
-          >
+          <div className="text-center max-w-4xl mx-auto">
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight mb-6 leading-[1.15] text-stone-900">
               পড়ার পর ভুলে যাওয়ার ভয়?{' '}
               <span className="text-emerald-800">
@@ -280,18 +270,13 @@ export default function LandingPage() {
                 স্টাডি নোটবুক →
               </Link>
             </div>
-          </motion.div>
+          </div>
 
           {/* Interactive Dynamic Exam Trick Spotlight (Real dopamine teaser) */}
           <DynamicExamTeaser />
 
           {/* Floating Pill Highlights */}
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-3 max-w-5xl mx-auto border-t border-stone-200 pt-6 text-sm font-semibold text-stone-700"
-          >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-3 max-w-5xl mx-auto border-t border-stone-200 pt-6 text-sm font-semibold text-stone-700">
             {[
               { icon: ShieldCheck, text: 'বিগত বছরের বিসিএস প্যাটার্ন' },
               { icon: Award, text: 'বাংলাদেশ ব্যাংক ও কম্বাইন্ড ৮ ব্যাংক' },
@@ -309,7 +294,7 @@ export default function LandingPage() {
                 </div>
               );
             })}
-          </motion.div>
+          </div>
         </div>
       </section>
 
