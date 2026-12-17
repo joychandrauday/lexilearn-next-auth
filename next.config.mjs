@@ -5,6 +5,8 @@ const nextConfig = {
     return [
       // Legacy typo URL seen in the wild and in old sitemaps.
       { source: '/bangla/bagdhhara', destination: '/bangla/baghdhara', permanent: true },
+      // Duplicate overview alias consolidated into /bank-ad-60 (Phase 5 IA).
+      { source: '/bank-ad-60/dashboard', destination: '/bank-ad-60', permanent: true },
     ];
   },
   experimental: {
