@@ -233,36 +233,36 @@ export default function QuestionBankPage() {
             </div>
 
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
-              <span className="text-[10px] font-bold text-amber-600 uppercase tracking-wider flex items-center gap-1">
+              <span className="text-[10px] font-bold text-amber-800 uppercase tracking-wider flex items-center gap-1">
                 <FireOutlined /> ৫+ বার আসা প্রশ্ন
               </span>
-              <span className="text-2xl font-black text-amber-600 mt-0.5 block">
+              <span className="text-2xl font-black text-amber-800 mt-0.5 block">
                 {summary ? `${toBnDigits(summary.superHigh)} টি` : '—'}
               </span>
-              <span className="text-[10px] text-slate-500">সর্বোচ্চ রিপিট হওয়া প্রশ্ন</span>
+              <span className="text-[10px] text-slate-600">সর্বোচ্চ রিপিট হওয়া প্রশ্ন</span>
             </div>
 
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
-              <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider flex items-center gap-1">
+              <span className="text-[10px] font-bold text-emerald-800 uppercase tracking-wider flex items-center gap-1">
                 <StarFilled /> ৩–৪ বার আসা প্রশ্ন
               </span>
-              <span className="text-2xl font-black text-emerald-700 mt-0.5 block">
+              <span className="text-2xl font-black text-emerald-800 mt-0.5 block">
                 {summary ? `${toBnDigits(summary.frequent)} টি` : '—'}
               </span>
-              <span className="text-[10px] text-slate-500">বারবার আসা প্রশ্ন</span>
+              <span className="text-[10px] text-slate-600">বারবার আসা প্রশ্ন</span>
             </div>
 
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
-              <span className="text-[10px] font-bold text-purple-600 uppercase tracking-wider block">
+              <span className="text-[10px] font-bold text-purple-800 uppercase tracking-wider block">
                 উত্তরের ব্যাখ্যা
               </span>
               <span className="text-sm font-black text-slate-900 mt-1 block">
                 উত্তর দেওয়ার পরপরই সঠিক উত্তর দেখা যায়
               </span>
-              <span className="text-[10px] text-slate-500">১-ক্লিকে ভুলের খাতায় সংরক্ষণ</span>
+              <span className="text-[10px] text-slate-600">১-ক্লিকে ভুলের খাতায় সংরক্ষণ</span>
             </div>
           </div>
-          <p className="text-[10px] text-slate-400 m-0">
+          <p className="text-[10px] text-slate-600 m-0">
             গণনা: দুটি সূত্রে মিলিয়ে দেখা {summary ? toBnDigits(summary.sourceRows ?? summary.totalItems) : '—'}টি
             সারি থেকে একই প্রশ্নের রিপিট ভার্সন বাদ দিলে {summary ? toBnDigits(summary.totalItems) : '—'}টি অনন্য
             প্রশ্ন থাকে (প্রতি পেজে ১২টি করে {summary ? toBnDigits(Math.ceil(summary.totalItems / 12)) : '—'} পেজ)।
@@ -303,6 +303,7 @@ export default function QuestionBankPage() {
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Repeat Level Filter */}
             <Select
+              aria-label="রিপিট লেভেল ফিল্টার"
               value={selectedRepeat}
               onChange={(val) => {
                 setSelectedRepeat(val);
@@ -318,6 +319,7 @@ export default function QuestionBankPage() {
 
             {/* Exam Target Filter */}
             <Select
+              aria-label="পরীক্ষা ফিল্টার"
               value={selectedExam}
               onChange={(val) => {
                 setSelectedExam(val);
@@ -336,6 +338,7 @@ export default function QuestionBankPage() {
             {/* Topic Filter */}
             {topics.length > 0 && (
               <Select
+                aria-label="অধ্যায় বা টপিক ফিল্টার"
                 value={selectedTopic}
                 onChange={(val) => {
                   setSelectedTopic(val);
@@ -425,9 +428,9 @@ export default function QuestionBankPage() {
                         </span>
                       )}
 
-                      <Tag color="cyan" className="font-bold text-[10px] rounded border-none">
+                      <span className="inline-block bg-teal-50 text-teal-900 border border-teal-200 font-bold text-[10px] px-2 py-0.5 rounded">
                         {q.topicLabelBn || q.topic}
-                      </Tag>
+                      </span>
                     </div>
 
                     {/* Action Buttons */}
@@ -453,9 +456,9 @@ export default function QuestionBankPage() {
                     <span className="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                       {toBnDigits((page - 1) * 12 + idx + 1)}
                     </span>
-                    <h3 className="font-black text-base sm:text-lg text-slate-900 m-0 leading-snug">
+                    <h2 className="font-black text-base sm:text-lg text-slate-900 m-0 leading-snug">
                       {q.question}
-                    </h3>
+                    </h2>
                   </div>
 
                   {/* Options Grid (A, B, C, D) */}
@@ -559,11 +562,14 @@ export default function QuestionBankPage() {
                   {/* Past Exam Tags */}
                   {q.examTags && q.examTags.length > 0 && (
                     <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                      <span className="text-[11px] text-slate-400 font-medium">আসার ইতিহাস:</span>
+                      <span className="text-[11px] text-slate-600 font-medium">আসার ইতিহাস:</span>
                       {q.examTags.map((tag: string, i: number) => (
-                        <Tag key={i} color="gold" className="text-[10px] font-bold rounded m-0 border-none">
+                        <span
+                          key={i}
+                          className="inline-block bg-amber-50 text-amber-900 border border-amber-200 text-[10px] font-bold px-2 py-0.5 rounded"
+                        >
                           {tag}
-                        </Tag>
+                        </span>
                       ))}
                     </div>
                   )}
@@ -579,6 +585,31 @@ export default function QuestionBankPage() {
                 pageSize={12}
                 onChange={(p) => setPage(p)}
                 showSizeChanger={false}
+                itemRender={(pageNum, type, originalElement) => {
+                  if (type === 'page') {
+                    return (
+                      <button
+                        type="button"
+                        aria-label={`পেজ ${toBnDigits(pageNum)}`}
+                        className="w-full h-full flex items-center justify-center bg-transparent border-0 cursor-pointer text-inherit font-inherit p-0"
+                      >
+                        {pageNum}
+                      </button>
+                    );
+                  }
+                  if (type === 'jump-prev' || type === 'jump-next') {
+                    return (
+                      <button
+                        type="button"
+                        aria-label={type === 'jump-prev' ? 'পূর্ববর্তী ৫ পেজ' : 'পরবর্তী ৫ পেজ'}
+                        className="w-full h-full flex items-center justify-center bg-transparent border-0 cursor-pointer text-slate-600 p-0"
+                      >
+                        •••
+                      </button>
+                    );
+                  }
+                  return originalElement;
+                }}
                 className="bg-white p-3 rounded-2xl border border-slate-200 shadow-xs"
               />
             </div>
