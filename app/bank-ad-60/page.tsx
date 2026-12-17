@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { toBnDigits } from '../../lib/bn-digits';
 import {
   Calendar,
   CheckCircle2,
@@ -631,7 +632,8 @@ export default function BankAdDashboardPage() {
               বিষয়ভিত্তিক সিলেবাস মাস্টারি ম্যাট্রিক্স
             </h3>
             <p className="text-xs text-muted">
-              ৬টি বিষয়ের ১৪০টি টপিকের অগ্রগতি ও লাস্ট-মিনিট ফ্ল্যাগিং।
+              {toBnDigits(data?.subjectSummary?.length || 0)}টি বিষয়ের{' '}
+              {toBnDigits((data?.subjectSummary || []).reduce((acc, s) => acc + (s.total || 0), 0))}টি টপিকের অগ্রগতি ও লাস্ট-মিনিট ফ্ল্যাগিং।
             </p>
           </div>
 

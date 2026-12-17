@@ -63,6 +63,7 @@ export default function DailyCapsulePage() {
 
   // MCQ state: { [questionId]: selectedOption }
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, string>>({});
+  const [reviewedWords, setReviewedWords] = useState<Record<string, boolean>>({});
   const [savedWords, setSavedWords] = useState<Record<string, boolean>>({});
   const [savedNotebook, setSavedNotebook] = useState<Record<string, boolean>>({});
   const [savingAction, setSavingAction] = useState<string | null>(null);
@@ -142,6 +143,7 @@ export default function DailyCapsulePage() {
 
   // Pronunciation voice player
   const speakWord = (wordText: string) => {
+    setReviewedWords((prev) => ({ ...prev, [wordText]: true }));
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(wordText);
@@ -329,15 +331,23 @@ export default function DailyCapsulePage() {
     (m: any) => selectedAnswers[m.id] === m.correctAnswer
   ).length || 0;
 
-  // Calculate overall capsule completion progress (out of 15 items: 5 words + 5 mcqs + 5 facts)
-  const totalItems = 15;
-  const mcqProgress = answeredCount;
-  const vocabProgress = capsule?.editorialWords?.length || 5;
+  // Calculate overall capsule completion progress (only from completed actions)
+  const totalWords = capsule?.editorialWords?.length || 5;
+  const totalMcqs = capsule?.currentAffairs?.length || 5;
+  const totalItems = totalWords + totalMcqs + 5;
+  const reviewedWordKeys = new Set([
+    ...Object.keys(reviewedWords).filter((k) => reviewedWords[k]),
+    ...Object.keys(savedWords).filter((k) => savedWords[k]),
+  ]);
+  const vocabProgress = Math.min(totalWords, reviewedWordKeys.size);
+  const mcqProgress = Math.min(totalMcqs, answeredCount);
   const factsProgress = activeTab === 'facts' ? 5 : 0;
-  const overallProgress = Math.min(
-    100,
-    Math.round(((vocabProgress + mcqProgress + (isCompleted ? 5 : factsProgress)) / totalItems) * 100)
-  );
+  const overallProgress = isCompleted
+    ? 100
+    : Math.min(
+        100,
+        Math.round(((vocabProgress + mcqProgress + factsProgress) / totalItems) * 100)
+      );
 
   const copyShareLink = () => {
     const text = `[${siteConfig.fullName}] আজকের ডেইলি ক্যাপসুল রিভিশন সম্পন্ন করলাম!\n` +
@@ -595,7 +605,12 @@ export default function DailyCapsulePage() {
                       const item = capsule.editorialWords[activeFlashIndex];
                       return (
                         <div
-                          onClick={() => setIsFlipped(!isFlipped)}
+                          onClick={() => {
+                            setIsFlipped(!isFlipped);
+                            if (item?.word) {
+                              setReviewedWords((prev) => ({ ...prev, [item.word]: true }));
+                            }
+                          }}
                           className="min-h-[260px] cursor-pointer bg-gradient-to-br from-slate-50 to-emerald-50/40 rounded-3xl border-2 border-dashed border-emerald-300 p-6 flex flex-col items-center justify-center transition-all hover:shadow-md"
                         >
                           {!isFlipped ? (

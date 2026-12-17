@@ -157,8 +157,8 @@ export default function ProfilePage() {
           <UserOutlined className="text-2xl" />
         </div>
         <h1 className="text-2xl font-black text-ink mb-2">আপনার প্রোফাইল</h1>
-        <p className="text-xs text-muted mb-6">
-          প্রোফাইল দেখতে লগইন বা রেজিস্ট্রেশন করুন — আপনার স্কোর, স্ট্রিক, নোটবুক ও ভুলের খাতা সংরক্ষিত থাকবে।
+        <p className="text-xs text-muted mb-6 leading-relaxed">
+          আপনার ব্যক্তিগত প্রোফাইল, লক্ষ্য পরীক্ষা, ডেইলি গোল, স্টাডি স্ট্রিক, নোটবুক ও ভুলের খাতা এক জায়গায় দেখতে লগইন বা রেজিস্ট্রেশন করুন।
         </p>
         <Link href="/login?callbackUrl=/profile">
           <Button
@@ -169,6 +169,17 @@ export default function ProfilePage() {
             লগইন / রেজিস্ট্রেশন করুন
           </Button>
         </Link>
+        <p className="text-[11px] text-muted mt-5">
+          এগিয়ে গেলে আপনি আমাদের{' '}
+          <Link href="/terms" className="text-primary underline hover:text-primary-dark">
+            শর্তাবলী
+          </Link>{' '}
+          ও{' '}
+          <Link href="/privacy" className="text-primary underline hover:text-primary-dark">
+            গোপনীয়তা নীতি
+          </Link>{' '}
+          মেনে নিচ্ছেন।
+        </p>
       </div>
     );
   }

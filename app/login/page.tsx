@@ -3,6 +3,7 @@
 import { signIn, useSession } from 'next-auth/react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useEffect, useState, Suspense } from 'react';
 import { Button, Card, Spin, Input, Tabs, Select } from 'antd';
 import { GoogleOutlined, MailOutlined, LockOutlined, UserOutlined, ArrowRightOutlined } from '@ant-design/icons';
@@ -127,12 +128,18 @@ function LoginContent() {
               priority
             />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-gray-800">OwlPrep লগইন / রেজিস্ট্রেশন</h1>
+          <h1 className="text-2xl sm:text-3xl font-black text-gray-800">
+            {callbackUrl.startsWith('/profile')
+              ? 'আপনার প্রোফাইলে লগইন করুন'
+              : 'OwlPrep লগইন / রেজিস্ট্রেশন'}
+          </h1>
           <p className="text-sm text-gray-600 font-medium mt-2 leading-relaxed">
-            লগইন করলে তোমার স্কোর আর স্ট্রিক সেভ থাকবে — নোটবুক আর ভুলের খাতাও থাকবে তোমার অ্যাকাউন্টে।
+            {callbackUrl.startsWith('/profile')
+              ? 'আপনার প্রোফাইল, লক্ষ্য পরীক্ষা, স্কোর, স্ট্রিক, নোটবুক ও ভুলের খাতা দেখতে লগইন বা রেজিস্ট্রেশন করুন।'
+              : 'লগইন করলে আপনার স্কোর ও স্ট্রিক সংরক্ষিত থাকবে — নোটবুক ও ভুলের খাতাও থাকবে আপনার অ্যাকাউন্টে।'}
           </p>
-          <p className="text-[11px] text-gray-400 mt-1">
-            সব পড়া গেস্ট হিসেবেই ফ্রি; অ্যাকাউন্ট শুধু তোমার অগ্রগতি ধরে রাখে।
+          <p className="text-[11px] text-gray-500 mt-1">
+            সব পড়া গেস্ট হিসেবেই ফ্রি; অ্যাকাউন্ট শুধু আপনার অগ্রগতি ধরে রাখে।
           </p>
         </div>
 
@@ -277,8 +284,16 @@ function LoginContent() {
           </form>
         )}
 
-        <p className="text-[11px] text-gray-400 text-center mt-6">
-          লগইন বা রেজিস্ট্রেশন করলে তুমি শর্তাবলী ও গোপনীয়তা নীতি মেনে নিচ্ছ।
+        <p className="text-[11px] text-gray-500 text-center mt-6">
+          লগইন বা রেজিস্ট্রেশন করলে আপনি আমাদের{' '}
+          <Link href="/terms" className="text-emerald-700 underline hover:text-emerald-900">
+            শর্তাবলী
+          </Link>{' '}
+          ও{' '}
+          <Link href="/privacy" className="text-emerald-700 underline hover:text-emerald-900">
+            গোপনীয়তা নীতি
+          </Link>{' '}
+          মেনে নিচ্ছেন।
         </p>
       </Card>
     </div>
