@@ -81,4 +81,34 @@ behind main and must not be deployed.
 
 ## Production promotion
 
-Not done. The preview is the deploy candidate; promotion needs confirmation because the admin gate relies on the admin account being recognised (`role ADMIN`, `ADMIN_EMAILS`, or `ADMIN_EMAIL`).
+Done on 18 Dec 2026: merge `e49cb3a5` on `main`, pushed to origin, production deployment
+`https://lexilearn-58ijn5c61-joychandraudays-projects.vercel.app` aliased to growwithowl.com.
+
+Live verification (growwithowl.com, after promotion):
+
+| Check | Result |
+|---|---|
+| Homepage `৪৪-৪৬`, `৪৭তম`, `৯৯%` | 0 / 0 / 0 |
+| Planner `/api/user/progress` text, `৪৭তম` | 0 / 0 |
+| Planner Dhaka date | `১৮ ডিসেম্বর` |
+| Feed `LexiLearn` / `sr-only` h1 | 0 / present |
+| Sitemap personal URLs / HF-333 / total | 0 / 0 / 375 |
+| `/bangla/bagdhhara` | 308 → `/bangla/baghdhara` |
+| Bangla 404 page | `৪০৪` + recovery links |
+| About / Privacy / Mistakes / Panic dark gradients | 0 |
+| `/og-image.png` | 200, image/png, 1200×630 |
+| `og:image` count on `/`, `/prepare`, `/daily-10` | 1 / 1 / 1 (twitter card present) |
+| Unauthenticated wordsource DELETE/POST, feed POST | 401 |
+| Unauthenticated admin stats | 403 |
+
+Still open:
+- `/circulars` has no BB AD entry: the Circular model requires an official `sourceUrl` and
+  `lastCheckedAt`, no verified official notice URL was available, and writing to the
+  production DB needs a backup first.
+- Existing seeded feed engagement rows need `scripts/reset-seeded-feed-engagement.mjs`
+  (not run).
+- PSI runs are blocked (anonymous PageSpeed API daily quota exhausted in this environment;
+  no browser available for local Lighthouse).
+- Owner-vs-non-owner API behaviour, শব্দ উৎস guest UI, and the remaining page themes
+  (`/battle`, `/campaign`, `/bank-ad-60` shell, `/notebook`, `/daily-capsule`, `/news-archive`,
+  `/profile`, `/quiz`) still need browser-based QA.
