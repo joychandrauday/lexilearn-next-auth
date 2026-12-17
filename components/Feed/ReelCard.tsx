@@ -290,39 +290,44 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
       className="w-full max-w-xl max-h-full sm:max-h-[640px] bg-white rounded-3xl border border-gray-200/90 shadow-xl flex flex-col overflow-hidden relative transition-all"
     >
       {/* Top Header Badge */}
-      <div className="px-5 pt-4 pb-2 flex items-center justify-between border-b border-gray-100 bg-slate-50/70 shrink-0">
-        <div className="flex items-center gap-2.5">
-          <div
-            className={`w-8 h-8 rounded-xl flex items-center justify-center font-bold text-white shadow-2xs ${
-              post.author.role === 'lexibot'
-                ? 'bg-gradient-to-br from-indigo-600 to-purple-600'
-                : post.author.role === 'admin'
-                ? 'bg-gradient-to-br from-emerald-600 to-teal-700'
-                : 'bg-gradient-to-br from-slate-700 to-slate-900'
-            }`}
-          >
-            {post.author.role === 'lexibot' ? (
-              <RobotOutlined className="text-sm" />
-            ) : post.author.role === 'admin' ? (
-              <ThunderboltFilled className="text-sm" />
-            ) : (
-              <UserOutlined className="text-xs" />
-            )}
-          </div>
-          <div>
-            <div className="flex items-center gap-1.5">
-              <span className="font-black text-xs text-gray-900">{post.author.name}</span>
-              {post.author.role === 'lexibot' && (
-                <span className="bg-indigo-100 text-indigo-800 text-[9px] font-black px-1.5 py-0.2 rounded">
-                  Owl AI
+      <div className="px-5 pt-4 pb-2 flex items-center justify-between border-b border-line bg-cream/60 shrink-0">
+        {(() => {
+          const isOfficial =
+            post.author.role === 'lexibot' ||
+            post.author.role === 'admin' ||
+            /owl ai|editorial bot|editorial scraper/i.test(post.author.name || '');
+          const displayName = isOfficial ? 'OwlPrep মেন্টর' : post.author.name || 'শিক্ষার্থী';
+          return (
+            <div className="flex items-center gap-2.5">
+              <div
+                className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${
+                  isOfficial
+                    ? 'bg-primary-tint border-teal-200 text-primary'
+                    : 'bg-cream border-line text-ink'
+                }`}
+              >
+                {isOfficial ? (
+                  <img src="/iconflat.png" alt="" className="w-5 h-5 object-contain" />
+                ) : (
+                  <UserOutlined className="text-xs" />
+                )}
+              </div>
+              <div>
+                <div className="flex items-center gap-1.5">
+                  <span className="font-black text-xs text-ink">{displayName}</span>
+                  {isOfficial && (
+                    <span className="bg-primary-tint text-primary border border-teal-200 text-[9px] font-bold px-1.5 py-0.5 rounded-full">
+                      OwlPrep
+                    </span>
+                  )}
+                </div>
+                <span className="text-[10px] text-muted font-medium block">
+                  {post.category?.toUpperCase()} প্রস্তুতি
                 </span>
-              )}
+              </div>
             </div>
-            <span className="text-[10px] text-gray-400 font-medium block">
-              {post.category?.toUpperCase()} প্রস্তুতি
-            </span>
-          </div>
-        </div>
+          );
+        })()}
 
         <div className="flex items-center gap-1.5">
           {post.status === 'pending' && (
