@@ -220,7 +220,7 @@ export default function DynamicExamTeaser() {
         <span className="font-mono">
           ট্রিক {toBnDigits(currentIndex + 1)} / {toBnDigits(tricks.length)}
         </span>
-        <div className="flex flex-wrap justify-center items-center gap-1.5 max-w-[60%]">
+        <div className="flex flex-wrap justify-center items-center gap-0.5 max-w-[65%]">
           {tricks.map((_, idx) => (
             <button
               key={idx}
@@ -229,13 +229,18 @@ export default function DynamicExamTeaser() {
                 setDirection(idx > currentIndex ? 1 : -1);
                 setCurrentIndex(idx);
               }}
+              aria-label={`ট্রিক ${idx + 1}`}
               title={`ট্রিক ${idx + 1}`}
-              className={`h-1.5 rounded-full transition-all border-none cursor-pointer p-0 ${
-                idx === currentIndex
-                  ? 'w-5 bg-emerald-400'
-                  : 'w-1.5 bg-slate-300 hover:bg-emerald-400'
-              }`}
-            />
+              className="min-w-[24px] min-h-[24px] inline-flex items-center justify-center bg-transparent border-none cursor-pointer p-0"
+            >
+              <span
+                className={`block h-1.5 rounded-full transition-all ${
+                  idx === currentIndex
+                    ? 'w-5 bg-emerald-600'
+                    : 'w-1.5 bg-slate-300 hover:bg-emerald-500'
+                }`}
+              />
+            </button>
           ))}
         </div>
         <span className="text-emerald-700 font-medium hidden sm:inline">

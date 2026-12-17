@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { unstable_cache } from 'next/cache';
 import { PREPARE_CATEGORIES, getTracksForCategory } from '../../lib/prepare/blueprints';
 import { getPrepareTopic, topicDisplayLabel } from '../../lib/prepare/taxonomy';
 import { getCategoryStats, getPublishableCount, getDueRevisionCount, getWeakestTopics, getCategoryTopics } from '../../lib/prepare/queries';
@@ -8,6 +9,31 @@ import { auth } from '../../lib/auth';
 import WeakTestButton from '../../components/prepare/WeakTestButton';
 
 export const dynamic = 'force-dynamic';
+
+const getCachedPrepareLandingData = unstable_cache(
+  async () => {
+    const [totalPublishable, cards] = await Promise.all([
+      getPublishableCount().catch(() => 0),
+      Promise.all(
+        PREPARE_CATEGORIES.map(async (cat) => {
+          const [stats, topics] = await Promise.all([
+            getCategoryStats(cat.slug).catch(() => ({
+              pyCount: 0,
+              totalPapers: 0,
+              subjectKeys: [],
+              mockSetCount: 0,
+            })),
+            getCategoryTopics(cat.slug).catch(() => []),
+          ]);
+          return { cat, stats, topicCount: topics.length };
+        })
+      ),
+    ]);
+    return { totalPublishable, cards };
+  },
+  ['prepare-landing-public-stats-v1'],
+  { revalidate: 300 }
+);
 
 export const metadata: Metadata = {
   title: 'পরীক্ষার প্রস্তুতি — ব্যাংক, বিসিএস, এনটিআরসিএ, প্রাইমারি ও সরকারি চাকরি',
@@ -20,21 +46,11 @@ export default async function PrepareLandingPage() {
   const session = await auth().catch(() => null);
   const email = session?.user?.email || null;
 
-  const [totalPublishable, weakest, dueCount] = await Promise.all([
-    getPublishableCount().catch(() => 0),
+  const [{ totalPublishable, cards }, weakest, dueCount] = await Promise.all([
+    getCachedPrepareLandingData(),
     email ? getWeakestTopics(email, 5).catch(() => []) : Promise.resolve([]),
     email ? getDueRevisionCount(email).catch(() => 0) : Promise.resolve(0),
   ]);
-
-  const cards = await Promise.all(
-    PREPARE_CATEGORIES.map(async (cat) => {
-      const [stats, topics] = await Promise.all([
-        getCategoryStats(cat.slug).catch(() => ({ pyCount: 0, totalPapers: 0, subjectKeys: [], mockSetCount: 0 })),
-        getCategoryTopics(cat.slug).catch(() => []),
-      ]);
-      return { cat, stats, topicCount: topics.length };
-    })
-  );
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 sm:py-12">

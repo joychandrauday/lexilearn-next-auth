@@ -202,17 +202,35 @@ https://growwithowl.com/daily-10
 
   // ---------------------------------------------------------------- loading
   if (loading) {
-    // The header shell is rendered immediately (also during SSR) so the H1
-    // paints without waiting for the client-side question fetch.
+    // The header shell mirrors the loaded header's exact geometry (including
+    // stopwatch + progress bar) so the H1 paints immediately during SSR with
+    // zero layout shift when the question payload arrives.
     return (
       <div className="min-h-screen bg-gray-50 pb-20">
         <section className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 text-white pt-8 pb-14 px-4">
           <div className="max-w-2xl mx-auto space-y-3">
-            <p className="text-[11px] font-bold text-emerald-300 m-0">{todayDhaka()}</p>
-            <h1 className="text-2xl sm:text-3xl font-black m-0">আজকের ১০</h1>
-            <p className="text-emerald-200 text-xs m-0">
-              সবার জন্য একই ১০টা প্রশ্ন · প্রস্তুতি লোড হচ্ছে…
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="text-[11px] font-bold text-emerald-300 m-0">{dhakaDateLabelFromStr(todayDhaka())}</p>
+                <h1 className="text-2xl sm:text-3xl font-black m-0">আজকের ১০</h1>
+                <p className="text-emerald-200 text-xs m-0">
+                  সবার জন্য একই ১০টা প্রশ্ন · প্রস্তুতি লোড হচ্ছে…
+                </p>
+              </div>
+              <div className="text-right" aria-hidden="true">
+                <span className="text-2xl font-black text-amber-400 flex items-center gap-1.5">
+                  <ClockCircleOutlined className="text-base" /> ০০:০০
+                </span>
+                <span className="text-[10px] text-emerald-200 block">
+                  স্টপওয়াচ — সময়সীমা নেই, শেষ হলেও টেস্ট থামে না
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2" aria-hidden="true">
+              <div className="flex-1 h-2 bg-white/15 rounded-full overflow-hidden" />
+              <span className="text-[10px] font-black text-emerald-200">০/১০</span>
+            </div>
           </div>
         </section>
 

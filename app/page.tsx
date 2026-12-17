@@ -614,21 +614,26 @@ export default function LandingPage() {
                   </div>
 
                   {/* Capsule progress dots */}
-                  <div className="flex items-center justify-center gap-1.5 mt-4">
+                  <div className="flex items-center justify-center gap-1 mt-4">
                     {REEL_DEMOS.map((_, idx) => (
                       <button
                         key={idx}
+                        type="button"
                         aria-label={`ক্যাপসুল ${idx + 1}`}
                         onClick={() => {
                           setReelIndex(idx);
                           setSavedToNotebook(false);
                         }}
-                        className={`h-2 rounded-full transition-all cursor-pointer ${
-                          idx === reelIndex
-                            ? 'w-7 bg-emerald-500 shadow-sm'
-                            : 'w-2 bg-slate-300 hover:bg-emerald-400'
-                        }`}
-                      />
+                        className="min-w-[28px] min-h-[28px] inline-flex items-center justify-center bg-transparent border-none cursor-pointer p-0"
+                      >
+                        <span
+                          className={`block h-2 rounded-full transition-all ${
+                            idx === reelIndex
+                              ? 'w-7 bg-emerald-600 shadow-sm'
+                              : 'w-2 bg-slate-300 hover:bg-emerald-500'
+                          }`}
+                        />
+                      </button>
                     ))}
                   </div>
                 </motion.div>
@@ -1313,7 +1318,7 @@ export default function LandingPage() {
       {/* 7. COVERED COMPETITIVE EXAMS */}
       <section className="bg-slate-100/80 border-y border-gray-200 py-14">
         <div className="max-w-5xl mx-auto px-4 text-center">
-          <span className="text-xs font-bold text-gray-500 block mb-2">
+          <span className="text-xs font-bold text-slate-600 block mb-2">
             লক্ষ্য পরীক্ষা
           </span>
           <h3 className="text-xl sm:text-2xl font-black text-slate-900 mb-6">
