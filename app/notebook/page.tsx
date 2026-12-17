@@ -91,6 +91,17 @@ export default function NotebookPage() {
 
   const activeEmail = session?.user?.email || storedEmail || '';
 
+  // Persistence actions need a real login; guests get the auth prompt.
+  const requireLogin = (action: () => void) => {
+    if (!session?.user?.email) {
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('lexi:request_auth'));
+      }
+      return;
+    }
+    action();
+  };
+
   // Fetch notebook items
   const fetchNotebook = async () => {
     if (!activeEmail) {
@@ -333,7 +344,7 @@ export default function NotebookPage() {
             <Button
               type="primary"
               icon={<PlusOutlined />}
-              onClick={() => setIsQuickSaveOpen(true)}
+              onClick={() => requireLogin(() => setIsQuickSaveOpen(true))}
               className="font-black rounded-xl h-10 px-4 text-xs shadow-sm border-0"
             >
               নতুন সেভ
@@ -512,8 +523,8 @@ export default function NotebookPage() {
             <Button
               type="primary"
               icon={<PlusOutlined />}
-              onClick={() => setIsQuickSaveOpen(true)}
-              className="mt-4 bg-emerald-600 rounded-xl font-bold text-xs"
+              onClick={() => requireLogin(() => setIsQuickSaveOpen(true))}
+              className="mt-4 rounded-xl font-bold text-xs"
             >
               প্রথম টপিক বা শব্দ যোগ করুন
             </Button>
