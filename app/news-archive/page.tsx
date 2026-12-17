@@ -305,40 +305,64 @@ export default function NewsArchivePage() {
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs text-muted font-bold flex items-center gap-1">
-                <CalendarOutlined /> দ্রুত তারিখ নির্বাচন:
+                <CalendarOutlined /> আর্কাইভ তারিখ:
               </span>
-              <button
-                onClick={() => handleDateChange(todayStr)}
-                className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-                  selectedDate === todayStr
-                    ? 'bg-primary text-white shadow-xs'
-                    : 'bg-white text-muted border border-line hover:border-primary'
-                }`}
-              >
-                আজকের পত্রিকা ({todayStr})
-              </button>
-              <button
-                onClick={() => handleDateChange(yesterdayStr)}
-                className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
-                  selectedDate === yesterdayStr
-                    ? 'bg-primary text-white shadow-xs'
-                    : 'bg-white text-muted border border-line hover:border-primary'
-                }`}
-              >
-                গতকাল ({yesterdayStr})
-              </button>
+              {availableDates[0] && availableDates[0] !== todayStr && (
+                <button
+                  onClick={() => handleDateChange(availableDates[0])}
+                  className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    selectedDate === availableDates[0]
+                      ? 'bg-primary text-white shadow-xs'
+                      : 'bg-white text-muted border border-line hover:border-primary'
+                  }`}
+                >
+                  সর্বশেষ সংরক্ষিত ({availableDates[0]})
+                </button>
+              )}
+              {availableDates.includes(todayStr) && (
+                <button
+                  onClick={() => handleDateChange(todayStr)}
+                  className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    selectedDate === todayStr
+                      ? 'bg-primary text-white shadow-xs'
+                      : 'bg-white text-muted border border-line hover:border-primary'
+                  }`}
+                >
+                  আজকের পত্রিকা ({todayStr})
+                </button>
+              )}
+              {availableDates.includes(yesterdayStr) && (
+                <button
+                  onClick={() => handleDateChange(yesterdayStr)}
+                  className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
+                    selectedDate === yesterdayStr
+                      ? 'bg-primary text-white shadow-xs'
+                      : 'bg-white text-muted border border-line hover:border-primary'
+                  }`}
+                >
+                  গতকাল ({yesterdayStr})
+                </button>
+              )}
 
               {/* Date Dropdown */}
               {availableDates.length > 0 && (
-                <div className="inline-block min-w-[140px]">
+                <div className="inline-block min-w-[170px]">
                   <Select
                     value={selectedDate || availableDates[0]}
                     onChange={handleDateChange}
                     className="w-full text-xs font-mono"
                     size="small"
-                    options={availableDates.map((d) => ({
+                    options={availableDates.map((d, idx) => ({
                       value: d,
-                      label: `${d} ${d === todayStr ? '(আজ)' : d === yesterdayStr ? '(গতকাল)' : ''}`,
+                      label: `${d}${
+                        d === todayStr
+                          ? ' (আজ)'
+                          : d === yesterdayStr
+                          ? ' (গতকাল)'
+                          : idx === 0
+                          ? ' (সর্বশেষ)'
+                          : ''
+                      }`,
                     }))}
                   />
                 </div>
@@ -363,14 +387,16 @@ export default function NewsArchivePage() {
 
       {/* MAIN CONTENT AREA */}
       <div className="max-w-6xl mx-auto px-4 -mt-4 relative z-20 space-y-5">
-        {/* 7:00 AM BD Time Morning Notice Banner */}
-        {isPendingTodayUpdate && (
-          <div className="bg-gradient-to-r from-amber-500/10 via-amber-400/15 to-orange-500/10 border border-amber-300/60 rounded-2xl p-4 text-slate-800 flex items-start gap-3 shadow-xs">
-            <span className="text-2xl mt-0.5">🌅</span>
+        {/* Latest-archive notice banner when today's edition is not yet archived */}
+        {!loading && selectedDate && selectedDate !== todayStr && (isPendingTodayUpdate || !availableDates.includes(todayStr)) && (
+          <div className="bg-warning-bg/70 border border-amber-200 rounded-2xl p-4 text-ink flex items-start gap-3">
+            <CalendarOutlined className="text-warning-text text-lg mt-0.5 shrink-0" />
             <div className="space-y-1">
-              <h4 className="font-bold text-amber-950 text-sm">সকাল ৭:০০ টার স্বয়ংক্রিয় সংবাদ বুলেটিন</h4>
-              <p className="text-xs text-amber-900 leading-relaxed">
-                আজকের জাতীয় দৈনিক সংবাদপত্রসমূহ থেকে বিসিএস ও ব্যাংক পরীক্ষার প্রয়োজনীয় অংশ প্রতিদিন সকাল ৭:০০ টায় (বাংলাদেশ সময়) স্বয়ংক্রিয়ভাবে সংগৃহীত হয়। সকাল ৭টার আগে পূর্ববর্তী দিনের পরীক্ষামূলক আর্কাইভ প্রদর্শিত হচ্ছে।
+              <h2 className="font-bold text-warning-text text-sm m-0">
+                সর্বশেষ সংরক্ষিত আর্কাইভ দেখানো হচ্ছে ({selectedDate})
+              </h2>
+              <p className="text-xs text-ink leading-relaxed m-0">
+                আজকের ({todayStr}) সংবাদপত্র এখনো হালনাগাদ হয়নি। জাতীয় দৈনিকের পরীক্ষার পয়েন্ট প্রতিদিন সকাল ৭:০০ টায় (বাংলাদেশ সময়) স্বয়ংক্রিয়ভাবে সংরক্ষিত হয় — আপাতত সর্বশেষ সংরক্ষিত সংস্করণ ({selectedDate}) প্রদর্শিত হচ্ছে।
               </p>
             </div>
           </div>
