@@ -11,6 +11,7 @@ import {
 } from '@ant-design/icons';
 import { ExamTrickPair, FALLBACK_EXAM_TRICKS } from '../lib/types/exam-tricks';
 import { toBnDigits } from '../lib/bn-digits';
+import { formatLatexToPlainMath } from '../lib/math/format-math';
 
 export default function DynamicExamTeaser() {
   const router = useRouter();
@@ -173,7 +174,7 @@ export default function DynamicExamTeaser() {
                   </span>
                 </div>
                 <div className="font-mono text-xs text-emerald-900 bg-emerald-100/70 p-2 rounded-lg border border-emerald-200 my-1 text-center font-bold tracking-wide">
-                  {currentPair.mathTrick.formula}
+                  {formatLatexToPlainMath(currentPair.mathTrick.formula)}
                 </div>
                 <p className="text-[11px] text-slate-600 leading-normal m-0 line-clamp-2">
                   {currentPair.mathTrick.explanation}

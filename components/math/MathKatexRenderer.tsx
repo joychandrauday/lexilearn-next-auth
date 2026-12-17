@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { formatLatexToPlainMath } from '../../lib/math/format-math';
 
 interface MathKatexRendererProps {
   content: string;
@@ -62,33 +63,5 @@ export default function MathKatexRenderer({ content, className = '' }: MathKatex
  * for ultra-fast rendering without heavy external runtime dependencies.
  */
 function cleanMathSyntax(formula: string): string {
-  return formula
-    .replace(/\\times/g, ' × ')
-    .replace(/\\cdot/g, ' · ')
-    .replace(/\\div/g, ' ÷ ')
-    .replace(/\\pm/g, ' ± ')
-    .replace(/\\ne(q)?/g, ' ≠ ')
-    .replace(/\\le(q)?/g, ' ≤ ')
-    .replace(/\\ge(q)?/g, ' ≥ ')
-    .replace(/\\approx/g, ' ≈ ')
-    .replace(/\\implies/g, ' ⟹ ')
-    .replace(/\\iff/g, ' ⟺ ')
-    .replace(/\\cap/g, ' ∩ ')
-    .replace(/\\cup/g, ' ∪ ')
-    .replace(/\\in/g, ' ∈ ')
-    .replace(/\\notin/g, ' ∉ ')
-    .replace(/\\sqrt\{([^}]+)\}/g, '√($1)')
-    .replace(/\\sqrt\s*([0-9a-zA-Z]+)/g, '√$1')
-    .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1 / $2)')
-    .replace(/\\text\{([^}]+)\}/g, '$1')
-    .replace(/\\circ/g, '°')
-    .replace(/\\pi/g, 'π')
-    .replace(/\\theta/g, 'θ')
-    .replace(/\\alpha/g, 'α')
-    .replace(/\\beta/g, 'β')
-    .replace(/\\dots/g, '...')
-    .replace(/\\left\(/g, '(')
-    .replace(/\\right\)/g, ')')
-    .replace(/\\\{/g, '{')
-    .replace(/\\\}/g, '}');
+  return formatLatexToPlainMath(formula);
 }

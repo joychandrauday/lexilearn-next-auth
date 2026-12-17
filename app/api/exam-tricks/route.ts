@@ -6,6 +6,7 @@ import {
   ExamTrickPair,
   FALLBACK_EXAM_TRICKS,
 } from '../../../lib/types/exam-tricks';
+import { formatLatexToPlainMath } from '../../../lib/math/format-math';
 
 // In-memory 15-minute cache
 interface CacheEntry {
@@ -51,7 +52,7 @@ export async function GET() {
               title: `📐 ${streamLabel}: ${formulaItem.name}`,
               tag: formulaItem.shortcutHack ? 'শর্টকাট ট্রিক' : 'পরীক্ষার সূত্র',
               tagColor: 'amber',
-              formula: formulaItem.latex.replace(/\\text\{([^}]+)\}/g, '$1'),
+              formula: formatLatexToPlainMath(formulaItem.latex),
               explanation: formulaItem.explanation || formulaItem.sampleApplication || 'পরীক্ষায় দ্রুত গণনার জন্য অতি প্রয়োজনীয় সূত্র।',
               redirectUrl: '/math',
             },
