@@ -38,6 +38,7 @@ import { useSession } from 'next-auth/react';
 import axios from 'axios';
 import { toast } from 'sonner';
 import QuickSaveModal from '../../components/Notebook/QuickSaveModal';
+import MarkdownViewer from '../../components/AIChat/MarkdownViewer';
 import { siteConfig, getStoredUserEmail } from '../../lib/config/site';
 
 interface NotebookItem {
@@ -88,10 +89,15 @@ export default function NotebookPage() {
     if (email) setStoredEmail(email);
   }, []);
 
-  const activeEmail = session?.user?.email || storedEmail || `learner@${siteConfig.links.domain}`;
+  const activeEmail = session?.user?.email || storedEmail || '';
 
   // Fetch notebook items
   const fetchNotebook = async () => {
+    if (!activeEmail) {
+      setItems([]);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     try {
       const res = await axios.get('/api/user/notebook', {
@@ -308,17 +314,17 @@ export default function NotebookPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 py-6 font-sans">
       {/* Hero Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white p-6 md:p-8 rounded-3xl shadow-xl mb-6 relative overflow-hidden">
+      <div className="bg-cream border border-line p-6 md:p-8 rounded-3xl shadow-sm mb-6 relative overflow-hidden">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div>
-            <div className="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/30 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-emerald-200 mb-2">
-              <BookOutlined className="text-amber-400" />
+            <div className="inline-flex items-center gap-2 bg-primary-tint border border-teal-200 px-3 py-1 rounded-full text-xs font-bold text-primary mb-2">
+              <BookOutlined className="text-primary" />
               <span>Aspirant&apos;s Personal Binder • আপনার ব্যক্তিগত প্রস্তুতি হাব</span>
             </div>
-            <h1 className="text-2xl md:text-3xl font-black mb-1.5 tracking-tight">
+            <h1 className="text-2xl md:text-3xl font-black text-ink mb-1.5 tracking-tight">
               প্রস্তুতি নোটবুক ও রিভিশন ভল্ট
             </h1>
-            <p className="text-emerald-100/80 text-xs md:text-sm font-normal max-w-xl m-0 leading-relaxed">
+            <p className="text-muted text-xs md:text-sm font-normal max-w-xl m-0 leading-relaxed">
               চাকরির পরীক্ষার জন্য কনফিউজিং শব্দ, গ্রামার নিয়ম, মনে রাখার কৌশল ও সংবিধানের অনুচ্ছেদ এক ক্লিকে সেভ ও ঝালাই করুন।
             </p>
           </div>
@@ -328,14 +334,14 @@ export default function NotebookPage() {
               type="primary"
               icon={<PlusOutlined />}
               onClick={() => setIsQuickSaveOpen(true)}
-              className="bg-emerald-600 hover:!bg-emerald-500 font-black rounded-xl h-10 px-4 text-xs shadow-md border-0"
+              className="font-black rounded-xl h-10 px-4 text-xs shadow-sm border-0"
             >
               নতুন সেভ
             </Button>
             <Button
               icon={<DownloadOutlined />}
               onClick={handleExportMarkdown}
-              className="bg-white/10 hover:!bg-white/20 !text-white border-white/20 rounded-xl h-10 px-3 backdrop-blur-sm text-xs font-bold"
+              className="bg-white hover:!border-primary !text-ink border-line rounded-xl h-10 px-3 text-xs font-bold"
               title="পুরো নোটবুক .md ফাইলে ডাউনলোড করুন"
             >
               নোট ডাউনলোড
@@ -343,7 +349,7 @@ export default function NotebookPage() {
             <Button
               icon={<PrinterOutlined />}
               onClick={() => setIsPrintModalOpen(true)}
-              className="bg-white/10 hover:!bg-white/20 !text-white border-white/20 rounded-xl h-10 px-3 backdrop-blur-sm text-xs font-bold"
+              className="bg-white hover:!border-primary !text-ink border-line rounded-xl h-10 px-3 text-xs font-bold"
             >
               প্রিন্ট শিট
             </Button>
@@ -351,32 +357,32 @@ export default function NotebookPage() {
         </div>
 
         {/* Telemetry Counter Chips & Mastery Progress */}
-        <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mt-6 pt-5 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="grid grid-cols-3 gap-2.5 max-w-md w-full">
-            <div className="bg-white/5 backdrop-blur-sm p-2.5 rounded-2xl border border-white/10 text-center">
-              <span className="text-[11px] text-emerald-200/80 font-medium block">মোট নোট</span>
-              <span className="text-xl md:text-2xl font-black text-white">{stats.total}টি</span>
+            <div className="bg-white p-2.5 rounded-2xl border border-line text-center">
+              <span className="text-[11px] text-muted font-medium block">মোট নোট</span>
+              <span className="text-xl md:text-2xl font-black text-ink">{stats.total}টি</span>
             </div>
-            <div className="bg-white/5 backdrop-blur-sm p-2.5 rounded-2xl border border-white/10 text-center">
-              <span className="text-[11px] text-amber-200/80 font-medium block">রিভিশন বাকি</span>
-              <span className="text-xl md:text-2xl font-black text-amber-300">{stats.pending}টি</span>
+            <div className="bg-white p-2.5 rounded-2xl border border-line text-center">
+              <span className="text-[11px] text-muted font-medium block">রিভিশন বাকি</span>
+              <span className="text-xl md:text-2xl font-black text-warning-text">{stats.pending}টি</span>
             </div>
-            <div className="bg-white/5 backdrop-blur-sm p-2.5 rounded-2xl border border-white/10 text-center">
-              <span className="text-[11px] text-teal-200/80 font-medium block">আয়ত্ত সম্পন্ন</span>
-              <span className="text-xl md:text-2xl font-black text-emerald-400">{stats.mastered}টি</span>
+            <div className="bg-white p-2.5 rounded-2xl border border-line text-center">
+              <span className="text-[11px] text-muted font-medium block">আয়ত্ত সম্পন্ন</span>
+              <span className="text-xl md:text-2xl font-black text-primary">{stats.mastered}টি</span>
             </div>
           </div>
 
-          <div className="bg-white/5 backdrop-blur-sm p-3 rounded-2xl border border-white/10 sm:w-64">
-            <div className="flex justify-between items-center text-xs text-emerald-200 font-bold mb-1.5">
+          <div className="bg-white p-3 rounded-2xl border border-line sm:w-64">
+            <div className="flex justify-between items-center text-xs text-muted font-bold mb-1.5">
               <span>প্রস্তুতি অগ্রগতি</span>
               <span>{masteryPercent}% সম্পন্ন</span>
             </div>
             <Progress
               percent={masteryPercent}
               showInfo={false}
-              strokeColor={{ '0%': '#10b981', '100%': '#34d399' }}
-              trailColor="rgba(255,255,255,0.15)"
+              strokeColor={{ '0%': '#0F766E', '100%': '#0F766E' }}
+              trailColor="#E3E8E5"
             />
           </div>
         </div>
@@ -592,8 +598,8 @@ export default function NotebookPage() {
 
                         {/* Content / Rule Breakdown */}
                         {item.content && (
-                          <div className="bg-slate-50/80 p-3 rounded-2xl border border-gray-100 text-xs text-gray-700 leading-relaxed whitespace-pre-wrap font-medium mb-3">
-                            {item.content}
+                          <div className="bg-slate-50/80 p-3 rounded-2xl border border-gray-100 text-xs text-gray-700 leading-relaxed font-medium mb-3">
+                            <MarkdownViewer content={item.content} />
                           </div>
                         )}
 
@@ -662,37 +668,41 @@ export default function NotebookPage() {
                         />
                       </Tooltip>
 
-                      <Tooltip title="নোট এডিট করুন">
-                        <Button
-                          size="small"
-                          type="text"
-                          icon={<EditOutlined />}
-                          onClick={() => setEditingItem(item)}
-                          className="hover:!bg-gray-100 rounded-xl text-gray-500"
-                        />
-                      </Tooltip>
+                      {session?.user?.email && (
+                        <Tooltip title="নোট এডিট করুন">
+                          <Button
+                            size="small"
+                            type="text"
+                            icon={<EditOutlined />}
+                            onClick={() => setEditingItem(item)}
+                            className="hover:!bg-gray-100 rounded-xl text-gray-500"
+                          />
+                        </Tooltip>
+                      )}
 
                       <Tooltip title="Owl AI-কে জিজ্ঞেস করে এই বিষয়টি বিস্তারিত বুঝুন">
                         <Button
                           size="small"
                           icon={<RobotOutlined />}
                           onClick={() => handleAskAI(item)}
-                          className="text-xs font-bold text-indigo-700 bg-indigo-50 border-indigo-200 rounded-xl hover:!bg-indigo-100"
+                          className="text-xs font-bold text-primary bg-primary-tint border-teal-200 rounded-xl hover:!bg-teal-100"
                         >
                           AI বুঝুন
                         </Button>
                       </Tooltip>
 
-                      <Tooltip title="নোটবুক থেকে মুছুন">
-                        <Button
-                          size="small"
-                          danger
-                          type="text"
-                          icon={<DeleteOutlined />}
-                          onClick={() => handleDeleteItem(item._id)}
-                          className="hover:!bg-rose-50 rounded-xl"
-                        />
-                      </Tooltip>
+                      {session?.user?.email && (
+                        <Tooltip title="নোটবুক থেকে মুছুন">
+                          <Button
+                            size="small"
+                            danger
+                            type="text"
+                            icon={<DeleteOutlined />}
+                            onClick={() => handleDeleteItem(item._id)}
+                            className="hover:!bg-rose-50 rounded-xl"
+                          />
+                        </Tooltip>
+                      )}
                     </div>
                   </div>
                 </div>

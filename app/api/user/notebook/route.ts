@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectDb } from '../../../../lib/db';
+import { auth } from '../../../../lib/auth';
 import AspirantItem from '../../../../lib/models/AspirantItem';
 
 // Starter items for new aspirants so their notebook has immediate value
@@ -61,15 +62,14 @@ const STARTER_PREP_ITEMS = [
 
 export async function GET(req: NextRequest) {
   try {
-    await connectDb();
-    const { searchParams } = new URL(req.url);
-    const userEmail = searchParams.get('userEmail') || searchParams.get('email');
-
-    if (!userEmail) {
-      return NextResponse.json({ error: 'userEmail is required' }, { status: 400 });
+    const session = await auth();
+    const cleanEmail = session?.user?.email?.toLowerCase().trim();
+    if (!cleanEmail) {
+      return NextResponse.json({ error: 'লগইন আবশ্যক' }, { status: 401 });
     }
 
-    const cleanEmail = userEmail.toLowerCase().trim();
+    await connectDb();
+    const { searchParams } = new URL(req.url);
     const subject = searchParams.get('subject');
     const itemType = searchParams.get('itemType');
     const isMasteredParam = searchParams.get('isMastered');
@@ -124,17 +124,20 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    const session = await auth();
+    const cleanEmail = session?.user?.email?.toLowerCase().trim();
+    if (!cleanEmail) {
+      return NextResponse.json({ error: 'লগইন আবশ্যক' }, { status: 401 });
+    }
+
     await connectDb();
     const body = await req.json();
 
-    const userEmail = body.userEmail || body.email;
     const { title, itemType, subject, category, content, secondaryText, mnemonic, tags, targetExam, priority } = body;
 
-    if (!userEmail || !title) {
-      return NextResponse.json({ error: 'userEmail and title are required' }, { status: 400 });
+    if (!title) {
+      return NextResponse.json({ error: 'title is required' }, { status: 400 });
     }
-
-    const cleanEmail = userEmail.toLowerCase().trim();
 
     const newItem = await AspirantItem.create({
       userEmail: cleanEmail,
@@ -165,16 +168,19 @@ export async function POST(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
   try {
-    await connectDb();
-    const body = await req.json();
-    const userEmail = body.userEmail || body.email;
-    const { id, action, isMastered, priority, content, mnemonic, title, subject, category, secondaryText } = body;
-
-    if (!id || !userEmail) {
-      return NextResponse.json({ error: 'id and userEmail are required' }, { status: 400 });
+    const session = await auth();
+    const cleanEmail = session?.user?.email?.toLowerCase().trim();
+    if (!cleanEmail) {
+      return NextResponse.json({ error: 'লগইন আবশ্যক' }, { status: 401 });
     }
 
-    const cleanEmail = userEmail.toLowerCase().trim();
+    await connectDb();
+    const body = await req.json();
+    const { id, action, isMastered, priority, content, mnemonic, title, subject, category, secondaryText } = body;
+
+    if (!id) {
+      return NextResponse.json({ error: 'id is required' }, { status: 400 });
+    }
     const item = await AspirantItem.findOne({ _id: id, userEmail: cleanEmail });
 
     if (!item) {
@@ -216,16 +222,19 @@ export async function PATCH(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
   try {
+    const session = await auth();
+    const cleanEmail = session?.user?.email?.toLowerCase().trim();
+    if (!cleanEmail) {
+      return NextResponse.json({ error: 'লগইন আবশ্যক' }, { status: 401 });
+    }
+
     await connectDb();
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
-    const userEmail = searchParams.get('userEmail') || searchParams.get('email');
 
-    if (!id || !userEmail) {
-      return NextResponse.json({ error: 'id and userEmail are required' }, { status: 400 });
+    if (!id) {
+      return NextResponse.json({ error: 'id is required' }, { status: 400 });
     }
-
-    const cleanEmail = userEmail.toLowerCase().trim();
     const deleted = await AspirantItem.findOneAndDelete({ _id: id, userEmail: cleanEmail });
 
     if (!deleted) {

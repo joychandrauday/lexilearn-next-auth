@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import fs from 'fs';
 import path from 'path';
+import { assertProdAccess } from './lib/prod-guard.mjs';
 
 // One-time cleanup for the old feed seeder, which inserted invented engagement
 // numbers (likes/bookmarks/views/votes) and a fabricated community milestone.
@@ -37,6 +38,13 @@ const FABRICATED_MILESTONE_TITLE =
   'কমিউনিটি এচিভমেন্ট: তানভীর আহমেদ আজকের ডেক কমপ্লিট করেছেন!';
 
 async function main() {
+  const access = assertProdAccess({
+    scriptName: 'reset-seeded-feed-engagement',
+    mongoUri,
+    collections: ['feedposts'],
+  });
+  console.log(access.isProd ? `Production access confirmed (backup: ${access.backup})` : `Dev database: ${access.db}`);
+
   await mongoose.connect(mongoUri);
   const posts = mongoose.connection.collection('feedposts');
 

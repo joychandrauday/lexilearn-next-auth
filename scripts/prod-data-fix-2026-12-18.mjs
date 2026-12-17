@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import fs from 'fs';
 import path from 'path';
+import { assertProdAccess } from './lib/prod-guard.mjs';
 
 // One-time production data fix for the 18 Dec 2026 audit pass.
 //
@@ -89,6 +90,14 @@ async function main() {
     await mongoose.disconnect();
     return;
   }
+
+  // The backup for this run was just written, so it satisfies the guard.
+  assertProdAccess({
+    scriptName: 'prod-data-fix',
+    mongoUri,
+    collections: COLLECTIONS,
+    backupPath: backupDir,
+  });
 
   // 2. Feed: remove invented engagement, drop the fabricated milestone and
   //    replace the retired LexiLearn author brand.

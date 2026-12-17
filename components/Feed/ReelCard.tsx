@@ -347,7 +347,7 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
         {/* 1. VOCABULARY CARD */}
         {post.vocabData && (
           <div className="bg-gradient-to-br from-slate-50 via-emerald-50/30 to-teal-50/20 p-4 rounded-2xl border border-emerald-100/70 space-y-2.5">
-            {post.vocabData.word && (
+            {post.vocabData.word?.trim() && (
               <div className="flex items-center justify-between">
                 <div>
                   <span className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight block">

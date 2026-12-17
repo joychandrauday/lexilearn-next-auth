@@ -130,7 +130,7 @@ export default function MistakeVaultPage() {
           <span className="text-3xl font-black text-primary">
             {activeTab === 'unresolved' ? toBnDigits(dueCount) : '—'}
           </span>
-          <span className="text-[10px] text-rose-200/80 block">
+          <span className="text-[10px] text-muted block">
             মোট অমীমাংসিত: {activeTab === 'unresolved' ? toBnDigits(mistakes.length) : '—'}
           </span>
         </div>

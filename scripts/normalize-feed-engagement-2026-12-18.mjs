@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import fs from 'fs';
 import path from 'path';
+import { assertProdAccess } from './lib/prod-guard.mjs';
 
 // One-off normalization after the feed audit (18 Dec 2026).
 // Every feed post had like/bookmark counters with an empty likedBy/
@@ -29,6 +30,13 @@ if (!mongoUri) {
 }
 
 async function main() {
+  const access = assertProdAccess({
+    scriptName: 'normalize-feed-engagement',
+    mongoUri,
+    collections: ['feedposts'],
+  });
+  console.log(access.isProd ? `Production access confirmed (backup: ${access.backup})` : `Dev database: ${access.db}`);
+
   await mongoose.connect(mongoUri);
   const posts = mongoose.connection.collection('feedposts');
 

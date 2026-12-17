@@ -24,13 +24,31 @@ export const CIRCULAR_STATUS_LABEL_BN: Record<string, string> = {
   exam: 'পরীক্ষা',
 };
 
-/** Whole days remaining, clamped to 0 - never negative. */
+/**
+ * Whole calendar days remaining in Asia/Dhaka (27 Dec - 18 Dec = 9),
+ * clamped to 0 - never negative.
+ */
 export function daysLeftFrom(date: Date | string | null | undefined, now: Date = new Date()): number | null {
   if (!date) return null;
   const d = new Date(date);
   if (Number.isNaN(d.getTime())) return null;
-  const ms = d.getTime() - now.getTime();
-  return ms <= 0 ? 0 : Math.ceil(ms / (1000 * 60 * 60 * 24));
+
+  const toDhakaDay = (value: Date) =>
+    new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Dhaka',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(value);
+
+  const target = toDhakaDay(d);
+  const today = toDhakaDay(now);
+  if (target <= today) return 0;
+
+  const [ty, tm, td] = target.split('-').map(Number);
+  const [ny, nm, nd] = today.split('-').map(Number);
+  const diff = Date.UTC(ty, tm - 1, td) - Date.UTC(ny, nm - 1, nd);
+  return Math.round(diff / (1000 * 60 * 60 * 24));
 }
 
 /** Bangla date label in Asia/Dhaka, e.g. "১৫ ডিসেম্বর, ২০২৬". */
