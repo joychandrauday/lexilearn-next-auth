@@ -264,27 +264,24 @@ export default function NewsArchivePage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 font-sans pb-28">
+    <div className="min-h-screen bg-white text-ink font-sans pb-28">
       {/* HERO HEADER */}
-      <section className="bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white pt-8 pb-12 px-4 relative overflow-hidden border-b border-indigo-900/40">
-        <div className="absolute inset-0 bg-[radial-gradient(#6366f1_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none" />
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-
+      <section className="bg-cream pt-8 pb-12 px-4 relative overflow-hidden border-b border-line">
         <div className="max-w-6xl mx-auto space-y-5 relative z-10">
           {/* Back breadcrumb */}
           <div className="flex items-center justify-between">
             <Link
               href="/daily-capsule"
-              className="inline-flex items-center gap-2 text-xs font-semibold text-indigo-300 hover:text-white transition bg-slate-900/60 border border-slate-800 px-3 py-1.5 rounded-full"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-primary hover:text-primary-dark transition bg-white border border-line px-3 py-1.5 rounded-full"
             >
               <ArrowLeftOutlined /> দৈনিক ক্যাপসুলে ফিরুন
             </Link>
             <div className="flex items-center gap-2">
-              <span className="bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 text-xs font-black px-3.5 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+              <span className="bg-primary-tint text-primary border border-teal-200 text-xs font-black px-3.5 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
                 <img src="/iconflat.png" alt="" className="w-4 h-4 object-contain" />
                 <span>{siteConfig.parentBrand}</span>
               </span>
-              <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold px-3 py-1 rounded-full hidden sm:inline-block">
+              <span className="bg-primary-tint text-primary border border-teal-200 text-xs font-bold px-3 py-1 rounded-full hidden sm:inline-block">
                 প্রতিদিন সকাল ৭:০০ টায় অটো-সিঙ্ক
               </span>
             </div>
@@ -292,13 +289,13 @@ export default function NewsArchivePage() {
 
           {/* Title & Subtitle */}
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400/20 to-indigo-400/10 border border-amber-300/30 px-3 py-1 rounded-lg text-amber-300 text-xs font-bold">
+            <div className="inline-flex items-center gap-2 bg-warning-bg border border-amber-200 px-3 py-1 rounded-lg text-warning-text text-xs font-bold">
               <ReadOutlined /> জাতীয় ও আন্তর্জাতিক সংবাদপত্র সংকলন
             </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-ink tracking-tight">
               দৈনিক পত্রিকা কারেন্ট অ্যাফেয়ার্স ও এক্সাম আর্কাইভ
             </h1>
-            <p className="text-slate-300 text-xs sm:text-sm max-w-3xl leading-relaxed">
+            <p className="text-muted text-xs sm:text-sm max-w-3xl leading-relaxed">
               প্রথম আলো, The Daily Star ও The Financial Express সহ শীর্ষ জাতীয় দৈনিক থেকে সংগৃহীত বাস্তব খবরের সারসংক্ষেপ, 
               বিসিএস ও ব্যাংক পরীক্ষার নির্দিষ্ট টেকঅ্যাওয়ে, ফোকাস রাইটিং পরিসংখ্যান এবং মূল প্রতিবেদনের সরাসরি লিংক।
             </p>
@@ -307,15 +304,15 @@ export default function NewsArchivePage() {
           {/* Quick Date Pills & Admin Override */}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs text-slate-300 font-bold flex items-center gap-1">
+              <span className="text-xs text-muted font-bold flex items-center gap-1">
                 <CalendarOutlined /> দ্রুত তারিখ নির্বাচন:
               </span>
               <button
                 onClick={() => handleDateChange(todayStr)}
                 className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
                   selectedDate === todayStr
-                    ? 'bg-emerald-500 text-white shadow-xs'
-                    : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                    ? 'bg-primary text-white shadow-xs'
+                    : 'bg-white text-muted border border-line hover:border-primary'
                 }`}
               >
                 আজকের পত্রিকা ({todayStr})
@@ -324,8 +321,8 @@ export default function NewsArchivePage() {
                 onClick={() => handleDateChange(yesterdayStr)}
                 className={`px-3 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${
                   selectedDate === yesterdayStr
-                    ? 'bg-emerald-500 text-white shadow-xs'
-                    : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                    ? 'bg-primary text-white shadow-xs'
+                    : 'bg-white text-muted border border-line hover:border-primary'
                 }`}
               >
                 গতকাল ({yesterdayStr})
@@ -396,7 +393,7 @@ export default function NewsArchivePage() {
             <Button
               type="primary"
               htmlType="submit"
-              className="rounded-xl bg-slate-900 hover:bg-slate-800 font-bold px-5"
+              className="rounded-xl font-bold px-5"
             >
               খুঁজুন
             </Button>
@@ -405,7 +402,7 @@ export default function NewsArchivePage() {
           {/* Category Tabs & Language Filters */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1 border-t border-slate-100">
             {/* Category Tabs */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+            <div className="flex flex-wrap items-center gap-1.5 pb-1">
               {CATEGORIES.map((cat) => {
                 const Icon = cat.icon;
                 const isActive = selectedCategory === cat.key;
@@ -416,16 +413,16 @@ export default function NewsArchivePage() {
                     onClick={() => handleCategoryChange(cat.key)}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
                       isActive
-                        ? 'bg-slate-900 text-white shadow-xs'
-                        : 'bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900'
+                        ? 'bg-primary text-white shadow-xs'
+                        : 'bg-slate-100 text-muted hover:bg-primary-tint hover:text-primary'
                     }`}
                   >
-                    <Icon className={isActive ? 'text-amber-400' : 'text-slate-500'} />
+                    <Icon className={isActive ? 'text-white' : 'text-muted'} />
                     <span>{cat.label}</span>
                     {count > 0 && (
                       <span
                         className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
-                          isActive ? 'bg-slate-700 text-white' : 'bg-slate-200 text-slate-700'
+                          isActive ? 'bg-primary-dark text-white' : 'bg-slate-200 text-muted'
                         }`}
                       >
                         {count}
@@ -532,10 +529,10 @@ export default function NewsArchivePage() {
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="bg-slate-100 text-slate-800 border border-slate-200 font-bold px-2.5 py-0.5 rounded-lg flex items-center gap-1">
-                          <ReadOutlined className="text-indigo-600" />
+                          <ReadOutlined className="text-primary" />
                           <span>{item.source}</span>
                         </span>
-                        <span className="bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold px-2 py-0.5 rounded-lg text-[11px]">
+                        <span className="bg-primary-tint text-primary border border-teal-200 font-bold px-2 py-0.5 rounded-lg text-[11px]">
                           {item.categoryBn}
                         </span>
                         {item.articleLanguage === 'en' && (
@@ -550,7 +547,7 @@ export default function NewsArchivePage() {
                     </div>
 
                     {/* Headline */}
-                    <h3 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-indigo-950 transition-colors leading-snug">
+                    <h3 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-primary transition-colors leading-snug">
                       {item.title}
                     </h3>
 
@@ -632,7 +629,7 @@ export default function NewsArchivePage() {
                           href={item.sourceUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/70 px-3 py-1.5 rounded-xl transition"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-primary-dark bg-primary-tint hover:bg-teal-100 border border-teal-200 px-3 py-1.5 rounded-xl transition"
                         >
                           <GlobalOutlined />
                           <span>মূল প্রতিবেদন পড়ুন</span>
@@ -674,7 +671,7 @@ export default function NewsArchivePage() {
                       type="primary"
                       icon={<RobotOutlined />}
                       onClick={() => handleAskOwlAI(item)}
-                      className="bg-indigo-600 hover:bg-indigo-500 rounded-xl text-xs font-bold border-none shadow-xs"
+                      className="bg-primary hover:bg-primary-dark rounded-xl text-xs font-bold border-none shadow-xs"
                     >
                       Owl AI বিশ্লেষণ
                     </Button>
@@ -686,15 +683,15 @@ export default function NewsArchivePage() {
         )}
 
         {/* Bottom Educational Banner / SEO callout */}
-        <section className="bg-gradient-to-r from-slate-900 to-indigo-950 text-white rounded-2xl p-6 sm:p-8 border border-indigo-900/50 shadow-md">
+        <section className="bg-cream rounded-2xl p-6 sm:p-8 border border-line shadow-sm">
           <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 text-xs font-bold text-amber-300 bg-amber-400/10 px-3 py-1 rounded-full border border-amber-300/20">
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-warning-text bg-warning-bg px-3 py-1 rounded-full border border-amber-200">
               চাকরির পরীক্ষার পত্রিকা পড়ার কৌশল
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-white">
+            <h2 className="text-xl sm:text-2xl font-black text-ink">
               দৈনিক পত্রিকা থেকে কীভাবে বিসিএস ও ব্যাংক প্রস্তুতি নেবেন?
             </h2>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <p className="text-xs sm:text-sm text-muted leading-relaxed">
               চাকরির পরীক্ষায় পত্রিকার রাজনৈতিক বিতর্ক বা সাধারণ ক্রাইম রিপোর্ট গুরুত্বপূর্ণ নয়। 
               গুরুত্বপূর্ণ হলো—অর্থনৈতিক সূচক (জিডিপি, মূল্যস্ফীতি, রেমিট্যান্স), জাতীয় নীতি, সংবিধানের অনুচ্ছেদ, 
               আন্তর্জাতিক চুক্তি ও সম্মেলন। {siteConfig.fullName}-এর স্বয়ংক্রিয় স্ক্র্যাপার প্রতিদিন পত্রিকা পড়ে কেবল পরীক্ষার মূল পয়েন্টগুলোই আলাদা করে আপনার জন্য প্রস্তুত করে।
@@ -702,13 +699,13 @@ export default function NewsArchivePage() {
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <Link
                 href="/daily-capsule"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-white hover:bg-emerald-400 transition"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-primary text-white hover:bg-primary-dark transition"
               >
                 দৈনিক ক্যাপসুল অনুশীলন করুন
               </Link>
               <Link
                 href="/notebook"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700 transition border border-slate-700"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-white text-ink hover:border-primary transition border border-line"
               >
                 আমার প্রস্তুতি নোটবুক
               </Link>
