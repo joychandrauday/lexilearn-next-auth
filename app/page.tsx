@@ -298,43 +298,8 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* FREE TOOLS — discoverability (Phase 0): Pomodoro, Panic Sheet, Capsule,
-          Planner and the practice mock were buried in dropdowns/footer. */}
+      {/* Live job circulars strip */}
       <CircularsStrip />
-
-      <section className="py-10 md:py-14 bg-slate-50 border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900 m-0">ফ্রি টুলস — আজই ব্যবহার করুন</h2>
-              <p className="text-sm text-slate-500 mt-1 m-0">প্রতিদিনের প্রস্তুতির সব টুল এক জায়গায় — সম্পূর্ণ ফ্রি।</p>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-            {[
-              { href: '/daily-capsule', title: 'ডেইলি ক্যাপসুল', sub: '৫ ভোকাব + ৫ কুইজ' },
-              { href: '/pomodoro', title: 'পোমোডোরো', sub: 'ফোকাস টাইমার' },
-              { href: '/panic-sheet', title: 'প্যানিক শিট', sub: 'শেষ মুহূর্তের ৫০ শব্দ' },
-              { href: '/planner', title: 'প্ল্যানার', sub: 'দৈনিক রুটিন ও স্ট্রিক' },
-              { href: '/mock-test', title: 'প্র্যাকটিস মক', sub: '৫০ প্রশ্ন · ৫০ মিনিট' },
-              { href: '/campaign', title: 'BCS সারভাইভার', sub: '৫ ধাপ · ১৫ স্টার' },
-              { href: '/focus-writing', title: 'ফোকাস রাইটিং', sub: '৩৮ টপিক · ব্যাংক রিটেন' },
-            ].map((t) => (
-              <Link
-                key={t.href}
-                href={t.href}
-                className="block bg-white rounded-2xl border border-gray-200 p-4 shadow-xs hover:border-teal-400 hover:shadow-md transition"
-              >
-                <span className="block text-sm font-black text-slate-900">{t.title}</span>
-                <span className="block text-xs text-slate-500 mt-1">{t.sub}</span>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-teal-700">
-                  খুলুন <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* 3. LIVE INTERACTIVE SIMULATOR (MAKE IT FEEL LIKE USING RIGHT HERE) */}
       <section className="relative py-16 md:py-24 bg-slate-50 border-b border-gray-200">
@@ -928,18 +893,44 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 6. COMPLETE PLATFORM FEATURES WITH UNIQUE ICONS */}
+      {/* 5. UNIFIED FREE TOOLS & PLATFORM FEATURES */}
       <section className="py-16 md:py-24 max-w-6xl mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-2xl mx-auto mb-14"
+          className="text-center max-w-2xl mx-auto mb-10"
         >
           <h2 className="text-2xl sm:text-4xl font-black text-slate-900 mb-2 tracking-tight">
-            প্রস্তুতির প্রতিটি ধাপের জন্য আধুনিক টুলস
+            প্রস্তুতির প্রতিটি ধাপের ফ্রি টুলস
           </h2>
+          <p className="text-sm text-slate-600 m-0">
+            প্রতিদিনের অনুশীলন, রিভিশন ও পরীক্ষার প্রস্তুতির সব টুল এক জায়গায় — সম্পূর্ণ ফ্রি।
+          </p>
         </motion.div>
+
+        {/* Quick-launch strip for daily study utilities */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
+          {[
+            { href: '/daily-capsule', title: 'ডেইলি ক্যাপসুল', sub: '৫ ভোকাব + ৫ কুইজ' },
+            { href: '/panic-sheet', title: 'প্যানিক শিট', sub: 'শেষ মুহূর্তের ৫০ শব্দ' },
+            { href: '/planner', title: 'প্ল্যানার', sub: 'দৈনিক রুটিন ও স্ট্রিক' },
+            { href: '/mock-test', title: 'প্র্যাকটিস মক', sub: '৫০ প্রশ্ন · ৫০ মিনিট' },
+            { href: '/focus-writing', title: 'ফোকাস রাইটিং', sub: '৩৮ টপিক · ব্যাংক রিটেন' },
+          ].map((t) => (
+            <Link
+              key={t.href}
+              href={t.href}
+              className="block bg-cream rounded-2xl border border-line p-4 hover:border-primary transition"
+            >
+              <span className="block text-sm font-black text-slate-900">{t.title}</span>
+              <span className="block text-xs text-slate-600 mt-1">{t.sub}</span>
+              <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-primary">
+                খুলুন <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </Link>
+          ))}
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {/* Feature 1 */}
