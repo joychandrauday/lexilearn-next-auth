@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '../../../../lib/auth';
 import { getOrSyncDailyNewsArchive } from '../../../../lib/scraper/newspaper-scraper';
 
+export const maxDuration = 60;
+
 // GET /api/scraper/news
 // Fetch date-wise and category-wise archived news.
 // Automatically auto-syncs on the first visitor after 7:00 AM BD Time (BST / UTC+6).
@@ -61,7 +63,7 @@ export async function POST(req: NextRequest) {
         {
           success: false,
           error:
-            'অননুমোদিত অনুরোধ: দৈনিক পত্রিকা স্ক্র্যাপিং প্রতিদিন সকাল ৭:০০ টায় স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়। ম্যানুয়াল স্ক্র্যাপিং কেবল অ্যাডমিনের জন্য উন্মুক্ত।',
+            'অননুমোদিত অনুরোধ: ম্যানুয়াল স্ক্র্যাপিং কেবল অ্যাডমিনের জন্য উন্মুক্ত।',
         },
         { status: 403 }
       );

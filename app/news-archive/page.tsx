@@ -281,9 +281,11 @@ export default function NewsArchivePage() {
                 <img src="/iconflat.png" alt="" className="w-4 h-4 object-contain" />
                 <span>{siteConfig.parentBrand}</span>
               </span>
-              <span className="bg-primary-tint text-primary border border-teal-200 text-xs font-bold px-3 py-1 rounded-full hidden sm:inline-block">
-                প্রতিদিন সকাল ৭:০০ টায় অটো-সিঙ্ক
-              </span>
+              {availableDates[0] && (
+                <span className="bg-primary-tint text-primary border border-teal-200 text-xs font-bold px-3 py-1 rounded-full hidden sm:inline-block">
+                  সর্বশেষ সংস্করণ: {availableDates[0]}
+                </span>
+              )}
             </div>
           </div>
 
@@ -396,7 +398,7 @@ export default function NewsArchivePage() {
                 সর্বশেষ সংরক্ষিত আর্কাইভ দেখানো হচ্ছে ({selectedDate})
               </h2>
               <p className="text-xs text-ink leading-relaxed m-0">
-                আজকের ({todayStr}) সংবাদপত্র এখনো হালনাগাদ হয়নি। জাতীয় দৈনিকের পরীক্ষার পয়েন্ট প্রতিদিন সকাল ৭:০০ টায় (বাংলাদেশ সময়) স্বয়ংক্রিয়ভাবে সংরক্ষিত হয় — আপাতত সর্বশেষ সংরক্ষিত সংস্করণ ({selectedDate}) প্রদর্শিত হচ্ছে।
+                আজকের ({todayStr}) সংস্করণ এখনো আর্কাইভে যোগ হয়নি — আপাতত সর্বশেষ সংরক্ষিত সংস্করণ ({selectedDate}) প্রদর্শিত হচ্ছে।
               </p>
             </div>
           </div>
@@ -533,7 +535,7 @@ export default function NewsArchivePage() {
                 <div className="space-y-1">
                   <p className="font-bold text-slate-700 text-base">এই তারিখে বা ফিল্টারে কোনো খবর নেই</p>
                   <p className="text-xs text-slate-500 max-w-md mx-auto">
-                    নির্বাচিত তারিখ ({selectedDate}) বা ফিল্টারের জন্য কোনো সংবাদ সংরক্ষিত হয়নি। প্রতিদিন সকাল ৭:০০ টায় স্বয়ংক্রিয়ভাবে নতুন দিনের খবর আর্কাইভ করা হয়।
+                    নির্বাচিত তারিখ ({selectedDate}) বা ফিল্টারের জন্য কোনো সংবাদ পাওয়া যায়নি। অন্য তারিখ বা ক্যাটাগরি নির্বাচন করে দেখুন।
                   </p>
                 </div>
               }

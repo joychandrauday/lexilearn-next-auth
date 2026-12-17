@@ -310,7 +310,7 @@ Output STRICTLY valid JSON matching:
           Authorization: `Bearer ${groqKey}`,
         },
         body: JSON.stringify({
-          model: 'qwen/qwen3.8-27b',
+          model: 'llama-3.3-70b-versatile',
           messages: [
             {
               role: 'system',
@@ -470,7 +470,7 @@ export async function getOrSyncDailyNewsArchive(options?: {
       // It is before 7:00 AM in Bangladesh
       isPendingTodayUpdate = true;
       noticeMessage =
-        'আজকের সংবাদ সারসংক্ষেপ সকাল ৭:০০ টায় স্বয়ংক্রিয়ভাবে সংগৃহীত হবে। বর্তমানে পূর্ববর্তী আর্কাইভ প্রদর্শিত হচ্ছে।';
+        'আজকের সংবাদ সারসংক্ষেপ এখনো সংরক্ষিত হয়নি। আপাতত সর্বশেষ সংরক্ষিত আর্কাইভ প্রদর্শিত হচ্ছে।';
 
       // Fallback to the latest available past date if today has zero items
       if (todayCount === 0 && availableDates.length > 0) {
