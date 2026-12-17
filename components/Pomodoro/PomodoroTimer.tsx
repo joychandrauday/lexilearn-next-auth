@@ -177,19 +177,6 @@ export default function PomodoroTimer() {
     }
   }, []);
 
-  // Auto-prompt unauthenticated users with guest proposal modal
-  useEffect(() => {
-    if (status === 'unauthenticated') {
-      try {
-        const dismissed = sessionStorage.getItem('prepowl_guest_modal_dismissed');
-        if (!dismissed) {
-          const t = setTimeout(() => setIsGuestModalOpen(true), 700);
-          return () => clearTimeout(t);
-        }
-      } catch {}
-    }
-  }, [status]);
-
   const handleCloseGuestModal = () => {
     setIsGuestModalOpen(false);
     try {

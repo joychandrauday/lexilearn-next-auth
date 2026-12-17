@@ -120,9 +120,9 @@ export default function HighFrequency333Page() {
         />
       ) : (
         <BatchStarterCard
-          totalWords={sessionData?.totalWords || 331}
+          totalWords={sessionData?.totalWords ?? 0}
           masteredCount={sessionData?.masteredCount || 0}
-          remainingCount={sessionData?.remainingCount || 331}
+          remainingCount={sessionData?.remainingCount ?? 0}
           onStart={handleStartNewBatch}
           loading={startingBatch}
         />

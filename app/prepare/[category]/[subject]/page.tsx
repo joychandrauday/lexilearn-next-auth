@@ -25,9 +25,9 @@ export async function generateMetadata({
   const { category, subject } = await params;
   const cat = getCategory(category);
   const subj = getPrepareSubject(subject);
-  if (!cat || !subj) return { title: 'প্রস্তুতি | OwlPrep' };
+  if (!cat || !subj) return { title: 'প্রস্তুতি' };
   return {
-    title: `${cat.labelBn} পরীক্ষায় ${subj.labelBn} — সবচেয়ে বেশি আসা টপিক | OwlPrep`,
+    title: `${cat.labelBn} পরীক্ষায় ${subj.labelBn} — সবচেয়ে বেশি আসা টপিক`,
     description: `বিগত বছরের প্রশ্ন গুনে সাজানো ${subj.labelBn} এর টপিক তালিকা: কোন টপিক থেকে কত প্রশ্ন, কতটা পেপারে এসেছে, আর নোট ও টেস্টের লিংক।`,
   };
 }

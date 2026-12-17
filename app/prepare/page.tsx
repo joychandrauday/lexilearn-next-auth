@@ -10,7 +10,7 @@ import WeakTestButton from '../../components/prepare/WeakTestButton';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'পরীক্ষার প্রস্তুতি — ব্যাংক, বিসিএস, এনটিআরসিএ, প্রাইমারি ও সরকারি চাকরি | OwlPrep',
+  title: 'পরীক্ষার প্রস্তুতি — ব্যাংক, বিসিএস, এনটিআরসিএ, প্রাইমারি ও সরকারি চাকরি',
   description:
     'এক জায়গায় সব সরকারি চাকরির প্রস্তুতি: নম্বর বণ্টন, সবচেয়ে বেশি আসা টপিক, বিগত বছরের যাচাই করা প্রশ্ন, টপিক টেস্ট আর আসল পরীক্ষার মতো ফুল মক।',
   alternates: { canonical: 'https://growwithowl.com/prepare' },

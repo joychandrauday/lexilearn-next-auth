@@ -33,10 +33,10 @@ export async function generateMetadata({
   const { category, subject, topic } = await params;
   const cat = getCategory(category);
   const t = getPrepareTopic(topic);
-  if (!cat || !t) return { title: 'প্রস্তুতি | OwlPrep' };
+  if (!cat || !t) return { title: 'প্রস্তুতি' };
   const topicEn = topicDisplayLabel(t);
   return {
-    title: `${cat.labelBn} পরীক্ষায় ${topicEn} — বিগত বছরের প্রশ্ন ও নোট | OwlPrep`,
+    title: `${cat.labelBn} পরীক্ষায় ${topicEn} — বিগত বছরের প্রশ্ন ও নোট`,
     description: `${topicEn}: বিগত বছরের যাচাই করা প্রশ্ন, দরকারি ট্রিকস, সাধারণ ফাঁদ আর টপিক টেস্ট — ${cat.labelBn} প্রস্তুতির জন্য এক পেজে।`,
     alternates: { canonical: `https://growwithowl.com/prepare/${category}/${subject}/${topic}` },
     openGraph: {

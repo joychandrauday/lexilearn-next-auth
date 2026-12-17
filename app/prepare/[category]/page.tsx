@@ -30,9 +30,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { category } = await params;
   const cat = getCategory(category);
-  if (!cat) return { title: 'প্রস্তুতি | OwlPrep' };
+  if (!cat) return { title: 'প্রস্তুতি' };
   return {
-    title: `${cat.labelBn} পরীক্ষার প্রস্তুতি — নম্বর বণ্টন, টপিক ও মক টেস্ট | OwlPrep`,
+    title: `${cat.labelBn} পরীক্ষার প্রস্তুতি — নম্বর বণ্টন, টপিক ও মক টেস্ট`,
     description: `${cat.labelBn} পরীক্ষার নম্বর বণ্টন, সবচেয়ে বেশি আসা টপিক, বিগত বছরের যাচাই করা প্রশ্ন আর ফুল মক টেস্ট — এক জায়গায়।`,
   };
 }

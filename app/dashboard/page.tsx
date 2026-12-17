@@ -130,7 +130,7 @@ export default function StudentDashboardPage() {
                   <span className="text-2xl font-black text-emerald-600">
                     {hfStats?.masteredCount || 0}
                   </span>
-                  <span className="text-xs text-slate-400 font-bold"> / {hfStats?.totalWords || 331}</span>
+                  <span className="text-xs text-slate-400 font-bold"> / {hfStats?.totalWords ?? 0}</span>
                 </div>
               </div>
 

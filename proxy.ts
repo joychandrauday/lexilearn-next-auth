@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { getToken } from 'next-auth/jwt';
+import { isAdminEmail } from './lib/config/admin';
 
 const PROTECTED_PREFIXES = [
   '/dashboard',
@@ -8,7 +10,34 @@ const PROTECTED_PREFIXES = [
   '/profile',
 ];
 
-export function proxy(request: NextRequest) {
+async function getAdminIdentity(request: NextRequest) {
+  const isSecure = request.nextUrl.protocol === 'https:';
+  const cookieName = isSecure ? '__Secure-authjs.session-token' : 'authjs.session-token';
+
+  try {
+    const token = await getToken({
+      req: request,
+      secret: process.env.NEXTAUTH_SECRET,
+      cookieName,
+      salt: cookieName,
+      secureCookie: isSecure,
+    });
+    if (!token) return null;
+
+    const email = String(token.email || '').toLowerCase().trim();
+    const role = String((token as any).role || '').toUpperCase();
+    const configuredAdmin = (process.env.ADMIN_EMAIL || '').toLowerCase().trim();
+
+    const isAdmin =
+      role === 'ADMIN' || isAdminEmail(email) || (!!configuredAdmin && email === configuredAdmin);
+
+    return isAdmin ? { email } : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // 1. API CORS handling
@@ -22,6 +51,15 @@ export function proxy(request: NextRequest) {
       return response;
     }
 
+    // Admin APIs require an authenticated admin (the password login endpoint
+    // is exempt because it is how that session can be established).
+    if (pathname.startsWith('/api/admin') && pathname !== '/api/admin/auth') {
+      const admin = await getAdminIdentity(request);
+      if (!admin) {
+        return NextResponse.json({ error: 'অ্যাডমিন অনুমতি নেই' }, { status: 403 });
+      }
+    }
+
     const response = NextResponse.next();
     response.headers.set('Access-Control-Allow-Origin', '*');
     response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS, PATCH');
@@ -29,7 +67,16 @@ export function proxy(request: NextRequest) {
     return response;
   }
 
-  // 2. Student Route Protection
+  // 2. Admin UI
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    const admin = await getAdminIdentity(request);
+    if (!admin) {
+      return NextResponse.redirect(new URL('/', request.url));
+    }
+    return NextResponse.next();
+  }
+
+  // 3. Student Route Protection
   const isProtected = PROTECTED_PREFIXES.some((prefix) => pathname.startsWith(prefix));
   if (isProtected) {
     const sessionToken =
@@ -51,6 +98,8 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     '/api/:path*',
+    '/admin/:path*',
+    '/admin',
     '/dashboard/:path*',
     '/dashboard',
     '/high-frequency-333/:path*',

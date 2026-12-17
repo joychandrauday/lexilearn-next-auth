@@ -17,7 +17,7 @@ export interface ExamTrickPair {
 export const FALLBACK_EXAM_TRICKS: ExamTrickPair[] = [
   {
     id: 'trick-ci-si-subjunctive',
-    examTag: 'BB AD & ৪৪-৪৬তম বিসিএস',
+    examTag: 'বাংলাদেশ ব্যাংক ও বিসিএস',
     mathTrick: {
       title: '📐 ব্যাংক গণিত: ২ বছরের CI ও SI পার্থক্য',
       tag: '৫ সেকেন্ডের ট্রিক',
@@ -37,7 +37,7 @@ export const FALLBACK_EXAM_TRICKS: ExamTrickPair[] = [
   },
   {
     id: 'trick-work-inversion',
-    examTag: '৪৭তম বিসিএস ও কম্বাইন্ড ৮ ব্যাংক',
+    examTag: 'বিসিএস ও কম্বাইন্ড ব্যাংক প্রস্তুতি',
     mathTrick: {
       title: '📐 ব্যাংক গণিত: দুই শ্রমিকের যৌথ কাজের সময়',
       tag: 'ঐকিক নিয়ম শর্টকাট',
@@ -77,7 +77,7 @@ export const FALLBACK_EXAM_TRICKS: ExamTrickPair[] = [
   },
   {
     id: 'trick-boats-dangling',
-    examTag: '৪৪-৪৬তম বিসিএস ও অফিসার ক্যাশ',
+    examTag: 'বিসিএস ও ব্যাংক অফিসার প্রস্তুতি',
     mathTrick: {
       title: '📐 ব্যাংক গণিত: স্থির পানিতে নৌকার বেগ',
       tag: 'স্রোতের গতিবেগ ট্রিক',

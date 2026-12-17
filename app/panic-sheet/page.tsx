@@ -69,20 +69,20 @@ export default function PanicSheetPage() {
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 font-sans print:p-0 print:m-0">
       {/* Top Banner (Hidden on print) */}
-      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-8 rounded-3xl shadow-xl mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 print:hidden">
+      <div className="bg-cream rounded-3xl p-8 border border-line shadow-sm mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 print:hidden">
         <div>
-          <span className="bg-indigo-500/30 text-indigo-200 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block border border-indigo-400/30">
+          <span className="bg-primary-tint text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block border border-teal-200">
             পরীক্ষার আগের রাতের শিট • Exam-Eve Panic Sheet
           </span>
-          <h1 className="text-3xl md:text-4xl font-black mb-1">লাস্ট নাইট রিভিশন শিট</h1>
-          <p className="text-indigo-200/80 text-sm max-w-xl font-normal">
+          <h1 className="text-3xl md:text-4xl font-black mb-1 text-ink">লাস্ট নাইট রিভিশন শিট</h1>
+          <p className="text-muted text-sm max-w-xl font-normal">
             পরীক্ষার আগের রাতে বা সকালে হলে প্রবেশের পূর্বে আপনার দুর্বল বিষয়, ভুল প্রশ্ন ও
             বুকমার্ক করা গুরুত্বপূর্ণ শব্দসমূহ এক নজরে রিভিশন দিন।
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-2 bg-white/10 px-3 py-2 rounded-xl text-xs font-bold">
+          <div className="flex items-center gap-2 bg-white border border-line px-3 py-2 rounded-xl text-xs font-bold text-ink">
             <span>অর্থ লুকান:</span>
             <Switch
               size="small"
@@ -96,7 +96,7 @@ export default function PanicSheetPage() {
             icon={<PrinterOutlined />}
             size="large"
             onClick={handlePrint}
-            className="bg-emerald-600 hover:!bg-emerald-500 font-bold rounded-xl h-11"
+            className="font-bold rounded-xl h-11"
           >
             প্রিন্ট / PDF সেভ
           </Button>

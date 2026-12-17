@@ -19,6 +19,8 @@ import { useSession } from 'next-auth/react';
 import { isAdminEmail } from '../../../lib/config/admin';
 import WordByLanguageModal from './WordByLanguageModal';
 import { toast } from 'sonner';
+import { triggerAuthRequest } from '../../../lib/config/site';
+import { formatBanglaNumber } from '../../../lib/format';
 
 const POPULAR_LANGUAGES = [
   'পর্তুগিজ',
@@ -124,6 +126,10 @@ const WordSourceManager = () => {
 
   // Create or update word
   const handleSave = async (values: any) => {
+    if (!session?.user?.email) {
+      triggerAuthRequest();
+      return;
+    }
     setSubmitLoading(true);
     const method = editingId ? 'PUT' : 'POST';
     const url = editingId ? `/api/wordsource/${editingId}` : '/api/wordsource';
@@ -132,7 +138,6 @@ const WordSourceManager = () => {
       sourceLanguage: Array.isArray(values.sourceLanguage)
         ? values.sourceLanguage[0]
         : values.sourceLanguage,
-      userEmail: session?.user?.email || 'community@lexilearn.com',
     };
 
     try {
@@ -270,12 +275,15 @@ const WordSourceManager = () => {
             record.userEmail !== 'community@lexilearn.com' &&
             session?.user?.email === record.userEmail);
 
+        // Guests and non-owners never see edit/delete controls.
+        if (!isOwner) return null;
+
         return (
           <Space size="small">
             <Button
               type="text"
               size="small"
-              icon={<EditOutlined className="text-blue-600" />}
+              icon={<EditOutlined className="text-primary" />}
               onClick={() => {
                 setEditingId(record._id);
                 form.setFieldsValue({
@@ -343,11 +351,15 @@ const WordSourceManager = () => {
               size="large"
               icon={<PlusOutlined />}
               onClick={() => {
+                if (!session?.user?.email) {
+                  triggerAuthRequest();
+                  return;
+                }
                 setEditingId(null);
                 form.resetFields();
                 setIsModalOpen(true);
               }}
-              className="bg-cyan-700 hover:!bg-cyan-600 font-black rounded-xl h-11 px-5 shadow-md border-none text-white"
+              className="bg-primary hover:!bg-primary-dark font-black rounded-xl h-11 px-5 shadow-md border-none text-white"
             >
               শব্দ যোগ করুন
             </Button>
@@ -412,7 +424,7 @@ const WordSourceManager = () => {
 
             <div className="text-xs text-gray-500 flex items-center gap-2">
               <span className="bg-emerald-50 text-emerald-800 font-bold px-2.5 py-1 rounded-lg border border-emerald-100">
-                ✓ ১৬০+ অথেনটিক শব্দ তালিকাভুক্ত
+                ✓ {formatBanglaNumber(pagination.total)} টি শব্দ তালিকাভুক্ত
               </span>
             </div>
           </div>

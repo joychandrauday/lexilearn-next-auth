@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectDb } from '../../../../../lib/db';
+import { auth } from '../../../../../lib/auth';
 import FeedPost from '../../../../../lib/models/FeedPost';
 import Word from '../../../../../lib/models/Word';
 
@@ -11,12 +12,22 @@ export async function POST(
     await connectDb();
     const { id } = await params;
     const body = await req.json();
-    const { action, userEmail = 'anonymous@lexilearn.com', optionIndex } = body;
+    const { action, optionIndex } = body;
+
+    const session = await auth();
+    const sessionEmail = session?.user?.email?.toLowerCase().trim();
 
     const post = await FeedPost.findById(id);
     if (!post) {
       return NextResponse.json({ error: 'পোস্ট খুঁজে পাওয়া যায়নি' }, { status: 404 });
     }
+
+    // Views are anonymous; every other action persists an identity and
+    // therefore requires a real login.
+    if (action !== 'view' && !sessionEmail) {
+      return NextResponse.json({ error: 'এই কাজটি করতে লগইন করুন' }, { status: 401 });
+    }
+    const userEmail = sessionEmail || '';
 
     if (action === 'like') {
       const alreadyLiked = post.likedBy?.includes(userEmail);
@@ -58,6 +69,17 @@ export async function POST(
       if (optionIndex === undefined || optionIndex === null) {
         return NextResponse.json({ error: 'optionIndex আবশ্যক' }, { status: 400 });
       }
+      if (!post.mcqData) {
+        return NextResponse.json({ error: 'এই পোস্টে কোনো প্রশ্ন নেই' }, { status: 400 });
+      }
+      const votedBy = post.mcqData?.votedBy || [];
+      if (votedBy.includes(userEmail)) {
+        return NextResponse.json({ error: 'আপনি ইতিমধ্যে এই প্রশ্নের উত্তর দিয়েছেন' }, { status: 409 });
+      }
+      votedBy.push(userEmail);
+      post.mcqData.votedBy = votedBy;
+      post.markModified('mcqData.votedBy');
+
       const key = String(optionIndex);
       const currentVotes = post.mcqData?.userVotes || new Map();
       const existingCount = currentVotes instanceof Map ? currentVotes.get(key) || 0 : (currentVotes as any)[key] || 0;

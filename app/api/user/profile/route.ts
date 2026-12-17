@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectDb } from '../../../../lib/db';
+import { auth } from '../../../../lib/auth';
 import UserProfile from '../../../../lib/models/UserProfile';
 import UserProgress from '../../../../lib/models/UserProgress';
 import Word from '../../../../lib/models/Word';
@@ -7,15 +8,13 @@ import AspirantItem from '../../../../lib/models/AspirantItem';
 
 export async function GET(req: NextRequest) {
   try {
-    await connectDb();
-    const { searchParams } = new URL(req.url);
-    const email = searchParams.get('email');
-
-    if (!email) {
-      return NextResponse.json({ error: 'Email is required' }, { status: 400 });
+    const session = await auth();
+    const cleanEmail = session?.user?.email?.toLowerCase().trim();
+    if (!cleanEmail) {
+      return NextResponse.json({ error: 'লগইন আবশ্যক' }, { status: 401 });
     }
 
-    const cleanEmail = email.toLowerCase().trim();
+    await connectDb();
 
     let profile = await UserProfile.findOne({ email: cleanEmail }).lean();
 
@@ -65,15 +64,15 @@ export async function GET(req: NextRequest) {
 
 export async function PUT(req: NextRequest) {
   try {
-    await connectDb();
-    const body = await req.json();
-    const { email, name, image, targetExam, preparationStage, district, institution, phone, address, dailyGoal, bio } = body;
-
-    if (!email) {
-      return NextResponse.json({ error: 'Email is required' }, { status: 400 });
+    const session = await auth();
+    const cleanEmail = session?.user?.email?.toLowerCase().trim();
+    if (!cleanEmail) {
+      return NextResponse.json({ error: 'লগইন আবশ্যক' }, { status: 401 });
     }
 
-    const cleanEmail = email.toLowerCase().trim();
+    await connectDb();
+    const body = await req.json();
+    const { name, image, targetExam, preparationStage, district, institution, phone, address, dailyGoal, bio } = body;
 
     const updatedProfile = await UserProfile.findOneAndUpdate(
       { email: cleanEmail },

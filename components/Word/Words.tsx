@@ -199,6 +199,13 @@ const Words: React.FC = () => {
 
   // Add word (reusing existing word if already in db)
   const handleAddWord = async (values: any) => {
+    if (!session?.user?.email) {
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('lexi:request_auth'));
+      }
+      toast.info('শব্দ যোগ করতে অনুগ্রহ করে লগইন বা রেজিস্টার করুন');
+      return;
+    }
     setAdding(true);
     try {
       const wordClean = values.word.trim();
@@ -208,7 +215,6 @@ const Words: React.FC = () => {
         exam: values.exam || 'bcs',
         examTag: values.examTag?.trim() || undefined,
         mnemonic: values.mnemonic?.trim() || undefined,
-        userEmail: session?.user?.email || 'community@lexilearn.com',
       };
 
       const res = await axios.post('/api/words', payload);
@@ -783,7 +789,7 @@ const Words: React.FC = () => {
           <div className="flex items-center gap-2 overflow-x-auto pt-4 pb-1 scrollbar-none">
             {[
               { key: 'all', label: `সকল শব্দ (${meta.total})` },
-              { key: 'barron-333', label: `Barron's 333 (${meta.barronCount || 331})` },
+              { key: 'barron-333', label: `Barron's 333${meta.barronCount ? ` (${meta.barronCount})` : ''}` },
               { key: 'repeated', label: `মোস্ট রিপিটেড শব্দ (${meta.repeatedCount})` },
               { key: 'verified', label: `ভেরিফাইড শব্দকোষ (${meta.verifiedCount})` },
               ...(session?.user?.email

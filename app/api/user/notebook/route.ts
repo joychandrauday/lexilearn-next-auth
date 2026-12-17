@@ -102,19 +102,6 @@ export async function GET(req: NextRequest) {
 
     let items = await AspirantItem.find(filter).sort({ createdAt: -1 }).lean();
 
-    // If brand new user with 0 items, seed starter high-yield prep items
-    if (items.length === 0 && !search && (!subject || subject === 'all')) {
-      const existingCount = await AspirantItem.countDocuments({ userEmail: cleanEmail });
-      if (existingCount === 0) {
-        const seeded = STARTER_PREP_ITEMS.map((item) => ({
-          ...item,
-          userEmail: cleanEmail,
-        }));
-        await AspirantItem.insertMany(seeded);
-        items = await AspirantItem.find(filter).sort({ createdAt: -1 }).lean();
-      }
-    }
-
     // Aggregated telemetry for aspirant
     const totalCount = await AspirantItem.countDocuments({ userEmail: cleanEmail });
     const masteredCount = await AspirantItem.countDocuments({ userEmail: cleanEmail, isMastered: true });

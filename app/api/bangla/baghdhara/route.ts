@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectDb } from '../../../../lib/db';
+import { auth } from '../../../../lib/auth';
 import Baghdhara from '../../../../lib/models/Baghdhara';
 
 function escapeRegex(str: string) {
@@ -114,6 +115,12 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    const session = await auth();
+    const email = session?.user?.email?.toLowerCase().trim();
+    if (!email) {
+      return NextResponse.json({ error: 'বাগধারা যোগ করতে লগইন করুন' }, { status: 401 });
+    }
+
     await connectDb();
     const body = await req.json();
 
@@ -131,6 +138,7 @@ export async function POST(req: NextRequest) {
     const count = await Baghdhara.countDocuments();
     const created = await Baghdhara.create({
       ...body,
+      userEmail: email,
       serial: count + 1,
       idiom: cleanIdiom,
       meaning: body.meaning.trim(),

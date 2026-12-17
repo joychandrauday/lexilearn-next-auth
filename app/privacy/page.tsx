@@ -197,41 +197,38 @@ export default function PrivacyPage() {
     <div className="min-h-screen bg-slate-50 font-sans text-slate-800 py-10 sm:py-12 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto space-y-8">
         {/* Hero */}
-        <div className="bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 rounded-3xl p-7 sm:p-12 text-white border border-emerald-500/20 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
-
+        <div className="bg-cream rounded-3xl p-7 sm:p-12 border border-line shadow-sm relative overflow-hidden">
           <div className="relative z-10 space-y-5">
-            <div className="inline-flex items-center gap-2 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] sm:text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full">
-              <ShieldCheck className="w-3.5 h-3.5 text-amber-300" />
+            <div className="inline-flex items-center gap-2 bg-primary-tint text-primary border border-teal-200 text-[11px] sm:text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full">
+              <ShieldCheck className="w-3.5 h-3.5 text-primary" />
               <span>গোপনীয়তা ও নিরাপত্তা নীতি</span>
             </div>
 
             <div className="space-y-3">
-              <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight m-0">
+              <h1 className="text-3xl sm:text-5xl font-black text-ink tracking-tight leading-tight m-0">
                 আপনার ডেটা,{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-amber-300">
+                <span className="text-primary">
                   আপনার নিয়ন্ত্রণে
                 </span>
               </h1>
-              <p className="text-xs sm:text-base text-slate-300 max-w-2xl leading-relaxed font-normal">
-                <strong className="text-white">{siteConfig.fullName}</strong> আপনার বিশ্বাসকে গুরুত্ব দেয়। এই নীতিতে
+              <p className="text-xs sm:text-base text-muted max-w-2xl leading-relaxed font-normal">
+                <strong className="text-ink">{siteConfig.fullName}</strong> আপনার বিশ্বাসকে গুরুত্ব দেয়। এই নীতিতে
                 স্পষ্ট ভাষায় বলা হয়েছে—আমরা কী তথ্য সংগ্রহ করি, কেন করি, কীভাবে সুরক্ষিত রাখি এবং আপনি কীভাবে নিজের
                 ডেটার নিয়ন্ত্রণ রাখতে পারেন।
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] sm:text-xs font-semibold">
-              <span className="inline-flex items-center gap-1.5 bg-white/10 border border-white/10 px-3 py-1.5 rounded-full text-slate-200">
-                <CalendarDays className="w-3.5 h-3.5 text-emerald-300" />
+              <span className="inline-flex items-center gap-1.5 bg-white border border-line px-3 py-1.5 rounded-full text-ink">
+                <CalendarDays className="w-3.5 h-3.5 text-primary" />
                 কার্যকর: {LAST_UPDATED}
               </span>
-              <span className="inline-flex items-center gap-1.5 bg-white/10 border border-white/10 px-3 py-1.5 rounded-full text-slate-200">
-                <FileText className="w-3.5 h-3.5 text-amber-300" />
+              <span className="inline-flex items-center gap-1.5 bg-white border border-line px-3 py-1.5 rounded-full text-ink">
+                <FileText className="w-3.5 h-3.5 text-accent" />
                 সংস্করণ {POLICY_VERSION}
               </span>
-              <span className="inline-flex items-center gap-1.5 bg-white/10 border border-white/10 px-3 py-1.5 rounded-full text-slate-200">
-                <Clock className="w-3.5 h-3.5 text-teal-300" />
+              <span className="inline-flex items-center gap-1.5 bg-white border border-line px-3 py-1.5 rounded-full text-ink">
+                <Clock className="w-3.5 h-3.5 text-primary" />
                 পড়ার সময়: প্রায় ৭ মিনিট
               </span>
             </div>
@@ -310,7 +307,7 @@ export default function PrivacyPage() {
               className="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-9 border border-gray-200 shadow-xs space-y-4"
             >
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xs font-black shrink-0">
+                <span className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center text-xs font-black shrink-0">
                   ১
                 </span>
                 <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight m-0">এই নীতির পরিধি</h2>
@@ -344,7 +341,7 @@ export default function PrivacyPage() {
               className="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-9 border border-gray-200 shadow-xs space-y-5"
             >
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xs font-black shrink-0">
+                <span className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center text-xs font-black shrink-0">
                   ২
                 </span>
                 <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight m-0">
@@ -401,7 +398,7 @@ export default function PrivacyPage() {
               className="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-9 border border-gray-200 shadow-xs space-y-4"
             >
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xs font-black shrink-0">
+                <span className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center text-xs font-black shrink-0">
                   ৩
                 </span>
                 <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight m-0">
@@ -450,7 +447,7 @@ export default function PrivacyPage() {
               className="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-9 border border-gray-200 shadow-xs space-y-4"
             >
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xs font-black shrink-0">
+                <span className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center text-xs font-black shrink-0">
                   ৪
                 </span>
                 <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight m-0">
@@ -502,7 +499,7 @@ export default function PrivacyPage() {
               className="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-9 border border-gray-200 shadow-xs space-y-4"
             >
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xs font-black shrink-0">
+                <span className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center text-xs font-black shrink-0">
                   ৫
                 </span>
                 <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight m-0">
@@ -553,7 +550,7 @@ export default function PrivacyPage() {
               className="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-9 border border-gray-200 shadow-xs space-y-4"
             >
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xs font-black shrink-0">
+                <span className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center text-xs font-black shrink-0">
                   ৬
                 </span>
                 <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight m-0">তথ্যের নিরাপত্তা</h2>
@@ -585,7 +582,7 @@ export default function PrivacyPage() {
               className="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-9 border border-gray-200 shadow-xs space-y-4"
             >
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xs font-black shrink-0">
+                <span className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center text-xs font-black shrink-0">
                   ৭
                 </span>
                 <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight m-0">
@@ -636,7 +633,7 @@ export default function PrivacyPage() {
               className="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-9 border border-gray-200 shadow-xs space-y-4"
             >
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xs font-black shrink-0">
+                <span className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center text-xs font-black shrink-0">
                   ৮
                 </span>
                 <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight m-0">আপনার অধিকার</h2>
@@ -685,7 +682,7 @@ export default function PrivacyPage() {
               className="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-9 border border-gray-200 shadow-xs space-y-4"
             >
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xs font-black shrink-0">
+                <span className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center text-xs font-black shrink-0">
                   ৯
                 </span>
                 <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight m-0">
@@ -712,7 +709,7 @@ export default function PrivacyPage() {
               className="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-9 border border-gray-200 shadow-xs space-y-4"
             >
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xs font-black shrink-0">
+                <span className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center text-xs font-black shrink-0">
                   ১০
                 </span>
                 <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight m-0">নীতির পরিবর্তন</h2>
@@ -733,18 +730,17 @@ export default function PrivacyPage() {
             {/* 11. Contact */}
             <section
               id="contact"
-              className="scroll-mt-24 bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 rounded-3xl p-6 sm:p-9 text-white border border-emerald-500/20 shadow-xl space-y-4 relative overflow-hidden"
+              className="scroll-mt-24 bg-cream rounded-3xl p-6 sm:p-9 border border-line shadow-sm space-y-4 relative overflow-hidden"
             >
-              <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
               <div className="relative z-10 space-y-4">
                 <div className="flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-xs font-black shrink-0">
+                  <span className="w-8 h-8 rounded-xl bg-primary text-white flex items-center justify-center text-xs font-black shrink-0">
                     ১১
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight m-0">যোগাযোগ করুন</h2>
+                  <h2 className="text-xl sm:text-2xl font-black text-ink tracking-tight m-0">যোগাযোগ করুন</h2>
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed m-0">
+                <p className="text-xs sm:text-sm text-muted leading-relaxed m-0">
                   গোপনীয়তা, ডেটা অ্যাক্সেস, সংশোধন বা মুছে ফেলার যেকোনো প্রশ্নে আমাদের লিখুন। আমরা প্রতিটি অনুরোধ
                   গুরুত্বের সঙ্গে দেখি।
                 </p>
@@ -752,14 +748,14 @@ export default function PrivacyPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <a
                     href={`mailto:${siteConfig.links.supportEmail}`}
-                    className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/10 border border-white/15 hover:bg-white/15 transition-colors"
+                    className="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-line hover:border-primary transition-colors"
                   >
-                    <Mail className="w-4 h-4 text-emerald-300 shrink-0" />
+                    <Mail className="w-4 h-4 text-primary shrink-0" />
                     <div>
-                      <span className="block text-[10px] uppercase tracking-wider text-slate-400 font-bold">
+                      <span className="block text-[10px] uppercase tracking-wider text-muted font-bold">
                         সাধারণ ও গোপনীয়তা সহায়তা
                       </span>
-                      <span className="block text-xs font-bold text-white break-all">
+                      <span className="block text-xs font-bold text-ink break-all">
                         {siteConfig.links.supportEmail}
                       </span>
                     </div>
@@ -767,32 +763,32 @@ export default function PrivacyPage() {
 
                   <a
                     href={`mailto:${siteConfig.links.adminEmail}`}
-                    className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/10 border border-white/15 hover:bg-white/15 transition-colors"
+                    className="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-line hover:border-primary transition-colors"
                   >
-                    <ShieldCheck className="w-4 h-4 text-amber-300 shrink-0" />
+                    <ShieldCheck className="w-4 h-4 text-accent shrink-0" />
                     <div>
-                      <span className="block text-[10px] uppercase tracking-wider text-slate-400 font-bold">
+                      <span className="block text-[10px] uppercase tracking-wider text-muted font-bold">
                         ডেটা সুরক্ষা ও আইনি বিষয়
                       </span>
-                      <span className="block text-xs font-bold text-white break-all">
+                      <span className="block text-xs font-bold text-ink break-all">
                         {siteConfig.links.adminEmail}
                       </span>
                     </div>
                   </a>
                 </div>
 
-                <p className="text-[11px] sm:text-xs text-slate-300 leading-relaxed m-0">
+                <p className="text-[11px] sm:text-xs text-muted leading-relaxed m-0">
                   সেবা ব্যবহারের নিয়ম ও দায়বদ্ধতার জন্য আমাদের{' '}
                   <Link
                     href="/terms"
-                    className="font-bold text-amber-300 underline underline-offset-2 hover:text-amber-200"
+                    className="font-bold text-primary underline underline-offset-2 hover:text-primary-dark"
                   >
                     ব্যবহারের শর্তাবলী
                   </Link>{' '}
                   পড়ে নিন।
                 </p>
 
-                <p className="text-[11px] text-slate-400 leading-relaxed m-0">
+                <p className="text-[11px] text-muted leading-relaxed m-0">
                   {siteConfig.parentBrand} (OwlPrep) • ঢাকা, বাংলাদেশ • সর্বশেষ আপডেট: {LAST_UPDATED}
                 </p>
               </div>

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { todayDhaka } from '../../../lib/date-dhaka';
+import { addDays, todayDhaka } from '../../../lib/date-dhaka';
 import { connectDb } from '../../../lib/db';
 import StudyRoutine, { IStudyRoutine } from '../../../lib/models/StudyRoutine';
 import UserProfile from '../../../lib/models/UserProfile';
@@ -52,26 +52,17 @@ const DEFAULT_RECOMMENDED_TASKS = [
   },
 ];
 
-const TARGET_EXAMS = [
-  {
-    name: '47th BCS Preliminary',
-    targetDate: '2026-12-11',
-    cadreCategory: 'General & Technical',
-    color: 'emerald',
-  },
-  {
-    name: 'Combined 9 Banks Senior Officer',
-    targetDate: '2026-11-27',
-    cadreCategory: 'Banking Officer',
-    color: 'blue',
-  },
-  {
-    name: '19th NTRCA Preliminary',
-    targetDate: '2026-12-25',
-    cadreCategory: 'Teacher Recruitment',
-    color: 'purple',
-  },
-];
+// Exam countdowns must come from verified official dates with a source link and
+// a last-verified date. Until such a source is wired in, nothing is shown
+// (previously hard-coded dates produced unsourced "0 days left" cards).
+const TARGET_EXAMS: {
+  name: string;
+  targetDate: string;
+  cadreCategory: string;
+  color: string;
+  sourceUrl?: string;
+  lastVerified?: string;
+}[] = [];
 
 export async function GET(req: NextRequest) {
   try {
@@ -80,31 +71,17 @@ export async function GET(req: NextRequest) {
 
     const todayStr = todayDhaka();
     const date = searchParams.get('date') || todayStr;
-    const userEmail = (searchParams.get('userEmail') || 'community@lexilearn.com')
-      .toLowerCase()
-      .trim();
-
-    let routine = await StudyRoutine.findOne({ userEmail, date });
-
-    if (!routine) {
-      routine = await StudyRoutine.create({
-        userEmail,
-        date,
-        targetExam: '47th BCS Preliminary',
-        tasks: DEFAULT_RECOMMENDED_TASKS,
-        completedCount: 0,
-        totalTasks: DEFAULT_RECOMMENDED_TASKS.length,
-        isAllCompleted: false,
-        focusMinutes: 0,
-      });
+    const userEmail = searchParams.get('userEmail')?.toLowerCase().trim();
+    if (!userEmail) {
+      return NextResponse.json({ success: false, error: 'userEmail আবশ্যক' }, { status: 400 });
     }
+
+    const routine = await StudyRoutine.findOne({ userEmail, date });
 
     // Fetch user profile and past 7 days history in parallel
     const pastDays: string[] = [];
     for (let i = 6; i >= 0; i--) {
-      const d = new Date();
-      d.setDate(d.getDate() - i);
-      pastDays.push(d.toISOString().split('T')[0]);
+      pastDays.push(addDays(todayStr, -i));
     }
 
     const [profile, pastRoutines] = await Promise.all([
@@ -172,17 +149,28 @@ export async function POST(req: NextRequest) {
     const todayStr = date || todayDhaka();
     let routine = await StudyRoutine.findOne({ userEmail: cleanEmail, date: todayStr });
 
+    // Never silently seed a plan on first visit. A routine is created empty on
+    // first real action, or filled with the starter plan only when the user
+    // explicitly asks for it.
     if (!routine) {
+      const starter = action === 'create-starter-plan';
       routine = await StudyRoutine.create({
         userEmail: cleanEmail,
         date: todayStr,
-        targetExam: '47th BCS Preliminary',
-        tasks: DEFAULT_RECOMMENDED_TASKS,
+        tasks: starter ? DEFAULT_RECOMMENDED_TASKS : [],
         completedCount: 0,
-        totalTasks: DEFAULT_RECOMMENDED_TASKS.length,
+        totalTasks: starter ? DEFAULT_RECOMMENDED_TASKS.length : 0,
         isAllCompleted: false,
         focusMinutes: 0,
       });
+
+      if (starter) {
+        return NextResponse.json({
+          success: true,
+          routine,
+          message: 'আজকের শুরুর প্ল্যান তৈরি হয়েছে। প্রয়োজনমতো টাস্ক যোগ বা বাদ দিন।',
+        });
+      }
     }
 
     // 1. TOGGLE TASK COMPLETION

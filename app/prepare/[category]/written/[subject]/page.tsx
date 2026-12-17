@@ -83,7 +83,7 @@ export async function generateMetadata({
   const { category, subject } = await params;
   const cat = getCategory(category);
   return {
-    title: cat ? `${cat.labelBn} লিখিত — ${subject} | OwlPrep প্রস্তুতি` : 'লিখিত প্রস্তুতি | OwlPrep',
+    title: cat ? `${cat.labelBn} লিখিত — ${subject}` : 'লিখিত প্রস্তুতি',
     description: 'বিসিএস লিখিত পরীক্ষার বিষয়ভিত্তিক নম্বর বণ্টন, সিলেবাস টপিক ও লেখার অনুশীলন।',
   };
 }

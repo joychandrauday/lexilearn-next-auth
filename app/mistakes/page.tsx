@@ -113,21 +113,21 @@ export default function MistakeVaultPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-8 font-sans">
       {/* Banner */}
-      <div className="bg-gradient-to-r from-rose-700 via-rose-800 to-slate-900 rounded-3xl p-8 mb-6 text-white shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="bg-cream rounded-3xl p-8 mb-6 border border-line shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <span className="bg-rose-500/20 text-rose-200 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block border border-rose-400/30">
+          <span className="bg-primary-tint text-primary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2 inline-block border border-teal-200">
             স্মার্ট এরর ব্যাংক • Mistake Vault
           </span>
-          <h1 className="text-3xl md:text-4xl font-black mb-1">ভুল ব্যাংক</h1>
-          <p className="text-rose-100/90 text-sm max-w-lg leading-relaxed font-normal">
+          <h1 className="text-3xl md:text-4xl font-black mb-1 text-ink">ভুল ব্যাংক</h1>
+          <p className="text-muted text-sm max-w-lg leading-relaxed font-normal">
             কুইজ ও ফ্ল্যাশ কার্ডে যে শব্দ বা প্রশ্নগুলো ভুল করেছেন, সেগুলো এখানে সংরক্ষিত থাকে।
             পরীক্ষার আগে এগুলো রিভিশন দিয়ে শতভাগ প্রস্তুতি নিশ্চিত করুন।
           </p>
         </div>
 
-        <div className="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20 text-center min-w-[130px]">
-          <span className="text-xs text-rose-200 font-bold block">আজ রিভিউ বাকি</span>
-          <span className="text-3xl font-black text-white">
+        <div className="bg-white p-4 rounded-2xl border border-line text-center min-w-[130px]">
+          <span className="text-xs text-muted font-bold block">আজ রিভিউ বাকি</span>
+          <span className="text-3xl font-black text-primary">
             {activeTab === 'unresolved' ? toBnDigits(dueCount) : '—'}
           </span>
           <span className="text-[10px] text-rose-200/80 block">

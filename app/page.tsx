@@ -1224,7 +1224,7 @@ export default function LandingPage() {
               <div className="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center mb-4 shadow-sm">
                 <BookmarkCheck className="w-6 h-6" />
               </div>
-              <h3 className="font-black text-lg text-slate-900 mb-2">৬৪৮+ প্রমিত বাগধারা কোষ</h3>
+              <h3 className="font-black text-lg text-slate-900 mb-2">প্রমিত বাগধারা কোষ</h3>
               <p className="text-xs text-gray-600 leading-relaxed font-normal">
                 ণ-ত্ব/ষ-ত্ব বিধান অনুযায়ী প্রমিত বানান শুদ্ধিকরণ, এবং বিগত বিসিএস/ব্যাংক পরীক্ষার আসল ট্যাগ।
               </p>
@@ -1248,7 +1248,7 @@ export default function LandingPage() {
               <Tag color="cyan" style={{ color: '#0e7490', backgroundColor: '#ecfeff', borderColor: '#a5f3fc' }} className="font-bold text-[10px] rounded-md mb-2">
                 শব্দতত্ত্ব ও ব্যুৎপত্তি
               </Tag>
-              <h3 className="font-black text-lg text-slate-900 mb-2">১৬০+ বাংলা শব্দ উৎস (কোন দেশি শব্দ)</h3>
+              <h3 className="font-black text-lg text-slate-900 mb-2">বাংলা শব্দ উৎস (কোন দেশি শব্দ)</h3>
               <p className="text-xs text-gray-600 leading-relaxed font-normal">
                 পর্তুগিজ, আরবি, ফারসি, তুর্কি, ওলন্দাজ, ফরাসি, তৎসম ও তদ্ভব শব্দের উৎস ও বিগত বিসিএস-ব্যাংক পরীক্ষার অথেনটিক প্রশ্নব্যাংক।
               </p>
@@ -1336,7 +1336,7 @@ export default function LandingPage() {
           </h3>
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
             {[
-              '৪৬তম ও ৪৭তম বিসিএস প্রিলিমিনারি ও লিখিত',
+              'বিসিএস প্রিলিমিনারি ও লিখিত',
               'বাংলাদেশ ব্যাংক সহকারী পরিচালক (AD)',
               'সমন্বিত ৮ ও ১০ ব্যাংক অফিসার / সিনিয়র অফিসার',
               'প্রাথমিক বিদ্যালয় সহকারী শিক্ষক নিয়োগ (DPE)',

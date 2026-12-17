@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectDb } from '../../../lib/db';
+import { auth } from '../../../lib/auth';
 import FeedPost, { IFeedPost } from '../../../lib/models/FeedPost';
 import { seedInitialFeedIfEmpty } from '../../../lib/feed-seeder';
 
@@ -138,6 +139,12 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    const session = await auth();
+    const sessionEmail = session?.user?.email?.toLowerCase().trim();
+    if (!sessionEmail) {
+      return NextResponse.json({ error: 'পোস্ট করতে লগইন করুন' }, { status: 401 });
+    }
+
     await connectDb();
     const body = await req.json();
 
@@ -154,15 +161,17 @@ export async function POST(req: NextRequest) {
       progressData,
     } = body;
 
-    if (!title || !author?.name || !author?.email) {
+    if (!title) {
       return NextResponse.json(
-        { error: 'পোস্টের শিরোনাম এবং লেখকের তথ্য আবশ্যক' },
+        { error: 'পোস্টের শিরোনাম আবশ্যক' },
         { status: 400 }
       );
     }
 
-    const cleanRole = author.role || 'user';
-    const isAutoApproved = cleanRole === 'admin' || cleanRole === 'lexibot';
+    // Identity and role always come from the session, never from the client body.
+    const sessionRole = String((session?.user as any)?.role || 'STUDENT').toUpperCase();
+    const cleanRole = sessionRole === 'ADMIN' ? 'admin' : 'user';
+    const isAutoApproved = cleanRole === 'admin';
     const initialStatus = isAutoApproved ? 'approved' : 'pending';
 
     const newPost = await FeedPost.create({
@@ -173,9 +182,9 @@ export async function POST(req: NextRequest) {
       category,
       difficulty,
       author: {
-        name: author.name,
-        email: author.email.toLowerCase().trim(),
-        avatar: author.avatar || '',
+        name: session?.user?.name || author?.name || sessionEmail.split('@')[0],
+        email: sessionEmail,
+        avatar: session?.user?.image || '',
         role: cleanRole,
       },
       mcqData,
@@ -200,7 +209,7 @@ export async function POST(req: NextRequest) {
       try {
         const UserProfile = (await import('../../../lib/models/UserProfile')).default;
         await UserProfile.findOneAndUpdate(
-          { email: author.email.toLowerCase().trim() },
+          { email: sessionEmail },
           {
             $inc: { contributionPoints: awardedXp, contributionsCount: 1 },
           },
@@ -226,8 +235,8 @@ export async function POST(req: NextRequest) {
               partOfSpeech: vocabData.partOfSpeech || 'noun',
               examTags: vocabData.examTags || [category.toUpperCase()],
               exam: category,
-              userEmail: author.email.toLowerCase().trim(),
-              contributedBy: author.name,
+              userEmail: sessionEmail,
+              contributedBy: session?.user?.name || sessionEmail,
               verificationStatus: 'community',
               status: initialStatus,
               verificationScore: isAutoApproved ? 90 : 80,
