@@ -492,41 +492,41 @@ export default function CampaignPage() {
   const activeQuestion = activeStage ? activeStage.questions[currentQuestionIndex] : null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-gray-900 to-black text-white px-4 py-8 pb-28 md:pb-16 font-sans">
+    <div className="min-h-screen bg-white text-ink px-4 py-8 pb-28 md:pb-16 font-sans">
       <div className="max-w-4xl mx-auto">
         {/* Header Bar */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-gray-800 pb-6 mb-8">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-line pb-6 mb-8">
           <div>
             <div className="flex items-center gap-2 mb-2">
               <Link
                 href="/"
-                className="text-gray-400 hover:text-emerald-400 flex items-center gap-1 text-sm font-semibold transition"
+                className="text-muted hover:text-primary flex items-center gap-1 text-sm font-semibold transition"
               >
                 <ArrowLeftOutlined /> হোমে ফিরুন
               </Link>
-              <span className="text-gray-600">/</span>
-              <span className="text-emerald-400 text-xs font-black uppercase tracking-wider bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded-md">
+              <span className="text-line">/</span>
+              <span className="text-primary text-xs font-black uppercase tracking-wider bg-primary-tint border border-teal-200 px-2 py-0.5 rounded-md">
                 গ্যামিফাইড জার্নি
               </span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-white flex items-center gap-3">
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-ink flex items-center gap-3">
               <span>বিসিএস সার্ভাইভার</span>
-              <TrophyOutlined className="text-2xl text-amber-400" />
+              <TrophyOutlined className="text-2xl text-warning-text" />
             </h1>
-            <p className="text-sm text-gray-400 mt-1 max-w-xl">
+            <p className="text-sm text-muted mt-1 max-w-xl">
               উপজেলা লাইব্রেরি থেকে বাংলাদেশ সচিবালয় পর্যন্ত—প্রতিটি ধাপে ৫টি হাই-ভোল্টেজ ইংলিশ
               চ্যালেঞ্জ জিতে ক্যাডার পদে নিজের উত্তরণ ঘটান।
             </p>
           </div>
 
           {/* Stars & Stats Pill */}
-          <div className="flex items-center gap-3 bg-gray-800/80 border border-gray-700/80 px-4 py-2.5 rounded-2xl shadow-lg backdrop-blur-md">
-            <div className="flex items-center gap-1.5 text-amber-400 font-black text-lg">
+          <div className="flex items-center gap-3 bg-white border border-line px-4 py-2.5 rounded-2xl shadow-sm">
+            <div className="flex items-center gap-1.5 text-warning-text font-black text-lg">
               <StarFilled className="text-xl animate-pulse" />
               <span>{totalStars} / 15</span>
             </div>
-            <div className="h-6 w-[1px] bg-gray-700" />
-            <div className="flex items-center gap-1 text-emerald-400 text-xs font-bold">
+            <div className="h-6 w-[1px] bg-line" />
+            <div className="flex items-center gap-1 text-primary text-xs font-bold">
               <TrophyOutlined className="text-sm" />
               <span>
                 {totalStars >= 12
@@ -546,7 +546,7 @@ export default function CampaignPage() {
         {/* Campaign Road Map */}
         <div className="relative py-6">
           {/* Vertical Connecting Line */}
-          <div className="absolute left-8 sm:left-1/2 top-10 bottom-10 w-1 bg-gradient-to-b from-emerald-500 via-blue-500 to-rose-600 -translate-x-1/2 opacity-30 pointer-events-none hidden sm:block" />
+          <div className="absolute left-8 sm:left-1/2 top-10 bottom-10 w-1 bg-line -translate-x-1/2 pointer-events-none hidden sm:block" />
 
           <div className="space-y-6 sm:space-y-12">
             {CAMPAIGN_STAGES.map((stage, idx) => {
@@ -567,23 +567,23 @@ export default function CampaignPage() {
                     <div
                       className={`relative overflow-hidden rounded-3xl border transition-all duration-300 p-6 ${
                         isUnlocked
-                          ? 'bg-gradient-to-br from-gray-800/90 to-gray-900/90 border-gray-700 hover:border-emerald-500/80 hover:shadow-[0_8px_30px_rgba(16,185,129,0.15)] group'
-                          : 'bg-gray-900/40 border-gray-800 opacity-60'
+                          ? 'bg-white border-line hover:border-primary hover:shadow-md group'
+                          : 'bg-slate-50 border-line opacity-70'
                       }`}
                     >
                       {/* Stage Badge & Icon */}
                       <div className="flex items-start justify-between gap-3 mb-4">
                         <div className="flex items-center gap-3">
                           <div
-                            className={`w-12 h-12 rounded-2xl flex items-center justify-center text-xl shadow-inner bg-gradient-to-tr text-white ${stage.gradient}`}
+                            className="w-12 h-12 rounded-2xl flex items-center justify-center text-xl bg-primary text-white"
                           >
                             {getStageIcon(stage.icon)}
                           </div>
                           <div>
-                            <span className="text-xs font-black tracking-wider uppercase text-emerald-400">
+                            <span className="text-xs font-black tracking-wider uppercase text-primary">
                               ধাপ {stage.id}
                             </span>
-                            <h3 className="text-lg font-bold text-white group-hover:text-emerald-300 transition">
+                            <h3 className="text-lg font-bold text-ink group-hover:text-primary transition">
                               {stage.levelName}
                             </h3>
                           </div>
@@ -595,21 +595,21 @@ export default function CampaignPage() {
                             <StarFilled
                               key={s}
                               className={`text-sm ${
-                                s <= stageStars ? 'text-amber-400' : 'text-gray-700'
+                                s <= stageStars ? 'text-amber-400' : 'text-line'
                               }`}
                             />
                           ))}
                         </div>
                       </div>
 
-                      <p className="text-xs text-gray-400 line-clamp-2 mb-3">
+                      <p className="text-xs text-muted line-clamp-2 mb-3">
                         {stage.description}
                       </p>
 
-                      <div className="flex items-center justify-between border-t border-gray-800/80 pt-3 text-xs">
-                        <span className="text-gray-400 font-medium flex items-center gap-1.5">
-                          <CompassOutlined className="text-emerald-400" />
-                          পদমর্যাদা: <strong className="text-gray-200">{stage.cadreRank}</strong>
+                      <div className="flex items-center justify-between border-t border-line pt-3 text-xs">
+                        <span className="text-muted font-medium flex items-center gap-1.5">
+                          <CompassOutlined className="text-primary" />
+                          পদমর্যাদা: <strong className="text-ink">{stage.cadreRank}</strong>
                         </span>
 
                         {isUnlocked ? (
@@ -617,12 +617,12 @@ export default function CampaignPage() {
                             type="primary"
                             onClick={() => startStage(stage)}
                             icon={<ThunderboltOutlined />}
-                            className="bg-emerald-600 hover:!bg-emerald-500 rounded-xl font-bold border-none text-xs h-8 px-4 shadow-md"
+                            className="rounded-xl font-bold border-none text-xs h-8 px-4 shadow-sm"
                           >
                             {isCompleted ? 'পুনরায় খেলুন' : 'মিশন শুরু করুন'}
                           </Button>
                         ) : (
-                          <span className="text-amber-400/90 flex items-center gap-1 font-bold">
+                          <span className="text-warning-text flex items-center gap-1 font-bold">
                             <LockOutlined /> {stage.minStarsToUnlock}★ প্রয়োজন
                           </span>
                         )}
@@ -635,9 +635,9 @@ export default function CampaignPage() {
                     <div
                       className={`w-14 h-14 rounded-full border-4 flex items-center justify-center text-lg font-black transition-transform duration-300 shadow-xl ${
                         isCompleted
-                          ? 'bg-emerald-600 border-emerald-400 text-white shadow-emerald-600/40 scale-105'
+                          ? 'bg-primary border-primary text-white scale-105'
                           : isUnlocked
-                          ? 'bg-blue-600 border-blue-400 text-white shadow-blue-600/30 animate-pulse'
+                          ? 'bg-primary border-primary text-white animate-pulse'
                           : 'bg-gray-800 border-gray-700 text-gray-500'
                       }`}
                     >
@@ -687,7 +687,7 @@ export default function CampaignPage() {
                 <div className="flex items-center gap-2">
                   <span className="text-xl text-emerald-400">{getStageIcon(activeStage.icon)}</span>
                   <div>
-                    <h3 className="text-base font-bold text-white m-0">
+                    <h3 className="text-base font-bold text-ink m-0">
                       {activeStage.levelName}
                     </h3>
                     <span className="text-xs text-emerald-400 font-semibold">
@@ -713,7 +713,7 @@ export default function CampaignPage() {
               {/* Question Box */}
               <div className="bg-gray-800/80 border border-gray-700/80 rounded-2xl p-5 mb-6">
                 <div className="flex items-start justify-between gap-3">
-                  <h2 className="text-xl font-black text-white leading-relaxed">
+                  <h2 className="text-xl font-black text-ink leading-relaxed">
                     {activeQuestion.question}
                   </h2>
                   {activeQuestion.highlightWord && (
@@ -734,7 +734,7 @@ export default function CampaignPage() {
                   const isSelected = selectedAnswer === option;
                   const isCorrect = option === activeQuestion.correctAnswer;
                   let btnStyle =
-                    'bg-gray-800/90 border-gray-700 text-gray-200 hover:border-emerald-500 hover:bg-gray-750';
+                    'bg-white border-line text-ink hover:border-primary hover:bg-cream';
 
                   if (isAnswerSubmitted) {
                     if (isCorrect) {
@@ -742,7 +742,7 @@ export default function CampaignPage() {
                     } else if (isSelected && !isCorrect) {
                       btnStyle = 'bg-rose-900/60 border-rose-500 text-rose-200 font-bold';
                     } else {
-                      btnStyle = 'bg-gray-900/40 border-gray-800 text-gray-500 opacity-60';
+                      btnStyle = 'bg-slate-50 border-line text-muted opacity-70';
                     }
                   } else if (isSelected) {
                     btnStyle = 'bg-emerald-600/30 border-emerald-500 text-emerald-300 font-bold';
@@ -766,8 +766,8 @@ export default function CampaignPage() {
 
               {/* Explanation & Bangla Insight (Shown upon submitting) */}
               {isAnswerSubmitted && (
-                <div className="bg-gray-900/90 border border-gray-700/80 rounded-2xl p-4 mb-6 animate-fadeIn">
-                  <div className="text-xs text-gray-400 font-bold uppercase mb-1">
+                <div className="bg-cream border border-line rounded-2xl p-4 mb-6 animate-fadeIn">
+                  <div className="text-xs text-muted font-bold uppercase mb-1">
                     বাংলা অর্থ ও ব্যাখ্যা:
                   </div>
                   <div className="text-emerald-400 font-bold text-sm mb-1">
@@ -777,7 +777,7 @@ export default function CampaignPage() {
                     {activeQuestion.explanation}
                   </p>
                   {activeQuestion.mnemonic && (
-                    <div className="mt-2.5 pt-2.5 border-t border-gray-800 text-xs text-amber-300 flex items-center gap-1.5">
+                    <div className="mt-2.5 pt-2.5 border-t border-line text-xs text-warning-text flex items-center gap-1.5">
                       <FireOutlined className="text-amber-400" />
                       <span>{activeQuestion.mnemonic}</span>
                     </div>
@@ -821,14 +821,14 @@ export default function CampaignPage() {
                   <FireOutlined className="text-blue-400" />
                 )}
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black text-white mb-2">
+              <h2 className="text-2xl sm:text-3xl font-black text-ink mb-2">
                 {earnedStars === 3
                   ? 'অসাধারণ পারফরম্যান্স!'
                   : earnedStars >= 1
                   ? 'মিশন সফল!'
                   : 'আরও একটু চেষ্টা দরকার!'}
               </h2>
-              <p className="text-sm text-gray-400 max-w-sm mx-auto mb-6">
+              <p className="text-sm text-muted max-w-sm mx-auto mb-6">
                 আপনি {activeStage.questions.length}টির মধ্যে {stageScore}টি সঠিক উত্তর দিয়েছেন।
               </p>
 
@@ -848,7 +848,7 @@ export default function CampaignPage() {
                 <Button
                   onClick={() => startStage(activeStage)}
                   icon={<ReloadOutlined />}
-                  className="rounded-xl font-bold h-10 px-5 bg-gray-800 text-gray-200 border-gray-700 hover:!border-emerald-500"
+                  className="rounded-xl font-bold h-10 px-5 bg-white text-ink border-line hover:!border-primary"
                 >
                   আবার খেলুন
                 </Button>
