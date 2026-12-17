@@ -638,7 +638,7 @@ export default function CampaignPage() {
                           ? 'bg-primary border-primary text-white scale-105'
                           : isUnlocked
                           ? 'bg-primary border-primary text-white animate-pulse'
-                          : 'bg-gray-800 border-gray-700 text-gray-500'
+                          : 'bg-white border-line text-muted'
                       }`}
                     >
                       {isCompleted ? (
