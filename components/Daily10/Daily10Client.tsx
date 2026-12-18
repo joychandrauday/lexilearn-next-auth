@@ -221,6 +221,7 @@ https://growwithowl.com/daily-10
               <div>
                 <p className="text-[11px] font-bold text-[#0B5A54] m-0">{dhakaDateLabelFromStr(todayDhaka())}</p>
                 <h1 className="text-2xl sm:text-3xl font-black text-[#1A2E2A] m-0">আজকের ১০</h1>
+                <h2 className="sr-only">প্রতিদিনের ১০টি যাচাই করা প্রশ্ন</h2>
                 <p className="text-[#1A2E2A]/75 text-xs m-0">
                   সবার জন্য একই ১০টা প্রশ্ন · প্রস্তুতি লোড হচ্ছে…
                 </p>

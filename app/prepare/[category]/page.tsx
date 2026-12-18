@@ -133,11 +133,13 @@ export default async function CategoryPage({
       <nav className="text-xs font-bold text-slate-400" aria-label="ব্রেডক্রাম্ব">
         <Link href="/prepare" className="hover:text-[#0F766E]">প্রস্তুতি</Link>
         <span className="mx-1.5">›</span>
-        <span className="text-slate-700">{cat.labelBn}</span>
+        <span className="text-slate-700">{alias ? alias.titleBn : cat.labelBn}</span>
       </nav>
 
       <header className="mt-3 max-w-2xl">
-        <h1 className="m-0 text-2xl sm:text-3xl font-black text-slate-900">{cat.labelBn} প্রস্তুতি</h1>
+        <h1 className="m-0 text-2xl sm:text-3xl font-black text-slate-900">
+          {alias ? alias.titleBn : cat.labelBn} প্রস্তুতি
+        </h1>
         <p className="m-0 mt-2 text-sm text-slate-600 leading-relaxed">
           বিগত বছরের {toBnDigits(stats.pyCount)}টা যাচাই করা প্রশ্ন ({toBnDigits(stats.totalPapers)}টা পেপার) থেকে
           সাজানো এই প্রস্তুতি: কোন টপিক থেকে কত প্রশ্ন আসে, তারপর নোট, টেস্ট আর ফুল মক।

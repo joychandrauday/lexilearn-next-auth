@@ -218,6 +218,7 @@ export default function QuestionBankPage() {
             <p className="text-slate-600 text-xs sm:text-sm max-w-3xl leading-relaxed m-0">
               বিসিএস, বাংলাদেশ ব্যাংক ও সহকারী পরিচালক পরীক্ষার বিগত প্রশ্নগুলোর অধ্যায়ভিত্তিক বিশ্লেষণ। কোন প্রশ্নগুলো সবচেয়ে বেশিবার পরীক্ষায় রিপিট হয়েছে তা দেখে প্রস্তুতি নিন।
             </p>
+            <h2 className="sr-only">বিষয়ভিত্তিক প্রশ্নব্যাংক পরিসংখ্যান ও ফিল্টার</h2>
           </div>
 
           {/* Quick Metrics Bar */}
