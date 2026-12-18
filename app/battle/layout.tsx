@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import JsonLd from '../../components/seo/JsonLd';
+import { buildBreadcrumbSchema } from '../../lib/seo/schema';
 
 export const metadata: Metadata = {
   title: '১ vs ১ কুইজ ব্যাটল',
@@ -19,5 +21,15 @@ export const metadata: Metadata = {
 };
 
 export default function BattleLayout({ children }: { children: ReactNode }) {
-  return children;
+  return (
+    <>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: 'হোম', url: '/' },
+          { name: '১ vs ১ কুইজ ব্যাটল', url: '/battle' },
+        ])}
+      />
+      {children}
+    </>
+  );
 }

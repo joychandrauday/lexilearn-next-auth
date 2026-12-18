@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import JsonLd from '../../components/seo/JsonLd';
 import { buildCanonicalAlternates, buildOgMetadata } from '../../lib/seo/metadata';
+import { buildBreadcrumbSchema } from '../../lib/seo/schema';
 
 export const metadata: Metadata = {
   title: 'ইংরেজি ভোকাবুলারি ও বিগত পরীক্ষার শব্দভাণ্ডার',
@@ -17,5 +19,15 @@ export const metadata: Metadata = {
 };
 
 export default function WordsLayout({ children }: { children: ReactNode }) {
-  return children;
+  return (
+    <>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: 'হোম', url: '/' },
+          { name: 'ইংরেজি ভোকাবুলারি', url: '/words' },
+        ])}
+      />
+      {children}
+    </>
+  );
 }

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import JsonLd from '../../../components/seo/JsonLd';
 import { buildCanonicalAlternates, buildOgMetadata } from '../../../lib/seo/metadata';
+import { buildBreadcrumbSchema } from '../../../lib/seo/schema';
 
 export const metadata: Metadata = {
   title: 'বাংলা শব্দের উৎস ও ব্যুৎপত্তি',
@@ -17,5 +19,16 @@ export const metadata: Metadata = {
 };
 
 export default function ShobdoLayout({ children }: { children: ReactNode }) {
-  return children;
+  return (
+    <>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: 'হোম', url: '/' },
+          { name: 'প্রস্তুতি', url: '/prepare' },
+          { name: 'বাংলা শব্দের উৎস', url: '/bangla/shobdo' },
+        ])}
+      />
+      {children}
+    </>
+  );
 }

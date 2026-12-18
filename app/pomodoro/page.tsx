@@ -1,6 +1,8 @@
 import { Metadata } from 'next';
 import PomodoroTimer from '../../components/Pomodoro/PomodoroTimer';
+import JsonLd from '../../components/seo/JsonLd';
 import { buildCanonicalAlternates } from '../../lib/seo/metadata';
+import { buildBreadcrumbSchema } from '../../lib/seo/schema';
 
 export const metadata: Metadata = {
   title: 'পোমোডোরো ফোকাস টাইমার (Zen Focus Mode) — বিসিএস ও ব্যাংক প্রস্তুতি',
@@ -19,5 +21,15 @@ export const metadata: Metadata = {
 };
 
 export default function PomodoroPage() {
-  return <PomodoroTimer />;
+  return (
+    <>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: 'হোম', url: '/' },
+          { name: 'পোমোডোরো ফোকাস টাইমার', url: '/pomodoro' },
+        ])}
+      />
+      <PomodoroTimer />
+    </>
+  );
 }

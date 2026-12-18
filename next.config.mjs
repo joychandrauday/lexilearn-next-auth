@@ -34,6 +34,7 @@ const nextConfig = {
       { source: '/privacy-policy', destination: '/privacy', permanent: true },
       { source: '/terms-of-service', destination: '/terms', permanent: true },
       { source: '/contact', destination: '/about', permanent: true },
+      { source: '/bn/contact', destination: '/about', permanent: true },
     ];
   },
   experimental: {

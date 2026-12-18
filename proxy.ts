@@ -51,8 +51,53 @@ async function getAdminIdentity(request: NextRequest) {
   }
 }
 
+const SPAM_QUERY_KEYS = ['p', 'u', 'n', 'l', 'k', 'a', 'g', 'x'];
+
+function goneResponse() {
+  return new NextResponse('Gone', {
+    status: 410,
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'X-Robots-Tag': 'noindex',
+      'Cache-Control': 'public, max-age=86400',
+    },
+  });
+}
+
+function isLegacyGonePath(pathname: string): boolean {
+  const exactOrPrefix = [
+    '/shop',
+    '/product',
+    '/product-category',
+    '/category',
+    '/2021',
+    '/cgi-sys',
+    '/home-2',
+    '/author',
+  ];
+  if (exactOrPrefix.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
+    return true;
+  }
+  return pathname.startsWith('/wp-');
+}
+
 export async function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, searchParams } = request.nextUrl;
+
+  // 0. Return 410 Gone for legacy WordPress/spam query params on / and legacy WP paths.
+  if (pathname === '/') {
+    for (const key of SPAM_QUERY_KEYS) {
+      const val = searchParams.get(key);
+      if (val !== null && /^\d+$/.test(val)) {
+        return goneResponse();
+      }
+    }
+    return NextResponse.next();
+  }
+
+  if (isLegacyGonePath(pathname)) {
+    return goneResponse();
+  }
 
   // 1. API CORS handling
   if (pathname.startsWith('/api')) {
@@ -115,6 +160,23 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    '/',
+    '/shop',
+    '/shop/:path*',
+    '/product',
+    '/product/:path*',
+    '/product-category',
+    '/product-category/:path*',
+    '/category',
+    '/category/:path*',
+    '/2021/:path*',
+    '/wp-:slug(.*)',
+    '/cgi-sys',
+    '/cgi-sys/:path*',
+    '/home-2',
+    '/home-2/:path*',
+    '/author',
+    '/author/:path*',
     '/api/:path*',
     '/admin/:path*',
     '/admin',

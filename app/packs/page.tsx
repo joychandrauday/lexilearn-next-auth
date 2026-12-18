@@ -5,6 +5,8 @@ import { connectDb } from '../../lib/db';
 import Pack from '../../lib/models/Pack';
 import QuestionBankItem from '../../lib/models/QuestionBank';
 import { toBnDigits } from '../../lib/bn-digits';
+import JsonLd from '../../components/seo/JsonLd';
+import { buildBreadcrumbSchema } from '../../lib/seo/schema';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,6 +47,12 @@ export default async function PacksPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 pb-20">
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: 'হোম', url: '/' },
+          { name: 'রিপিট রাডার প্যাক', url: '/packs' },
+        ])}
+      />
       <section className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 text-white pt-8 pb-14 px-4">
         <div className="max-w-4xl mx-auto space-y-3">
           <h1 className="text-2xl sm:text-4xl font-black m-0 tracking-tight">

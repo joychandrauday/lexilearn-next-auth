@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import JsonLd from '../../../components/seo/JsonLd';
+import { buildBreadcrumbSchema } from '../../../lib/seo/schema';
 
 export const metadata: Metadata = {
   title: 'বাংলা বাগধারা কোষ অর্থসহ',
@@ -19,5 +21,16 @@ export const metadata: Metadata = {
 };
 
 export default function BaghdharaLayout({ children }: { children: ReactNode }) {
-  return children;
+  return (
+    <>
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: 'হোম', url: '/' },
+          { name: 'প্রস্তুতি', url: '/prepare' },
+          { name: 'বাংলা বাগধারা কোষ', url: '/bangla/baghdhara' },
+        ])}
+      />
+      {children}
+    </>
+  );
 }
