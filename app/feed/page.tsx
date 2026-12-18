@@ -38,6 +38,7 @@ export default function FeedPage() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'for_you' | 'bcs' | 'bank' | 'grammar' | 'vocab'>('for_you');
   const [selectedInterests, setSelectedInterests] = useState<string[]>(['bcs', 'grammar', 'vocab']);
+  const [hasCustomInterests, setHasCustomInterests] = useState(false);
   const [isInterestModalOpen, setIsInterestModalOpen] = useState(false);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [isLeaderboardOpen, setIsLeaderboardOpen] = useState(false);
@@ -63,6 +64,7 @@ export default function FeedPage() {
           const parsed = JSON.parse(savedInterests);
           if (Array.isArray(parsed) && parsed.length > 0) {
             setSelectedInterests(parsed);
+            setHasCustomInterests(true);
           }
         } catch {
           // ignore
@@ -115,6 +117,7 @@ export default function FeedPage() {
   // Save updated preferences
   const handleSaveInterests = (newInterests: string[]) => {
     setSelectedInterests(newInterests);
+    setHasCustomInterests(true);
     if (typeof window !== 'undefined') {
       localStorage.setItem('lexi_user_interests', JSON.stringify(newInterests));
     }
@@ -264,14 +267,16 @@ export default function FeedPage() {
             </Tooltip>
 
             {/* Interest Filter Button */}
-            <Button
-              size="small"
-              icon={<FilterOutlined />}
-              onClick={() => setIsInterestModalOpen(true)}
-              className="text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border-emerald-200 rounded-xl h-8 px-2.5"
-            >
-              পছন্দ ({selectedInterests.length})
-            </Button>
+            <Tooltip title="ডিফল্টভাবে বিসিএস, গ্রামার ও ভোকাবুলারি দেখানো হচ্ছে — নিজের পছন্দের টপিক বেছে নিন">
+              <Button
+                size="small"
+                icon={<FilterOutlined />}
+                onClick={() => setIsInterestModalOpen(true)}
+                className="text-xs font-bold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border-emerald-200 rounded-xl h-8 px-2.5"
+              >
+                {hasCustomInterests ? `পছন্দ (${selectedInterests.length})` : 'টপিক ফিল্টার'}
+              </Button>
+            </Tooltip>
 
             {/* Leaderboard Button */}
             <Button

@@ -380,7 +380,11 @@ export default function DailyCapsulePage() {
               {/* Study Streak Badge */}
               <div className="bg-warning-bg border border-amber-200 px-3.5 py-1 rounded-full flex items-center gap-1.5 text-xs text-warning-text font-bold">
                 <FireOutlined className="text-warning-text text-sm" />
-                <span>{capsuleStreak} দিনের স্টাডি স্ট্রিক</span>
+                {loading ? (
+                  <span className="inline-block h-3.5 w-24 bg-amber-200/70 rounded animate-pulse" />
+                ) : (
+                  <span>{capsuleStreak} দিনের স্টাডি স্ট্রিক</span>
+                )}
               </div>
 
               {isCompleted ? (

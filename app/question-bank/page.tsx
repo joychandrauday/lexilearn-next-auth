@@ -202,7 +202,7 @@ export default function QuestionBankPage() {
             {/* Session Performance Stats */}
             <div className="flex flex-wrap items-center gap-2">
               <div className="bg-slate-50 border border-slate-200 px-3 py-1 rounded-full text-xs font-bold text-slate-600">
-                উত্তর দিয়েছ: <span className="text-amber-600">{toBnDigits(sessionStats.solved)}</span>
+                উত্তর দিয়েছেন: <span className="text-amber-800">{toBnDigits(sessionStats.solved)}</span>
               </div>
               <div className="bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full text-xs font-bold text-emerald-800">
                 নির্ভুলতা: <span className="text-emerald-600">{sessionStats.solved > 0 ? `${toBnDigits(accuracyPercent)}%` : '—'}</span>
@@ -221,34 +221,52 @@ export default function QuestionBankPage() {
           </div>
 
           {/* Quick Metrics Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          <div
+            className={`grid grid-cols-2 ${
+              summary && summary.superHigh === 0 ? 'sm:grid-cols-3' : 'sm:grid-cols-4'
+            } gap-3 pt-2`}
+          >
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
+              <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">
                 মোট প্রশ্ন
               </span>
-              <span className="text-2xl font-black text-slate-900 mt-0.5 block">
-                {summary ? `${toBnDigits(summary.totalItems)} টি` : 'লোড হচ্ছে…'}
-              </span>
-              <span className="text-[10px] text-slate-500">বিসিএস ও ব্যাংক পরীক্ষার প্রশ্ন</span>
+              {summary ? (
+                <span className="text-2xl font-black text-slate-900 mt-0.5 block">
+                  {toBnDigits(summary.totalItems)} টি
+                </span>
+              ) : (
+                <span className="block h-7 w-24 bg-slate-200 rounded-md animate-pulse mt-1" aria-label="লোড হচ্ছে" />
+              )}
+              <span className="text-[10px] text-slate-600">বিসিএস ও ব্যাংক পরীক্ষার প্রশ্ন</span>
             </div>
 
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
-              <span className="text-[10px] font-bold text-amber-800 uppercase tracking-wider flex items-center gap-1">
-                <FireOutlined /> ৫+ বার আসা প্রশ্ন
-              </span>
-              <span className="text-2xl font-black text-amber-800 mt-0.5 block">
-                {summary ? `${toBnDigits(summary.superHigh)} টি` : '—'}
-              </span>
-              <span className="text-[10px] text-slate-600">সর্বোচ্চ রিপিট হওয়া প্রশ্ন</span>
-            </div>
+            {(!summary || summary.superHigh > 0) && (
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+                <span className="text-[10px] font-bold text-amber-800 uppercase tracking-wider flex items-center gap-1">
+                  <FireOutlined /> ৫+ বার আসা প্রশ্ন
+                </span>
+                {summary ? (
+                  <span className="text-2xl font-black text-amber-800 mt-0.5 block">
+                    {toBnDigits(summary.superHigh)} টি
+                  </span>
+                ) : (
+                  <span className="block h-7 w-16 bg-slate-200 rounded-md animate-pulse mt-1" aria-label="লোড হচ্ছে" />
+                )}
+                <span className="text-[10px] text-slate-600">সর্বোচ্চ রিপিট হওয়া প্রশ্ন</span>
+              </div>
+            )}
 
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
               <span className="text-[10px] font-bold text-emerald-800 uppercase tracking-wider flex items-center gap-1">
                 <StarFilled /> ৩–৪ বার আসা প্রশ্ন
               </span>
-              <span className="text-2xl font-black text-emerald-800 mt-0.5 block">
-                {summary ? `${toBnDigits(summary.frequent)} টি` : '—'}
-              </span>
+              {summary ? (
+                <span className="text-2xl font-black text-emerald-800 mt-0.5 block">
+                  {toBnDigits(summary.frequent)} টি
+                </span>
+              ) : (
+                <span className="block h-7 w-16 bg-slate-200 rounded-md animate-pulse mt-1" aria-label="লোড হচ্ছে" />
+              )}
               <span className="text-[10px] text-slate-600">বারবার আসা প্রশ্ন</span>
             </div>
 
