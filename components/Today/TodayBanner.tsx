@@ -19,25 +19,16 @@ export default function TodayBanner() {
 
   const date = todayDhaka();
   const storageKey = `owlprep-today-banner-${date}`;
+  const shownKey = `owlprep-today-banner-shown-${date}`;
 
   useEffect(() => {
-    if (!pathname || pathname.startsWith('/today')) return;
-    // Never interrupt a timed test, a focus tool or an active duel.
-    const suppressed = [
-      '/pomodoro',
-      '/bank-ad-60',
-      '/daily-10',
-      '/quiz',
-      '/battle',
-      '/cloze',
-      '/campaign',
-      '/flashcards',
-      '/high-frequency-333',
-      '/login',
-    ];
-    if (suppressed.some((prefix) => pathname.startsWith(prefix))) return;
+    // Only show on main landing/dashboard pages — never cover controls on inner tool pages during a task
+    if (!pathname || (pathname !== '/' && pathname !== '/dashboard')) {
+      setOpen(false);
+      return;
+    }
     try {
-      if (localStorage.getItem(storageKey)) return;
+      if (localStorage.getItem(storageKey) || localStorage.getItem(shownKey)) return;
     } catch {
       return;
     }
@@ -46,21 +37,26 @@ export default function TodayBanner() {
     const show = () => {
       if (shown) return;
       shown = true;
+      try {
+        localStorage.setItem(shownKey, '1');
+      } catch {
+        /* ignore */
+      }
       setOpen(true);
       window.removeEventListener('scroll', onScroll);
     };
     const onScroll = () => {
-      if (window.scrollY > 120) show();
+      if (window.scrollY > 240) show();
     };
 
-    const timer = setTimeout(show, 1500);
+    const timer = setTimeout(show, 3000);
     window.addEventListener('scroll', onScroll, { passive: true });
 
     return () => {
       window.removeEventListener('scroll', onScroll);
       clearTimeout(timer);
     };
-  }, [pathname, storageKey]);
+  }, [pathname, storageKey, shownKey]);
 
   useEffect(() => {
     if (!open) return;
@@ -100,27 +96,32 @@ export default function TodayBanner() {
     <div
       role="dialog"
       aria-label="আজকের দিন"
-      className="fixed z-40 inset-x-3 bottom-[150px] md:inset-x-auto md:right-4 md:bottom-24 md:w-96"
+      className="fixed z-40 inset-x-3 bottom-20 md:inset-x-auto md:left-4 md:bottom-4 md:w-96"
     >
-      <div className="bg-white rounded-t-3xl md:rounded-3xl border border-emerald-200 shadow-2xl px-4 pt-2 pb-4 space-y-2">
-        {/* sheet handle */}
-        <div className="flex justify-center md:hidden">
-          <span className="w-10 h-1 rounded-full bg-gray-300" />
-        </div>
-
-        <div className="flex items-start justify-between gap-2">
+      <div className="bg-white rounded-3xl border border-emerald-200 shadow-2xl px-4 pt-3 pb-4 space-y-2">
+        <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-emerald-800 font-black text-sm">
             <CalendarOutlined />
             আজকের দিন
           </div>
-          <button
-            onClick={dismiss}
-            aria-label="আজ আর দেখাব না"
-            className="h-9 px-2.5 rounded-full hover:bg-gray-100 text-gray-500 flex items-center gap-1 text-[11px] font-bold"
-          >
-            <CloseOutlined className="text-[10px]" />
-            আজ আর দেখাব না
-          </button>
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={dismiss}
+              className="h-8 px-2.5 rounded-full hover:bg-gray-100 text-slate-600 text-[11px] font-bold"
+            >
+              আজ আর দেখাব না
+            </button>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="বন্ধ করুন"
+              title="বন্ধ করুন"
+              className="w-8 h-8 rounded-full hover:bg-gray-100 text-slate-600 flex items-center justify-center"
+            >
+              <CloseOutlined className="text-xs" />
+            </button>
+          </div>
         </div>
 
         <div>
@@ -146,7 +147,7 @@ export default function TodayBanner() {
             onClick={dismiss}
             className="text-[11px] font-black text-white bg-emerald-700 hover:bg-emerald-600 rounded-full px-3 py-2 flex items-center gap-1 min-h-[36px]"
           >
-            সব দেখো <ArrowRightOutlined className="text-[9px]" />
+            সব দেখুন <ArrowRightOutlined className="text-[9px]" />
           </Link>
         </div>
       </div>
