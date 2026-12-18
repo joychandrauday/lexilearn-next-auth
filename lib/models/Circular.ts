@@ -14,6 +14,12 @@ export type CircularStatus = 'open' | 'closed' | 'result' | 'exam';
 export interface ICircular extends Document {
   titleBn: string;
   organisation: string;
+  org?: string;
+  noticeNo?: string;
+  post?: string;
+  vacancies?: number | null;
+  applyStart?: Date | null;
+  applyEnd?: Date | null;
   category: CircularCategory;
   posts?: string;
   deadline?: Date | null;
@@ -32,6 +38,12 @@ const CircularSchema = new Schema<ICircular>(
   {
     titleBn: { type: String, required: true, trim: true },
     organisation: { type: String, required: true, trim: true },
+    org: { type: String, trim: true, index: true },
+    noticeNo: { type: String, trim: true, index: true },
+    post: { type: String, trim: true, default: '' },
+    vacancies: { type: Number, default: null },
+    applyStart: { type: Date, default: null },
+    applyEnd: { type: Date, default: null },
     category: {
       type: String,
       enum: ['bcs', 'bank', 'primary', 'ntrca', 'other'],
@@ -57,6 +69,7 @@ const CircularSchema = new Schema<ICircular>(
 
 CircularSchema.index({ status: 1, deadline: 1 });
 CircularSchema.index({ status: 1, examDate: 1 });
+CircularSchema.index({ org: 1, noticeNo: 1 }, { unique: true, sparse: true });
 
 const Circular: Model<ICircular> =
   mongoose.models.Circular || mongoose.model<ICircular>('Circular', CircularSchema);

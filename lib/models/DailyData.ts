@@ -21,6 +21,7 @@ export interface IDailyData extends Document {
   date: string;
   type: DailyDataType;
   payload: unknown;
+  status: 'active' | 'deleted';
   createdAt: Date;
   updatedAt: Date;
 }
@@ -30,6 +31,7 @@ const DailyDataSchema = new Schema<IDailyData>(
     date: { type: String, required: true, match: /^\d{4}-\d{2}-\d{2}$/ },
     type: { type: String, required: true, enum: DAILY_DATA_TYPES },
     payload: { type: Schema.Types.Mixed, required: true },
+    status: { type: String, enum: ['active', 'deleted'], default: 'active', index: true },
   },
   {
     timestamps: true,

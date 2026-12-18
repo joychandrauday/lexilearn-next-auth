@@ -1,81 +1,43 @@
-import { timingSafeEqual } from 'crypto';
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
+import { z } from 'zod';
 import { connectDb } from '@/lib/db';
+import { DAILY_DATA_TYPES, DailyData, DailyDataType } from '@/lib/models/DailyData';
 import {
-  DAILY_DATA_TYPES,
-  DailyData,
-  DailyDataType,
-} from '@/lib/models/DailyData';
+  apiError,
+  apiOk,
+  checkIdempotency,
+  isDryRun,
+  isSafeJson,
+  isValidDateStr,
+  parseJsonWithLimit,
+  parsePagination,
+  recordAuditLog,
+  requireAdminApi,
+  zodErrorResponse,
+} from '@/lib/admin/api-guard';
 
 export const runtime = 'nodejs';
 
-function unauthorized() {
-  return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
-}
+const DailyDataPostSchema = z
+  .object({
+    date: z.string().refine(isValidDateStr, 'date must be a valid YYYY-MM-DD'),
+    type: z.enum(DAILY_DATA_TYPES),
+    payload: z.unknown().refine((v) => v !== undefined && v !== null && isSafeJson(v), {
+      message: 'payload is required and must be inert JSON data',
+    }),
+    status: z.enum(['active', 'deleted']).optional(),
+  })
+  .strict();
 
-function badRequest(error: string) {
-  return NextResponse.json({ ok: false, error }, { status: 400 });
-}
-
-/** Header x-owlprep-key must equal OWL_PREP_ADMIN_KEY. */
-function isAuthorized(req: NextRequest): boolean {
-  const expected = process.env.OWL_PREP_ADMIN_KEY;
-  const provided = req.headers.get('x-owlprep-key');
-  if (!expected || !provided) return false;
-
-  const a = Buffer.from(provided);
-  const b = Buffer.from(expected);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
-
-function isValidDate(value: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const parsed = new Date(`${value}T00:00:00Z`);
-  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
-}
-
-function isDailyDataType(value: unknown): value is DailyDataType {
-  return (
-    typeof value === 'string' &&
-    (DAILY_DATA_TYPES as readonly string[]).includes(value)
-  );
-}
-
-const BLOCKED_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
-
-/**
- * Payload must be inert JSON data: no Mongo operator keys ($where, $function…),
- * no dotted keys, no prototype-pollution keys. Bangla strings pass unchanged.
- */
-function isSafeJson(value: unknown, depth = 0): boolean {
-  if (depth > 50) return false;
-  if (value === null) return true;
-
-  const kind = typeof value;
-  if (kind === 'string' || kind === 'boolean') return true;
-  if (kind === 'number') return Number.isFinite(value as number);
-  if (Array.isArray(value)) return value.every((item) => isSafeJson(item, depth + 1));
-
-  if (kind === 'object') {
-    const proto = Object.getPrototypeOf(value);
-    if (proto !== Object.prototype && proto !== null) return false;
-
-    for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
-      if (key.startsWith('$') || key.includes('.') || BLOCKED_KEYS.has(key)) {
-        return false;
-      }
-      if (!isSafeJson(item, depth + 1)) return false;
-    }
-    return true;
-  }
-
-  return false;
-}
-
-async function upsert(date: string, type: DailyDataType, payload: unknown) {
+async function upsertDailyData(
+  date: string,
+  type: DailyDataType,
+  payload: unknown,
+  status: 'active' | 'deleted' = 'active'
+) {
   return DailyData.findOneAndUpdate(
     { date, type },
-    { $set: { payload } },
+    { $set: { payload, status } },
     {
       upsert: true,
       new: true,
@@ -86,89 +48,196 @@ async function upsert(date: string, type: DailyDataType, payload: unknown) {
 }
 
 // POST /api/admin/daily-data
-// Body: { date: "YYYY-MM-DD", type: "today|capsule|pack|circular|post-log|daily10", payload: any }
 export async function POST(req: NextRequest) {
-  if (!isAuthorized(req)) return unauthorized();
+  const startedAt = Date.now();
+  const auth = requireAdminApi(req, 'daily-write');
+  if ('response' in auth) return auth.response;
 
-  let body: any;
-  try {
-    body = await req.json();
-  } catch {
-    return badRequest('Invalid JSON body');
+  const parsedBody = await parseJsonWithLimit(req);
+  if ('response' in parsedBody) return parsedBody.response;
+
+  const dryRun = isDryRun(req);
+  const validation = DailyDataPostSchema.safeParse(parsedBody.body);
+  if (!validation.success) {
+    return zodErrorResponse(validation.error, 400);
   }
 
-  const date = typeof body?.date === 'string' ? body.date.trim() : '';
-  const type = body?.type;
-  const payload = body?.payload;
+  const { date, type, payload, status } = validation.data;
 
-  if (!isValidDate(date)) return badRequest('date must be a valid YYYY-MM-DD');
-  if (!isDailyDataType(type)) {
-    return badRequest(`type must be one of: ${DAILY_DATA_TYPES.join(', ')}`);
+  if (!dryRun) {
+    const idem = await checkIdempotency(req, '/api/admin/daily-data', parsedBody.payloadHash);
+    if (idem.replayedResponse) return idem.replayedResponse;
   }
-  if (payload === undefined || payload === null) {
-    return badRequest('payload is required');
-  }
-  if (!isSafeJson(payload)) {
-    return badRequest('payload must be inert JSON data');
+
+  if (dryRun) {
+    const snapshot = { dryRun: true, date, type, status: status || 'active' };
+    await recordAuditLog({
+      ctx: auth.ctx,
+      method: 'POST',
+      endpoint: '/api/admin/daily-data',
+      payloadHash: parsedBody.payloadHash,
+      dryRun: true,
+      statusCode: 200,
+      ok: true,
+      responseSnapshot: snapshot,
+      startedAt,
+    });
+    return apiOk(snapshot);
   }
 
   try {
     await connectDb();
-    // Make sure the unique (date, type) index exists before the first upsert.
-    await DailyData.init();
-
     let doc;
     try {
-      doc = await upsert(date, type, payload);
+      doc = await upsertDailyData(date, type, payload, status || 'active');
     } catch (error: any) {
-      // Two concurrent first-writes can race on the unique index; retry once.
       if (error?.code !== 11000) throw error;
-      doc = await upsert(date, type, payload);
+      doc = await upsertDailyData(date, type, payload, status || 'active');
     }
 
     if (!doc) {
-      return NextResponse.json({ ok: false, error: 'Upsert failed' }, { status: 500 });
+      return apiError('Upsert failed', 500);
     }
 
-    return NextResponse.json({
-      ok: true,
+    const result = {
       id: String(doc._id),
+      date: doc.date,
+      type: doc.type,
+      status: doc.status || 'active',
       updatedAt: doc.updatedAt,
+    };
+
+    await recordAuditLog({
+      ctx: auth.ctx,
+      method: 'POST',
+      endpoint: '/api/admin/daily-data',
+      idempotencyKey: req.headers.get('idempotency-key') || undefined,
+      payloadHash: parsedBody.payloadHash,
+      dryRun: false,
+      statusCode: 200,
+      ok: true,
+      recordId: result.id,
+      responseSnapshot: result,
+      startedAt,
     });
+
+    return apiOk(result, 200, { id: result.id, updatedAt: result.updatedAt });
   } catch (error: any) {
-    console.error('POST /api/admin/daily-data error:', error);
-    return NextResponse.json(
-      { ok: false, error: error.message || 'Server error' },
-      { status: 500 }
-    );
+    await recordAuditLog({
+      ctx: auth.ctx,
+      method: 'POST',
+      endpoint: '/api/admin/daily-data',
+      payloadHash: parsedBody.payloadHash,
+      dryRun: false,
+      statusCode: 500,
+      ok: false,
+      error: error.message || 'Server error',
+      startedAt,
+    });
+    return apiError(error.message || 'Server error', 500);
   }
 }
 
-// GET /api/admin/daily-data?date=YYYY-MM-DD&type=today
+// GET /api/admin/daily-data?date=YYYY-MM-DD&type=today  OR  ?type=post-log&page=1&limit=20
 export async function GET(req: NextRequest) {
-  if (!isAuthorized(req)) return unauthorized();
+  const auth = requireAdminApi(req, 'read');
+  if ('response' in auth) return auth.response;
 
-  const { searchParams } = new URL(req.url);
-  const date = (searchParams.get('date') || '').trim();
-  const type = searchParams.get('type');
+  const sp = new URL(req.url).searchParams;
+  const date = (sp.get('date') || '').trim();
+  const type = sp.get('type');
+  const includeDeleted = sp.get('includeDeleted') === '1';
 
-  if (!isValidDate(date)) return badRequest('date must be a valid YYYY-MM-DD');
-  if (!isDailyDataType(type)) {
-    return badRequest(`type must be one of: ${DAILY_DATA_TYPES.join(', ')}`);
-  }
+  await connectDb();
 
-  try {
-    await connectDb();
-    const doc = await DailyData.findOne({ date, type }).lean();
-    if (!doc) {
-      return NextResponse.json({ ok: false, error: 'Not found' }, { status: 404 });
+  // Single lookup when both date and type are provided
+  if (date || type) {
+    if (date && !isValidDateStr(date)) {
+      return apiError('date must be a valid YYYY-MM-DD', 400);
     }
-    return NextResponse.json({ ok: true, data: doc });
-  } catch (error: any) {
-    console.error('GET /api/admin/daily-data error:', error);
-    return NextResponse.json(
-      { ok: false, error: error.message || 'Server error' },
-      { status: 500 }
-    );
+    if (type && !(DAILY_DATA_TYPES as readonly string[]).includes(type)) {
+      return apiError(`type must be one of: ${DAILY_DATA_TYPES.join(', ')}`, 400);
+    }
+
+    if (date && type) {
+      const filter: Record<string, unknown> = { date, type };
+      if (!includeDeleted) filter.status = { $ne: 'deleted' };
+      const doc = await DailyData.findOne(filter).lean();
+      if (!doc) return apiError('Not found', 404);
+      return apiOk(doc);
+    }
   }
+
+  // Paginated list
+  const { page, limit, skip } = parsePagination(req);
+  const filter: Record<string, unknown> = {};
+  if (date) filter.date = date;
+  if (type) filter.type = type;
+  if (!includeDeleted) filter.status = { $ne: 'deleted' };
+
+  const [total, items] = await Promise.all([
+    DailyData.countDocuments(filter),
+    DailyData.find(filter).sort({ date: -1, updatedAt: -1 }).skip(skip).limit(limit).lean(),
+  ]);
+
+  return apiOk({
+    items,
+    pagination: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
+  });
+}
+
+// DELETE /api/admin/daily-data?date=YYYY-MM-DD&type=post-log[&hard=1]
+export async function DELETE(req: NextRequest) {
+  const startedAt = Date.now();
+  const sp = new URL(req.url).searchParams;
+  const hard = sp.get('hard') === '1';
+  const auth = requireAdminApi(req, hard ? 'admin' : 'daily-write');
+  if ('response' in auth) return auth.response;
+
+  const date = (sp.get('date') || '').trim();
+  const type = sp.get('type') || '';
+  if (!isValidDateStr(date)) return apiError('date must be a valid YYYY-MM-DD', 400);
+  if (!(DAILY_DATA_TYPES as readonly string[]).includes(type)) {
+    return apiError(`type must be one of: ${DAILY_DATA_TYPES.join(', ')}`, 400);
+  }
+
+  await connectDb();
+  if (hard) {
+    const deleted = await DailyData.findOneAndDelete({ date, type }).lean();
+    if (!deleted) return apiError('Not found', 404);
+    const snap = { id: String(deleted._id), hardDeleted: true };
+    await recordAuditLog({
+      ctx: auth.ctx,
+      method: 'DELETE',
+      endpoint: '/api/admin/daily-data',
+      dryRun: false,
+      statusCode: 200,
+      ok: true,
+      recordId: snap.id,
+      responseSnapshot: snap,
+      startedAt,
+    });
+    return apiOk(snap);
+  }
+
+  const updated = await DailyData.findOneAndUpdate(
+    { date, type },
+    { $set: { status: 'deleted' } },
+    { new: true }
+  ).lean();
+  if (!updated) return apiError('Not found', 404);
+
+  const snap = { id: String(updated._id), status: 'deleted' };
+  await recordAuditLog({
+    ctx: auth.ctx,
+    method: 'DELETE',
+    endpoint: '/api/admin/daily-data',
+    dryRun: false,
+    statusCode: 200,
+    ok: true,
+    recordId: snap.id,
+    responseSnapshot: snap,
+    startedAt,
+  });
+  return apiOk(snap);
 }

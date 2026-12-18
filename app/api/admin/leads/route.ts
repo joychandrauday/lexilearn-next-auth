@@ -1,47 +1,33 @@
-import { timingSafeEqual } from 'crypto';
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { connectDb } from '@/lib/db';
 import UserProfile from '@/lib/models/UserProfile';
 import SubscriberLead from '@/lib/models/SubscriberLead';
+import { apiError, apiOk, parsePagination, requireAdminApi } from '@/lib/admin/api-guard';
 
 export const runtime = 'nodejs';
 
-/** Same admin auth as /api/admin/daily-data: x-owlprep-key === OWL_PREP_ADMIN_KEY. */
-function isAuthorized(req: NextRequest): boolean {
-  const expected = process.env.OWL_PREP_ADMIN_KEY;
-  const provided = req.headers.get('x-owlprep-key');
-  if (!expected || !provided) return false;
-
-  const a = Buffer.from(provided);
-  const b = Buffer.from(expected);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
-
-function parsePositiveInt(value: string | null, fallback: number): number {
-  const n = Number.parseInt(value || '', 10);
-  return Number.isFinite(n) && n > 0 ? n : fallback;
+function maskEmail(email: string): string {
+  const [local, domain] = String(email || '').split('@');
+  if (!domain) return '***';
+  const visible = local.slice(0, 2);
+  return `${visible}***@${domain}`;
 }
 
 // GET /api/admin/leads?page=1&limit=50
-// Registered users (UserProfile), newest first. Explicit field whitelist —
-// password hashes and other profile fields are never serialized.
+// Counts + recent leads (emails masked for Muse/read-only keys; no PII export via Muse key).
 export async function GET(req: NextRequest) {
-  if (!isAuthorized(req)) {
-    return NextResponse.json({ ok: false, error: 'Unauthorized' }, { status: 401 });
-  }
+  const auth = requireAdminApi(req, 'read');
+  if ('response' in auth) return auth.response;
 
-  const { searchParams } = new URL(req.url);
-  const page = parsePositiveInt(searchParams.get('page'), 1);
-  const limit = Math.min(parsePositiveInt(searchParams.get('limit'), 50), 200);
-  const skip = (page - 1) * limit;
+  const { page, limit, skip } = parsePagination(req, 50, 200);
+  const maskPii = auth.ctx.keyType !== 'admin' || auth.ctx.actor === 'muse';
 
   try {
     await connectDb();
 
-    // Whitelist projection only: credential fields are never selected,
-    // so hashes can never reach the response.
-    const [total, users] = await Promise.all([
+    const [totalUsers, totalSubscriberLeads, users] = await Promise.all([
       UserProfile.countDocuments({}),
+      SubscriberLead.countDocuments({}),
       UserProfile.find({})
         .select('name email targetExam lastActiveAt createdAt')
         .sort({ createdAt: -1 })
@@ -50,8 +36,6 @@ export async function GET(req: NextRequest) {
         .lean(),
     ]);
 
-    // Acquisition source lives on SubscriberLead (set on OAuth sign-in and
-    // by the email-capture prompt); 'unknown' when no lead record exists.
     const emails = (users as any[]).map((u) => u.email);
     const leadDocs = emails.length
       ? await SubscriberLead.find({ email: { $in: emails } }).select('email source').lean()
@@ -59,29 +43,33 @@ export async function GET(req: NextRequest) {
     const sourceByEmail = new Map((leadDocs as any[]).map((l) => [l.email, l.source]));
 
     const leads = (users as any[]).map((u) => ({
-      name: u.name || '',
-      email: u.email,
+      name: maskPii ? (u.name ? `${String(u.name).slice(0, 1)}***` : '') : u.name || '',
+      email: maskPii ? maskEmail(u.email) : u.email,
       targetExam: u.targetExam || '',
       source: sourceByEmail.get(u.email) || 'unknown',
       createdAt: u.createdAt ?? null,
       lastActiveAt: u.lastActiveAt ?? null,
     }));
 
-    return NextResponse.json({
-      ok: true,
-      leads,
-      pagination: {
-        page,
-        limit,
-        total,
-        totalPages: Math.max(1, Math.ceil(total / limit)),
+    const pagination = {
+      page,
+      limit,
+      total: totalUsers,
+      totalPages: Math.max(1, Math.ceil(totalUsers / limit)),
+    };
+
+    return apiOk(
+      {
+        counts: { totalUsers, totalSubscriberLeads },
+        masked: maskPii,
+        leads,
+        pagination,
       },
-    });
+      200,
+      { leads, pagination }
+    );
   } catch (error: any) {
     console.error('GET /api/admin/leads error:', error);
-    return NextResponse.json(
-      { ok: false, error: error.message || 'Server error' },
-      { status: 500 }
-    );
+    return apiError(error.message || 'Server error', 500);
   }
 }
