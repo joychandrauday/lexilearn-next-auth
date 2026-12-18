@@ -876,7 +876,7 @@ export default function MathStudioClient({
                   questionNumber={drillIndex + 1}
                 />
 
-                <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 pr-16 sm:pr-0">
                   <button
                     type="button"
                     onClick={() => {
