@@ -20,7 +20,10 @@ export async function generateMetadata({
   return {
     title: `${toBnDigits(date)} তারিখের দৈনিক পত্রিকা ও এক্সাম সারসংক্ষেপ`,
     description: `${toBnDigits(date)} তারিখের বিসিএস ও ব্যাংক পরীক্ষার গুরুত্বপূর্ণ জাতীয়, অর্থনীতি, আন্তর্জাতিক ও বিজ্ঞান সংবাদের সারসংক্ষেপ।`,
-    alternates: { canonical: `https://growwithowl.com/news-archive/${date}` },
+    alternates: {
+    canonical: `https://growwithowl.com/news-archive/${date}`,
+    languages: { 'bn-BD': `https://growwithowl.com/news-archive/${date}`, bn: `https://growwithowl.com/news-archive/${date}` },
+  },
   };
 }
 

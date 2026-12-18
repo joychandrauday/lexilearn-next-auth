@@ -13,7 +13,10 @@ export const metadata: Metadata = {
   title: 'আজকের দিন আর্কাইভ — তারিখভিত্তিক GK ও বিগত বছরের প্রশ্ন',
   description:
     'সারা বছরের গুরুত্বপূর্ণ দিন, জাতীয় দিবস ও বিগত বছরের প্রশ্ন — তারিখ ধরে ধরে পড়ো।',
-  alternates: { canonical: 'https://growwithowl.com/today/archive' },
+  alternates: {
+    canonical: 'https://growwithowl.com/today/archive',
+    languages: { 'bn-BD': 'https://growwithowl.com/today/archive', bn: 'https://growwithowl.com/today/archive' },
+  },
 };
 
 const escapeRegex = (v: string) => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

@@ -9,7 +9,10 @@ export const metadata: Metadata = {
   title: 'ভুল সংশোধন ও আপডেট নীতিমালা (Correction Policy)',
   description:
     'OwlPrep-এ প্রশ্ন, উত্তর, ব্যাখ্যা বা সার্কুলার তথ্যের ভুল রিপোর্ট এবং সংশোধন প্রক্রিয়ার স্বচ্ছ নীতিমালা।',
-  alternates: { canonical: 'https://growwithowl.com/correction-policy' },
+  alternates: {
+    canonical: 'https://growwithowl.com/correction-policy',
+    languages: { 'bn-BD': 'https://growwithowl.com/correction-policy', bn: 'https://growwithowl.com/correction-policy' },
+  },
 };
 
 export default function CorrectionPolicyPage() {

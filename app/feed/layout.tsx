@@ -7,7 +7,10 @@ export const metadata: Metadata = {
   title: 'প্রস্তুতি ফিড ও মাইক্রো-ক্যাপসুল',
   description:
     'বিসিএস ও ব্যাংক প্রস্তুতির ছোট ছোট ক্যাপসুল: গ্রামার রুল, ভোকাবুলারি, এমসিকিউ কুইজ ও সম্পাদকীয় শব্দ এক জায়গায়।',
-  alternates: { canonical: 'https://growwithowl.com/feed' },
+  alternates: {
+    canonical: 'https://growwithowl.com/feed',
+    languages: { 'bn-BD': 'https://growwithowl.com/feed', bn: 'https://growwithowl.com/feed' },
+  },
   openGraph: {
     title: 'প্রস্তুতি ফিড ও মাইক্রো-ক্যাপসুল',
     description:

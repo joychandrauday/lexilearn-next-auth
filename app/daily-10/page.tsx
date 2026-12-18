@@ -7,7 +7,10 @@ export const metadata: Metadata = {
   title: 'আজকের ১০ — প্রতিদিন ১০টা বিগত বছরের প্রশ্ন',
   description:
     'প্রতিদিন সবার জন্য একই ১০টা প্রশ্ন — বিগত বছরের প্রশ্নব্যাংক থেকে বাংলা, ইংরেজি, সাধারণ জ্ঞান, গণিত ও যুক্তি। স্কোর, স্ট্রিক আর লিডারবোর্ডসহ।',
-  alternates: { canonical: 'https://growwithowl.com/daily-10' },
+  alternates: {
+    canonical: 'https://growwithowl.com/daily-10',
+    languages: { 'bn-BD': 'https://growwithowl.com/daily-10', bn: 'https://growwithowl.com/daily-10' },
+  },
   openGraph: {
     title: 'আজকের ১০ — প্রতিদিন ১০টা বিগত বছরের প্রশ্ন',
     description:

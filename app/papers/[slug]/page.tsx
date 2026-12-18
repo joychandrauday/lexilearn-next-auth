@@ -80,7 +80,10 @@ export async function generateMetadata({
   return {
     title: `${title} — প্রশ্নপত্র, উত্তর ও ব্যাখ্যা`,
     description: `${title}-এর যাচাই করা ${toBnDigits(paper.questions.length)}টি বিগত বছরের প্রশ্ন, সঠিক উত্তর ও ব্যাখ্যা।`,
-    alternates: { canonical: `https://growwithowl.com/papers/${encodeURIComponent(decoded)}` },
+    alternates: {
+    canonical: `https://growwithowl.com/papers/${encodeURIComponent(decoded)}`,
+    languages: { 'bn-BD': `https://growwithowl.com/papers/${encodeURIComponent(decoded)}`, bn: `https://growwithowl.com/papers/${encodeURIComponent(decoded)}` },
+  },
   };
 }
 

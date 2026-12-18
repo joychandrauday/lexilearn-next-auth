@@ -54,7 +54,10 @@ export async function generateMetadata({
   return {
     title: `${label} সিলেবাস, নম্বর বণ্টন, বিগত প্রশ্ন ও মক টেস্ট`,
     description: `${label} পরীক্ষার পূর্ণাঙ্গ সিলেবাস, নম্বর বণ্টন, সবচেয়ে বেশি আসা টপিক, বিগত বছরের যাচাই করা প্রশ্ন আর ফুল মক টেস্ট — এক জায়গায়।`,
-    alternates: { canonical: `https://growwithowl.com/prepare/${rawCategory}` },
+    alternates: {
+    canonical: `https://growwithowl.com/prepare/${rawCategory}`,
+    languages: { 'bn-BD': `https://growwithowl.com/prepare/${rawCategory}`, bn: `https://growwithowl.com/prepare/${rawCategory}` },
+  },
   };
 }
 

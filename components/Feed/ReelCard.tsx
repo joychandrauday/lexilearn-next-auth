@@ -98,6 +98,7 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
   const [savingNotebook, setSavingNotebook] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+  const [revealLessonAnswer, setRevealLessonAnswer] = useState(false);
 
   // Save to Notebook handler
   const handleSaveToNotebook = async () => {
@@ -520,12 +521,38 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
           </div>
         )}
 
-        {/* 3. MICRO-LESSON / RULE */}
-        {post.type === 'micro_lesson' && (
-          <div className="bg-amber-50/50 border border-amber-200/80 p-4 rounded-2xl text-xs sm:text-sm text-gray-800 leading-relaxed whitespace-pre-wrap font-normal">
-            {post.content}
-          </div>
-        )}
+        {/* 3. MICRO-LESSON / RULE (hide inline answer until user clicks reveal) */}
+        {post.type === 'micro_lesson' && (() => {
+          const answerMarker = 'সঠিক উত্তর:';
+          const markerIdx = post.content.indexOf(answerMarker);
+          if (markerIdx === -1) {
+            return (
+              <div className="bg-amber-50/50 border border-amber-200/80 p-4 rounded-2xl text-xs sm:text-sm text-gray-800 leading-relaxed whitespace-pre-wrap font-normal">
+                {post.content}
+              </div>
+            );
+          }
+          const promptPart = post.content.slice(0, markerIdx).trimEnd();
+          const answerPart = post.content.slice(markerIdx).trim();
+          return (
+            <div className="bg-amber-50/50 border border-amber-200/80 p-4 rounded-2xl text-xs sm:text-sm text-gray-800 leading-relaxed space-y-3 font-normal">
+              <div className="whitespace-pre-wrap">{promptPart}</div>
+              {!revealLessonAnswer ? (
+                <button
+                  type="button"
+                  onClick={() => setRevealLessonAnswer(true)}
+                  className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#0B5A54] hover:bg-[#0F766E] text-[#FFF9EE] text-xs font-bold cursor-pointer border-0"
+                >
+                  উত্তর ও ব্যাখ্যা দেখুন
+                </button>
+              ) : (
+                <div className="p-2.5 bg-emerald-50/90 border border-emerald-200 rounded-xl text-xs text-emerald-950 font-medium whitespace-pre-wrap">
+                  {answerPart}
+                </div>
+              )}
+            </div>
+          );
+        })()}
 
         {/* 4. USER PROGRESS */}
         {post.progressData && (

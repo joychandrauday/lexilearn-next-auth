@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import ConceptLibrary from '../../../components/concept-lab/ConceptLibrary';
@@ -6,6 +6,7 @@ import Footer from '../../../components/Footer';
 import { AUDITED_EXAM_TRICKS } from '../../../lib/exam-tricks/seed-data';
 import JsonLd from '../../../components/seo/JsonLd';
 import { buildArticleSchema, buildBreadcrumbSchema } from '../../../lib/seo/schema';
+import { buildCanonicalAlternates } from '../../../lib/seo/metadata';
 
 interface ConceptSlugPageProps {
   params: Promise<{ slug: string }>;
@@ -20,18 +21,14 @@ export async function generateMetadata({ params }: ConceptSlugPageProps): Promis
     return {
       title: 'কনসেপ্ট ল্যাব',
       description: 'বিসিএস, ব্যাংক ও সরকারি চাকরির পরীক্ষার নিয়ম ও সঠিক প্রয়োগ।',
-      alternates: {
-        canonical: `https://growwithowl.com/concept-lab/${encodeURIComponent(decoded)}`,
-      },
+      alternates: buildCanonicalAlternates(`/concept-lab/${encodeURIComponent(decoded)}`),
     };
   }
 
   return {
     title: `${concept.titleBn} | কনসেপ্ট ল্যাব`,
     description: `${concept.whenToUse} সূত্র: ${concept.plain}`,
-    alternates: {
-      canonical: `https://growwithowl.com/concept-lab/${encodeURIComponent(concept.id)}`,
-    },
+    alternates: buildCanonicalAlternates(`/concept-lab/${encodeURIComponent(concept.id)}`),
   };
 }
 
@@ -63,13 +60,7 @@ export default async function ConceptSlugPage({ params }: ConceptSlugPageProps) 
         ]}
       />
       <main className="flex-1 pt-24 pb-16 px-4">
-        <Suspense
-          fallback={
-            <div className="max-w-6xl mx-auto h-96 rounded-2xl bg-stone-200/50 animate-pulse" />
-          }
-        >
-          <ConceptLibrary initialConceptSlug={decoded} />
-        </Suspense>
+        <ConceptLibrary initialConceptSlug={decoded} />
       </main>
       <Footer />
     </div>

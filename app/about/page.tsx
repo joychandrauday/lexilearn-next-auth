@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     'OwlPrep হলো বাংলাদেশি চাকরিপ্রার্থীদের জন্য একটি বৈজ্ঞানিক স্পেসড-রিপিটিশন ও এআই লার্নিং প্ল্যাটফর্ম। আর্কিটেক্ট ও নির্মাতা: Joy Chandra Uday (Co-Founder, G2G Digital).',
   alternates: {
     canonical: 'https://growwithowl.com/about',
+    languages: { 'bn-BD': 'https://growwithowl.com/about', bn: 'https://growwithowl.com/about' },
   },
 };
 

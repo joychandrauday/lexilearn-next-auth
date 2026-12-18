@@ -8,7 +8,10 @@ export const metadata: Metadata = {
   title: 'তথ্যের সূত্র নীতিমালা (Source Policy)',
   description:
     'OwlPrep-এ সরকারি চাকরির সার্কুলার, দৈনিক সংবাদ সারসংক্ষেপ, নম্বর বণ্টন ও বিগত বছরের প্রশ্নের সূত্র যাচাই নীতিমালা।',
-  alternates: { canonical: 'https://growwithowl.com/source-policy' },
+  alternates: {
+    canonical: 'https://growwithowl.com/source-policy',
+    languages: { 'bn-BD': 'https://growwithowl.com/source-policy', bn: 'https://growwithowl.com/source-policy' },
+  },
 };
 
 export default function SourcePolicyPage() {

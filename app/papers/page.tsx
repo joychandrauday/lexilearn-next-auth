@@ -16,7 +16,10 @@ export const metadata: Metadata = {
   title: 'বিগত বছরের প্রশ্নপত্র (Previous Year Papers) — বিসিএস, ব্যাংক ও সরকারি চাকরি',
   description:
     'বিসিএস প্রিলিমিনারি, বাংলাদেশ ব্যাংক AD, সমন্বিত ব্যাংক, প্রাইমারি ও এনটিআরসিএর যাচাই করা বিগত বছরের প্রশ্নপত্র ও সমাধান।',
-  alternates: { canonical: 'https://growwithowl.com/papers' },
+  alternates: {
+    canonical: 'https://growwithowl.com/papers',
+    languages: { 'bn-BD': 'https://growwithowl.com/papers', bn: 'https://growwithowl.com/papers' },
+  },
 };
 
 const getPapersList = unstable_cache(

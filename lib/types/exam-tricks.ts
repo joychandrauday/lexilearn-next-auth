@@ -16,7 +16,7 @@ export interface ExamTrickPair {
 
 export const FALLBACK_EXAM_TRICKS: ExamTrickPair[] = [
   {
-    id: 'trick-ci-si-subjunctive',
+    id: 'concept-ci-si-subjunctive',
     examTag: 'বাংলাদেশ ব্যাংক ও বিসিএস',
     mathTrick: {
       title: '📐 ব্যাংক গণিত: ২ বছরের CI ও SI পার্থক্য',
@@ -36,7 +36,7 @@ export const FALLBACK_EXAM_TRICKS: ExamTrickPair[] = [
     },
   },
   {
-    id: 'trick-work-inversion',
+    id: 'concept-work-inversion',
     examTag: 'বিসিএস ও কম্বাইন্ড ব্যাংক প্রস্তুতি',
     mathTrick: {
       title: '📐 ব্যাংক গণিত: দুই শ্রমিকের যৌথ কাজের সময়',
@@ -56,7 +56,7 @@ export const FALLBACK_EXAM_TRICKS: ExamTrickPair[] = [
     },
   },
   {
-    id: 'trick-percentage-constitution',
+    id: 'concept-percentage-constitution',
     examTag: 'বাংলাদেশ ব্যাংক এডি ও বিসিএস প্রিলি',
     mathTrick: {
       title: '📐 ব্যাংক গণিত: পর্যায়ক্রমিক শতকরা পরিবর্তন',
@@ -76,7 +76,7 @@ export const FALLBACK_EXAM_TRICKS: ExamTrickPair[] = [
     },
   },
   {
-    id: 'trick-boats-dangling',
+    id: 'concept-boats-dangling',
     examTag: 'বিসিএস ও ব্যাংক অফিসার প্রস্তুতি',
     mathTrick: {
       title: '📐 ব্যাংক গণিত: স্থির পানিতে নৌকার বেগ',
@@ -96,7 +96,7 @@ export const FALLBACK_EXAM_TRICKS: ExamTrickPair[] = [
     },
   },
   {
-    id: 'trick-lcm-agreement',
+    id: 'concept-lcm-agreement',
     examTag: 'বিসিএস প্রিলিমিনারি ও ব্যাংক নিয়োগ',
     mathTrick: {
       title: '📐 ব্যাংক গণিত: লসাগু ও গসাগুর সম্পর্ক',
@@ -116,7 +116,7 @@ export const FALLBACK_EXAM_TRICKS: ExamTrickPair[] = [
     },
   },
   {
-    id: 'trick-algebra-constitution39',
+    id: 'concept-algebra-constitution39',
     examTag: 'বিসিএস ও বাংলাদেশ ব্যাংক স্পেশাল',
     mathTrick: {
       title: '📐 বিসিএস গণিত: ঘনরাশির অনুসিদ্ধান্ত শর্টকাট',

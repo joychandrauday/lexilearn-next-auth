@@ -28,7 +28,10 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: { canonical: `https://growwithowl.com/packs/${slug}` },
+    alternates: {
+    canonical: `https://growwithowl.com/packs/${slug}`,
+    languages: { 'bn-BD': `https://growwithowl.com/packs/${slug}`, bn: `https://growwithowl.com/packs/${slug}` },
+  },
     openGraph: {
       title,
       description,

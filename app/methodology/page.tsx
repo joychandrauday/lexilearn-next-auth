@@ -8,7 +8,10 @@ export const metadata: Metadata = {
   title: 'প্রশ্ন যাচাই ও প্রস্তুতি পদ্ধতি (Methodology)',
   description:
     'OwlPrep-এ বিগত বছরের প্রশ্ন (PY) ট্যাগ যাচাই, স্পেসড রিপিটিশন (SM-2) এবং কনসেপ্ট ল্যাব তৈরির বৈজ্ঞানিক পদ্ধতি।',
-  alternates: { canonical: 'https://growwithowl.com/methodology' },
+  alternates: {
+    canonical: 'https://growwithowl.com/methodology',
+    languages: { 'bn-BD': 'https://growwithowl.com/methodology', bn: 'https://growwithowl.com/methodology' },
+  },
 };
 
 export default function MethodologyPage() {

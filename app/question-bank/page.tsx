@@ -272,7 +272,7 @@ export default function QuestionBankPage() {
             </div>
 
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
-              <span className="text-[10px] font-bold text-purple-800 uppercase tracking-wider block">
+              <span className="text-[10px] font-bold text-[#0B5A54] uppercase tracking-wider block">
                 উত্তরের ব্যাখ্যা
               </span>
               <span className="text-sm font-black text-slate-900 mt-1 block">
@@ -306,7 +306,7 @@ export default function QuestionBankPage() {
                 }}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
                   isActive
-                    ? 'bg-slate-900 text-white shadow-xs'
+                    ? 'bg-[#0B5A54] text-[#FFF9EE] shadow-xs'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                 }`}
               >
@@ -472,7 +472,7 @@ export default function QuestionBankPage() {
 
                   {/* Question Title */}
                   <div className="flex items-start gap-3">
-                    <span className="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                    <span className="w-7 h-7 rounded-lg bg-[#0B5A54] text-[#FFF9EE] flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
                       {toBnDigits((page - 1) * 12 + idx + 1)}
                     </span>
                     <h2 className="font-black text-base sm:text-lg text-slate-900 m-0 leading-snug">

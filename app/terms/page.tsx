@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     'OwlPrep (by Grow With Owl)-এর ব্যবহারের শর্তাবলী—সেবার ব্যবহার, অ্যাকাউন্ট, গ্রহণযোগ্য ব্যবহার, ব্যবহারকারীর কনটেন্ট, মেধাস্বত্ব, এআই উত্তর, দায়বদ্ধতা ও যোগাযোগ।',
   alternates: {
     canonical: 'https://growwithowl.com/terms',
+    languages: { 'bn-BD': 'https://growwithowl.com/terms', bn: 'https://growwithowl.com/terms' },
   },
   openGraph: {
     title: 'ব্যবহারের শর্তাবলী',

@@ -5,7 +5,10 @@ export const metadata: Metadata = {
   title: '১ vs ১ কুইজ ব্যাটল',
   description:
     'বিসিএস ও ব্যাংক প্রস্তুতির প্রশ্নে এক বনাম এক কুইজ ব্যাটল খেলুন, দ্রুত উত্তর দিন এবং নিজের প্রস্তুতি যাচাই করুন।',
-  alternates: { canonical: 'https://growwithowl.com/battle' },
+  alternates: {
+    canonical: 'https://growwithowl.com/battle',
+    languages: { 'bn-BD': 'https://growwithowl.com/battle', bn: 'https://growwithowl.com/battle' },
+  },
   openGraph: {
     title: '১ vs ১ কুইজ ব্যাটল',
     description:

@@ -153,7 +153,7 @@ export const hindSiliguri = Hind_Siliguri({
 });
 
 export default function RootLayout({ children }: { children: ReactNode }) {
-  const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-TDQG9VCCMB';
 
   return (
     <html lang="bn" className={hindSiliguri.variable}>

@@ -23,7 +23,7 @@ import PyQuestionList, { type HubQuestion } from '../../../../../components/prep
 import SaveTopicButton from '../../../../../components/prepare/SaveTopicButton';
 import LectureSheet from '../../../../../components/prepare/LectureSheet';
 import JsonLd from '../../../../../components/seo/JsonLd';
-import { buildArticleSchema, buildBreadcrumbSchema } from '../../../../../lib/seo/schema';
+import { buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema } from '../../../../../lib/seo/schema';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,8 +39,11 @@ export async function generateMetadata({
   const topicEn = topicDisplayLabel(t);
   return {
     title: `${cat.labelBn} পরীক্ষায় ${topicEn} — বিগত বছরের প্রশ্ন ও নোট`,
-    description: `${topicEn}: বিগত বছরের যাচাই করা প্রশ্ন, দরকারি ট্রিকস, সাধারণ ফাঁদ আর টপিক টেস্ট — ${cat.labelBn} প্রস্তুতির জন্য এক পেজে।`,
-    alternates: { canonical: `https://growwithowl.com/prepare/${category}/${subject}/${topic}` },
+    description: `${topicEn}: বিগত বছরের যাচাই করা প্রশ্ন, দরকারি কৌশল, সাধারণ ফাঁদ আর টপিক টেস্ট — ${cat.labelBn} প্রস্তুতির জন্য এক পেজে।`,
+    alternates: {
+    canonical: `https://growwithowl.com/prepare/${category}/${subject}/${topic}`,
+    languages: { 'bn-BD': `https://growwithowl.com/prepare/${category}/${subject}/${topic}`, bn: `https://growwithowl.com/prepare/${category}/${subject}/${topic}` },
+  },
     openGraph: {
       title: `${cat.labelBn} পরীক্ষায় ${topicEn}`,
       description: `বিগত বছরের প্রশ্ন ও নোট — ${topicEn} (${cat.labelBn} প্রস্তুতি)`,
@@ -107,6 +110,26 @@ export default async function TopicHubPage({
   }));
 
   const note = noteInfo.note;
+  const topicLabel = topicDisplayLabel(topic);
+  const subjectLabel = section?.labelBn || subj.labelBn;
+  const siblingTopics = ordered.filter((t) => t.topicKey !== topicKey).slice(0, 5);
+  const priorityText = row ? PRIORITY_LABEL_BN[row.priority] : 'গুরুত্বপূর্ণ';
+  const topicFaqs = [
+    {
+      question: `${cat.labelBn} পরীক্ষায় ${topicLabel} টপিক থেকে কতটি প্রশ্ন আসে?`,
+      answer: row
+        ? `${cat.labelBn} পরীক্ষার বিগত ${toBnDigits(row.totalPapers)}টি পেপার বিশ্লেষণে ${topicLabel} টপিক থেকে মোট ${toBnDigits(row.questionCount)}টি প্রশ্ন পাওয়া গেছে (পেপারপ্রতি গড়ে ${toBnDigits((row.questionCount / Math.max(1, row.totalPapers)).toFixed(1))}টি, গুরুত্ব: ${priorityText})।`
+        : `${cat.labelBn} সিলেবাসের ${subjectLabel} অংশে ${topicLabel} একটি গুরুত্বপূর্ণ টপিক; নিয়মিত অনুশীলনের মাধ্যমে এই অংশে ভালো নম্বর তোলা যায়।`,
+    },
+    {
+      question: `${topicLabel} প্রস্তুতির সেরা উপায় কী?`,
+      answer: `প্রথমে ${topicLabel} টপিকের বিগত ${toBnDigits(py.total)}টি অনন্য প্রশ্ন অনুশীলন করুন, এরপর ১০ বা ২৫ প্রশ্নের টপিক টেস্ট দিয়ে দুর্বল জায়গাগুলো চিহ্নিত করুন।`,
+    },
+    {
+      question: `লগইন ছাড়াই কি ${topicLabel} টপিক টেস্ট দেওয়া যাবে?`,
+      answer: `হ্যাঁ, ${topicLabel} টপিকের বিগত বছরের প্রশ্ন অনুশীলন এবং ১০ ও ২৫ প্রশ্নের টপিক টেস্ট সম্পূর্ণ গেস্ট হিসেবেই দেওয়া যায়। প্রগ্রেস ও ভুলের খাতা সংরক্ষণের জন্য ফ্রি অ্যাকাউন্টে লগইন করতে হবে।`,
+    },
+  ];
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8 sm:py-10">
@@ -144,10 +167,18 @@ export default async function TopicHubPage({
       </div>
 
       {!noteInfo.published && (
-        <section className="mt-4 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6">
-          <p className="m-0 text-sm text-slate-600 leading-relaxed">
-            এই টপিকের নোট এখনো তৈরি হচ্ছে। নিচের সম্পর্কিত উপকরণ আর বিগত বছরের প্রশ্ন দিয়েই শুরু করতে পারো — নোট তৈরি
-            হলে এখানেই যুক্ত হবে।
+        <section className="mt-4 bg-[#FFF9EE] border border-[#C5A880]/50 rounded-2xl p-5 sm:p-6">
+          <h2 className="m-0 text-base font-black text-[#1A2E2A]">
+            {cat.labelBn} — {topicLabel} প্রস্তুতি নির্দেশিকা ({subjectLabel})
+          </h2>
+          <p className="m-0 mt-2 text-sm text-[#1A2E2A]/85 leading-relaxed">
+            {row
+              ? `${subjectLabel} বিষয়ের ${topicLabel} টপিকটি ${cat.labelBn} পরীক্ষার জন্য "${priorityText}" শ্রেণিভুক্ত। আমাদের প্রশ্নব্যাংক বিশ্লেষণে বিগত ${toBnDigits(row.totalPapers)}টি পেপারে এখান থেকে ${toBnDigits(row.questionCount)}টি প্রশ্ন পাওয়া গেছে।`
+              : `${subjectLabel} বিষয়ের ${topicLabel} টপিকটি ${cat.labelBn} পরীক্ষার মূল সিলেবাসের অংশ।`}
+            {section
+              ? ` মূল সিলেবাসে ${subjectLabel} অংশে মোট ${toBnDigits(section.marks)} নম্বর নির্ধারিত রয়েছে।`
+              : ''}{' '}
+            নিচের {toBnDigits(py.total)}টি যাচাই করা বিগত প্রশ্ন সমাধান করে ১০ বা ২৫ প্রশ্নের টপিক টেস্ট দিন।
           </p>
         </section>
       )}
@@ -197,6 +228,56 @@ export default async function TopicHubPage({
         </div>
       </section>
 
+      {siblingTopics.length > 0 && (
+        <section className="mt-8 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6">
+          <h2 className="m-0 text-base font-black text-slate-900">
+            {subjectLabel}-এর অন্যান্য গুরুত্বপূর্ণ টপিক ({cat.labelBn})
+          </h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {siblingTopics.map((sib) => {
+              const sibTopic = getPrepareTopic(sib.topicKey);
+              return (
+                <Link
+                  key={sib.topicKey}
+                  href={`/prepare/${category}/${subject}/${sib.topicKey}${trackSlug ? `?track=${trackSlug}` : ''}`}
+                  className="text-xs font-bold px-3 py-2 rounded-xl bg-[#FAF8F3] border border-[#C5A880]/50 text-[#1A2E2A] hover:border-[#0B5A54] no-underline"
+                >
+                  {topicDisplayLabel(sibTopic, sib.topicKey)} ({toBnDigits(sib.questionCount)} প্রশ্ন)
+                </Link>
+              );
+            })}
+          </div>
+          <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-4 text-xs font-bold text-[#0B5A54]">
+            <Link href={`/prepare/${category}`} className="hover:underline">
+              {cat.labelBn} সম্পূর্ণ সিলেবাস →
+            </Link>
+            <Link href={`/prepare/${category}/mock`} className="hover:underline">
+              {cat.labelBn} ফুল মক টেস্ট →
+            </Link>
+            <Link href="/question-bank" className="hover:underline">
+              সব বিগত প্রশ্নব্যাংক →
+            </Link>
+            <Link href="/concept-lab" className="hover:underline">
+              কনসেপ্ট ল্যাব →
+            </Link>
+          </div>
+        </section>
+      )}
+
+      <section className="mt-8 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6">
+        <h2 className="m-0 text-base font-black text-slate-900">
+          {topicLabel} সম্পর্কিত সাধারণ প্রশ্ন (FAQ)
+        </h2>
+        <div className="mt-3 space-y-3">
+          {topicFaqs.map((f, i) => (
+            <div key={i} className="border-t border-slate-100 pt-3 first:border-t-0 first:pt-0">
+              <h3 className="m-0 text-sm font-bold text-slate-900">{f.question}</h3>
+              <p className="m-0 mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">{f.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {nextTopic && (
         <nav className="mt-8 bg-white border border-slate-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -219,13 +300,14 @@ export default async function TopicHubPage({
             { name: 'প্রস্তুতি', url: '/prepare' },
             { name: cat.labelBn, url: `/prepare/${category}` },
             { name: subj.labelBn, url: `/prepare/${category}/${subject}` },
-            { name: topicDisplayLabel(topic), url: `/prepare/${category}/${subject}/${topicKey}` },
+            { name: topicLabel, url: `/prepare/${category}/${subject}/${topicKey}` },
           ]),
           buildArticleSchema({
-            headline: `${cat.labelBn} পরীক্ষায় ${topicDisplayLabel(topic)} — বিগত বছরের প্রশ্ন ও নোট`,
-            description: `${topicDisplayLabel(topic)} টপিকের নোট, সাধারণ ভুল ও বিগত বছরের যাচাই করা প্রশ্ন।`,
+            headline: `${cat.labelBn} পরীক্ষায় ${topicLabel} — বিগত বছরের প্রশ্ন ও নোট`,
+            description: `${topicLabel} টপিকের নোট, সাধারণ ভুল ও বিগত বছরের যাচাই করা প্রশ্ন।`,
             url: `/prepare/${category}/${subject}/${topicKey}`,
           }),
+          buildFaqSchema(topicFaqs),
         ]}
       />
     </div>

@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import type { Metadata } from 'next';
 import ConceptLibrary from '../../components/concept-lab/ConceptLibrary';
 import Footer from '../../components/Footer';
@@ -13,6 +13,7 @@ import {
 import { AUDITED_EXAM_TRICKS } from '../../lib/exam-tricks/seed-data';
 import JsonLd from '../../components/seo/JsonLd';
 import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo/schema';
+import { buildCanonicalAlternates } from '../../lib/seo/metadata';
 
 export const revalidate = 300;
 
@@ -20,9 +21,7 @@ export const metadata: Metadata = {
   title: 'কনসেপ্ট ল্যাব — নিয়ম, সঠিক প্রয়োগ ও সাধারণ ভুল',
   description:
     'বিসিএস, ব্যাংক ও সরকারি চাকরির পরীক্ষার গুরুত্বপূর্ণ সূত্র, নিয়ম, প্রয়োগ ও সাধারণ ভুল এড়ানোর পূর্ণাঙ্গ কনসেপ্ট ল্যাব।',
-  alternates: {
-    canonical: 'https://growwithowl.com/concept-lab',
-  },
+  alternates: buildCanonicalAlternates('/concept-lab'),
 };
 
 async function loadInitialConcepts(): Promise<{
@@ -85,8 +84,15 @@ async function loadInitialConcepts(): Promise<{
   }
 }
 
-export default async function ConceptLabPage() {
-  const { concepts, dailyId, dateStr } = await loadInitialConcepts();
+export default async function ConceptLabPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ concept?: string; trick?: string; pendingSave?: string }>;
+}) {
+  const [{ concept, trick, pendingSave }, { concepts, dailyId, dateStr }] = await Promise.all([
+    searchParams,
+    loadInitialConcepts(),
+  ]);
 
   return (
     <div className="min-h-screen bg-[#FAF8F3] flex flex-col">
@@ -107,17 +113,13 @@ export default async function ConceptLabPage() {
         ]}
       />
       <main className="flex-1 pt-24 pb-16 px-4">
-        <Suspense
-          fallback={
-            <div className="max-w-6xl mx-auto h-[520px] rounded-2xl bg-stone-200/50 animate-pulse" />
-          }
-        >
-          <ConceptLibrary
-            initialConcepts={concepts}
-            initialDailyId={dailyId}
-            initialDate={dateStr}
-          />
-        </Suspense>
+        <ConceptLibrary
+          initialConceptSlug={concept || trick}
+          pendingSaveSlug={pendingSave}
+          initialConcepts={concepts}
+          initialDailyId={dailyId}
+          initialDate={dateStr}
+        />
       </main>
       <Footer />
     </div>

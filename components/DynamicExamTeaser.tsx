@@ -554,9 +554,7 @@ export default function DynamicExamTeaser() {
               </button>
               <Link
                 href={`/login?callbackUrl=${encodeURIComponent(
-                  `/concept-lab?concept=${encodeURIComponent(guestSaveConcept.id)}&pendingSave=${encodeURIComponent(
-                    guestSaveConcept.id
-                  )}`
+                  `/?pendingSave=${encodeURIComponent(guestSaveConcept.id)}#concept-lab`
                 )}`}
                 className="min-h-[44px] px-5 py-2 rounded-xl bg-[#0B5A54] hover:bg-[#0F766E] text-[#FFF9EE] text-xs sm:text-sm font-bold inline-flex items-center no-underline"
               >

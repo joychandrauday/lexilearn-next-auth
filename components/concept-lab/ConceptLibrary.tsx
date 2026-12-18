@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { toast } from 'sonner';
 import {
@@ -62,6 +61,7 @@ function getExamBadgeText(concept: ExamTrickDTO): string {
 
 interface ConceptLibraryProps {
   initialConceptSlug?: string;
+  pendingSaveSlug?: string;
   initialConcepts?: ExamTrickDTO[];
   initialDailyId?: string;
   initialDate?: string;
@@ -69,16 +69,14 @@ interface ConceptLibraryProps {
 
 export default function ConceptLibrary({
   initialConceptSlug,
+  pendingSaveSlug,
   initialConcepts,
   initialDailyId,
   initialDate,
 }: ConceptLibraryProps) {
-  const router = useRouter();
-  const searchParams = useSearchParams();
   const { status: sessionStatus } = useSession();
 
-  const rawQuerySlug = searchParams?.get('concept') || searchParams?.get('trick') || undefined;
-  const requestedSlug = (initialConceptSlug || rawQuerySlug)?.replace(/^trick-/, 'concept-');
+  const requestedSlug = initialConceptSlug?.replace(/^trick-/, 'concept-');
 
   const seedPool = initialConcepts && initialConcepts.length > 0 ? initialConcepts : AUDITED_EXAM_TRICKS;
   const resolvedInitDaily = initialDailyId || INITIAL_DAILY_ID;
@@ -113,7 +111,7 @@ export default function ConceptLibrary({
 
   useEffect(() => {
     let isMounted = true;
-    setIsLoading(true);
+    if (seedPool.length === 0) setIsLoading(true);
     fetch('/api/exam-tricks')
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
       .then((data) => {
@@ -279,7 +277,10 @@ export default function ConceptLibrary({
 
   useEffect(() => {
     if (sessionStatus !== 'authenticated' || autoSavedRef.current || allConcepts.length === 0) return;
-    let targetId: string | null = searchParams?.get('pendingSave') || null;
+    let targetId: string | null = pendingSaveSlug || null;
+    if (!targetId && typeof window !== 'undefined') {
+      targetId = new URLSearchParams(window.location.search).get('pendingSave');
+    }
     if (!targetId) {
       try {
         targetId = sessionStorage.getItem('owl-pending-concept-save');
@@ -294,7 +295,7 @@ export default function ConceptLibrary({
     autoSavedRef.current = true;
     setSelectedId(match.id);
     persistConceptToNotebook(match);
-  }, [sessionStatus, allConcepts, searchParams]);
+  }, [sessionStatus, allConcepts, pendingSaveSlug]);
 
   const handleSaveToNotebook = async (concept: ExamTrickDTO) => {
     if (sessionStatus !== 'authenticated') {

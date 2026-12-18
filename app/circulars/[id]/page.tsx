@@ -39,7 +39,10 @@ export async function generateMetadata({
   return {
     title: `${doc.titleBn} — ${catLabel} সার্কুলার ও পরীক্ষার প্রস্তুতি`,
     description: `${doc.organisation}-এর ${doc.titleBn} বিজ্ঞপ্তি। ${deadlineText}যাচাই করা সূত্র (${doc.sourceName}) ও প্রস্তুতির সিলেবাস দেখুন।`,
-    alternates: { canonical: `https://growwithowl.com/circulars/${id}` },
+    alternates: {
+    canonical: `https://growwithowl.com/circulars/${id}`,
+    languages: { 'bn-BD': `https://growwithowl.com/circulars/${id}`, bn: `https://growwithowl.com/circulars/${id}` },
+  },
     openGraph: {
       title: `${doc.titleBn} | OwlPrep`,
       description: `${doc.organisation} — ${deadlineText}সূত্র: ${doc.sourceName}`,

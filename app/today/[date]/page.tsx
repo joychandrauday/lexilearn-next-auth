@@ -33,7 +33,10 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: { canonical: `https://growwithowl.com/today/${date}` },
+    alternates: {
+    canonical: `https://growwithowl.com/today/${date}`,
+    languages: { 'bn-BD': `https://growwithowl.com/today/${date}`, bn: `https://growwithowl.com/today/${date}` },
+  },
     openGraph: {
       title,
       description,
@@ -239,7 +242,7 @@ export default async function TodayDatePage({
               <ThunderboltOutlined className="text-amber-500" /> আরও বিগত বছরের প্রশ্ন চাও?
             </p>
             <p className="text-[11px] text-gray-600 m-0 mt-1">
-              ৫,৩১৮টি অনন্য যাচাই করা প্রশ্ন আছে — টপিক, পরীক্ষা ও বছর অনুযায়ী ফিল্টার করে প্র্যাকটিস করো।
+              যাচাই করা বিগত বছরের প্রশ্নব্যাংক — টপিক, পরীক্ষা ও বছর অনুযায়ী ফিল্টার করে প্র্যাকটিস করো।
             </p>
           </div>
           <Link

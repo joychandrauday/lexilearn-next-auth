@@ -5,7 +5,10 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = {
   title: 'আজকের দিন',
-  alternates: { canonical: 'https://growwithowl.com/today' },
+  alternates: {
+    canonical: 'https://growwithowl.com/today',
+    languages: { 'bn-BD': 'https://growwithowl.com/today', bn: 'https://growwithowl.com/today' },
+  },
 };
 
 export default function TodayIndexPage() {

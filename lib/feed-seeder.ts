@@ -19,7 +19,7 @@ export async function seedInitialFeedIfEmpty() {
     // fake community milestones: engagement numbers must come from real users.
     const initialReels = [
       {
-        title: 'সাবজাঙ্কটিভ মুড (Subjunctive Mood): বিসিএসের সবচেয়ে ট্রিকি গ্রামার রুল',
+        title: 'সাবজাঙ্কটিভ মুড (Subjunctive Mood): বিসিএসের গুরুত্বপূর্ণ গ্রামার রুল',
         content: `বিসিএস ও ব্যাংক প্রিলিমিনারিতে বারবার আসা একটি নিয়ম:
 
 নিয়ম:

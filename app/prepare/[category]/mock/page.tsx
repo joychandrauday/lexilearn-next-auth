@@ -40,7 +40,10 @@ export async function generateMetadata({
   return {
     title: label ? `${label} ফুল মক টেস্ট — আসল পরীক্ষার মতো` : 'ফুল মক টেস্ট',
     description: 'আসল পরীক্ষার হুবহু নম্বর বণ্টন, সময় ও নেগেটিভ মার্কিংসহ ফুল মক টেস্ট। সেট ১, ২, ৩ — সবার জন্য একই সেট।',
-    alternates: { canonical: `https://growwithowl.com/prepare/${rawCategory}/mock` },
+    alternates: {
+    canonical: `https://growwithowl.com/prepare/${rawCategory}/mock`,
+    languages: { 'bn-BD': `https://growwithowl.com/prepare/${rawCategory}/mock`, bn: `https://growwithowl.com/prepare/${rawCategory}/mock` },
+  },
   };
 }
 

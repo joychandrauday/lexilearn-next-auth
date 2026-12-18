@@ -373,7 +373,7 @@ https://growwithowl.com/daily-10
             {review.map((r) => (
               <article key={r.sourceId} className="bg-white rounded-2xl border border-gray-200 p-4 space-y-2">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="w-6 h-6 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-[11px]">
+                  <span className="w-6 h-6 rounded-lg bg-[#0B5A54] text-[#FFF9EE] flex items-center justify-center font-bold text-[11px]">
                     {toBnDigits(r.index + 1)}
                   </span>
                   {r.isCorrect ? (
@@ -588,7 +588,7 @@ https://growwithowl.com/daily-10
                 aria-label={`প্রশ্ন ${i + 1}`}
                 className={`w-7 h-7 rounded-lg text-[10px] font-black border transition-all ${
                   i === current
-                    ? 'bg-slate-900 text-white border-slate-900'
+                    ? 'bg-[#0B5A54] text-[#FFF9EE] border-[#0B5A54]'
                     : answered
                       ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
                       : 'bg-white text-gray-400 border-gray-200'

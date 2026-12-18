@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     'OwlPrep (by Grow With Owl) কীভাবে আপনার ব্যক্তিগত তথ্য সংগ্রহ, ব্যবহার, সংরক্ষণ ও সুরক্ষিত রাখে, আপনার অধিকার কী এবং কীভাবে ডেটা মুছবেন—সম্পূর্ণ গোপনীয়তা নীতি বাংলায়।',
   alternates: {
     canonical: 'https://growwithowl.com/privacy',
+    languages: { 'bn-BD': 'https://growwithowl.com/privacy', bn: 'https://growwithowl.com/privacy' },
   },
   openGraph: {
     title: 'গোপনীয়তা ও নিরাপত্তা নীতি',

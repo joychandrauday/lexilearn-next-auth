@@ -12,7 +12,10 @@ export const metadata: Metadata = {
   title: 'রিপিট রাডার প্যাক — বারবার আসা প্রশ্নের সেট',
   description:
     'বারবার পরীক্ষায় আসা প্রশ্নের সাজানো প্যাক — প্রতিটিতে আসল পরীক্ষা ও সালের ট্যাগ, উত্তর দিয়ে সঙ্গে সঙ্গে যাচাই।',
-  alternates: { canonical: 'https://growwithowl.com/packs' },
+  alternates: {
+    canonical: 'https://growwithowl.com/packs',
+    languages: { 'bn-BD': 'https://growwithowl.com/packs', bn: 'https://growwithowl.com/packs' },
+  },
 };
 
 const SERIES_LABEL: Record<string, string> = {
