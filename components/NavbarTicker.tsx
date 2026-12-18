@@ -258,11 +258,12 @@ export default function NavbarTicker({ isTransparent = false }: NavbarTickerProp
         {/* Right: Micro Controls (Prev / Next & Counter) */}
         <div className="flex items-center gap-1 shrink-0">
           <span
+            title="দৈনিক পত্রিকা, ভোকাবুলারি, সংবিধান ও অর্থনীতির মোট বুলেটিন সংখ্যা"
             className={`text-[10px] font-mono mr-1 hidden sm:inline-block ${
               isTransparent ? 'text-slate-400' : 'text-slate-500'
             }`}
           >
-            {`${toBnDigits(currentIndex + 1)}/${toBnDigits(items.length)}`}
+            {`বুলেটিন ${toBnDigits(currentIndex + 1)}/${toBnDigits(items.length)}`}
           </span>
           <button
             type="button"

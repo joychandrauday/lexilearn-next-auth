@@ -27,19 +27,9 @@ export default function SmartAuthPrompt() {
     // If already authenticated via NextAuth, no prompt needed
     if (status === 'authenticated') return;
 
-    // Never interrupt a timed test or a focused tool with the timed prompt.
-    const suppressedPrefixes = [
-      '/quiz',
-      '/battle',
-      '/pomodoro',
-      '/cloze',
-      '/campaign',
-      '/flashcards',
-      '/high-frequency-333',
-      '/bank-ad-60/mocks',
-      '/login',
-    ];
-    if (pathname && suppressedPrefixes.some((prefix) => pathname.startsWith(prefix))) return;
+    // Only auto-show the timed modal on landing pages; never cover inner tools or reading pages.
+    const autoPromptPaths = ['/', '/dashboard'];
+    const allowTimedPrompt = Boolean(pathname && autoPromptPaths.includes(pathname));
 
     if (typeof window !== 'undefined') {
       const savedEmail = getStoredUserEmail();
@@ -48,15 +38,7 @@ export default function SmartAuthPrompt() {
       // If user has already provided email, don't show
       if (savedEmail) return;
 
-      // If dismissed within last 24 hours, don't show
-      if (dismissedUntil && Date.now() < Number(dismissedUntil)) return;
-
-      // Show timed prompt after 12 seconds
-      const timer = setTimeout(() => {
-        setOpen(true);
-      }, 12000);
-
-      // Also listen to any custom trigger event (e.g. user clicks save to deck without email)
+      // Always listen to explicit user-triggered auth requests (e.g., clicking Save to Notebook)
       const handleTriggerEvent = () => {
         if (!getStoredUserEmail()) {
           setOpen(true);
@@ -65,8 +47,16 @@ export default function SmartAuthPrompt() {
       window.addEventListener(siteConfig.events.requestAuth, handleTriggerEvent);
       window.addEventListener(siteConfig.events.legacyRequestAuth, handleTriggerEvent);
 
+      // If dismissed within last 24 hours or on an inner tool/reading page, don't auto-pop
+      let timer: ReturnType<typeof setTimeout> | null = null;
+      if (allowTimedPrompt && !(dismissedUntil && Date.now() < Number(dismissedUntil))) {
+        timer = setTimeout(() => {
+          setOpen(true);
+        }, 12000);
+      }
+
       return () => {
-        clearTimeout(timer);
+        if (timer) clearTimeout(timer);
         window.removeEventListener(siteConfig.events.requestAuth, handleTriggerEvent);
         window.removeEventListener(siteConfig.events.legacyRequestAuth, handleTriggerEvent);
       };
@@ -155,7 +145,7 @@ export default function SmartAuthPrompt() {
             block
             className="bg-emerald-700 hover:!bg-emerald-600 text-white font-black rounded-xl h-11 text-xs border-0"
           >
-            ইমেইল সেভ করো
+            ইমেইল সেভ করুন
           </Button>
         </form>
 
@@ -175,7 +165,7 @@ export default function SmartAuthPrompt() {
           }}
           className="rounded-xl h-11 text-xs font-bold border-gray-200 text-gray-700 hover:border-gray-300 mb-3"
         >
-          গুগল দিয়ে লগইন / রেজিস্ট্রেশন করো
+          গুগল দিয়ে লগইন / রেজিস্ট্রেশন করুন
         </Button>
 
         {/* Footer notes */}

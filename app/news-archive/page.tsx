@@ -48,6 +48,7 @@ interface NewsItem {
   sourceUrl?: string;
   publishedAt?: string;
   isAiSummary?: boolean;
+  contentType?: 'news' | 'opinion' | 'treatise';
   articleLanguage?: 'bn' | 'en';
   editorialVocab?: EditorialVocabItem[];
   date: string;
@@ -64,7 +65,28 @@ const CATEGORIES = [
   { key: 'international', label: 'আন্তর্জাতিক ও কূটনীতি', icon: GlobalOutlined },
   { key: 'science_environment', label: 'বিজ্ঞান ও পরিবেশ', icon: ExperimentOutlined },
   { key: 'sports_awards', label: 'পুরস্কার ও ক্রীড়াঙ্গন', icon: TrophyOutlined },
+  { key: 'opinion', label: 'মতামত ও প্রবন্ধ', icon: BookOutlined },
 ];
+
+const CONTENT_TYPE_BADGE: Record<'news' | 'opinion' | 'treatise', { label: string; cls: string }> = {
+  news: { label: 'সংবাদ', cls: 'bg-sky-50 text-sky-800 border-sky-200' },
+  opinion: { label: 'মতামত', cls: 'bg-rose-50 text-rose-800 border-rose-200' },
+  treatise: { label: 'প্রবন্ধ', cls: 'bg-violet-50 text-violet-800 border-violet-200' },
+};
+
+function formatPublishedTimestamp(publishedAt?: string, fallbackDate?: string): string {
+  if (!publishedAt) return fallbackDate || '';
+  const parsed = new Date(publishedAt);
+  if (Number.isNaN(parsed.getTime())) return fallbackDate || publishedAt;
+  const datePart = parsed.toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' });
+  const timePart = parsed.toLocaleTimeString('en-GB', {
+    timeZone: 'Asia/Dhaka',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
+  return `${datePart} · ${timePart} BST`;
+}
 
 export default function NewsArchivePage() {
   const { data: session } = useSession();
@@ -257,6 +279,14 @@ export default function NewsArchivePage() {
     });
   }, [newsList, selectedLanguage]);
 
+  const activeSources = useMemo(() => {
+    const set = new Set<string>();
+    for (const item of newsList) {
+      if (item.source) set.add(item.source);
+    }
+    return Array.from(set);
+  }, [newsList]);
+
   // Quick Today & Yesterday date helpers (Dhaka BST)
   const todayStr = useMemo(() => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' }), []);
   const yesterdayStr = useMemo(() => {
@@ -300,7 +330,9 @@ export default function NewsArchivePage() {
               দৈনিক পত্রিকা কারেন্ট অ্যাফেয়ার্স ও এক্সাম আর্কাইভ
             </h1>
             <p className="text-muted text-xs sm:text-sm max-w-3xl leading-relaxed">
-              প্রথম আলো, The Daily Star ও The Financial Express সহ শীর্ষ জাতীয় দৈনিক থেকে সংগৃহীত বাস্তব খবরের সারসংক্ষেপ, 
+              {activeSources.length > 0
+                ? `${activeSources.join(', ')} থেকে সংগৃহীত বাস্তব খবরের AI সারসংক্ষেপ, `
+                : 'জাতীয় দৈনিকের যাচাইকৃত RSS ফিড থেকে সংগৃহীত বাস্তব খবরের AI সারসংক্ষেপ, '}
               বিসিএস ও ব্যাংক পরীক্ষার নির্দিষ্ট টেকঅ্যাওয়ে, ফোকাস রাইটিং পরিসংখ্যান এবং মূল প্রতিবেদনের সরাসরি লিংক।
             </p>
           </div>
@@ -503,11 +535,19 @@ export default function NewsArchivePage() {
         </div>
 
         {/* Status bar */}
-        <div className="flex items-center justify-between text-xs text-slate-500 px-1">
-          <div>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 px-1">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>তারিখ: <strong className="text-slate-800 font-mono">{selectedDate}</strong></span>
-            <span className="mx-2">•</span>
-            <span>প্রদর্শিত খবর: <strong className="text-slate-800">{displayedNews.length} টি</strong></span>
+            <span>•</span>
+            <span>সংরক্ষিত: <strong className="text-slate-800">{categoryCounts.all ?? displayedNews.length} টি</strong></span>
+            <span>•</span>
+            <span>প্রদর্শিত: <strong className="text-slate-800">{displayedNews.length} টি</strong></span>
+            {activeSources.length > 0 && (
+              <>
+                <span>•</span>
+                <span>উৎস: <strong className="text-slate-800">{activeSources.join(', ')}</strong></span>
+              </>
+            )}
           </div>
           <div className="flex items-center gap-2">
             <Button
@@ -562,6 +602,15 @@ export default function NewsArchivePage() {
                           <ReadOutlined className="text-primary" />
                           <span>{item.source}</span>
                         </span>
+                        {(() => {
+                          const ct = item.contentType || 'news';
+                          const badge = CONTENT_TYPE_BADGE[ct] || CONTENT_TYPE_BADGE.news;
+                          return (
+                            <span className={`border font-bold px-2 py-0.5 rounded-lg text-[11px] ${badge.cls}`}>
+                              {badge.label}
+                            </span>
+                          );
+                        })()}
                         <span className="bg-primary-tint text-primary border border-teal-200 font-bold px-2 py-0.5 rounded-lg text-[11px]">
                           {item.categoryBn}
                         </span>
@@ -573,9 +622,7 @@ export default function NewsArchivePage() {
                       </div>
                       <span className="text-slate-600 font-mono text-[11px] flex items-center gap-1">
                         <CalendarOutlined />{' '}
-                        {item.publishedAt
-                          ? new Date(item.publishedAt).toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' })
-                          : item.date}
+                        {formatPublishedTimestamp(item.publishedAt, item.date)}
                       </span>
                     </div>
 

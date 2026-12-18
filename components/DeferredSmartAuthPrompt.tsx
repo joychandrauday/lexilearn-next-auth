@@ -26,7 +26,7 @@ export default function DeferredSmartAuthPrompt() {
       localStorage.getItem(siteConfig.storageKeys.legacyAuthDismissedUntil);
     const recentlyDismissed = dismissedUntil && Date.now() < Number(dismissedUntil);
 
-    if (!savedEmail && !recentlyDismissed) {
+    if (!savedEmail && !recentlyDismissed && (window.location.pathname === '/' || window.location.pathname === '/dashboard')) {
       timer = setTimeout(() => setReady(true), 10000);
     }
 

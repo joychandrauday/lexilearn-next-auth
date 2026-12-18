@@ -119,114 +119,110 @@ export async function fetchProthomAloNews(): Promise<RawArticleItem[]> {
 }
 
 /**
- * 2. Fetch The Daily Star Today's News
+ * Deterministically classify article content type from source URL and section/category.
+ */
+export function inferArticleContentType(
+  url: string,
+  rawCategory?: string
+): 'news' | 'opinion' | 'treatise' {
+  const u = (url || '').toLowerCase();
+  const c = (rawCategory || '').toLowerCase();
+  if (u.includes('/treatise') || u.includes('/onnoalo/') || u.includes('/essay') || c.includes('প্রবন্ধ')) {
+    return 'treatise';
+  }
+  if (
+    u.includes('/opinion/') ||
+    u.includes('/column/') ||
+    u.includes('/editorial/') ||
+    u.includes('/views/') ||
+    c.includes('মতামত') ||
+    c.includes('কলাম') ||
+    c.includes('সম্পাদকীয়') ||
+    c.includes('opinion')
+  ) {
+    return 'opinion';
+  }
+  return 'news';
+}
+
+/**
+ * 2. Fetch The Daily Star via official RSS feeds (business, bangladesh, opinion, world)
  */
 export async function fetchDailyStarNews(): Promise<RawArticleItem[]> {
   const articles: RawArticleItem[] = [];
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), DEFAULT_TIMEOUT_MS);
+  const seen = new Set<string>();
+  const rssFeeds: Array<{ url: string; rawCategory: string }> = [
+    { url: 'https://www.thedailystar.net/business/rss.xml', rawCategory: 'economy' },
+    { url: 'https://www.thedailystar.net/news/bangladesh/rss.xml', rawCategory: 'national' },
+    { url: 'https://www.thedailystar.net/news/world/rss.xml', rawCategory: 'international' },
+    { url: 'https://www.thedailystar.net/opinion/rss.xml', rawCategory: 'opinion' },
+  ];
 
-    const res = await fetch('https://www.thedailystar.net/todays-news', {
-      headers: { 'User-Agent': USER_AGENT },
-      signal: controller.signal,
-    });
-    clearTimeout(timeout);
+  const skipKeywords = [
+    'cricket',
+    'football',
+    'movie',
+    'film',
+    'youtube',
+    'ott',
+    'bollywood',
+    'entertainment',
+  ];
 
-    if (!res.ok) return articles;
-
-    const html = await res.text();
-    const linkRegex = /<a\s+href="(\/(?:news|business|opinion)\/[^"]+)"[^>]*>(.*?)<\/a>/gs;
-    const seen = new Set<string>();
-    let match;
-
-    const skipKeywords = [
-      'cricket',
-      'football',
-      'movie',
-      'film',
-      'youtube',
-      'ott',
-      'bollywood',
-      'entertainment',
-    ];
-
-    while ((match = linkRegex.exec(html)) !== null) {
-      const path = match[1];
-      const rawText = match[2];
-      const title = stripHtml(rawText);
-
-      if (
-        title.length > 25 &&
-        !seen.has(path) &&
-        !skipKeywords.some((k) => title.toLowerCase().includes(k))
-      ) {
-        seen.add(path);
-        articles.push({
-          title,
-          url: `https://www.thedailystar.net${path}`,
-          source: 'The Daily Star',
-          language: 'en',
-          rawCategory: path.includes('business')
-            ? 'economy'
-            : path.includes('opinion')
-            ? 'opinion'
-            : 'national',
+  await Promise.allSettled(
+    rssFeeds.map(async (feed) => {
+      try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), DEFAULT_TIMEOUT_MS);
+        const res = await fetch(feed.url, {
+          headers: { 'User-Agent': USER_AGENT },
+          signal: controller.signal,
         });
+        clearTimeout(timeout);
+        if (!res.ok) return;
+
+        const xml = await res.text();
+        const itemRegex = /<item>([\s\S]*?)<\/item>/g;
+        let match;
+        while ((match = itemRegex.exec(xml)) !== null) {
+          const itemXml = match[1];
+          const title = stripHtml(/<title>([\s\S]*?)<\/title>/.exec(itemXml)?.[1] || '');
+          const link = (/<link>([\s\S]*?)<\/link>/.exec(itemXml)?.[1] || '').trim();
+          const summary = stripHtml(/<description>([\s\S]*?)<\/description>/.exec(itemXml)?.[1] || '');
+          const pubDate = (/<pubDate>([\s\S]*?)<\/pubDate>/.exec(itemXml)?.[1] || '').trim();
+
+          if (
+            title.length > 15 &&
+            link.startsWith('http') &&
+            !seen.has(link) &&
+            !skipKeywords.some((k) => title.toLowerCase().includes(k))
+          ) {
+            seen.add(link);
+            articles.push({
+              title,
+              url: link,
+              summary,
+              source: 'The Daily Star',
+              language: 'en',
+              pubDate,
+              rawCategory: feed.rawCategory,
+            });
+          }
+        }
+      } catch (err: any) {
+        console.warn(`The Daily Star RSS (${feed.url}) warning:`, err?.message || err);
       }
-    }
-  } catch (err: any) {
-    console.warn('The Daily Star fetch warning:', err?.message || err);
-  }
+    })
+  );
 
   return articles;
 }
 
 /**
- * 3. Fetch The Financial Express Economy & Trade
+ * 3. The Financial Express endpoints currently return 404; disabled until a working RSS/API is available.
  */
 export async function fetchFinancialExpressNews(): Promise<RawArticleItem[]> {
-  const articles: RawArticleItem[] = [];
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), DEFAULT_TIMEOUT_MS);
-
-    const res = await fetch('https://thefinancialexpress.com.bd/category/economy', {
-      headers: { 'User-Agent': USER_AGENT },
-      signal: controller.signal,
-    });
-    clearTimeout(timeout);
-
-    if (!res.ok) return articles;
-
-    const html = await res.text();
-    const linkRegex = /href=["'](\/economy\/[^"'#\s]+)["']/g;
-    const seen = new Set<string>();
-    let match;
-
-    while ((match = linkRegex.exec(html)) !== null) {
-      const path = match[1];
-      if (!seen.has(path) && path.length > 15) {
-        seen.add(path);
-        // Generate humanized title from slug
-        const slug = path.replace('/economy/', '').replace(/\/$/, '');
-        const titleWords = slug.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1));
-        const estimatedTitle = titleWords.join(' ');
-
-        articles.push({
-          title: estimatedTitle,
-          url: `https://thefinancialexpress.com.bd${path}`,
-          source: 'The Financial Express',
-          language: 'en',
-          rawCategory: 'economy',
-        });
-      }
-    }
-  } catch (err: any) {
-    console.warn('The Financial Express fetch warning:', err?.message || err);
-  }
-
-  return articles;
+  return [];
 }
 
 /**

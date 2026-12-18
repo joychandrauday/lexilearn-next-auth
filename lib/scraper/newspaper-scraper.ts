@@ -1,9 +1,10 @@
 import { connectDb } from '../db';
-import NewsArchive, { INewsArchive, NewsCategory, IEditorialVocab } from '../models/NewsArchive';
+import NewsArchive, { INewsArchive, NewsCategory, NewsContentType, IEditorialVocab } from '../models/NewsArchive';
 import AdminSetting from '../models/AdminSetting';
 import { cleanJsonString } from '../ai';
 import {
   fetchMultiNewspaperRawArticles,
+  inferArticleContentType,
   RawArticleItem,
 } from './live-newspaper-fetcher';
 
@@ -18,6 +19,7 @@ export interface ScrapedNewsItem {
   sourceUrl?: string;
   publishedAt?: string;
   isAiSummary?: boolean;
+  contentType?: NewsContentType;
   articleLanguage?: 'bn' | 'en';
   editorialVocab?: IEditorialVocab[];
   date: string;
@@ -30,6 +32,7 @@ export const CATEGORY_META: Record<NewsCategory, { labelBn: string; color: strin
   international: { labelBn: 'আন্তর্জাতিক ও কূটনীতি', color: 'gold' },
   science_environment: { labelBn: 'বিজ্ঞান ও পরিবেশ', color: 'green' },
   sports_awards: { labelBn: 'পুরস্কার ও ক্রীড়াঙ্গন', color: 'cyan' },
+  opinion: { labelBn: 'মতামত ও প্রবন্ধ', color: 'rose' },
 };
 
 /**
@@ -271,11 +274,11 @@ Select 10 to 12 HIGHEST-YIELD exam articles covering these 5 categories:
 5. "sports_awards" (Nobel, national awards, global championships)
 
 STRICT REQUIREMENTS FOR EACH SELECTED ITEM:
-1. "title": Crisp headline in clear, standard Bengali.
-2. "summary": 2-3 objective sentences in Bengali describing the core fact.
+1. "title": Copy the EXACT headline from the input (do not shorten or paraphrase).
+2. "summary": 2-3 objective sentences in Bengali describing the core fact, ALWAYS preserving exact comparison scope, fiscal year/month windows, and cutoff dates (never write bare statistics without scope).
 3. "examTakeaway": High-yield memorization facts for BCS/Bank Prelims (exact numbers, constitutional articles, year of treaties, agency headquarters, economic indicators).
 4. "focusWritingPoint": 1 impactful data-backed sentence that can be quoted directly in Bank AD Focus Writing or BCS Written essays.
-5. "category": STRICTLY one of ["national", "economy", "international", "science_environment", "sports_awards"].
+5. "category": STRICTLY one of ["national", "economy", "international", "science_environment", "sports_awards", "opinion"]. Use "opinion" for columns, editorials, and treatises.
 6. "categoryBn": Bengali category title.
 7. "source": Exact newspaper name from input.
 8. "sourceUrl": EXACT article URL from the input. DO NOT alter or fabricate URLs!
@@ -373,20 +376,39 @@ Output STRICTLY valid JSON matching:
       if (Array.isArray(parsed.curatedNews) && parsed.curatedNews.length > 0) {
         // Strictly enforce attribution: only keep items whose sourceUrl exactly matches a real scraped article
         const verified: ScrapedNewsItem[] = [];
+        let droppedNoUrlMatch = 0;
         for (const item of parsed.curatedNews as ScrapedNewsItem[]) {
           const url = (item.sourceUrl || '').trim();
           const matchedRaw = rawByUrl.get(url);
-          if (!matchedRaw) continue;
+          if (!matchedRaw) {
+            droppedNoUrlMatch++;
+            continue;
+          }
+          const contentType = inferArticleContentType(matchedRaw.url, matchedRaw.rawCategory);
+          const resolvedCategory: NewsCategory =
+            contentType === 'opinion' || contentType === 'treatise'
+              ? 'opinion'
+              : CATEGORY_META[item.category]
+              ? item.category
+              : 'national';
           verified.push({
             ...item,
+            // Exact source headline — never paraphrased or shortened
+            title: matchedRaw.title,
+            category: resolvedCategory,
+            categoryBn: CATEGORY_META[resolvedCategory].labelBn,
             source: matchedRaw.source,
             sourceUrl: matchedRaw.url,
             publishedAt: matchedRaw.pubDate || targetDate,
             isAiSummary: true,
+            contentType,
             articleLanguage: matchedRaw.language,
             date: targetDate,
           });
         }
+        console.info(
+          `[NewsScraper] date=${targetDate} raw=${rawArticles.length} aiSelected=${parsed.curatedNews.length} verified=${verified.length} droppedNoUrlMatch=${droppedNoUrlMatch}`
+        );
         return verified;
       }
     } catch (err) {
@@ -433,6 +455,7 @@ export async function scrapeAndSaveDailyNewspaperArticles(
         sourceUrl: item.sourceUrl || '',
         publishedAt: item.publishedAt || targetDate,
         isAiSummary: item.isAiSummary !== false,
+        contentType: item.contentType || 'news',
         articleLanguage: item.articleLanguage || (item as any).language || 'bn',
         editorialVocab: item.editorialVocab || [],
         date: targetDate,

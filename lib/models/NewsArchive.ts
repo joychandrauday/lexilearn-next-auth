@@ -5,7 +5,10 @@ export type NewsCategory =
   | 'economy'
   | 'international'
   | 'science_environment'
-  | 'sports_awards';
+  | 'sports_awards'
+  | 'opinion';
+
+export type NewsContentType = 'news' | 'opinion' | 'treatise';
 
 export interface IEditorialVocab {
   word: string;
@@ -24,6 +27,7 @@ export interface INewsArchive extends Document {
   sourceUrl?: string;
   publishedAt?: string; // Original publication timestamp/date from source RSS/article
   isAiSummary?: boolean;
+  contentType?: NewsContentType;
   articleLanguage?: 'bn' | 'en';
   editorialVocab?: IEditorialVocab[];
   date: string; // 'YYYY-MM-DD'
@@ -42,7 +46,7 @@ const NewsArchiveSchema = new Schema<INewsArchive>(
     focusWritingPoint: { type: String, default: '' },
     category: {
       type: String,
-      enum: ['national', 'economy', 'international', 'science_environment', 'sports_awards'],
+      enum: ['national', 'economy', 'international', 'science_environment', 'sports_awards', 'opinion'],
       required: true,
       index: true,
     },
@@ -51,6 +55,7 @@ const NewsArchiveSchema = new Schema<INewsArchive>(
     sourceUrl: { type: String, default: '' },
     publishedAt: { type: String, default: '' },
     isAiSummary: { type: Boolean, default: true },
+    contentType: { type: String, enum: ['news', 'opinion', 'treatise'], default: 'news' },
     articleLanguage: { type: String, enum: ['bn', 'en'], default: 'bn' },
     editorialVocab: [
       {
