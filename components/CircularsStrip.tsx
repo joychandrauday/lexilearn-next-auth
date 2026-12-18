@@ -10,25 +10,29 @@ import { toBnDigits } from '../lib/bn-digits';
  */
 export default function CircularsStrip() {
   const [items, setItems] = useState<any[]>([]);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     fetch('/api/circulars?limit=3')
       .then((r) => (r.ok ? r.json() : null))
-      .then((json) => json?.success && setItems(json.circulars || []))
-      .catch(() => {});
+      .then((json) => {
+        if (json?.success) setItems(json.circulars || []);
+      })
+      .catch(() => {})
+      .finally(() => setLoaded(true));
   }, []);
 
-  if (items.length === 0) return null;
+  if (loaded && items.length === 0) return null;
 
   return (
-    <section className="py-10 md:py-14 bg-white border-b border-gray-200">
+    <section className="py-10 md:py-14 bg-white border-b border-gray-200 min-h-[220px]">
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
           <div>
             <h2 className="text-xl sm:text-2xl font-black text-slate-900 m-0">
               সার্কুলার ও শেষ তারিখ
             </h2>
-            <p className="text-sm text-slate-500 mt-1 m-0">
+            <p className="text-sm text-slate-600 mt-1 m-0">
               সূত্রসহ যাচাই করা আসন্ন ডেডলাইন — বানানো তারিখ নেই।
             </p>
           </div>
@@ -40,6 +44,16 @@ export default function CircularsStrip() {
           </Link>
         </div>
 
+        {!loaded ? (
+          <div className="grid sm:grid-cols-3 gap-3" aria-busy="true">
+            {[0, 1, 2].map((i) => (
+              <div
+                key={i}
+                className="bg-slate-50 rounded-2xl border border-gray-200 p-4 h-[108px] animate-pulse"
+              />
+            ))}
+          </div>
+        ) : (
         <div className="grid sm:grid-cols-3 gap-3">
           {items.map((c) => (
             <Link
@@ -73,6 +87,7 @@ export default function CircularsStrip() {
             </Link>
           ))}
         </div>
+        )}
       </div>
     </section>
   );

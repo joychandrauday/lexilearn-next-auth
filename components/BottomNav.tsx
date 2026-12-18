@@ -75,7 +75,7 @@ export default function BottomNav() {
                 className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all ${
                   isActive
                     ? 'text-emerald-700 font-black scale-105'
-                    : 'text-gray-400 hover:text-gray-700 font-medium'
+                    : 'text-slate-600 hover:text-slate-900 font-medium'
                 }`}
               >
                 <Icon className={`text-lg mb-0.5 ${isActive ? 'text-emerald-600' : ''}`} />
@@ -99,7 +99,7 @@ export default function BottomNav() {
             className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all cursor-pointer ${
               drawerOpen
                 ? 'text-emerald-700 font-black scale-105'
-                : 'text-gray-400 hover:text-gray-700 font-medium'
+                : 'text-slate-600 hover:text-slate-900 font-medium'
             }`}
             aria-label="সকল মেনু দেখুন"
           >

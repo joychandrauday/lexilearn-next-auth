@@ -1141,10 +1141,10 @@ export default function LandingPage() {
         <div className="bg-emerald-50 border border-emerald-200 text-slate-900 rounded-3xl p-8 sm:p-14 shadow-sm relative overflow-hidden text-center">
           <div className="relative z-10 max-w-2xl mx-auto">
             <h2 className="text-2xl sm:text-4xl font-black text-slate-900 mb-4 tracking-tight leading-tight">
-              আজকের ১০ দিয়ে শুরু করো
+              আজকের ১০ দিয়ে শুরু করুন
             </h2>
             <p className="text-xs sm:text-base text-slate-600 font-normal mb-8 leading-relaxed">
-              প্রতিদিন ১০টা যাচাই করা প্রশ্ন। ৫ মিনিট লাগে। স্কোর আর স্ট্রিক সেভ থাকে।
+              প্রতিদিন ১০টি যাচাই করা প্রশ্ন — ৫ মিনিট লাগে, গেস্ট হিসেবেই ফ্রি অনুশীলন করা যায়। ফ্রি অ্যাকাউন্টে লগইন করলে আপনার স্কোর ও স্ট্রিক সংরক্ষিত থাকে।
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link href="/feed">
@@ -1167,7 +1167,7 @@ export default function LandingPage() {
               </Link>
               <div className="w-full text-center">
                 <Link href="/prepare" className="text-sm font-bold text-emerald-700 hover:text-emerald-900 underline underline-offset-4">
-                  সব পরীক্ষার এক জায়গায় প্রস্তুতি দেখো →
+                  সব পরীক্ষার এক জায়গায় প্রস্তুতি দেখুন →
                 </Link>
               </div>
             </div>
