@@ -1,6 +1,6 @@
 /**
- * Transforms common LaTeX math syntax into clean, readable Unicode plain math
- * for fast rendering without heavy external runtime dependencies.
+ * Transforms LaTeX math syntax into clean, readable Unicode plain math
+ * with proper balanced-brace parsing and grouping preservation.
  */
 const SUPERSCRIPT_MAP: Record<string, string> = {
   '0': '⁰',
@@ -41,6 +41,7 @@ const SUBSCRIPT_MAP: Record<string, string> = {
   'a': 'ₐ',
   'e': 'ₑ',
   'i': 'ᵢ',
+  'k': 'ₖ',
   'n': 'ₙ',
   'r': 'ᵣ',
   'x': 'ₓ',
@@ -48,7 +49,7 @@ const SUBSCRIPT_MAP: Record<string, string> = {
 
 function toSuperscript(str: string): string {
   const chars = [...str];
-  if (chars.every((c) => SUPERSCRIPT_MAP[c])) {
+  if (chars.length > 0 && chars.every((c) => SUPERSCRIPT_MAP[c])) {
     return chars.map((c) => SUPERSCRIPT_MAP[c]).join('');
   }
   return `^(${str})`;
@@ -56,78 +57,230 @@ function toSuperscript(str: string): string {
 
 function toSubscript(str: string): string {
   const chars = [...str];
-  if (chars.every((c) => SUBSCRIPT_MAP[c])) {
+  if (chars.length > 0 && chars.every((c) => SUBSCRIPT_MAP[c])) {
     return chars.map((c) => SUBSCRIPT_MAP[c]).join('');
   }
   return `_${str}`;
 }
 
+/**
+ * Extracts a balanced `{...}` group starting at `openBraceIdx`.
+ * Returns `{ content, nextIdx }` or null if unbalanced.
+ */
+function extractBracedGroup(
+  input: string,
+  openBraceIdx: number
+): { content: string; nextIdx: number } | null {
+  if (input[openBraceIdx] !== '{') return null;
+  let depth = 0;
+  for (let i = openBraceIdx; i < input.length; i++) {
+    const ch = input[i];
+    if (ch === '\\') {
+      i++; // skip escaped char
+      continue;
+    }
+    if (ch === '{') depth++;
+    else if (ch === '}') {
+      depth--;
+      if (depth === 0) {
+        return {
+          content: input.slice(openBraceIdx + 1, i),
+          nextIdx: i + 1,
+        };
+      }
+    }
+  }
+  return null;
+}
+
+function needsGroupingParens(expr: string): boolean {
+  const trimmed = expr.trim();
+  if (!trimmed) return false;
+  // Already wrapped in outer parens that match each other
+  if (trimmed.startsWith('(') && trimmed.endsWith(')')) {
+    let depth = 0;
+    let wrapsAll = true;
+    for (let i = 0; i < trimmed.length - 1; i++) {
+      if (trimmed[i] === '(') depth++;
+      else if (trimmed[i] === ')') depth--;
+      if (depth === 0) {
+        wrapsAll = false;
+        break;
+      }
+    }
+    if (wrapsAll) return false;
+  }
+  // Contains binary operators or whitespace indicating multiple tokens
+  return /[+\-×÷*/=]|\s/.test(trimmed);
+}
+
+function wrapIfNeeded(expr: string): string {
+  const t = expr.trim();
+  return needsGroupingParens(t) ? `(${t})` : t;
+}
+
+function replaceCommandWithArg(
+  input: string,
+  command: string,
+  formatter: (arg: string) => string
+): string {
+  let out = input;
+  let safety = 0;
+  while (safety++ < 50) {
+    const idx = out.indexOf(command);
+    if (idx === -1) break;
+    let braceIdx = idx + command.length;
+    while (braceIdx < out.length && out[braceIdx] === ' ') braceIdx++;
+    const grp = extractBracedGroup(out, braceIdx);
+    if (!grp) break;
+    out = out.slice(0, idx) + formatter(grp.content) + out.slice(grp.nextIdx);
+  }
+  return out;
+}
+
+function replaceFrac(input: string): string {
+  let out = input;
+  let safety = 0;
+  while (safety++ < 50) {
+    const idx = out.indexOf('\\frac');
+    if (idx === -1) break;
+    let numStart = idx + 5;
+    while (numStart < out.length && out[numStart] === ' ') numStart++;
+    const numGrp = extractBracedGroup(out, numStart);
+    if (!numGrp) break;
+
+    let denStart = numGrp.nextIdx;
+    while (denStart < out.length && out[denStart] === ' ') denStart++;
+    const denGrp = extractBracedGroup(out, denStart);
+    if (!denGrp) break;
+
+    const numClean = formatLatexToPlainMath(numGrp.content);
+    const denClean = formatLatexToPlainMath(denGrp.content);
+    const formatted = `${wrapIfNeeded(numClean)} / ${wrapIfNeeded(denClean)}`;
+    out = out.slice(0, idx) + formatted + out.slice(denGrp.nextIdx);
+  }
+  return out;
+}
+
 export function formatLatexToPlainMath(formula: string): string {
   if (!formula) return '';
 
-  let out = formula
-    // Strip wrapping $ or $$ delimiters if present
-    .replace(/^\$\$|\$\$$/g, '')
-    .replace(/^\$|\$$/g, '')
-    // Spacing & escaped punctuation
+  let out = formula.trim();
+  // Strip wrapping $ or $$ delimiters if present
+  if (out.startsWith('$$') && out.endsWith('$$') && out.length >= 4) {
+    out = out.slice(2, -2).trim();
+  } else if (out.startsWith('$') && out.endsWith('$') && out.length >= 2) {
+    out = out.slice(1, -1).trim();
+  }
+
+  // 1. Delimiter sizing commands MUST be stripped BEFORE \le / \ge / \right etc.
+  out = out
+    .replace(/\\left\s*\(/g, '(')
+    .replace(/\\right\s*\)/g, ')')
+    .replace(/\\left\s*\[/g, '[')
+    .replace(/\\right\s*\]/g, ']')
+    .replace(/\\left\s*\\\{/g, '{')
+    .replace(/\\right\s*\\\}/g, '}')
+    .replace(/\\left\s*\|/g, '|')
+    .replace(/\\right\s*\|/g, '|')
+    .replace(/\\left\s*\./g, '')
+    .replace(/\\right\s*\./g, '')
+    .replace(/\\\{/g, '{')
+    .replace(/\\\}/g, '}');
+
+  // 2. Spacing & escaped punctuation
+  out = out
     .replace(/\\qquad/g, '   ')
     .replace(/\\quad/g, '  ')
     .replace(/\\[,;:!]/g, ' ')
-    .replace(/\\%/g, '%')
-    // Text wrappers
-    .replace(/\\text\{([^}]+)\}/g, '$1')
-    .replace(/\\mathrm\{([^}]+)\}/g, '$1')
-    // Common operators & symbols
-    .replace(/\\times/g, ' × ')
-    .replace(/\\cdot/g, ' · ')
-    .replace(/\\div/g, ' ÷ ')
-    .replace(/\\pm/g, ' ± ')
-    .replace(/\\ne(q)?/g, ' ≠ ')
-    .replace(/\\le(q)?/g, ' ≤ ')
-    .replace(/\\ge(q)?/g, ' ≥ ')
-    .replace(/\\approx/g, ' ≈ ')
-    .replace(/\\implies/g, ' ⟹ ')
-    .replace(/\\iff/g, ' ⟺ ')
-    .replace(/\\rightarrow|\\to/g, ' → ')
-    .replace(/\\cap/g, ' ∩ ')
-    .replace(/\\cup/g, ' ∪ ')
-    .replace(/\\in\b/g, ' ∈ ')
-    .replace(/\\notin\b/g, ' ∉ ')
-    .replace(/\\circ/g, '°')
-    .replace(/\\pi\b/g, 'π')
-    .replace(/\\theta\b/g, 'θ')
-    .replace(/\\alpha\b/g, 'α')
-    .replace(/\\beta\b/g, 'β')
-    .replace(/\\dots|\\ldots/g, '...')
-    // Brackets
-    .replace(/\\left\(/g, '(')
-    .replace(/\\right\)/g, ')')
-    .replace(/\\left\[/g, '[')
-    .replace(/\\right\]/g, ']')
-    .replace(/\\left\\\{/g, '{')
-    .replace(/\\right\\\}/g, '}')
-    .replace(/\\\{/g, '{')
-    .replace(/\\\}/g, '}')
-    // Square roots
-    .replace(/\\sqrt\{([^}]+)\}/g, '√($1)')
-    .replace(/\\sqrt\s*([0-9a-zA-Z]+)/g, '√$1');
+    .replace(/\\%/g, '%');
 
-  // Permutation / Combination shorthand like ^{n}P_r or ^{10}C_2
+  // 3. Text wrappers (balanced)
+  out = replaceCommandWithArg(out, '\\text', (s) => s);
+  out = replaceCommandWithArg(out, '\\mathrm', (s) => s);
+  out = replaceCommandWithArg(out, '\\mathbf', (s) => s);
+
+  // 4. Function names
+  out = out
+    .replace(/\\(log|ln|sin|cos|tan|sec|csc|cot|lim|max|min)(?![a-zA-Z])/g, '$1');
+
+  // 5. Common operators & symbols (use negative lookahead so \le never matches \left)
+  out = out
+    .replace(/\\times(?![a-zA-Z])/g, ' × ')
+    .replace(/\\cdot(?![a-zA-Z])/g, ' · ')
+    .replace(/\\div(?![a-zA-Z])/g, ' ÷ ')
+    .replace(/\\pm(?![a-zA-Z])/g, ' ± ')
+    .replace(/\\neq?(?![a-zA-Z])/g, ' ≠ ')
+    .replace(/\\leq?(?![a-zA-Z])/g, ' ≤ ')
+    .replace(/\\geq?(?![a-zA-Z])/g, ' ≥ ')
+    .replace(/\\approx(?![a-zA-Z])/g, ' ≈ ')
+    .replace(/\\implies(?![a-zA-Z])/g, ' ⟹ ')
+    .replace(/\\iff(?![a-zA-Z])/g, ' ⟺ ')
+    .replace(/\\(rightarrow|to)(?![a-zA-Z])/g, ' → ')
+    .replace(/\\cap(?![a-zA-Z])/g, ' ∩ ')
+    .replace(/\\cup(?![a-zA-Z])/g, ' ∪ ')
+    .replace(/\\in(?![a-zA-Z])/g, ' ∈ ')
+    .replace(/\\notin(?![a-zA-Z])/g, ' ∉ ')
+    .replace(/\\circ(?![a-zA-Z])/g, '°')
+    .replace(/\\pi(?![a-zA-Z])/g, 'π')
+    .replace(/\\theta(?![a-zA-Z])/g, 'θ')
+    .replace(/\\alpha(?![a-zA-Z])/g, 'α')
+    .replace(/\\beta(?![a-zA-Z])/g, 'β')
+    .replace(/\\(dots|ldots)(?![a-zA-Z])/g, '...');
+
+  // 6. Square roots (balanced braces first, then single-token)
+  out = replaceCommandWithArg(out, '\\sqrt', (arg) => `√(${formatLatexToPlainMath(arg)})`);
+  out = out.replace(/\\sqrt\s*([0-9a-zA-Z]+)/g, '√$1');
+
+  // 7. Fractions (balanced recursive)
+  out = replaceFrac(out);
+
+  // 8. Permutation / Combination shorthand like ^{n}P_r or ^{10}C_2
   out = out.replace(/\^\{([^{}]+)\}([PC])_\{?([^{}\s,.)]+)\}?/g, (_, n, op, r) => {
     return `${toSuperscript(n)}${op}${toSubscript(r)}`;
   });
 
-  // General superscripts & subscripts (run before \frac so \frac{Q_{cheaper}}{Q_{dearer}} flattens cleanly)
+  // 9. Superscripts & subscripts
   out = out
     .replace(/\^\{([^{}]+)\}/g, (_, s) => toSuperscript(s))
     .replace(/\^([0-9n])/g, (_, s) => toSuperscript(s))
     .replace(/_\{([^{}]+)\}/g, (_, s) => toSubscript(s))
-    .replace(/_([0-9nrx])/g, (_, s) => toSubscript(s));
+    .replace(/_([0-9a-zA-Z])/g, (_, s) => toSubscript(s));
 
-  // Fractions (run twice to handle nested cases)
-  for (let i = 0; i < 2; i++) {
-    out = out.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1 / $2)');
+  return out.replace(/\s{2,}/g, ' ').trim();
+}
+
+export function hasBalancedDelimiters(text: string): boolean {
+  const stack: string[] = [];
+  const pairs: Record<string, string> = { ')': '(', ']': '[', '}': '{' };
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '\\') {
+      i++;
+      continue;
+    }
+    if (ch === '(' || ch === '[' || ch === '{') stack.push(ch);
+    else if (ch === ')' || ch === ']' || ch === '}') {
+      if (stack.pop() !== pairs[ch]) return false;
+    }
   }
+  return stack.length === 0;
+}
 
-  return out.replace(/\s{2,}/g, '  ').trim();
+export function hasStrayLatexCommands(plainText: string): boolean {
+  // Detects leftover LaTeX commands (\frac, \left, \log, etc.) or broken "≤ ft(" leakage
+  if (/\\[a-zA-Z]+/.test(plainText)) return true;
+  if (/≤\s*ft\s*\(/.test(plainText)) return true;
+  return false;
+}
+
+export function normalizeFormulaForDedup(formula: string): string {
+  const plain = formatLatexToPlainMath(formula);
+  return plain
+    .toLowerCase()
+    .replace(/\s+/g, '')
+    .replace(/[()[\]{}]/g, '')
+    .replace(/diff=/g, '')
+    .replace(/d₂=/g, '')
+    .replace(/d2=/g, '');
 }

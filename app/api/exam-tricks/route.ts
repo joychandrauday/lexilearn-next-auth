@@ -1,95 +1,156 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { connectDb } from '../../../lib/db';
-import MathFormulaVault from '../../../lib/models/MathFormulaVault';
-import RapidBullet from '../../../lib/models/RapidBullet';
+import ExamTrick from '../../../lib/models/ExamTrick';
 import {
-  ExamTrickPair,
-  FALLBACK_EXAM_TRICKS,
-} from '../../../lib/types/exam-tricks';
-import { formatLatexToPlainMath } from '../../../lib/math/format-math';
+  ExamTrickDTO,
+  ExamTrickSubject,
+  getDailyFeaturedIndex,
+  getDhakaDateStr,
+  validatePublicTrick,
+} from '../../../lib/exam-tricks/helpers';
+import { AUDITED_EXAM_TRICKS, TOP_6_FALLBACK_TRICKS } from '../../../lib/exam-tricks/seed-data';
 
-// In-memory 15-minute cache
 interface CacheEntry {
-  data: ExamTrickPair[];
+  data: {
+    date: string;
+    featuredId: string;
+    subjectCounts: Record<'all' | ExamTrickSubject, number>;
+    tricks: ExamTrickDTO[];
+  };
   timestamp: number;
 }
-let memoryCache: CacheEntry | null = null;
-const CACHE_TTL_MS = 15 * 60 * 1000;
 
-export async function GET() {
+const memoryCache = new Map<string, CacheEntry>();
+const CACHE_TTL_MS = 5 * 60 * 1000;
+
+export function invalidateExamTricksCache() {
+  memoryCache.clear();
+}
+
+function buildResponsePayload(
+  allTricks: ExamTrickDTO[],
+  dateStr: string,
+  subjectFilter: string | null
+) {
+  const subjectCounts: Record<'all' | ExamTrickSubject, number> = {
+    all: allTricks.length,
+    math: 0,
+    banking: 0,
+    english: 0,
+    bangla: 0,
+    gk: 0,
+  };
+
+  for (const t of allTricks) {
+    if (t.subject in subjectCounts) {
+      subjectCounts[t.subject]++;
+    }
+  }
+
+  const featuredIdx = getDailyFeaturedIndex(allTricks.length, dateStr);
+  const featuredId = allTricks[featuredIdx]?.id || allTricks[0]?.id || '';
+
+  const filtered =
+    subjectFilter && subjectFilter !== 'all'
+      ? allTricks.filter((t) => t.subject === subjectFilter)
+      : allTricks;
+
+  return {
+    date: dateStr,
+    featuredId,
+    subjectCounts,
+    tricks: filtered,
+  };
+}
+
+export async function GET(req: NextRequest) {
+  const sp = new URL(req.url).searchParams;
+  const dateParam = sp.get('date');
+  const dateStr =
+    dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam) ? dateParam : getDhakaDateStr();
+  const subjectFilter = sp.get('subject') || 'all';
+  const cacheKey = `${dateStr}::${subjectFilter}`;
   const now = Date.now();
-  if (memoryCache && now - memoryCache.timestamp < CACHE_TTL_MS) {
-    return NextResponse.json({
-      success: true,
-      cached: true,
-      count: memoryCache.data.length,
-      tricks: memoryCache.data,
-    });
+
+  const hit = memoryCache.get(cacheKey);
+  if (hit && now - hit.timestamp < CACHE_TTL_MS) {
+    return NextResponse.json(
+      {
+        success: true,
+        cached: true,
+        ...hit.data,
+        count: hit.data.tricks.length,
+      },
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+        },
+      }
+    );
   }
 
   try {
     await connectDb();
+    const docs = await ExamTrick.find({
+      status: 'published',
+      publishDate: { $lte: dateStr },
+    })
+      .sort({ publishDate: -1, createdAt: 1 })
+      .lean();
 
-    // Query database for math formulas and rapid bullets
-    const [mathDocs, bulletDocs] = await Promise.all([
-      MathFormulaVault.find({}).lean().limit(10),
-      RapidBullet.find({ verified: true }).sort({ createdAt: -1 }).lean().limit(10),
-    ]);
-
-    const dynamicPairs: ExamTrickPair[] = [...FALLBACK_EXAM_TRICKS];
-
-    // If we have math formulas from MongoDB, blend dynamic ones
-    if (mathDocs.length > 0 && bulletDocs.length > 0) {
-      mathDocs.forEach((doc: any, idx: number) => {
-        const bullet = bulletDocs[idx % bulletDocs.length];
-        const formulaItem = doc.formulas?.[0];
-        if (formulaItem && bullet) {
-          const streamLabel = doc.stream === 'bank' ? 'ব্যাংক গণিত' : 'বিসিএস গণিত';
-          dynamicPairs.push({
-            id: `db-pair-${doc._id}`,
-            examTag: bullet.examTags?.[0] || 'বিসিএস ও ব্যাংক পরীক্ষা',
-            mathTrick: {
-              title: `📐 ${streamLabel}: ${formulaItem.name}`,
-              tag: formulaItem.shortcutHack ? 'শর্টকাট ট্রিক' : 'পরীক্ষার সূত্র',
-              tagColor: 'amber',
-              formula: formatLatexToPlainMath(formulaItem.latex),
-              explanation: formulaItem.explanation || formulaItem.sampleApplication || 'পরীক্ষায় দ্রুত গণনার জন্য অতি প্রয়োজনীয় সূত্র।',
-              redirectUrl: '/math',
-            },
-            generalTrick: {
-              title: `💡 ${bullet.categoryBn || 'সাধারণ জ্ঞান'}: ${bullet.fact.substring(0, 32)}...`,
-              tag: bullet.category === 'constitution' ? 'সংবিধান ট্র্যাপ' : 'হাই-ইল্ড তথ্য',
-              tagColor: 'teal',
-              formula: bullet.fact,
-              explanation: bullet.detail || bullet.mnemonic || 'পরীক্ষার বিগত বছরে বারবার আসা গুরুত্বপূর্ণ তথ্য।',
-              redirectUrl: '/daily-capsule',
-            },
-          });
-        }
+    const sanitized: ExamTrickDTO[] = [];
+    for (const d of docs) {
+      const valid = validatePublicTrick({
+        id: d.id,
+        titleBn: d.titleBn,
+        titleEn: d.titleEn,
+        subject: d.subject,
+        examTags: d.examTags,
+        practice: d.practice,
+        latex: d.latex,
+        plain: d.plain,
+        whenToUse: d.whenToUse,
+        example: d.example,
+        trap: d.trap,
+        redirectUrl: d.redirectUrl,
+        status: d.status,
+        publishDate: d.publishDate,
+        source: d.source,
+        updatedAt: d.updatedAt ? new Date(d.updatedAt).toISOString() : undefined,
       });
+      if (valid) sanitized.push(valid);
     }
 
-    // Deduplicate by ID
-    const uniqueTricks = Array.from(new Map(dynamicPairs.map((p) => [p.id, p])).values());
+    // If ExamTrick collection has not been seeded yet, use audited library
+    const sourcePool = sanitized.length > 0 ? sanitized : AUDITED_EXAM_TRICKS;
+    const payload = buildResponsePayload(sourcePool, dateStr, subjectFilter);
 
-    memoryCache = {
-      data: uniqueTricks,
-      timestamp: now,
-    };
+    memoryCache.set(cacheKey, { data: payload, timestamp: now });
 
+    return NextResponse.json(
+      {
+        success: true,
+        cached: false,
+        source: sanitized.length > 0 ? 'db' : 'audited-static',
+        ...payload,
+        count: payload.tricks.length,
+      },
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600',
+        },
+      }
+    );
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : 'Unknown error';
+    console.warn('[ExamTricks API] Falling back to TOP_6_FALLBACK_TRICKS:', msg);
+    const payload = buildResponsePayload(TOP_6_FALLBACK_TRICKS, dateStr, subjectFilter);
     return NextResponse.json({
       success: true,
       cached: false,
-      count: uniqueTricks.length,
-      tricks: uniqueTricks,
-    });
-  } catch (error: any) {
-    console.warn('[ExamTricks API] Falling back to default library:', error?.message);
-    return NextResponse.json({
-      success: true,
-      cached: false,
-      count: FALLBACK_EXAM_TRICKS.length,
-      tricks: FALLBACK_EXAM_TRICKS,
+      fallback: true,
+      ...payload,
+      count: payload.tricks.length,
     });
   }
 }
