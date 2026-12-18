@@ -192,7 +192,7 @@ export function formatLatexToPlainMath(formula: string): string {
   out = out
     .replace(/\\qquad/g, '   ')
     .replace(/\\quad/g, '  ')
-    .replace(/\\[,;:!]/g, ' ')
+    .replace(/\\[,;:!\s]/g, ' ')
     .replace(/\\%/g, '%');
 
   // 3. Text wrappers (balanced)
