@@ -17,6 +17,7 @@ import {
   requireAdminApi,
   zodErrorResponse,
 } from '@/lib/admin/api-guard';
+import { pingIndexNow } from '@/lib/seo/indexnow';
 
 export const runtime = 'nodejs';
 
@@ -158,6 +159,8 @@ export async function POST(req: NextRequest) {
     responseSnapshot: snap,
     startedAt,
   });
+
+  await pingIndexNow(['/news-archive', `/news-archive/${targetDate}`]);
 
   return apiOk(saved);
 }

@@ -14,6 +14,9 @@ import { getBlueprintForTrack, getCategoryTopics, getMasteryByTopic } from '../.
 import { getPrepareSubject, getPrepareTopic, topicDisplayLabel } from '../../../../lib/prepare/taxonomy';
 import { toBnDigits } from '../../../../lib/bn-digits';
 import { auth } from '../../../../lib/auth';
+import JsonLd from '../../../../components/seo/JsonLd';
+import { buildBreadcrumbSchema } from '../../../../lib/seo/schema';
+import { buildCanonicalAlternates, buildOgMetadata } from '../../../../lib/seo/metadata';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,9 +29,18 @@ export async function generateMetadata({
   const cat = getCategory(category);
   const subj = getPrepareSubject(subject);
   if (!cat || !subj) return { title: 'প্রস্তুতি' };
+  const title = `${cat.labelBn} পরীক্ষায় ${subj.labelBn} — সবচেয়ে বেশি আসা টপিক`;
+  const description = `বিগত বছরের প্রশ্ন গুনে সাজানো ${subj.labelBn} এর টপিক তালিকা: কোন টপিক থেকে কত প্রশ্ন, কতটা পেপারে এসেছে, আর নোট ও টেস্টের লিংক।`;
   return {
-    title: `${cat.labelBn} পরীক্ষায় ${subj.labelBn} — সবচেয়ে বেশি আসা টপিক`,
-    description: `বিগত বছরের প্রশ্ন গুনে সাজানো ${subj.labelBn} এর টপিক তালিকা: কোন টপিক থেকে কত প্রশ্ন, কতটা পেপারে এসেছে, আর নোট ও টেস্টের লিংক।`,
+    title,
+    description,
+    alternates: buildCanonicalAlternates(`/prepare/${category}/${subject}`),
+    openGraph: buildOgMetadata({
+      title,
+      description,
+      path: `/prepare/${category}/${subject}`,
+      badge: cat.labelBn,
+    }),
   };
 }
 
@@ -83,6 +95,14 @@ export default async function SubjectPage({
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 sm:py-10">
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: 'হোম', url: '/' },
+          { name: 'প্রস্তুতি', url: '/prepare' },
+          { name: cat.labelBn, url: `/prepare/${category}` },
+          { name: displayLabel, url: `/prepare/${category}/${subject}` },
+        ])}
+      />
       <nav className="text-xs font-bold text-slate-400" aria-label="ব্রেডক্রাম্ব">
         <Link href="/prepare" className="hover:text-[#0F766E]">প্রস্তুতি</Link>
         <span className="mx-1.5">›</span>

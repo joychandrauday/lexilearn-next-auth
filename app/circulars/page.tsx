@@ -13,6 +13,7 @@ import {
 import { toBnDigits } from '../../lib/bn-digits';
 import JsonLd from '../../components/seo/JsonLd';
 import { buildBreadcrumbSchema, buildFaqSchema } from '../../lib/seo/schema';
+import { buildCanonicalAlternates, buildOgMetadata } from '../../lib/seo/metadata';
 import Footer from '../../components/Footer';
 
 export const dynamic = 'force-dynamic';
@@ -21,10 +22,14 @@ export const metadata: Metadata = {
   title: 'সার্কুলার ও শেষ তারিখ',
   description:
     'সরকারি ও ব্যাংকের চলমান সার্কুলার, আবেদনের শেষ তারিখ ও পরীক্ষার তারিখ — সূত্রসহ যাচাই করা, প্রতিদিন আপডেট।',
-  alternates: {
-    canonical: 'https://growwithowl.com/circulars',
-    languages: { 'bn-BD': 'https://growwithowl.com/circulars', bn: 'https://growwithowl.com/circulars' },
-  },
+  alternates: buildCanonicalAlternates('/circulars'),
+  openGraph: buildOgMetadata({
+    title: 'সার্কুলার ও শেষ তারিখ',
+    description:
+      'সরকারি ও ব্যাংকের চলমান সার্কুলার, আবেদনের শেষ তারিখ ও পরীক্ষার তারিখ — সূত্রসহ যাচাই করা, প্রতিদিন আপডেট।',
+    path: '/circulars',
+    badge: 'চাকরির সার্কুলার',
+  }),
 };
 
 function daysChip(days: number | null) {

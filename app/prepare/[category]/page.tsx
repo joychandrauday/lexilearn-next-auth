@@ -22,6 +22,7 @@ import { subjectSlug } from '../../../lib/prepare/test-sets';
 import { dhakaDateLabelFromStr, todayDhaka } from '../../../lib/date-dhaka';
 import JsonLd from '../../../components/seo/JsonLd';
 import { buildBreadcrumbSchema, buildFaqSchema } from '../../../lib/seo/schema';
+import { buildCanonicalAlternates, buildOgMetadata } from '../../../lib/seo/metadata';
 
 export const dynamic = 'force-dynamic';
 
@@ -51,13 +52,18 @@ export async function generateMetadata({
   const cat = getCategory(category);
   if (!cat) return { title: 'প্রস্তুতি' };
   const label = alias ? alias.titleBn : cat.labelBn;
+  const title = `${label} সিলেবাস, নম্বর বণ্টন, বিগত প্রশ্ন ও মক টেস্ট`;
+  const description = `${label} পরীক্ষার পূর্ণাঙ্গ সিলেবাস, নম্বর বণ্টন, সবচেয়ে বেশি আসা টপিক, বিগত বছরের যাচাই করা প্রশ্ন আর ফুল মক টেস্ট — এক জায়গায়।`;
   return {
-    title: `${label} সিলেবাস, নম্বর বণ্টন, বিগত প্রশ্ন ও মক টেস্ট`,
-    description: `${label} পরীক্ষার পূর্ণাঙ্গ সিলেবাস, নম্বর বণ্টন, সবচেয়ে বেশি আসা টপিক, বিগত বছরের যাচাই করা প্রশ্ন আর ফুল মক টেস্ট — এক জায়গায়।`,
-    alternates: {
-    canonical: `https://growwithowl.com/prepare/${rawCategory}`,
-    languages: { 'bn-BD': `https://growwithowl.com/prepare/${rawCategory}`, bn: `https://growwithowl.com/prepare/${rawCategory}` },
-  },
+    title,
+    description,
+    alternates: buildCanonicalAlternates(`/prepare/${rawCategory}`),
+    openGraph: buildOgMetadata({
+      title,
+      description,
+      path: `/prepare/${rawCategory}`,
+      badge: label,
+    }),
   };
 }
 

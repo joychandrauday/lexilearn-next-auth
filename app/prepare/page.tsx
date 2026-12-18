@@ -9,6 +9,7 @@ import { auth } from '../../lib/auth';
 import WeakTestButton from '../../components/prepare/WeakTestButton';
 import JsonLd from '../../components/seo/JsonLd';
 import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo/schema';
+import { buildCanonicalAlternates, buildOgMetadata } from '../../lib/seo/metadata';
 
 export const dynamic = 'force-dynamic';
 
@@ -41,10 +42,14 @@ export const metadata: Metadata = {
   title: 'পরীক্ষার প্রস্তুতি — ব্যাংক, বিসিএস, এনটিআরসিএ, প্রাইমারি ও সরকারি চাকরি',
   description:
     'এক জায়গায় সব সরকারি চাকরির প্রস্তুতি: নম্বর বণ্টন, সবচেয়ে বেশি আসা টপিক, বিগত বছরের যাচাই করা প্রশ্ন, টপিক টেস্ট আর আসল পরীক্ষার মতো ফুল মক।',
-  alternates: {
-    canonical: 'https://growwithowl.com/prepare',
-    languages: { 'bn-BD': 'https://growwithowl.com/prepare', bn: 'https://growwithowl.com/prepare' },
-  },
+  alternates: buildCanonicalAlternates('/prepare'),
+  openGraph: buildOgMetadata({
+    title: 'পরীক্ষার প্রস্তুতি — ব্যাংক, বিসিএস, এনটিআরসিএ, প্রাইমারি ও সরকারি চাকরি',
+    description:
+      'এক জায়গায় সব সরকারি চাকরির প্রস্তুতি: নম্বর বণ্টন, সবচেয়ে বেশি আসা টপিক, বিগত বছরের যাচাই করা প্রশ্ন ও ফুল মক।',
+    path: '/prepare',
+    badge: 'প্রস্তুতি হাব',
+  }),
 };
 
 export default async function PrepareLandingPage() {

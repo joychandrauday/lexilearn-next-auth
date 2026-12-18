@@ -13,7 +13,7 @@ import {
 import { AUDITED_EXAM_TRICKS } from '../../lib/exam-tricks/seed-data';
 import JsonLd from '../../components/seo/JsonLd';
 import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo/schema';
-import { buildCanonicalAlternates } from '../../lib/seo/metadata';
+import { buildCanonicalAlternates, buildOgMetadata } from '../../lib/seo/metadata';
 
 export const revalidate = 300;
 
@@ -22,6 +22,13 @@ export const metadata: Metadata = {
   description:
     'বিসিএস, ব্যাংক ও সরকারি চাকরির পরীক্ষার গুরুত্বপূর্ণ সূত্র, নিয়ম, প্রয়োগ ও সাধারণ ভুল এড়ানোর পূর্ণাঙ্গ কনসেপ্ট ল্যাব।',
   alternates: buildCanonicalAlternates('/concept-lab'),
+  openGraph: buildOgMetadata({
+    title: 'কনসেপ্ট ল্যাব — নিয়ম, সঠিক প্রয়োগ ও সাধারণ ভুল',
+    description:
+      'বিসিএস, ব্যাংক ও সরকারি চাকরির পরীক্ষার গুরুত্বপূর্ণ সূত্র, নিয়ম, প্রয়োগ ও সাধারণ ভুল এড়ানোর পূর্ণাঙ্গ কনসেপ্ট ল্যাব।',
+    path: '/concept-lab',
+    badge: 'কনসেপ্ট ল্যাব',
+  }),
 };
 
 async function loadInitialConcepts(): Promise<{

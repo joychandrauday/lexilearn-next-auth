@@ -8,6 +8,7 @@ import { buildPaperSlug, formatPaperTitleBn } from '../../lib/prepare/paper-slug
 import { toBnDigits } from '../../lib/bn-digits';
 import JsonLd from '../../components/seo/JsonLd';
 import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo/schema';
+import { buildCanonicalAlternates, buildOgMetadata } from '../../lib/seo/metadata';
 import Footer from '../../components/Footer';
 
 export const revalidate = 3600;
@@ -16,10 +17,14 @@ export const metadata: Metadata = {
   title: 'বিগত বছরের প্রশ্নপত্র (Previous Year Papers) — বিসিএস, ব্যাংক ও সরকারি চাকরি',
   description:
     'বিসিএস প্রিলিমিনারি, বাংলাদেশ ব্যাংক AD, সমন্বিত ব্যাংক, প্রাইমারি ও এনটিআরসিএর যাচাই করা বিগত বছরের প্রশ্নপত্র ও সমাধান।',
-  alternates: {
-    canonical: 'https://growwithowl.com/papers',
-    languages: { 'bn-BD': 'https://growwithowl.com/papers', bn: 'https://growwithowl.com/papers' },
-  },
+  alternates: buildCanonicalAlternates('/papers'),
+  openGraph: buildOgMetadata({
+    title: 'বিগত বছরের প্রশ্নপত্র — বিসিএস, ব্যাংক ও সরকারি চাকরি',
+    description:
+      'বিসিএস প্রিলিমিনারি, বাংলাদেশ ব্যাংক AD, সমন্বিত ব্যাংক, প্রাইমারি ও এনটিআরসিএর যাচাই করা বিগত বছরের প্রশ্নপত্র ও সমাধান।',
+    path: '/papers',
+    badge: 'বিগত প্রশ্নপত্র',
+  }),
 };
 
 const getPapersList = unstable_cache(

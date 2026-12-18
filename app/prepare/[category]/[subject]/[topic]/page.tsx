@@ -48,6 +48,14 @@ export async function generateMetadata({
       title: `${cat.labelBn} পরীক্ষায় ${topicEn}`,
       description: `বিগত বছরের প্রশ্ন ও নোট — ${topicEn} (${cat.labelBn} প্রস্তুতি)`,
       type: 'article',
+      images: [
+        {
+          url: `https://growwithowl.com/api/og?title=${encodeURIComponent(`${cat.labelBn}: ${topicEn}`)}&sub=${encodeURIComponent('বিগত বছরের প্রশ্ন, নোট ও টপিক টেস্ট')}&badge=${encodeURIComponent(cat.labelBn)}`,
+          width: 1200,
+          height: 675,
+          alt: `${cat.labelBn} পরীক্ষায় ${topicEn}`,
+        },
+      ],
     },
   };
 }
@@ -306,6 +314,8 @@ export default async function TopicHubPage({
             headline: `${cat.labelBn} পরীক্ষায় ${topicLabel} — বিগত বছরের প্রশ্ন ও নোট`,
             description: `${topicLabel} টপিকের নোট, সাধারণ ভুল ও বিগত বছরের যাচাই করা প্রশ্ন।`,
             url: `/prepare/${category}/${subject}/${topicKey}`,
+            datePublished: note?.createdAt ? new Date(note.createdAt).toISOString() : undefined,
+            dateModified: note?.updatedAt ? new Date(note.updatedAt).toISOString() : new Date().toISOString(),
           }),
           buildFaqSchema(topicFaqs),
         ]}

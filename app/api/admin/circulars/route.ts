@@ -18,6 +18,7 @@ import {
   requireAdminApi,
   zodErrorResponse,
 } from '@/lib/admin/api-guard';
+import { pingIndexNow } from '@/lib/seo/indexnow';
 
 export const runtime = 'nodejs';
 
@@ -165,7 +166,9 @@ export async function POST(req: NextRequest) {
     const saved = raw._id
       ? await Circular.findByIdAndUpdate(raw._id, { $set: doc }, { new: true })
       : await Circular.create(doc);
-    return apiOk(saved, 200, { success: true, circular: saved });
+    await pingIndexNow(['/circulars', `/circulars/${String(saved._id)}`]);
+
+  return apiOk(saved, 200, { success: true, circular: saved });
   }
 
   const validation = CircularUpsertSchema.safeParse(raw);
@@ -224,6 +227,8 @@ export async function POST(req: NextRequest) {
     responseSnapshot: snap,
     startedAt,
   });
+
+  await pingIndexNow(['/circulars', `/circulars/${String(saved._id)}`]);
 
   return apiOk(saved, 200, { success: true, circular: saved });
 }

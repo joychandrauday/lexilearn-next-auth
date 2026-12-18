@@ -16,6 +16,7 @@ import axios from 'axios';
 import { toast } from 'sonner';
 import { siteConfig, getStoredUserEmail, setStoredUserEmail } from '../../lib/config/site';
 import { trackGa4Event } from '../../lib/analytics/ga4';
+import { trackPixelEvent } from '../../lib/analytics/pixel';
 
 export default function SmartAuthPrompt() {
   const { data: session, status } = useSession();
@@ -90,6 +91,7 @@ export default function SmartAuthPrompt() {
 
       if (res.data.success) {
         trackGa4Event('lead_submit', { source: 'smart_timed_prompt', target_exam: 'bcs' });
+        trackPixelEvent('Lead', { content_category: 'smart_timed_prompt' });
         if (typeof window !== 'undefined') {
           setStoredUserEmail(email.trim().toLowerCase());
         }

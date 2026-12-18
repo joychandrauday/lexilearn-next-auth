@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import MathStudioClient from '../../components/math/MathStudioClient';
 import Footer from '../../components/Footer';
 import JsonLd from '../../components/seo/JsonLd';
-import { buildCanonicalAlternates } from '../../lib/seo/metadata';
+import { buildCanonicalAlternates, buildOgMetadata } from '../../lib/seo/metadata';
 import { buildBreadcrumbSchema } from '../../lib/seo/schema';
 import { queryMathProblems, StreamCountsMap } from '../../lib/math/get-math-initial-data';
 import { PROBLEMS, FORMULA_VAULTS } from '../../lib/math/math-data';
@@ -15,13 +15,13 @@ export const metadata: Metadata = {
   description:
     'বাংলাদেশ ব্যাংক, বিসিএস ও প্রাইমারি পরীক্ষার গণিত শর্টকাট, ধাপভিত্তিক লিখিত সমাধান, স্পিড ড্রিল ও সূত্র ভল্ট। ক্যালকুলেটর ছাড়া দ্রুত অঙ্ক সমাধানের অনুশীলন।',
   alternates: buildCanonicalAlternates('/math'),
-  openGraph: {
-    title: 'ব্যাংক ও বিসিএস গণিত প্রস্তুতি — শর্টকাট, লিখিত সমাধান ও সূত্র | OwlPrep',
+  openGraph: buildOgMetadata({
+    title: 'ব্যাংক ও বিসিএস গণিত প্রস্তুতি — শর্টকাট, লিখিত সমাধান ও সূত্র',
     description:
       'বাংলাদেশ ব্যাংক, বিসিএস ও প্রাইমারি পরীক্ষার গণিত শর্টকাট, ধাপভিত্তিক লিখিত সমাধান ও সূত্র ভল্ট।',
-    url: 'https://growwithowl.com/math',
-    type: 'website',
-  },
+    path: '/math',
+    badge: 'গণিত স্টুডিও',
+  }),
 };
 
 function buildFallbackData() {

@@ -49,6 +49,7 @@ export default async function NewsArchiveDatePage({
     description: `${toBnDigits(items.length)}টি পরীক্ষার উপযোগী সংবাদ সারসংক্ষেপ।`,
     url: `/news-archive/${date}`,
     datePublished: `${date}T07:00:00+06:00`,
+    dateModified: items[0]?.updatedAt ? new Date(items[0].updatedAt).toISOString() : `${date}T07:00:00+06:00`,
   });
 
   return (

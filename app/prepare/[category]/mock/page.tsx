@@ -11,6 +11,7 @@ import { auth } from '../../../../lib/auth';
 import WeakTestButton from '../../../../components/prepare/WeakTestButton';
 import JsonLd from '../../../../components/seo/JsonLd';
 import { buildBreadcrumbSchema, buildFaqSchema } from '../../../../lib/seo/schema';
+import { buildCanonicalAlternates, buildOgMetadata } from '../../../../lib/seo/metadata';
 
 export const dynamic = 'force-dynamic';
 
@@ -37,13 +38,18 @@ export async function generateMetadata({
   const category = alias ? alias.baseCategory : rawCategory;
   const cat = getCategory(category);
   const label = alias ? alias.titleBn : cat?.labelBn;
+  const title = label ? `${label} ফুল মক টেস্ট — আসল পরীক্ষার মতো` : 'ফুল মক টেস্ট';
+  const description = 'আসল পরীক্ষার হুবহু নম্বর বণ্টন, সময় ও নেগেটিভ মার্কিংসহ ফুল মক টেস্ট। সেট ১, ২, ৩ — সবার জন্য একই সেট।';
   return {
-    title: label ? `${label} ফুল মক টেস্ট — আসল পরীক্ষার মতো` : 'ফুল মক টেস্ট',
-    description: 'আসল পরীক্ষার হুবহু নম্বর বণ্টন, সময় ও নেগেটিভ মার্কিংসহ ফুল মক টেস্ট। সেট ১, ২, ৩ — সবার জন্য একই সেট।',
-    alternates: {
-    canonical: `https://growwithowl.com/prepare/${rawCategory}/mock`,
-    languages: { 'bn-BD': `https://growwithowl.com/prepare/${rawCategory}/mock`, bn: `https://growwithowl.com/prepare/${rawCategory}/mock` },
-  },
+    title,
+    description,
+    alternates: buildCanonicalAlternates(`/prepare/${rawCategory}/mock`),
+    openGraph: buildOgMetadata({
+      title,
+      description,
+      path: `/prepare/${rawCategory}/mock`,
+      badge: label || 'ফুল মক টেস্ট',
+    }),
   };
 }
 

@@ -86,7 +86,6 @@ export const getPagesSitemapEntries = unstable_cache(
       { path: '/daily-10', priority: 0.95, changefreq: 'daily' },
       { path: '/prepare', priority: 0.95, changefreq: 'daily' },
       { path: '/prepare/bcs', priority: 0.9, changefreq: 'weekly' },
-      { path: '/prepare/bank', priority: 0.9, changefreq: 'weekly' },
       { path: '/prepare/bb-ad', priority: 0.9, changefreq: 'weekly' },
       { path: '/prepare/combined-bank', priority: 0.9, changefreq: 'weekly' },
       { path: '/prepare/ntrca', priority: 0.85, changefreq: 'weekly' },
@@ -100,10 +99,6 @@ export const getPagesSitemapEntries = unstable_cache(
       { path: '/prepare/primary/mock', priority: 0.8, changefreq: 'weekly' },
       { path: '/prepare/govt/mock', priority: 0.8, changefreq: 'weekly' },
       { path: '/question-bank', priority: 0.9, changefreq: 'daily' },
-      { path: '/papers', priority: 0.9, changefreq: 'weekly' },
-      { path: '/circulars', priority: 0.9, changefreq: 'daily' },
-      { path: '/concept-lab', priority: 0.9, changefreq: 'daily' },
-      { path: '/news-archive', priority: 0.9, changefreq: 'daily' },
       { path: '/feed', priority: 0.85, changefreq: 'hourly' },
       { path: '/words', priority: 0.85, changefreq: 'daily' },
       { path: '/bangla/shobdo', priority: 0.85, changefreq: 'daily' },
@@ -144,6 +139,7 @@ export const getTopicsSitemapEntries = unstable_cache(
                 subjectCanonical: '$subjectCanonical',
                 topicCanonical: '$topicCanonical',
               },
+              count: { $sum: 1 },
               lastUpdated: { $max: '$updatedAt' },
             },
           },
@@ -169,6 +165,9 @@ export const getTopicsSitemapEntries = unstable_cache(
         if (!cat || !sk || !tk) continue;
 
         const noteDate = noteUpdatedMap.get(`${cat}:${tk}`) || noteUpdatedMap.get(`*:${tk}`);
+        const hasNote = Boolean(noteDate);
+        const qCount = Number(c.count || 0);
+
         const itemDate = c.lastUpdated ? new Date(c.lastUpdated) : undefined;
         const maxDate =
           noteDate && itemDate
@@ -183,6 +182,9 @@ export const getTopicsSitemapEntries = unstable_cache(
           if (maxDate) subjectLastMod.set(subjectUrl, maxDate);
           else if (!prevSubj) subjectLastMod.set(subjectUrl, new Date());
         }
+
+        // Only include topic URLs in sitemap if they have >= 3 questions or a published TopicNote (avoid thin-page bloat)
+        if (qCount < 3 && !hasNote) continue;
 
         const topicUrl = `${BASE_URL}/prepare/${cat}/${sk}/${tk}`;
         if (!seenTopicUrls.has(topicUrl)) {
@@ -322,12 +324,6 @@ export const getTodaySitemapEntries = unstable_cache(
     }
 
     const entries: SitemapUrlEntry[] = [
-      {
-        loc: `${BASE_URL}/today`,
-        lastmod: toIsoDate(editionMap.get(today)) || `${today}T00:00:00.000Z`,
-        changefreq: 'daily',
-        priority: 0.95,
-      },
       {
         loc: `${BASE_URL}/today/archive`,
         lastmod: toIsoDate(editionMap.get(today)) || `${today}T00:00:00.000Z`,

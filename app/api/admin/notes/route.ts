@@ -15,6 +15,7 @@ import {
   requireAdminApi,
   zodErrorResponse,
 } from '@/lib/admin/api-guard';
+import { pingIndexNow } from '@/lib/seo/indexnow';
 
 export const runtime = 'nodejs';
 
@@ -147,6 +148,10 @@ export async function POST(req: NextRequest) {
     startedAt,
   });
 
+  if (d.status === 'published') {
+    await pingIndexNow(['/prepare', `/prepare/${d.categorySlug || 'bcs'}`]);
+  }
+
   return apiOk(saved);
 }
 
@@ -192,6 +197,10 @@ export async function PATCH(req: NextRequest) {
     recordId: String(updated._id),
     startedAt,
   });
+
+  if (updated.status === 'published') {
+    await pingIndexNow(['/prepare', `/prepare/${updated.categorySlug || 'bcs'}`]);
+  }
 
   return apiOk(updated);
 }

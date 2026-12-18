@@ -10,6 +10,7 @@ import { GoogleOutlined, MailOutlined, LockOutlined, UserOutlined, ArrowRightOut
 import { registerUser } from '../../actions/auth.actions';
 import { toast } from 'sonner';
 import { trackGa4Event } from '../../lib/analytics/ga4';
+import { trackPixelEvent } from '../../lib/analytics/pixel';
 
 function LoginContent() {
   const { status } = useSession();
@@ -93,6 +94,7 @@ function LoginContent() {
         toast.error(res.error || 'রেজিস্ট্রেশন হয়নি — আবার চেষ্টা করো');
       } else {
         trackGa4Event('signup', { method: 'credentials', target_exam: regTargetExam });
+        trackPixelEvent('CompleteRegistration', { method: 'credentials' });
         toast.success('রেজিস্ট্রেশন হয়ে গেছে! লগইন করা হচ্ছে…');
         // Auto login with credentials
         const loginRes = await signIn('credentials', {
@@ -152,6 +154,7 @@ function LoginContent() {
           icon={<GoogleOutlined className="text-red-500 text-lg" />}
           onClick={() => {
             trackGa4Event('signup', { method: 'google' });
+            trackPixelEvent('CompleteRegistration', { method: 'google' });
             signIn('google', { callbackUrl });
           }}
           className="h-12 rounded-xl font-bold text-gray-700 shadow-sm border-gray-300 hover:border-emerald-500 mb-5 flex items-center justify-center gap-2"
