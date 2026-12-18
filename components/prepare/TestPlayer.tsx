@@ -6,6 +6,7 @@ import { useSession } from 'next-auth/react';
 import { toast } from 'sonner';
 import { toBnDigits } from '../../lib/bn-digits';
 import { track } from '@vercel/analytics';
+import { trackGa4Event } from '../../lib/analytics/ga4';
 import ShareCardButton from '../ShareCardButton';
 import LeaderboardPanel from './LeaderboardPanel';
 
@@ -265,6 +266,12 @@ export default function TestPlayer({ setId }: { setId: string }) {
           level: set.level,
           netScore: json.result.netScore,
         });
+        if (set.level === 'mock') {
+          trackGa4Event('mock_complete', {
+            set_slug: set.slug,
+            net_score: json.result.netScore,
+          });
+        }
       } catch {
         /* ignore */
       }
@@ -530,6 +537,9 @@ export default function TestPlayer({ setId }: { setId: string }) {
             onClick={() => {
               try {
                 track('topic_test_start', { setSlug: set.slug, level: set.level });
+                if (set.level === 'mock') {
+                  trackGa4Event('mock_start', { set_slug: set.slug });
+                }
               } catch {
                 /* ignore */
               }

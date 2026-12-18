@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import MathKatexRenderer from './math/MathKatexRenderer';
 import { toBnDigits } from '../lib/bn-digits';
+import { trackGa4Event } from '../lib/analytics/ga4';
 import {
   ExamTrickDTO,
   SUBJECT_DOT_MAP,
@@ -152,6 +153,12 @@ export default function DynamicExamTeaser() {
   const handleSelectOption = (conceptId: string, optionIdx: number) => {
     if (answersById[conceptId] !== undefined) return;
     setAnswersById((prev) => ({ ...prev, [conceptId]: optionIdx }));
+    const concept = concepts.find((c) => c.id === conceptId);
+    trackGa4Event('concept_answer', {
+      concept_id: conceptId,
+      subject: concept?.subject || 'unknown',
+      is_correct: concept ? optionIdx === concept.correctIndex : false,
+    });
   };
 
   const persistConceptToNotebook = async (concept: ExamTrickDTO) => {

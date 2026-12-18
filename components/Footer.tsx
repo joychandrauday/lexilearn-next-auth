@@ -7,8 +7,9 @@ const COLUMNS: Array<{ title: string; links: Array<{ href: string; label: string
   {
     title: 'প্রস্তুতি',
     links: [
-      { href: '/prepare/bank', label: 'ব্যাংক' },
-      { href: '/prepare/bcs', label: 'বিসিএস' },
+      { href: '/prepare/bcs', label: 'বিসিএস সিলেবাস' },
+      { href: '/prepare/bb-ad', label: 'বাংলাদেশ ব্যাংক AD' },
+      { href: '/prepare/combined-bank', label: 'সমন্বিত ৮ ব্যাংক' },
       { href: '/prepare/ntrca', label: 'এনটিআরসিএ' },
       { href: '/prepare/primary', label: 'প্রাথমিক শিক্ষক' },
       { href: '/prepare/govt', label: 'সরকারি চাকরি' },
@@ -16,20 +17,21 @@ const COLUMNS: Array<{ title: string; links: Array<{ href: string; label: string
     ],
   },
   {
-    title: 'অনুশীলন',
+    title: 'অনুশীলন ও টপিক',
     links: [
-      { href: '/today', label: 'আজকের দিন' },
       { href: '/daily-10', label: 'আজকের ১০' },
+      { href: '/papers', label: 'বিগত বছরের প্রশ্নপত্র' },
       { href: '/question-bank', label: 'প্রশ্নব্যাংক' },
-      { href: '/packs', label: 'প্যাক' },
-      { href: '/words', label: 'শব্দভাণ্ডার' },
-      { href: '/flashcards', label: 'ফ্ল্যাশকার্ড' },
       { href: '/concept-lab', label: 'কনসেপ্ট ল্যাব' },
+      { href: '/prepare/bcs/english-grammar', label: 'বিসিএস ইংরেজি টপিক' },
+      { href: '/prepare/bank/math', label: 'ব্যাংক গণিত টপিক' },
+      { href: '/words', label: 'শব্দভাণ্ডার' },
     ],
   },
   {
     title: 'টুলস',
     links: [
+      { href: '/today', label: 'আজকের দিন' },
       { href: '/focus-writing', label: 'ফোকাস রাইটিং' },
       { href: '/translation', label: 'অনুবাদ স্টুডিও' },
       { href: '/pomodoro', label: 'পোমোডোরো' },
@@ -39,11 +41,13 @@ const COLUMNS: Array<{ title: string; links: Array<{ href: string; label: string
     ],
   },
   {
-    title: 'তথ্য',
+    title: 'তথ্য ও নীতিমালা',
     links: [
       { href: '/circulars', label: 'সার্কুলার' },
       { href: '/news-archive', label: 'সংবাদের আর্কাইভ' },
-      { href: '/feed', label: 'প্রস্তুতির ফিড' },
+      { href: '/methodology', label: 'প্রস্তুতি পদ্ধতি' },
+      { href: '/source-policy', label: 'সূত্র নীতিমালা' },
+      { href: '/correction-policy', label: 'সংশোধন নীতিমালা' },
       { href: '/about', label: 'আমাদের সম্পর্কে' },
       { href: '/privacy', label: 'প্রাইভেসি নীতি' },
       { href: '/terms', label: 'ব্যবহারের শর্তাবলি' },

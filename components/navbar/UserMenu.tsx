@@ -85,7 +85,7 @@ export default function UserMenu({ user, open, onOpenChange }: { user: SessionUs
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={user.image}
-            alt="User Avatar"
+            alt="ব্যবহারকারীর প্রোফাইল ছবি"
             className="w-8 h-8 rounded-full border border-gray-200"
           />
         ) : (

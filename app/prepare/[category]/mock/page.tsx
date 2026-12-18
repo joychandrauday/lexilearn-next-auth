@@ -9,19 +9,38 @@ import { todayDhaka } from '../../../../lib/date-dhaka';
 import { toBnDigits } from '../../../../lib/bn-digits';
 import { auth } from '../../../../lib/auth';
 import WeakTestButton from '../../../../components/prepare/WeakTestButton';
+import JsonLd from '../../../../components/seo/JsonLd';
+import { buildBreadcrumbSchema, buildFaqSchema } from '../../../../lib/seo/schema';
 
 export const dynamic = 'force-dynamic';
+
+const MOCK_CATEGORY_ALIAS: Record<string, { baseCategory: string; defaultTrack: string; titleBn: string }> = {
+  'bb-ad': {
+    baseCategory: 'bank',
+    defaultTrack: 'bb-ad',
+    titleBn: 'বাংলাদেশ ব্যাংক সহকারী পরিচালক (BB AD)',
+  },
+  'combined-bank': {
+    baseCategory: 'bank',
+    defaultTrack: 'combined-senior-officer',
+    titleBn: 'সমন্বিত ৮ ব্যাংক',
+  },
+};
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ category: string }>;
 }): Promise<Metadata> {
-  const { category } = await params;
+  const { category: rawCategory } = await params;
+  const alias = MOCK_CATEGORY_ALIAS[rawCategory];
+  const category = alias ? alias.baseCategory : rawCategory;
   const cat = getCategory(category);
+  const label = alias ? alias.titleBn : cat?.labelBn;
   return {
-    title: cat ? `${cat.labelBn} ফুল মক টেস্ট — আসল পরীক্ষার মতো` : 'ফুল মক টেস্ট',
+    title: label ? `${label} ফুল মক টেস্ট — আসল পরীক্ষার মতো` : 'ফুল মক টেস্ট',
     description: 'আসল পরীক্ষার হুবহু নম্বর বণ্টন, সময় ও নেগেটিভ মার্কিংসহ ফুল মক টেস্ট। সেট ১, ২, ৩ — সবার জন্য একই সেট।',
+    alternates: { canonical: `https://growwithowl.com/prepare/${rawCategory}/mock` },
   };
 }
 
@@ -32,13 +51,18 @@ export default async function MockPage({
   params: Promise<{ category: string }>;
   searchParams: Promise<{ track?: string }>;
 }) {
-  const { category } = await params;
+  const { category: rawCategory } = await params;
+  const alias = MOCK_CATEGORY_ALIAS[rawCategory];
+  const category = alias ? alias.baseCategory : rawCategory;
   const cat = getCategory(category);
   if (!cat) notFound();
 
   const { track: trackParam } = await searchParams;
   const tracks = getTracksForCategory(category);
-  const selected = trackParam && getTrack(trackParam)?.categorySlug === category ? trackParam : tracks[0]?.slug;
+  const selected =
+    trackParam && getTrack(trackParam)?.categorySlug === category
+      ? trackParam
+      : alias?.defaultTrack || tracks[0]?.slug;
   const { blueprint } = selected
     ? await getBlueprintForTrack(selected).catch(() => ({ blueprint: null }))
     : { blueprint: null };
@@ -184,6 +208,48 @@ export default async function MockPage({
           )}
         </section>
       )}
+
+      <section className="mt-8 bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+        <h2 className="m-0 text-base font-black text-slate-900">
+          {alias ? alias.titleBn : cat.labelBn} ফুল মক টেস্ট — সাধারণ জিজ্ঞাসা
+        </h2>
+        <div className="space-y-2 text-xs sm:text-sm text-slate-700">
+          <p className="m-0">
+            <strong>নম্বর বণ্টন ও নেগেটিভ মার্কিং:</strong> আসল পরীক্ষার সর্বশেষ বিজ্ঞপ্তি অনুযায়ী প্রতিটি সেট তৈরি করা হয়েছে।
+          </p>
+          <p className="m-0">
+            আরও অনুশীলনের জন্য দেখুন:{' '}
+            <Link href={`/prepare/${rawCategory}`} className="font-bold text-[#0F766E] hover:underline">
+              {alias ? alias.titleBn : cat.labelBn} সিলেবাস
+            </Link>{' '}
+            ·{' '}
+            <Link href="/papers" className="font-bold text-[#0F766E] hover:underline">
+              বিগত বছরের প্রশ্নপত্র
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      <JsonLd
+        data={[
+          buildBreadcrumbSchema([
+            { name: 'হোম', url: '/' },
+            { name: 'প্রস্তুতি', url: '/prepare' },
+            { name: alias ? alias.titleBn : cat.labelBn, url: `/prepare/${rawCategory}` },
+            { name: 'ফুল মক টেস্ট', url: `/prepare/${rawCategory}/mock` },
+          ]),
+          buildFaqSchema([
+            {
+              question: `${alias ? alias.titleBn : cat.labelBn} ফুল মক টেস্ট কীভাবে কাজ করে?`,
+              answer: 'আসল পরীক্ষার নম্বর বণ্টন, সময় ও নেগেটিভ মার্কিং মেনে প্রতিটি মক সেট তৈরি করা হয়েছে। লগইন ছাড়াই পরীক্ষা দেওয়া যায়।',
+            },
+            {
+              question: 'সময় শেষ হলে কি মক টেস্ট বন্ধ হয়ে যায়?',
+              answer: 'ডিফল্ট মোডে সময় শেষ হলেও পরীক্ষা দেওয়া যায় এবং অতিরিক্ত সময় আলাদা করে দেখানো হয়। চাইলে কঠোর টাইমার মোডও চালু করা যায়।',
+            },
+          ]),
+        ]}
+      />
     </div>
   );
 }

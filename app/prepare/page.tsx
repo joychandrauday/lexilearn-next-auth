@@ -7,6 +7,8 @@ import { getCategoryStats, getPublishableCount, getDueRevisionCount, getWeakestT
 import { toBnDigits } from '../../lib/bn-digits';
 import { auth } from '../../lib/auth';
 import WeakTestButton from '../../components/prepare/WeakTestButton';
+import JsonLd from '../../components/seo/JsonLd';
+import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo/schema';
 
 export const dynamic = 'force-dynamic';
 
@@ -143,8 +145,28 @@ export default async function PrepareLandingPage() {
 
       <p className="mt-8 text-xs text-slate-600 leading-relaxed max-w-2xl">
         সংখ্যাগুলো প্রশ্নব্যাংক থেকে সরাসরি গণনা করা — যাচাই করা (ক্রস-চেক) প্রশ্ন ছাড়া কোনো সংখ্যাই এখানে আসে না।
-        প্রতিটি পরীক্ষার নম্বর বণ্টনের পাশে অফিসিয়াল সূত্র ও শেষ যাচাইয়ের তারিখ দেওয়া আছে।
+        প্রতিটি পরীক্ষার নম্বর বণ্টনের পাশে অফিসিয়াল সূত্র ও শেষ যাচাইয়ের তারিখ দেওয়া আছে।{' '}
+        <Link href="/papers" className="font-bold text-[#0F766E] hover:underline">
+          বিগত বছরের প্রশ্নপত্র তালিকা দেখুন →
+        </Link>
       </p>
+
+      <JsonLd
+        data={[
+          buildBreadcrumbSchema([
+            { name: 'হোম', url: '/' },
+            { name: 'পরীক্ষার প্রস্তুতি', url: '/prepare' },
+          ]),
+          buildItemListSchema({
+            name: 'পরীক্ষার প্রস্তুতি বিভাগসমূহ',
+            url: '/prepare',
+            items: cards.map(({ cat }) => ({
+              name: `${cat.labelBn} (${cat.labelEn})`,
+              url: `/prepare/${cat.slug}`,
+            })),
+          }),
+        ]}
+      />
     </div>
   );
 }

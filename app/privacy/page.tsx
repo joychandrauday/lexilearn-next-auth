@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     canonical: 'https://growwithowl.com/privacy',
   },
   openGraph: {
-    title: 'গোপনীয়তা ও নিরাপত্তা নীতি | OwlPrep',
+    title: 'গোপনীয়তা ও নিরাপত্তা নীতি',
     description:
       'আপনার ডেটা, আপনার নিয়ন্ত্রণে। OwlPrep-এ তথ্য সংগ্রহ, কুকিজ, তৃতীয় পক্ষের সেবা ও আপনার অধিকার সম্পর্কে জানুন।',
     url: 'https://growwithowl.com/privacy',

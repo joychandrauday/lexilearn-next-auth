@@ -11,6 +11,8 @@ import {
   daysLeftFrom,
 } from '../../lib/circulars';
 import { toBnDigits } from '../../lib/bn-digits';
+import JsonLd from '../../components/seo/JsonLd';
+import { buildBreadcrumbSchema, buildFaqSchema } from '../../lib/seo/schema';
 import Footer from '../../components/Footer';
 
 export const dynamic = 'force-dynamic';
@@ -70,8 +72,24 @@ export default async function CircularsPage({
     ([key]) => (categoryCounts[key] || 0) > 0
   );
 
+  const faqs = [
+    {
+      question: 'OwlPrep সার্কুলার তালিকা কীভাবে যাচাই করা হয়?',
+      answer: 'প্রতিটি সার্কুলার মূল নিয়োগকারী প্রতিষ্ঠানের বিজ্ঞপ্তি দেখে যাচাই করা হয় এবং পাশে মূল সূত্রের লিংক ও শেষ যাচাইয়ের তারিখ দেওয়া থাকে।',
+    },
+    {
+      question: 'সার্কুলারের আবেদনের শেষ তারিখ পার হলে কী হয়?',
+      answer: 'আবেদনের সময়সীমা শেষ হলে সার্কুলারটি স্বয়ংক্রিয়ভাবে বন্ধ তালিকাভুক্ত হয়, যাতে বিভ্রান্তিকর পুরনো ডেডলাইন না দেখায়।',
+    },
+  ];
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: 'হোম', url: '/' },
+    { name: 'সার্কুলার ও শেষ তারিখ', url: '/circulars' },
+  ]);
+
   return (
     <div className="min-h-screen bg-[#FAF8F3] pb-20">
+      <JsonLd data={[breadcrumb, buildFaqSchema(faqs)]} />
       <section className="bg-[#FFF9EE] border-b border-[#C5A880]/40 pt-6 pb-6 px-4">
         <div className="max-w-3xl mx-auto">
           <h1 className="text-xl sm:text-2xl font-black text-[#1A2E2A] m-0 tracking-tight">
@@ -131,7 +149,12 @@ export default async function CircularsPage({
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="min-w-0">
                       <h2 className="text-sm sm:text-base font-black text-gray-900 m-0 leading-snug">
-                        {c.titleBn}
+                        <Link
+                          href={`/circulars/${String(c._id)}`}
+                          className="text-gray-900 hover:text-[#0B5A54] no-underline hover:underline"
+                        >
+                          {c.titleBn}
+                        </Link>
                       </h2>
                       <p className="text-[11px] text-gray-500 m-0 mt-0.5 font-semibold">
                         {c.organisation}
@@ -170,14 +193,22 @@ export default async function CircularsPage({
                   ) : null}
 
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-gray-100">
-                    <a
-                      href={c.sourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[10px] font-bold text-emerald-800 hover:underline flex items-center gap-1"
-                    >
-                      <LinkOutlined /> সূত্র: {c.sourceName}
-                    </a>
+                    <div className="flex items-center gap-3">
+                      <Link
+                        href={`/circulars/${String(c._id)}`}
+                        className="text-[11px] font-bold text-[#0B5A54] hover:underline"
+                      >
+                        বিস্তারিত ও প্রস্তুতি →
+                      </Link>
+                      <a
+                        href={c.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[10px] font-bold text-emerald-800 hover:underline flex items-center gap-1"
+                      >
+                        <LinkOutlined /> সূত্র: {c.sourceName}
+                      </a>
+                    </div>
                     <span className="text-[10px] text-gray-400 font-semibold flex items-center gap-1">
                       <CheckCircleOutlined className="text-emerald-600" /> শেষ যাচাই:{' '}
                       {bnDate(c.lastCheckedAt)}

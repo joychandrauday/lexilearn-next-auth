@@ -4,6 +4,8 @@ import { redirect } from 'next/navigation';
 import ConceptLibrary from '../../../components/concept-lab/ConceptLibrary';
 import Footer from '../../../components/Footer';
 import { AUDITED_EXAM_TRICKS } from '../../../lib/exam-tricks/seed-data';
+import JsonLd from '../../../components/seo/JsonLd';
+import { buildArticleSchema, buildBreadcrumbSchema } from '../../../lib/seo/schema';
 
 interface ConceptSlugPageProps {
   params: Promise<{ slug: string }>;
@@ -40,8 +42,26 @@ export default async function ConceptSlugPage({ params }: ConceptSlugPageProps) 
     redirect(`/concept-lab/${encodeURIComponent(decoded.replace(/^trick-/, 'concept-'))}`);
   }
 
+  const concept = AUDITED_EXAM_TRICKS.find((t) => t.id === decoded);
+
   return (
     <div className="min-h-screen bg-[#FAF8F3] flex flex-col">
+      <JsonLd
+        data={[
+          buildBreadcrumbSchema([
+            { name: 'হোম', url: '/' },
+            { name: 'কনসেপ্ট ল্যাব', url: '/concept-lab' },
+            { name: concept ? concept.titleBn : decoded, url: `/concept-lab/${encodeURIComponent(decoded)}` },
+          ]),
+          buildArticleSchema({
+            headline: concept ? concept.titleBn : 'কনসেপ্ট ল্যাব',
+            description: concept
+              ? `${concept.whenToUse} — ${concept.plain}`
+              : 'বিসিএস, ব্যাংক ও সরকারি চাকরির পরীক্ষার নিয়ম ও সঠিক প্রয়োগ।',
+            url: `/concept-lab/${encodeURIComponent(decoded)}`,
+          }),
+        ]}
+      />
       <main className="flex-1 pt-24 pb-16 px-4">
         <Suspense
           fallback={

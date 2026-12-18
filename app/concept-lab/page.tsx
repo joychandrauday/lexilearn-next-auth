@@ -11,6 +11,8 @@ import {
   validatePublicTrick,
 } from '../../lib/exam-tricks/helpers';
 import { AUDITED_EXAM_TRICKS } from '../../lib/exam-tricks/seed-data';
+import JsonLd from '../../components/seo/JsonLd';
+import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo/schema';
 
 export const revalidate = 300;
 
@@ -88,6 +90,22 @@ export default async function ConceptLabPage() {
 
   return (
     <div className="min-h-screen bg-[#FAF8F3] flex flex-col">
+      <JsonLd
+        data={[
+          buildBreadcrumbSchema([
+            { name: 'হোম', url: '/' },
+            { name: 'কনসেপ্ট ল্যাব', url: '/concept-lab' },
+          ]),
+          buildItemListSchema({
+            name: 'কনসেপ্ট ল্যাব — পরীক্ষার গুরুত্বপূর্ণ নিয়ম ও প্রয়োগ',
+            url: '/concept-lab',
+            items: concepts.slice(0, 30).map((c) => ({
+              name: c.titleBn,
+              url: `/concept-lab/${encodeURIComponent(c.id)}`,
+            })),
+          }),
+        ]}
+      />
       <main className="flex-1 pt-24 pb-16 px-4">
         <Suspense
           fallback={

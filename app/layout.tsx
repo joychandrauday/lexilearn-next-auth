@@ -9,6 +9,7 @@ import DeferredIslands from '../components/DeferredIslands';
 import { Hind_Siliguri } from 'next/font/google';
 import DeferredToaster from '../components/DeferredToaster';
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { Analytics } from '@vercel/analytics/next';
 
 export const metadata: Metadata = {
@@ -38,6 +39,16 @@ export const metadata: Metadata = {
   publisher: 'Grow With Owl',
   alternates: {
     canonical: 'https://growwithowl.com',
+    languages: {
+      'bn-BD': 'https://growwithowl.com',
+      bn: 'https://growwithowl.com',
+    },
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GSC_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_VERIFICATION
+      ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_VERIFICATION }
+      : undefined,
   },
   manifest: '/manifest.json',
   openGraph: {
@@ -142,6 +153,8 @@ export const hindSiliguri = Hind_Siliguri({
 });
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+
   return (
     <html lang="bn" className={hindSiliguri.variable}>
       <head>
@@ -151,6 +164,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body className="bg-white text-ink min-h-screen flex flex-col font-sans">
+        {gaMeasurementId ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', '${gaMeasurementId}', { send_page_view: true });`}
+            </Script>
+          </>
+        ) : null}
         <Providers>
           <Navbar />
           <main className="flex-1 pb-20 md:pb-6">{children}</main>

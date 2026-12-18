@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     canonical: 'https://growwithowl.com/terms',
   },
   openGraph: {
-    title: 'ব্যবহারের শর্তাবলী | OwlPrep',
+    title: 'ব্যবহারের শর্তাবলী',
     description:
       'OwlPrep ব্যবহারের স্পষ্ট নিয়ম, আপনার অধিকার ও আমাদের দায়বদ্ধতার সীমা—সম্পূর্ণ শর্তাবলী বাংলায়।',
     url: 'https://growwithowl.com/terms',

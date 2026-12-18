@@ -22,6 +22,8 @@ import { auth } from '../../../../../lib/auth';
 import PyQuestionList, { type HubQuestion } from '../../../../../components/prepare/PyQuestionList';
 import SaveTopicButton from '../../../../../components/prepare/SaveTopicButton';
 import LectureSheet from '../../../../../components/prepare/LectureSheet';
+import JsonLd from '../../../../../components/seo/JsonLd';
+import { buildArticleSchema, buildBreadcrumbSchema } from '../../../../../lib/seo/schema';
 
 export const dynamic = 'force-dynamic';
 
@@ -40,7 +42,7 @@ export async function generateMetadata({
     description: `${topicEn}: বিগত বছরের যাচাই করা প্রশ্ন, দরকারি ট্রিকস, সাধারণ ফাঁদ আর টপিক টেস্ট — ${cat.labelBn} প্রস্তুতির জন্য এক পেজে।`,
     alternates: { canonical: `https://growwithowl.com/prepare/${category}/${subject}/${topic}` },
     openGraph: {
-      title: `${cat.labelBn} পরীক্ষায় ${topicEn} | OwlPrep`,
+      title: `${cat.labelBn} পরীক্ষায় ${topicEn}`,
       description: `বিগত বছরের প্রশ্ন ও নোট — ${topicEn} (${cat.labelBn} প্রস্তুতি)`,
       type: 'article',
     },
@@ -209,6 +211,23 @@ export default async function TopicHubPage({
           </Link>
         </nav>
       )}
+
+      <JsonLd
+        data={[
+          buildBreadcrumbSchema([
+            { name: 'হোম', url: '/' },
+            { name: 'প্রস্তুতি', url: '/prepare' },
+            { name: cat.labelBn, url: `/prepare/${category}` },
+            { name: subj.labelBn, url: `/prepare/${category}/${subject}` },
+            { name: topicDisplayLabel(topic), url: `/prepare/${category}/${subject}/${topicKey}` },
+          ]),
+          buildArticleSchema({
+            headline: `${cat.labelBn} পরীক্ষায় ${topicDisplayLabel(topic)} — বিগত বছরের প্রশ্ন ও নোট`,
+            description: `${topicDisplayLabel(topic)} টপিকের নোট, সাধারণ ভুল ও বিগত বছরের যাচাই করা প্রশ্ন।`,
+            url: `/prepare/${category}/${subject}/${topicKey}`,
+          }),
+        ]}
+      />
     </div>
   );
 }

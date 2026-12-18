@@ -348,7 +348,7 @@ export default function Navbar() {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={session.user.image}
-                      alt="User Avatar"
+                      alt="ব্যবহারকারীর প্রোফাইল ছবি"
                       className="w-8 h-8 rounded-full border border-gray-200"
                     />
                   ) : (

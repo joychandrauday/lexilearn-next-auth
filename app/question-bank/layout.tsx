@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import JsonLd from '../../components/seo/JsonLd';
+import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo/schema';
 
 export const metadata: Metadata = {
   title: 'বিগত বছরের প্রশ্নব্যাংক ও রিপিট ইনডেক্স',
@@ -8,5 +10,29 @@ export const metadata: Metadata = {
 };
 
 export default function QuestionBankLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <JsonLd
+        data={[
+          buildBreadcrumbSchema([
+            { name: 'হোম', url: '/' },
+            { name: 'প্রশ্নব্যাংক', url: '/question-bank' },
+          ]),
+          buildItemListSchema({
+            name: 'বিগত বছরের প্রশ্নব্যাংক বিষয়সমূহ',
+            url: '/question-bank',
+            items: [
+              { name: 'ইংরেজি ভাষা ও সাহিত্য', url: '/question-bank?subject=english' },
+              { name: 'বাংলা ভাষা ও সাহিত্য', url: '/question-bank?subject=bangla' },
+              { name: 'বাংলাদেশ বিষয়াবলী', url: '/question-bank?subject=bangladesh' },
+              { name: 'আন্তর্জাতিক বিষয়াবলী', url: '/question-bank?subject=international' },
+              { name: 'ব্যাংকিং ও অর্থনীতি', url: '/question-bank?subject=banking' },
+              { name: 'গাণিতিক যুক্তি ও মানসিক দক্ষতা', url: '/question-bank?subject=math' },
+            ],
+          }),
+        ]}
+      />
+      {children}
+    </>
+  );
 }

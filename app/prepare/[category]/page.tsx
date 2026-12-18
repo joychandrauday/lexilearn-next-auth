@@ -20,20 +20,41 @@ import { subjectKeyForCanonical } from '../../../lib/prepare/taxonomy';
 import { toBnDigits } from '../../../lib/bn-digits';
 import { subjectSlug } from '../../../lib/prepare/test-sets';
 import { dhakaDateLabelFromStr, todayDhaka } from '../../../lib/date-dhaka';
+import JsonLd from '../../../components/seo/JsonLd';
+import { buildBreadcrumbSchema, buildFaqSchema } from '../../../lib/seo/schema';
 
 export const dynamic = 'force-dynamic';
+
+const VIRTUAL_EXAM_ALIAS: Record<string, { baseCategory: string; defaultTrack: string; titleBn: string; keywordDesc: string }> = {
+  'bb-ad': {
+    baseCategory: 'bank',
+    defaultTrack: 'bb-ad',
+    titleBn: 'বাংলাদেশ ব্যাংক সহকারী পরিচালক (BB AD)',
+    keywordDesc: 'Bangladesh Bank AD (BB AD) syllabus, marks distribution, previous year questions, topic tests, and full mock test.',
+  },
+  'combined-bank': {
+    baseCategory: 'bank',
+    defaultTrack: 'combined-senior-officer',
+    titleBn: 'সমন্বিত ৮ ব্যাংক (Combined Bank)',
+    keywordDesc: 'Combined Bank (সমন্বিত ৮ ব্যাংক সিনিয়র অফিসার, অফিসার ও ক্যাশ) syllabus, marks distribution, PY questions, and mock test.',
+  },
+};
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ category: string }>;
 }): Promise<Metadata> {
-  const { category } = await params;
+  const { category: rawCategory } = await params;
+  const alias = VIRTUAL_EXAM_ALIAS[rawCategory];
+  const category = alias ? alias.baseCategory : rawCategory;
   const cat = getCategory(category);
   if (!cat) return { title: 'প্রস্তুতি' };
+  const label = alias ? alias.titleBn : cat.labelBn;
   return {
-    title: `${cat.labelBn} পরীক্ষার প্রস্তুতি — নম্বর বণ্টন, টপিক ও মক টেস্ট`,
-    description: `${cat.labelBn} পরীক্ষার নম্বর বণ্টন, সবচেয়ে বেশি আসা টপিক, বিগত বছরের যাচাই করা প্রশ্ন আর ফুল মক টেস্ট — এক জায়গায়।`,
+    title: `${label} সিলেবাস, নম্বর বণ্টন, বিগত প্রশ্ন ও মক টেস্ট`,
+    description: `${label} পরীক্ষার পূর্ণাঙ্গ সিলেবাস, নম্বর বণ্টন, সবচেয়ে বেশি আসা টপিক, বিগত বছরের যাচাই করা প্রশ্ন আর ফুল মক টেস্ট — এক জায়গায়।`,
+    alternates: { canonical: `https://growwithowl.com/prepare/${rawCategory}` },
   };
 }
 
@@ -52,7 +73,9 @@ export default async function CategoryPage({
   params: Promise<{ category: string }>;
   searchParams: Promise<{ track?: string }>;
 }) {
-  const { category } = await params;
+  const { category: rawCategory } = await params;
+  const alias = VIRTUAL_EXAM_ALIAS[rawCategory];
+  const category = alias ? alias.baseCategory : rawCategory;
   const cat = getCategory(category);
   if (!cat) notFound();
 
@@ -61,7 +84,7 @@ export default async function CategoryPage({
   const selectedTrackSlug =
     trackParam && getTrack(trackParam)?.categorySlug === category
       ? trackParam
-      : getDefaultTrackSlug(category) || tracks[0]?.slug;
+      : alias?.defaultTrack || getDefaultTrackSlug(category) || tracks[0]?.slug;
 
   const [{ blueprint }, stats] = await Promise.all([
     selectedTrackSlug
@@ -282,6 +305,57 @@ export default async function CategoryPage({
       <p className="mt-6 text-xs text-slate-400">
         আজকের তারিখ (ঢাকা): {toBnDigits(todayDhaka())}। নম্বর বণ্টন বদলালে নতুন সংস্করণ যোগ করা হবে — পুরনো সংস্করণ মুছে ফেলা হয় না।
       </p>
+
+      <section className="mt-8 bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
+        <h2 className="m-0 text-base font-black text-slate-900">
+          {alias ? alias.titleBn : cat.labelBn} প্রস্তুতি — সাধারণ জিজ্ঞাসা (FAQ)
+        </h2>
+        <div className="space-y-2.5 text-xs sm:text-sm text-slate-700">
+          <div>
+            <h3 className="m-0 text-sm font-bold text-[#0F766E]">
+              {alias ? alias.titleBn : cat.labelBn} পরীক্ষার নম্বর বণ্টন কোথা থেকে নেওয়া হয়েছে?
+            </h3>
+            <p className="m-0 mt-0.5">
+              সংশ্লিষ্ট নিয়োগকারী প্রতিষ্ঠানের অফিশিয়াল বিজ্ঞপ্তি ও সিলেবাস থেকে নম্বর বণ্টন সংগ্রহ করা হয়েছে এবং শেষ যাচাইয়ের তারিখ প্রতিটি ব্লুপ্রিন্টে উল্লেখ রয়েছে।
+            </p>
+          </div>
+          <div>
+            <h3 className="m-0 text-sm font-bold text-[#0F766E]">
+              বিগত বছরের প্রশ্নপত্র ও ফুল মক টেস্ট কীভাবে পাওয়া যাবে?
+            </h3>
+            <p className="m-0 mt-0.5">
+              <Link href={`/prepare/${rawCategory}/mock`} className="font-bold text-[#0F766E] hover:underline">
+                মক টেস্ট পেজ
+              </Link>{' '}
+              থেকে আসল পরীক্ষার সময়ে মডেল টেস্ট দিতে পারবেন এবং{' '}
+              <Link href="/papers" className="font-bold text-[#0F766E] hover:underline">
+                বিগত বছরের প্রশ্নপত্র
+              </Link>{' '}
+              পেজে সালভিত্তিক প্রশ্ন পাবেন।
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <JsonLd
+        data={[
+          buildBreadcrumbSchema([
+            { name: 'হোম', url: '/' },
+            { name: 'প্রস্তুতি', url: '/prepare' },
+            { name: alias ? alias.titleBn : cat.labelBn, url: `/prepare/${rawCategory}` },
+          ]),
+          buildFaqSchema([
+            {
+              question: `${alias ? alias.titleBn : cat.labelBn} পরীক্ষার নম্বর বণ্টন কোথা থেকে নেওয়া হয়েছে?`,
+              answer: 'সংশ্লিষ্ট নিয়োগকারী প্রতিষ্ঠানের অফিশিয়াল বিজ্ঞপ্তি ও সিলেবাস থেকে নম্বর বণ্টন সংগ্রহ করা হয়েছে।',
+            },
+            {
+              question: `${alias ? alias.titleBn : cat.labelBn} মক টেস্ট ও বিগত প্রশ্ন কীভাবে অনুশীলন করব?`,
+              answer: 'প্রস্তুতি হাব থেকে বিষয়ভিত্তিক টপিক, বিগত বছরের প্রশ্নপত্র এবং সময়নির্ধারিত ফুল মক টেস্ট অনুশীলন করা যাবে।',
+            },
+          ]),
+        ]}
+      />
     </div>
   );
 }

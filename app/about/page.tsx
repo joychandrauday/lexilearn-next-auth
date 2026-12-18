@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import { GithubOutlined, LinkedinOutlined, PlayCircleFilled } from '@ant-design/icons';
 import { siteConfig } from '../../lib/config/site';
+import JsonLd from '../../components/seo/JsonLd';
+import { buildBreadcrumbSchema } from '../../lib/seo/schema';
 
 export const metadata: Metadata = {
   title: 'আমাদের সম্পর্কে ও প্রতিষ্ঠাতা',
@@ -28,6 +30,12 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white font-sans text-ink py-12 px-4 sm:px-6">
+      <JsonLd
+        data={buildBreadcrumbSchema([
+          { name: 'হোম', url: '/' },
+          { name: 'আমাদের সম্পর্কে', url: '/about' },
+        ])}
+      />
       <div className="max-w-4xl mx-auto space-y-12">
         {/* Header Hero */}
         <div className="text-center space-y-4">
@@ -150,6 +158,25 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
+
+        {/* E-E-A-T Policy Links */}
+        <section className="bg-[#FFF9EE] rounded-2xl border border-[#C5A880]/50 p-5 sm:p-6 space-y-2">
+          <h2 className="text-base font-black text-[#1A2E2A] m-0">সম্পাদকীয় স্বচ্ছতা ও নীতিমালা</h2>
+          <p className="text-xs sm:text-sm text-[#1A2E2A]/75 m-0">
+            আমাদের প্রশ্ন যাচাই, তথ্যের সূত্র এবং ভুল সংশোধন প্রক্রিয়া সম্পর্কে বিস্তারিত জানুন:
+          </p>
+          <div className="flex flex-wrap gap-4 pt-1 text-xs sm:text-sm font-bold">
+            <Link href="/methodology" className="text-[#0B5A54] hover:underline">
+              প্রশ্ন যাচাই ও প্রস্তুতি পদ্ধতি →
+            </Link>
+            <Link href="/source-policy" className="text-[#0B5A54] hover:underline">
+              তথ্যের সূত্র নীতিমালা →
+            </Link>
+            <Link href="/correction-policy" className="text-[#0B5A54] hover:underline">
+              ভুল সংশোধন নীতিমালা →
+            </Link>
+          </div>
+        </section>
 
         {/* CTA */}
         <div className="text-center pt-4">

@@ -170,7 +170,7 @@ export default function BottomNavDrawer({ open, onClose, pathname, user }: Props
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={user.image}
-                    alt="Avatar"
+                    alt="ব্যবহারকারীর প্রোফাইল ছবি"
                     className="w-9 h-9 rounded-full border border-gray-200"
                   />
                 ) : (
