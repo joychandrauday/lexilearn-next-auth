@@ -2,112 +2,26 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectDb } from '../../../../lib/db';
 import MathProblem from '../../../../lib/models/MathProblem';
 import MistakeVault from '../../../../lib/models/MistakeVault';
-import { seedMathIfEmpty } from '../../../../lib/math/math-seeder';
+import { queryMathProblems } from '../../../../lib/math/get-math-initial-data';
 
 export async function GET(req: NextRequest) {
   try {
-    await connectDb();
-    await seedMathIfEmpty();
-
     const { searchParams } = new URL(req.url);
-    const stream = searchParams.get('stream') || 'bank';
-    const category = searchParams.get('category') || 'all';
-    const topic = searchParams.get('topic') || 'all';
-    const tier = searchParams.get('tier') || 'all';
-    const difficulty = searchParams.get('difficulty') || 'all';
-    const examTag = searchParams.get('examTag') || 'all';
-    const search = (searchParams.get('search') || '').trim();
-    const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
-    const limit = Math.max(1, parseInt(searchParams.get('limit') || '10', 10));
-    const skip = (page - 1) * limit;
-
-    const query: any = {};
-
-    if (stream !== 'all') {
-      query.stream = stream;
-    }
-
-    if (category !== 'all') {
-      query.category = category;
-    }
-
-    if (topic !== 'all') {
-      query.topic = topic;
-    }
-
-    if (tier !== 'all') {
-      if (tier === 'preli_mcq') {
-        query.tier = { $in: ['preli_mcq', 'both'] };
-      } else if (tier === 'written') {
-        query.tier = { $in: ['written', 'both'] };
-      }
-    }
-
-    if (difficulty !== 'all') {
-      query.difficulty = difficulty;
-    }
-
-    if (examTag !== 'all' && !examTag.startsWith('সকল') && !examTag.startsWith('All')) {
-      query.examTags = { $regex: examTag, $options: 'i' };
-    }
-
-    if (search) {
-      query.$or = [
-        { question: { $regex: search, $options: 'i' } },
-        { topic: { $regex: search, $options: 'i' } },
-        { detailedSolution: { $regex: search, $options: 'i' } },
-        { shortcutSolution: { $regex: search, $options: 'i' } },
-        { examTags: { $in: [new RegExp(search, 'i')] } },
-      ];
-    }
-
-    const [total, questions, stats] = await Promise.all([
-      MathProblem.countDocuments(query),
-      MathProblem.find(query)
-        .sort({ isTopFrequent: -1, repeatCount: -1, createdAt: -1 })
-        .skip(skip)
-        .limit(limit)
-        .lean(),
-      MathProblem.aggregate([
-        { $match: stream !== 'all' ? { stream } : {} },
-        {
-          $group: {
-            _id: null,
-            totalItems: { $sum: 1 },
-            topFrequentCount: { $sum: { $cond: ['$isTopFrequent', 1, 0] } },
-            mcqCount: {
-              $sum: {
-                $cond: [{ $in: ['$tier', ['preli_mcq', 'both']] }, 1, 0],
-              },
-            },
-            writtenCount: {
-              $sum: {
-                $cond: [{ $in: ['$tier', ['written', 'both']] }, 1, 0],
-              },
-            },
-          },
-        },
-      ]),
-    ]);
-
-    const availableTopics = await MathProblem.distinct('topic', { stream: query.stream || 'bank' });
-
-    const summary = stats[0] || {
-      totalItems: total,
-      topFrequentCount: 0,
-      mcqCount: 0,
-      writtenCount: 0,
-    };
+    const data = await queryMathProblems({
+      stream: searchParams.get('stream') || 'bank',
+      category: searchParams.get('category') || 'all',
+      topic: searchParams.get('topic') || 'all',
+      tier: searchParams.get('tier') || 'all',
+      difficulty: searchParams.get('difficulty') || 'all',
+      examTag: searchParams.get('examTag') || 'all',
+      search: searchParams.get('search') || '',
+      page: parseInt(searchParams.get('page') || '1', 10),
+      limit: parseInt(searchParams.get('limit') || '10', 10),
+    });
 
     return NextResponse.json({
       success: true,
-      page,
-      limit,
-      total,
-      hasMore: skip + limit < total,
-      questions,
-      availableTopics,
-      summary,
+      ...data,
     });
   } catch (error: any) {
     console.error('GET /api/math/questions error:', error);

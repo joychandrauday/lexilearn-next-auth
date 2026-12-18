@@ -284,6 +284,70 @@ export function hasStrayLatexCommands(plainText: string): boolean {
   return false;
 }
 
+export interface MathSegment {
+  type: 'block' | 'inline' | 'text';
+  value: string;
+}
+
+const ESCAPED_DOLLAR_TOKEN = '__OWL_LITERAL_DOLLAR__';
+
+export function splitMathSegments(raw: string): MathSegment[] {
+  const safe = raw.replace(/\\\$/g, ESCAPED_DOLLAR_TOKEN);
+  const segments: MathSegment[] = [];
+  let i = 0;
+  let textStart = 0;
+
+  while (i < safe.length) {
+    if (safe[i] === '$' && safe[i + 1] === '$') {
+      const closeIdx = safe.indexOf('$$', i + 2);
+      if (closeIdx !== -1) {
+        if (i > textStart) {
+          segments.push({ type: 'text', value: safe.slice(textStart, i).replaceAll(ESCAPED_DOLLAR_TOKEN, '$') });
+        }
+        segments.push({
+          type: 'block',
+          value: safe.slice(i + 2, closeIdx).replaceAll(ESCAPED_DOLLAR_TOKEN, '$').trim(),
+        });
+        i = closeIdx + 2;
+        textStart = i;
+        continue;
+      }
+    }
+
+    if (safe[i] === '$') {
+      const afterDollar = safe.slice(i + 1);
+      const looksLikeCurrency = /^\d+(?:,\d{3})*(?:\.\d+)?(?=\s+[a-zA-Z\u0980-\u09FF]{2,}|[.,;:](?!\d)|\s*$)/.test(afterDollar);
+      if (!looksLikeCurrency) {
+        const closeIdx = safe.indexOf('$', i + 1);
+        if (closeIdx !== -1 && !safe.slice(i + 1, closeIdx).includes('\n\n')) {
+          const inner = safe.slice(i + 1, closeIdx);
+          const proseSwallow = /^\d[\d,.]*\s+[a-zA-Z]{2,}/.test(inner) && !/[=\\^_+*/]/.test(inner);
+          if (!proseSwallow && inner.trim().length > 0) {
+            if (i > textStart) {
+              segments.push({ type: 'text', value: safe.slice(textStart, i).replaceAll(ESCAPED_DOLLAR_TOKEN, '$') });
+            }
+            segments.push({
+              type: 'inline',
+              value: inner.replaceAll(ESCAPED_DOLLAR_TOKEN, '$').trim(),
+            });
+            i = closeIdx + 1;
+            textStart = i;
+            continue;
+          }
+        }
+      }
+    }
+
+    i++;
+  }
+
+  if (textStart < safe.length) {
+    segments.push({ type: 'text', value: safe.slice(textStart).replaceAll(ESCAPED_DOLLAR_TOKEN, '$') });
+  }
+
+  return segments;
+}
+
 export function normalizeFormulaForDedup(formula: string): string {
   const plain = formatLatexToPlainMath(formula);
   return plain

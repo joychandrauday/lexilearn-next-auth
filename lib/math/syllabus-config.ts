@@ -119,8 +119,8 @@ export const MATH_STREAMS: Record<'bank' | 'bcs' | 'primary_ntrca', MathStreamCo
     key: 'bcs',
     titleEn: 'BCS Math & Mental Ability',
     titleBn: 'বিসিএস গাণিতিক যুক্তি ও মানসিক দক্ষতা',
-    subtitleEn: 'Official BPSC syllabus based preliminary (30 marks) and written (100 marks) preparation in Bengali.',
-    subtitleBn: 'বিপিএসসি সিলেবাস অনুযায়ী প্রিলিমিনারি ৩০ নম্বর ও লিখিত ৫০+৫০ নম্বরের সম্পূর্ণ বাংলা মাধ্যম প্রস্তুতি।',
+    subtitleEn: 'Official BPSC syllabus based preliminary and written math & mental ability practice in Bengali.',
+    subtitleBn: 'বিপিএসসি সিলেবাস অনুযায়ী প্রিলিমিনারি ও লিখিত গাণিতিক যুক্তি ও মানসিক দক্ষতা অনুশীলন।',
     badge: 'BPSC Syllabus • Preli 30 Marks • Written 50 Marks',
     language: 'bn',
     examFormat: 'Preli (15 Math + 15 Mental Ability) + Written (50 Math + 50 Mental Ability)',
@@ -207,9 +207,9 @@ export const MATH_STREAMS: Record<'bank' | 'bcs' | 'primary_ntrca', MathStreamCo
     key: 'primary_ntrca',
     titleEn: 'Primary, NTRCA & Others',
     titleBn: 'প্রাথমিক, শিক্ষক নিবন্ধন ও অন্যান্য চাকরি',
-    subtitleEn: 'High-yield fundamental NCTB Class 5–10 math, unitary shortcuts & past 20-year repeated questions.',
-    subtitleBn: 'প্রাথমিক সহকারী শিক্ষক ও শিক্ষক নিবন্ধনের জন্য ৫ম-১০ম শ্রেণির গণিত, ঐকিক নিয়ম ও বিগত ২০ বছরের কমন প্রশ্ন।',
-    badge: 'NCTB Class 5-10 • Past Repeat Questions • 30-Sec Shortcuts',
+    subtitleEn: 'High-yield fundamental NCTB Class 5–10 math, unitary shortcuts & common exam patterns.',
+    subtitleBn: 'প্রাথমিক সহকারী শিক্ষক ও শিক্ষক নিবন্ধনের জন্য ৫ম-১০ম শ্রেণির গণিত, ঐকিক নিয়ম ও কমন প্রশ্ন অনুশীলন।',
+    badge: 'NCTB Class 5-10 • Common Patterns • Shortcuts',
     language: 'bn',
     examFormat: 'MCQ Based (20-25 Math Questions in 80/100 Mark Exam)',
     calculatorPolicy: 'Strictly Prohibited',
@@ -268,3 +268,22 @@ export const MATH_STREAMS: Record<'bank' | 'bcs' | 'primary_ntrca', MathStreamCo
     ],
   },
 };
+
+export function getMathTopicLabel(stream: string, topicKey: string): string {
+  const cfg = MATH_STREAMS[stream as keyof typeof MATH_STREAMS];
+  if (cfg) {
+    for (const cat of cfg.categories) {
+      const found = cat.topics.find((t) => t.key === topicKey);
+      if (found) return found.labelBn;
+    }
+  }
+  return topicKey
+    .split('_')
+    .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ''))
+    .join(' ');
+}
+
+export function toBanglaDigits(value: number | string): string {
+  const map = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+  return String(value).replace(/\d/g, (d) => map[Number(d)]);
+}

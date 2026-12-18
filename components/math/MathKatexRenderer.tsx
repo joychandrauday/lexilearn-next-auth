@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { formatLatexToPlainMath } from '../../lib/math/format-math';
+import { formatLatexToPlainMath, splitMathSegments } from '../../lib/math/format-math';
 
 interface MathKatexRendererProps {
   content: string;
@@ -40,52 +40,48 @@ function renderWithSubSup(text: string): React.ReactNode {
 export default function MathKatexRenderer({
   content,
   className = '',
-  variant = 'dark',
+  variant = 'light',
 }: MathKatexRendererProps) {
   if (!content) return null;
 
-  // Split by $$...$$ or $...$
-  const parts = content.split(/(\$\$[\s\S]*?\$\$|\$[^\$]+?\$)/g);
+  const segments = splitMathSegments(content);
 
   const blockCls =
     variant === 'quiet'
-      ? 'block text-lg sm:text-xl text-stone-900 font-bold tracking-tight leading-relaxed break-words'
+      ? 'block text-lg sm:text-xl text-[#1A2E2A] font-bold tracking-tight leading-relaxed break-words'
       : variant === 'light'
-      ? 'block my-1.5 px-3 py-2 bg-white border border-amber-300/80 rounded-lg text-center font-mono text-sm sm:text-base text-stone-900 font-bold overflow-x-auto'
+      ? 'block my-1.5 px-3 py-2 bg-[#FFF9EE] border border-[#C5A880] rounded-lg text-center font-mono text-sm sm:text-base text-[#1A2E2A] font-bold overflow-x-auto'
       : 'block my-2 p-2.5 bg-amber-500/10 border border-amber-500/20 rounded-lg text-center font-mono text-sm sm:text-base text-amber-300 font-semibold overflow-x-auto';
 
   const inlineCls =
     variant === 'quiet'
-      ? 'inline font-semibold text-stone-900'
+      ? 'inline font-semibold text-[#1A2E2A]'
       : variant === 'light'
-      ? 'inline-block px-1.5 py-0.5 mx-0.5 bg-stone-100 border border-stone-300 rounded text-stone-900 font-mono text-xs sm:text-sm font-semibold'
-      : 'inline-block px-1.5 py-0.5 mx-0.5 bg-amber-500/15 border border-amber-500/30 rounded text-amber-300 font-mono text-xs sm:text-sm font-semibold';
+      ? 'inline px-1.5 py-0.5 bg-stone-100 border border-stone-300 rounded text-[#1A2E2A] font-mono text-xs sm:text-sm font-semibold'
+      : 'inline px-1.5 py-0.5 bg-amber-500/15 border border-amber-500/30 rounded text-amber-300 font-mono text-xs sm:text-sm font-semibold';
 
   return (
-    <span className={`inline-block leading-relaxed ${className}`}>
-      {parts.map((part, index) => {
-        if (part.startsWith('$$') && part.endsWith('$$')) {
-          const formula = part.slice(2, -2).trim();
+    <span className={`inline leading-relaxed ${className}`}>
+      {segments.map((seg, index) => {
+        if (seg.type === 'block') {
           return (
             <span key={index} className={blockCls}>
-              {renderWithSubSup(cleanMathSyntax(formula))}
+              {renderWithSubSup(cleanMathSyntax(seg.value))}
             </span>
           );
         }
 
-        if (part.startsWith('$') && part.endsWith('$')) {
-          const formula = part.slice(1, -1).trim();
+        if (seg.type === 'inline') {
           return (
             <span key={index} className={inlineCls}>
-              {renderWithSubSup(cleanMathSyntax(formula))}
+              {renderWithSubSup(cleanMathSyntax(seg.value))}
             </span>
           );
         }
 
-        // Render plain text with line breaks preserved
         return (
           <span key={index} className="whitespace-pre-wrap">
-            {part}
+            {seg.value}
           </span>
         );
       })}

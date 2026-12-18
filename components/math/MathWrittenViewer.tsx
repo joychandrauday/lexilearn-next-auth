@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import {
   FileTextOutlined,
   CheckCircleOutlined,
@@ -9,28 +8,37 @@ import {
   CheckOutlined,
   InfoCircleOutlined,
   BookOutlined,
+  EyeOutlined,
+  EyeInvisibleOutlined,
 } from '@ant-design/icons';
-import { Button, Tag } from 'antd';
 import { toast } from 'sonner';
 import MathKatexRenderer from './MathKatexRenderer';
+import { getMathTopicLabel, toBanglaDigits } from '../../lib/math/syllabus-config';
 
 interface MathWrittenViewerProps {
   problems: any[];
   userEmail?: string;
   onSaveToNotebook?: (problem: any) => void;
+  onResetFilters?: () => void;
 }
 
 export default function MathWrittenViewer({
   problems,
   onSaveToNotebook,
+  onResetFilters,
 }: MathWrittenViewerProps) {
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
+
+  const toggleReveal = (id: string) => {
+    setRevealedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const handleCopy = (problem: any) => {
     const textToCopy = `Question:\n${problem.question}\n\nWritten Solution:\n${problem.detailedSolution}`;
     navigator.clipboard.writeText(textToCopy);
     setCopiedId(problem._id);
-    toast.success('লিখিত সমাধান ক্লিপবোর্ডে কপি হয়েছে');
+    toast.success('লিখিত সমাধান কপি হয়েছে');
     setTimeout(() => setCopiedId(null), 2000);
   };
 
@@ -40,105 +48,140 @@ export default function MathWrittenViewer({
 
   if (writtenProblems.length === 0) {
     return (
-      <div className="text-center py-12 bg-gray-900/40 border border-gray-800 rounded-2xl">
-        <FileTextOutlined className="text-4xl text-gray-600 mb-3" />
-        <h3 className="text-gray-300 font-semibold text-base mb-1">
+      <div className="text-center py-12 px-4 bg-white border border-[#C5A880]/70 rounded-2xl">
+        <FileTextOutlined className="text-4xl text-stone-400 mb-3" />
+        <h3 className="text-[#1A2E2A] font-bold text-base mb-1">
           কোন লিখিত গণিত পাওয়া যায়নি
         </h3>
-        <p className="text-gray-500 text-xs">
-          অন্য ক্যাটাগরি বা টপিক নির্বাচন করে লিখিত প্রশ্নের সমাধান দেখুন।
+        <p className="text-stone-600 text-xs mb-4">
+          ফিল্টার পরিবর্তন করুন অথবা রিসেট করে সব লিখিত প্রশ্ন দেখুন।
         </p>
+        {onResetFilters && (
+          <button
+            type="button"
+            onClick={onResetFilters}
+            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0B5A54] text-[#FFF9EE] text-sm font-bold hover:bg-[#0F766E] transition-colors cursor-pointer"
+          >
+            সকল ফিল্টার রিসেট করুন
+          </button>
+        )}
       </div>
     );
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Notice Banner */}
-      <div className="bg-gradient-to-r from-blue-900/30 to-purple-900/20 border border-blue-500/30 rounded-2xl p-4 flex items-start gap-3">
-        <InfoCircleOutlined className="text-blue-400 text-lg mt-0.5" />
-        <div className="text-xs sm:text-sm text-gray-300 leading-relaxed">
-          <strong className="text-blue-300">লিখিত গণিত উপস্থাপনা টিপস:</strong> ব্যাংক ও বিসিএস লিখিত পরীক্ষায় স্টেপ মার্কিং থাকে। শর্টকাট সূত্র বা ক্যালকুলেটর ছাড়াই খাতার প্রতি লাইনে স্পষ্ট বিবরণ ও সমীকরণ উপস্থাপন করুন।
+      <div className="bg-[#FFF9EE] border border-[#C5A880] rounded-2xl p-4 flex items-start gap-3">
+        <InfoCircleOutlined className="text-[#0B5A54] text-lg mt-0.5 shrink-0" />
+        <div className="text-xs sm:text-sm text-[#1A2E2A] leading-relaxed">
+          <strong className="text-[#0B5A54]">লিখিত গণিত অনুশীলন:</strong> আগে নিজে খাতায় ধাপগুলো লিখে সমাধান করুন, তারপর <strong>&ldquo;সমাধান দেখুন&rdquo;</strong> বাটনে ক্লিক করে পূর্ণাঙ্গ ধাপ মিলিয়ে নিন।
         </div>
       </div>
 
-      {writtenProblems.map((problem, index) => (
-        <motion.div
-          key={problem._id || index}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-gray-900/80 border border-gray-800 rounded-2xl p-5 sm:p-6 shadow-xl"
-        >
-          {/* Header */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-gray-800">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-blue-500/20 text-blue-400 font-bold font-mono text-sm flex items-center justify-center border border-blue-500/30">
-                #{index + 1}
-              </span>
+      {writtenProblems.map((problem, index) => {
+        const problemKey = problem._id || String(index);
+        const isRevealed = Boolean(revealedIds[problemKey]);
+        const topicLabel = getMathTopicLabel(problem.stream, problem.topic || '');
 
-              {problem.examTags?.map((tag: string, tIdx: number) => (
-                <Tag key={tIdx} color="cyan">
-                  {tag}
-                </Tag>
-              ))}
+        return (
+          <article
+            key={problemKey}
+            className="bg-white border border-[#C5A880]/70 rounded-2xl p-4 sm:p-6 shadow-sm"
+          >
+            {/* Header */}
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-stone-200">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-md bg-[#0B5A54] text-[#FFF9EE] font-bold text-xs">
+                  #{toBanglaDigits(index + 1)}
+                </span>
 
-              <Tag color="purple">{problem.topic?.replace(/_/g, ' ')}</Tag>
-            </div>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#FFF9EE] border border-[#C5A880]/70 text-[#1A2E2A] text-xs font-semibold">
+                  {topicLabel}
+                </span>
 
-            <div className="flex items-center gap-2">
-              <Button
-                size="small"
-                type="text"
-                icon={
-                  copiedId === problem._id ? (
-                    <CheckOutlined className="text-emerald-400" />
+                {problem.examTags?.map((tag: string, tIdx: number) => (
+                  <span
+                    key={tIdx}
+                    className="text-[11px] font-medium px-2 py-0.5 rounded bg-stone-100 text-stone-700"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => handleCopy(problem)}
+                  className="min-h-[44px] px-3 rounded-lg inline-flex items-center gap-1.5 text-xs font-semibold text-stone-700 hover:bg-[#FFF9EE] hover:text-[#0B5A54] transition-colors cursor-pointer"
+                >
+                  {copiedId === problem._id ? (
+                    <CheckOutlined className="text-[#0B5A54]" />
                   ) : (
                     <CopyOutlined />
-                  )
-                }
-                onClick={() => handleCopy(problem)}
-                className="text-gray-400 hover:text-white"
+                  )}
+                  <span>কপি</span>
+                </button>
+                {onSaveToNotebook && (
+                  <button
+                    type="button"
+                    onClick={() => onSaveToNotebook(problem)}
+                    aria-label="নোটবুকে সংরক্ষণ করুন"
+                    className="min-h-[44px] px-3 rounded-lg inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B5A54] bg-[#FFF9EE] border border-[#C5A880]/70 hover:bg-[#0B5A54] hover:text-[#FFF9EE] transition-colors cursor-pointer"
+                  >
+                    <BookOutlined />
+                    <span className="hidden sm:inline">সেভ</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Problem Statement */}
+            <h3 className="text-base sm:text-lg font-semibold text-[#1A2E2A] mb-4 leading-relaxed bg-[#FFF9EE] p-4 rounded-xl border border-[#C5A880]/60 m-0">
+              <MathKatexRenderer content={problem.question} variant="light" />
+            </h3>
+
+            {/* Reveal Toggle Button */}
+            <div className="flex items-center justify-between gap-3">
+              <button
+                type="button"
+                aria-expanded={isRevealed}
+                onClick={() => toggleReveal(problemKey)}
+                className={`min-h-[44px] px-4 py-2 rounded-xl text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer ${
+                  isRevealed
+                    ? 'bg-stone-100 text-[#1A2E2A] hover:bg-stone-200'
+                    : 'bg-[#0B5A54] text-[#FFF9EE] hover:bg-[#0F766E]'
+                }`}
               >
-                কপি
-              </Button>
-              {onSaveToNotebook && (
-                <Button
-                  size="small"
-                  type="text"
-                  icon={<BookOutlined />}
-                  onClick={() => onSaveToNotebook(problem)}
-                  className="text-gray-400 hover:text-amber-400"
-                />
-              )}
-            </div>
-          </div>
-
-          {/* Problem Statement */}
-          <div className="text-base sm:text-lg font-medium text-white mb-5 leading-relaxed bg-gray-950/40 p-4 rounded-xl border border-gray-800/80">
-            <MathKatexRenderer content={problem.question} />
-          </div>
-
-          {/* Written Solution Breakdown */}
-          <div className="bg-gray-950/90 border border-blue-500/20 rounded-xl p-5">
-            <div className="flex items-center gap-2 text-blue-400 font-bold text-sm mb-3 pb-2 border-b border-gray-800">
-              <CheckCircleOutlined />
-              <span>ধাপভিত্তিক পূর্ণাঙ্গ লিখিত সমাধান (Step-by-Step Written Solution):</span>
+                {isRevealed ? <EyeInvisibleOutlined /> : <EyeOutlined />}
+                <span>{isRevealed ? 'সমাধান লুকান' : 'সমাধান দেখুন'}</span>
+              </button>
             </div>
 
-            <div className="text-sm sm:text-base text-gray-200 leading-relaxed font-sans space-y-2">
-              <MathKatexRenderer content={problem.detailedSolution} />
-            </div>
+            {/* Collapsible Written Solution Breakdown */}
+            {isRevealed && (
+              <div className="mt-4 bg-[#FFF9EE] border border-[#C5A880] rounded-xl p-4 sm:p-5">
+                <div className="flex items-center gap-2 text-[#0B5A54] font-bold text-sm mb-3 pb-2 border-b border-[#C5A880]/50">
+                  <CheckCircleOutlined />
+                  <span>ধাপভিত্তিক পূর্ণাঙ্গ লিখিত সমাধান</span>
+                </div>
 
-            {/* Final Answer Callout */}
-            <div className="mt-4 pt-3 border-t border-gray-800 flex items-center justify-between">
-              <span className="text-xs text-gray-400">নির্ণেয় চূড়ান্ত উত্তর (Answer):</span>
-              <span className="text-sm font-bold text-emerald-400 font-mono bg-emerald-500/10 px-3 py-1 rounded border border-emerald-500/20">
-                {problem.correctAnswer}
-              </span>
-            </div>
-          </div>
-        </motion.div>
-      ))}
+                <div className="text-sm sm:text-base text-[#1A2E2A] leading-relaxed space-y-2">
+                  <MathKatexRenderer content={problem.detailedSolution} variant="light" />
+                </div>
+
+                <div className="mt-4 pt-3 border-t border-[#C5A880]/50 flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-stone-700">চূড়ান্ত উত্তর:</span>
+                  <span className="text-sm font-bold text-[#0B5A54] font-mono bg-white px-3 py-1 rounded-lg border border-[#C5A880]">
+                    {problem.correctAnswer}
+                  </span>
+                </div>
+              </div>
+            )}
+          </article>
+        );
+      })}
     </div>
   );
 }
