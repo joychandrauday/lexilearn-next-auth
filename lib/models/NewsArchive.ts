@@ -22,6 +22,8 @@ export interface INewsArchive extends Document {
   categoryBn: string;
   source: string; // e.g. 'The Daily Star', 'প্রথম আলো', 'The Financial Express'
   sourceUrl?: string;
+  publishedAt?: string; // Original publication timestamp/date from source RSS/article
+  isAiSummary?: boolean;
   articleLanguage?: 'bn' | 'en';
   editorialVocab?: IEditorialVocab[];
   date: string; // 'YYYY-MM-DD'
@@ -47,6 +49,8 @@ const NewsArchiveSchema = new Schema<INewsArchive>(
     categoryBn: { type: String, required: true },
     source: { type: String, default: 'জাতীয় দৈনিক পত্রিকা' },
     sourceUrl: { type: String, default: '' },
+    publishedAt: { type: String, default: '' },
+    isAiSummary: { type: Boolean, default: true },
     articleLanguage: { type: String, enum: ['bn', 'en'], default: 'bn' },
     editorialVocab: [
       {

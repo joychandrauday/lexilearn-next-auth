@@ -46,6 +46,8 @@ interface NewsItem {
   categoryBn: string;
   source: string;
   sourceUrl?: string;
+  publishedAt?: string;
+  isAiSummary?: boolean;
   articleLanguage?: 'bn' | 'en';
   editorialVocab?: EditorialVocabItem[];
   date: string;
@@ -569,8 +571,11 @@ export default function NewsArchivePage() {
                           </span>
                         )}
                       </div>
-                      <span className="text-slate-400 font-mono text-[11px] flex items-center gap-1">
-                        <CalendarOutlined /> {item.date}
+                      <span className="text-slate-600 font-mono text-[11px] flex items-center gap-1">
+                        <CalendarOutlined />{' '}
+                        {item.publishedAt
+                          ? new Date(item.publishedAt).toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' })
+                          : item.date}
                       </span>
                     </div>
 
@@ -579,10 +584,15 @@ export default function NewsArchivePage() {
                       {item.title}
                     </h3>
 
-                    {/* Summary */}
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-                      {item.summary}
-                    </p>
+                    {/* Summary (explicitly labeled as AI summary of original source) */}
+                    <div className="space-y-1">
+                      <span className="inline-block text-[10px] font-bold text-slate-600 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded">
+                        AI সারসংক্ষেপ · মূল সূত্র: {item.source}
+                      </span>
+                      <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-normal m-0">
+                        {item.summary}
+                      </p>
+                    </div>
 
                     {/* Exam Takeaway Box (High Priority for Aspirants) */}
                     <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/80 rounded-xl p-3.5 space-y-1.5 shadow-2xs">

@@ -194,7 +194,7 @@ export default function NavbarTicker({ isTransparent = false }: NavbarTickerProp
             }`}
           >
             <ThunderboltFilled className="text-[10px]" />
-            <span>এক্সাম বুলেটিন</span>
+            <span title="দৈনিক পত্রিকা, ভোকাবুলারি, সংবিধান ও অর্থনীতির বাছাইকৃত বুলেটিন">এক্সাম বুলেটিন</span>
           </span>
         </div>
 

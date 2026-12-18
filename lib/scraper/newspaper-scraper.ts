@@ -16,6 +16,8 @@ export interface ScrapedNewsItem {
   categoryBn: string;
   source: string;
   sourceUrl?: string;
+  publishedAt?: string;
+  isAiSummary?: boolean;
   articleLanguage?: 'bn' | 'en';
   editorialVocab?: IEditorialVocab[];
   date: string;
@@ -234,7 +236,13 @@ async function curateArticlesWithAI(
   const geminiKey = process.env.GEMINI_API_KEY;
 
   if (rawArticles.length === 0) {
-    return SEED_NEWSPAPER_ARCHIVE.map((item) => ({ ...item, date: targetDate }));
+    return [];
+  }
+
+  // Build exact URL lookup so only real, attributable scraped articles can be saved
+  const rawByUrl = new Map<string, RawArticleItem>();
+  for (const a of rawArticles) {
+    if (a.url) rawByUrl.set(a.url.trim(), a);
   }
 
   // Limit input to top 24 raw candidates to stay well within token limits
@@ -310,7 +318,7 @@ Output STRICTLY valid JSON matching:
           Authorization: `Bearer ${groqKey}`,
         },
         body: JSON.stringify({
-          model: 'llama-3.3-70b-versatile',
+          model: 'qwen/qwen3.8-27b',
           messages: [
             {
               role: 'system',
@@ -333,10 +341,10 @@ Output STRICTLY valid JSON matching:
     }
   }
 
-  // 2. Fallback to Gemini 2.5 Flash
+  // 2. Fallback to Gemini 3.5 Flash Lite
   if (!rawJson && geminiKey) {
     try {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiKey}`;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${geminiKey}`;
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -363,15 +371,31 @@ Output STRICTLY valid JSON matching:
       const cleaned = cleanJsonString(rawJson);
       const parsed = JSON.parse(cleaned);
       if (Array.isArray(parsed.curatedNews) && parsed.curatedNews.length > 0) {
-        return parsed.curatedNews as ScrapedNewsItem[];
+        // Strictly enforce attribution: only keep items whose sourceUrl exactly matches a real scraped article
+        const verified: ScrapedNewsItem[] = [];
+        for (const item of parsed.curatedNews as ScrapedNewsItem[]) {
+          const url = (item.sourceUrl || '').trim();
+          const matchedRaw = rawByUrl.get(url);
+          if (!matchedRaw) continue;
+          verified.push({
+            ...item,
+            source: matchedRaw.source,
+            sourceUrl: matchedRaw.url,
+            publishedAt: matchedRaw.pubDate || targetDate,
+            isAiSummary: true,
+            articleLanguage: matchedRaw.language,
+            date: targetDate,
+          });
+        }
+        return verified;
       }
     } catch (err) {
       console.warn('Failed to parse curated news JSON:', err);
     }
   }
 
-  // Fallback: Use seed items mapped to targetDate
-  return SEED_NEWSPAPER_ARCHIVE.map((item) => ({ ...item, date: targetDate }));
+  // Never fabricate or stamp evergreen seed items as today's newspaper articles
+  return [];
 }
 
 /**
@@ -407,6 +431,8 @@ export async function scrapeAndSaveDailyNewspaperArticles(
         categoryBn: item.categoryBn || CATEGORY_META[item.category]?.labelBn || 'জাতীয়',
         source: item.source || 'জাতীয় দৈনিক',
         sourceUrl: item.sourceUrl || '',
+        publishedAt: item.publishedAt || targetDate,
+        isAiSummary: item.isAiSummary !== false,
         articleLanguage: item.articleLanguage || (item as any).language || 'bn',
         editorialVocab: item.editorialVocab || [],
         date: targetDate,
