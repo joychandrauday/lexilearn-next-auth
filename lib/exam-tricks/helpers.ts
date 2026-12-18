@@ -31,6 +31,12 @@ export interface ExamTrickDTO {
   whenToUse: string;
   example: ExamTrickExampleDTO;
   trap: string;
+  hookQuestion?: string;
+  options?: string[];
+  correctIndex?: number;
+  whyLine?: string;
+  trapLine?: string;
+  repeatVerified?: boolean;
   redirectUrl: string;
   status: ExamTrickStatus;
   publishDate: string;
@@ -53,6 +59,14 @@ export const SUBJECT_LABEL_MAP: Record<ExamTrickSubject, string> = {
   english: 'ইংরেজি',
   bangla: 'বাংলা',
   gk: 'GK',
+};
+
+export const SUBJECT_DOT_MAP: Record<ExamTrickSubject, string> = {
+  math: 'bg-teal-700',
+  banking: 'bg-amber-600',
+  english: 'bg-indigo-700',
+  bangla: 'bg-emerald-700',
+  gk: 'bg-stone-700',
 };
 
 export function getDhakaDateStr(date: Date = new Date()): string {
@@ -144,6 +158,12 @@ export function validatePublicTrick(item: Partial<ExamTrickDTO>): ExamTrickDTO |
     whenToUse: item.whenToUse,
     example: item.example,
     trap: item.trap,
+    hookQuestion: item.hookQuestion,
+    options: Array.isArray(item.options) && item.options.length >= 2 ? item.options : undefined,
+    correctIndex: typeof item.correctIndex === 'number' ? item.correctIndex : undefined,
+    whyLine: item.whyLine,
+    trapLine: item.trapLine,
+    repeatVerified: Boolean(item.repeatVerified),
     redirectUrl: item.redirectUrl || '/prepare',
     status: item.status || 'published',
     publishDate: item.publishDate || '2026-12-01',

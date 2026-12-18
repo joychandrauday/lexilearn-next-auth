@@ -102,6 +102,12 @@ const ExamTrickUpsertSchema = z
       })
       .strict(),
     trap: z.string().trim().min(5),
+    hookQuestion: z.string().trim().min(5).optional(),
+    options: z.array(z.string().trim().min(1)).min(2).max(4).optional(),
+    correctIndex: z.number().int().min(0).max(3).optional(),
+    whyLine: z.string().trim().min(5).optional(),
+    trapLine: z.string().trim().min(5).optional(),
+    repeatVerified: z.boolean().default(false),
     redirectUrl: z.string().trim().default('/prepare'),
     status: z.enum(['draft', 'published', 'archived']).default('draft'),
     publishDate: z
@@ -110,7 +116,11 @@ const ExamTrickUpsertSchema = z
       .optional(),
     source: z.string().trim().default('Muse Daily API'),
   })
-  .strict();
+  .strict()
+  .refine(
+    (d) => !d.options || (typeof d.correctIndex === 'number' && d.correctIndex < d.options.length),
+    { message: 'correctIndex must be a valid index within options', path: ['correctIndex'] }
+  );
 
 const ExamTrickPatchSchema = z
   .object({
@@ -141,12 +151,22 @@ const ExamTrickPatchSchema = z
       .strict()
       .optional(),
     trap: z.string().trim().min(5).optional(),
+    hookQuestion: z.string().trim().min(5).optional(),
+    options: z.array(z.string().trim().min(1)).min(2).max(4).optional(),
+    correctIndex: z.number().int().min(0).max(3).optional(),
+    whyLine: z.string().trim().min(5).optional(),
+    trapLine: z.string().trim().min(5).optional(),
+    repeatVerified: z.boolean().optional(),
     redirectUrl: z.string().trim().optional(),
     status: z.enum(['draft', 'published', 'archived']).optional(),
     publishDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
     source: z.string().trim().optional(),
   })
-  .strict();
+  .strict()
+  .refine(
+    (d) => !d.options || (typeof d.correctIndex === 'number' && d.correctIndex < d.options.length),
+    { message: 'correctIndex must be a valid index within options', path: ['correctIndex'] }
+  );
 
 function isLegacyVaultPayload(body: unknown): boolean {
   return Boolean(body && typeof body === 'object' && ('stream' in body || 'formulas' in body));
@@ -322,6 +342,12 @@ export async function POST(req: NextRequest) {
         whenToUse: d.whenToUse,
         example: d.example,
         trap: d.trap,
+        ...(d.hookQuestion !== undefined ? { hookQuestion: d.hookQuestion } : {}),
+        ...(d.options !== undefined ? { options: d.options } : {}),
+        ...(d.correctIndex !== undefined ? { correctIndex: d.correctIndex } : {}),
+        ...(d.whyLine !== undefined ? { whyLine: d.whyLine } : {}),
+        ...(d.trapLine !== undefined ? { trapLine: d.trapLine } : {}),
+        repeatVerified: d.repeatVerified,
         redirectUrl: d.redirectUrl,
         status: d.status,
         publishDate,
@@ -443,6 +469,12 @@ export async function PATCH(req: NextRequest) {
   } else if (d.practice !== undefined) {
     patch.practice = d.practice;
   }
+  if (d.hookQuestion !== undefined) patch.hookQuestion = d.hookQuestion;
+  if (d.options !== undefined) patch.options = d.options;
+  if (d.correctIndex !== undefined) patch.correctIndex = d.correctIndex;
+  if (d.whyLine !== undefined) patch.whyLine = d.whyLine;
+  if (d.trapLine !== undefined) patch.trapLine = d.trapLine;
+  if (d.repeatVerified !== undefined) patch.repeatVerified = d.repeatVerified;
   if (d.whenToUse !== undefined) patch.whenToUse = d.whenToUse;
   if (d.example !== undefined) patch.example = d.example;
   if (d.trap !== undefined) patch.trap = d.trap;

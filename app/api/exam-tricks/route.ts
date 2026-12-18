@@ -14,8 +14,11 @@ interface CacheEntry {
   data: {
     date: string;
     featuredId: string;
+    totalCount: number;
+    activeSubjectCount: number;
     subjectCounts: Record<'all' | ExamTrickSubject, number>;
     tricks: ExamTrickDTO[];
+    concepts: ExamTrickDTO[];
   };
   timestamp: number;
 }
@@ -49,6 +52,9 @@ function buildResponsePayload(
 
   const featuredIdx = getDailyFeaturedIndex(allTricks.length, dateStr);
   const featuredId = allTricks[featuredIdx]?.id || allTricks[0]?.id || '';
+  const activeSubjectCount = Object.entries(subjectCounts).filter(
+    ([k, v]) => k !== 'all' && v > 0
+  ).length;
 
   const filtered =
     subjectFilter && subjectFilter !== 'all'
@@ -58,8 +64,11 @@ function buildResponsePayload(
   return {
     date: dateStr,
     featuredId,
+    totalCount: allTricks.length,
+    activeSubjectCount,
     subjectCounts,
     tricks: filtered,
+    concepts: filtered,
   };
 }
 
@@ -112,6 +121,12 @@ export async function GET(req: NextRequest) {
         whenToUse: d.whenToUse,
         example: d.example,
         trap: d.trap,
+        hookQuestion: d.hookQuestion,
+        options: d.options,
+        correctIndex: d.correctIndex,
+        whyLine: d.whyLine,
+        trapLine: d.trapLine,
+        repeatVerified: Boolean(d.repeatVerified),
         redirectUrl: d.redirectUrl,
         status: d.status,
         publishDate: d.publishDate,

@@ -24,6 +24,7 @@ const COLUMNS: Array<{ title: string; links: Array<{ href: string; label: string
       { href: '/packs', label: 'প্যাক' },
       { href: '/words', label: 'শব্দভাণ্ডার' },
       { href: '/flashcards', label: 'ফ্ল্যাশকার্ড' },
+      { href: '/concept-lab', label: 'কনসেপ্ট ল্যাব' },
     ],
   },
   {

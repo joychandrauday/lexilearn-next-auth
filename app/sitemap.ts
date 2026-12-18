@@ -4,6 +4,7 @@ import { connectDb } from '../lib/db';
 import QuestionBankItem from '../lib/models/QuestionBank';
 import { publishableFilter } from '../lib/prepare/queries';
 import { prepareSlugForBankCategory, subjectKeyForCanonical, topicKeyForBankRow } from '../lib/prepare/taxonomy';
+import { AUDITED_EXAM_TRICKS } from '../lib/exam-tricks/seed-data';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,6 +37,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/prepare/govt', priority: 0.8, changeFrequency: 'weekly' as const },
     { url: '/circulars', priority: 0.9, changeFrequency: 'daily' as const },
     { url: '/daily-10', priority: 0.95, changeFrequency: 'daily' as const },
+    { url: '/concept-lab', priority: 0.9, changeFrequency: 'daily' as const },
+    ...AUDITED_EXAM_TRICKS.map((t) => ({
+      url: `/concept-lab/${encodeURIComponent(t.id)}`,
+      priority: 0.75,
+      changeFrequency: 'weekly' as const,
+    })),
     { url: '/packs', priority: 0.9, changeFrequency: 'daily' as const },
     { url: '/battle', priority: 0.85, changeFrequency: 'always' as const },
     { url: '/pomodoro', priority: 0.85, changeFrequency: 'weekly' as const },

@@ -26,6 +26,12 @@ export interface IExamTrick extends Document {
   whenToUse: string;
   example: IExamTrickExample;
   trap: string;
+  hookQuestion?: string;
+  options?: string[];
+  correctIndex?: number;
+  whyLine?: string;
+  trapLine?: string;
+  repeatVerified?: boolean;
   redirectUrl: string;
   status: ExamTrickStatus;
   publishDate: string; // YYYY-MM-DD (Asia/Dhaka)
@@ -70,6 +76,12 @@ const ExamTrickSchema = new Schema<IExamTrick>(
     whenToUse: { type: String, required: true, trim: true },
     example: { type: ExamTrickExampleSchema, required: true },
     trap: { type: String, required: true, trim: true },
+    hookQuestion: { type: String, trim: true },
+    options: { type: [String], default: undefined },
+    correctIndex: { type: Number, min: 0, max: 3 },
+    whyLine: { type: String, trim: true },
+    trapLine: { type: String, trim: true },
+    repeatVerified: { type: Boolean, default: false },
     redirectUrl: { type: String, default: '/prepare', trim: true },
     status: {
       type: String,
