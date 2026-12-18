@@ -206,30 +206,30 @@ https://growwithowl.com/daily-10
     // stopwatch + progress bar) so the H1 paints immediately during SSR with
     // zero layout shift when the question payload arrives.
     return (
-      <div className="min-h-screen bg-gray-50 pb-20">
-        <section className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 text-white pt-8 pb-14 px-4">
+      <div className="min-h-screen bg-[#FAF8F3] pb-20">
+        <section className="bg-[#FFF9EE] border-b border-[#C5A880]/50 text-[#1A2E2A] pt-8 pb-14 px-4">
           <div className="max-w-2xl mx-auto space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-[11px] font-bold text-emerald-300 m-0">{dhakaDateLabelFromStr(todayDhaka())}</p>
-                <h1 className="text-2xl sm:text-3xl font-black m-0">আজকের ১০</h1>
-                <p className="text-emerald-200 text-xs m-0">
+                <p className="text-[11px] font-bold text-[#0B5A54] m-0">{dhakaDateLabelFromStr(todayDhaka())}</p>
+                <h1 className="text-2xl sm:text-3xl font-black text-[#1A2E2A] m-0">আজকের ১০</h1>
+                <p className="text-[#1A2E2A]/75 text-xs m-0">
                   সবার জন্য একই ১০টা প্রশ্ন · প্রস্তুতি লোড হচ্ছে…
                 </p>
               </div>
               <div className="text-right" aria-hidden="true">
-                <span className="text-2xl font-black text-amber-400 flex items-center gap-1.5">
+                <span className="text-2xl font-black text-[#0B5A54] flex items-center gap-1.5">
                   <ClockCircleOutlined className="text-base" /> ০০:০০
                 </span>
-                <span className="text-[10px] text-emerald-200 block">
+                <span className="text-[10px] text-[#1A2E2A]/70 block">
                   স্টপওয়াচ — সময়সীমা নেই, শেষ হলেও টেস্ট থামে না
                 </span>
               </div>
             </div>
 
             <div className="flex items-center gap-2" aria-hidden="true">
-              <div className="flex-1 h-2 bg-white/15 rounded-full overflow-hidden" />
-              <span className="text-[10px] font-black text-emerald-200">০/১০</span>
+              <div className="flex-1 h-2 bg-[#C5A880]/30 rounded-full overflow-hidden" />
+              <span className="text-[10px] font-black text-[#0B5A54]">০/১০</span>
             </div>
           </div>
         </section>
@@ -276,12 +276,12 @@ https://growwithowl.com/daily-10
   if (result) {
     const review: any[] = result.review || [];
     return (
-      <div className="min-h-screen bg-gray-50 pb-20">
-        <section className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 text-white pt-8 pb-16 px-4">
+      <div className="min-h-screen bg-[#FAF8F3] pb-20">
+        <section className="bg-[#FFF9EE] border-b border-[#C5A880]/50 text-[#1A2E2A] pt-8 pb-16 px-4">
           <div className="max-w-2xl mx-auto space-y-2">
-            <p className="text-[11px] font-bold text-emerald-300 m-0">{dateLabel}</p>
-            <h1 className="text-2xl sm:text-3xl font-black m-0">আজকের ১০ — ফলাফল</h1>
-            <p className="text-emerald-200 text-xs m-0">{data.theme}</p>
+            <p className="text-[11px] font-bold text-[#0B5A54] m-0">{dateLabel}</p>
+            <h1 className="text-2xl sm:text-3xl font-black text-[#1A2E2A] m-0">আজকের ১০ — ফলাফল</h1>
+            <p className="text-[#1A2E2A]/75 text-xs m-0">{data.theme}</p>
           </div>
         </section>
 
@@ -318,8 +318,8 @@ https://growwithowl.com/daily-10
             </div>
 
             {result.alreadyAttempted ? (
-              <p className="text-[11px] text-indigo-900 bg-indigo-50 border border-indigo-100 rounded-xl px-3 py-2 mt-3 mb-0">
-                আজকের উত্তর তুমি একবারই দিতে পেরেছো — এটা সেই ফলাফলের রিভিউ।
+              <p className="text-[11px] text-[#1A2E2A] bg-[#FFF9EE] border border-[#C5A880]/60 rounded-xl px-3 py-2 mt-3 mb-0">
+                আজকের উত্তর আপনি একবারই দিতে পেরেছেন — এটি সেই ফলাফলের রিভিউ।
               </p>
             ) : null}
 
@@ -458,28 +458,28 @@ https://growwithowl.com/daily-10
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-20">
-      <section className="bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-950 text-white pt-8 pb-14 px-4">
+    <div className="min-h-screen bg-[#FAF8F3] pb-20">
+      <section className="bg-[#FFF9EE] border-b border-[#C5A880]/50 text-[#1A2E2A] pt-8 pb-14 px-4">
         <div className="max-w-2xl mx-auto space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="text-[11px] font-bold text-emerald-300 m-0">{dateLabel}</p>
-              <h1 className="text-2xl sm:text-3xl font-black m-0">আজকের ১০</h1>
-              <p className="text-emerald-200 text-xs m-0">{data.theme} · সবাই একই ১০টা প্রশ্ন পায়</p>
+              <p className="text-[11px] font-bold text-[#0B5A54] m-0">{dateLabel}</p>
+              <h1 className="text-2xl sm:text-3xl font-black text-[#1A2E2A] m-0">আজকের ১০</h1>
+              <p className="text-[#1A2E2A]/75 text-xs m-0">{data.theme} · সবাই একই ১০টি প্রশ্ন পান</p>
             </div>
             <div className="text-right">
-              <span className="text-2xl font-black text-amber-400 flex items-center gap-1.5">
+              <span className="text-2xl font-black text-[#0B5A54] flex items-center gap-1.5">
                 <ClockCircleOutlined className="text-base" /> {mmss(elapsed)}
               </span>
-              <span className="text-[10px] text-emerald-200 block">স্টপওয়াচ — সময়সীমা নেই, শেষ হলেও টেস্ট থামে না</span>
+              <span className="text-[10px] text-[#1A2E2A]/70 block">স্টপওয়াচ — সময়সীমা নেই, শেষ হলেও টেস্ট থামে না</span>
             </div>
           </div>
 
           {/* progress */}
           <div className="flex items-center gap-2">
-            <div className="flex-1 h-2 bg-white/15 rounded-full overflow-hidden">
+            <div className="flex-1 h-2 bg-[#C5A880]/30 rounded-full overflow-hidden">
               <div
-                className="h-full bg-amber-400 rounded-full transition-all"
+                className="h-full bg-[#0B5A54] rounded-full transition-all"
                 style={{ width: `${total ? (answeredCount / total) * 100 : 0}%` }}
               />
             </div>

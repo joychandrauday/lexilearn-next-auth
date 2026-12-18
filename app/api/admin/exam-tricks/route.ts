@@ -11,6 +11,7 @@ import {
 import {
   buildTrickNormalizedKey,
   getDhakaDateStr,
+  validateHookNotSpoiledByExample,
   validateTrickFormulaAndPlain,
 } from '@/lib/exam-tricks/helpers';
 import { invalidateExamTricksCache } from '@/app/api/exam-tricks/route';
@@ -120,6 +121,10 @@ const ExamTrickUpsertSchema = z
   .refine(
     (d) => !d.options || (typeof d.correctIndex === 'number' && d.correctIndex < d.options.length),
     { message: 'correctIndex must be a valid index within options', path: ['correctIndex'] }
+  )
+  .refine(
+    (d) => validateHookNotSpoiledByExample(d.example, d.hookQuestion).ok,
+    { message: 'hookQuestion must use different numbers/context than example (cannot spoil answer)', path: ['hookQuestion'] }
   );
 
 const ExamTrickPatchSchema = z
@@ -166,6 +171,10 @@ const ExamTrickPatchSchema = z
   .refine(
     (d) => !d.options || (typeof d.correctIndex === 'number' && d.correctIndex < d.options.length),
     { message: 'correctIndex must be a valid index within options', path: ['correctIndex'] }
+  )
+  .refine(
+    (d) => validateHookNotSpoiledByExample(d.example, d.hookQuestion).ok,
+    { message: 'hookQuestion must use different numbers/context than example (cannot spoil answer)', path: ['hookQuestion'] }
   );
 
 function isLegacyVaultPayload(body: unknown): boolean {

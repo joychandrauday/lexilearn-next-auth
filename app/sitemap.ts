@@ -6,7 +6,7 @@ import { publishableFilter } from '../lib/prepare/queries';
 import { prepareSlugForBankCategory, subjectKeyForCanonical, topicKeyForBankRow } from '../lib/prepare/taxonomy';
 import { AUDITED_EXAM_TRICKS } from '../lib/exam-tricks/seed-data';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://growwithowl.com';

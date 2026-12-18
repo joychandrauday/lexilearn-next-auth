@@ -20,7 +20,7 @@ export const FALLBACK_EXAM_TRICKS: ExamTrickPair[] = [
     examTag: 'বাংলাদেশ ব্যাংক ও বিসিএস',
     mathTrick: {
       title: '📐 ব্যাংক গণিত: ২ বছরের CI ও SI পার্থক্য',
-      tag: '৫ সেকেন্ডের ট্রিক',
+      tag: 'দ্রুত সমাধান কৌশল',
       tagColor: 'amber',
       formula: 'Diff = P × (r / 100)²',
       explanation: 'পরীক্ষায় সরাসরি আসল (P) বের করতে সমীকরণ সমাধান না করে এই ফর্মুলায় মান বসালেই উত্তর চলে আসে।',
@@ -103,7 +103,7 @@ export const FALLBACK_EXAM_TRICKS: ExamTrickPair[] = [
       tag: 'সংখ্যার গুণফল ট্রিক',
       tagColor: 'amber',
       formula: 'Number₁ × Number₂ = LCM × GCD',
-      explanation: 'দুটি সংখ্যার গুণফল তাদের লসাগু ও গসাগুর গুণফলের সমান—এই ফর্মুলা দিয়ে অজানা সংখ্যা ৫ সেকেন্ডে বের হয়।',
+      explanation: 'দুটি সংখ্যার গুণফল তাদের লসাগু ও গসাগুর গুণফলের সমান—এই ফর্মুলা দিয়ে অজানা সংখ্যা দ্রুত বের হয়।',
       redirectUrl: '/math',
     },
     generalTrick: {

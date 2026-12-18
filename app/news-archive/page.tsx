@@ -469,6 +469,7 @@ export default function NewsArchivePage() {
                 const Icon = cat.icon;
                 const isActive = selectedCategory === cat.key;
                 const count = categoryCounts[cat.key] || (cat.key === 'all' ? categoryCounts.all || 0 : 0);
+                if (cat.key !== 'all' && count === 0) return null;
                 return (
                   <button
                     key={cat.key}

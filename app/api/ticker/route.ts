@@ -3,7 +3,10 @@ import { connectDb } from '../../../lib/db';
 import NewsArchive from '../../../lib/models/NewsArchive';
 import RapidBullet from '../../../lib/models/RapidBullet';
 import { EconomicStat } from '../../../lib/models/EconomicStat';
+import Circular from '../../../lib/models/Circular';
 import Word from '../../../lib/models/Word';
+import { bnDate, daysLeftFrom } from '../../../lib/circulars';
+import { toBnDigits } from '../../../lib/bn-digits';
 
 import { TickerItem, FALLBACK_TICKER_ITEMS } from '../../../lib/types/ticker';
 export type { TickerItem };
@@ -32,7 +35,34 @@ export async function GET() {
 
     const tickerItems: TickerItem[] = [];
 
-    // 1. Fetch Today's Top News Takeaways
+    // 1. Active Exam & Job Circulars FIRST
+    try {
+      const circulars = await Circular.find({ status: { $in: ['open', 'exam'] } })
+        .sort({ deadline: 1 })
+        .limit(2)
+        .lean();
+
+      for (const c of circulars as any[]) {
+        const left = daysLeftFrom(c.deadline);
+        const deadlineText = c.deadline
+          ? `শেষ তারিখ: ${bnDate(c.deadline)}${left !== null ? ` (${left === 0 ? 'আজ শেষ দিন' : `${toBnDigits(left)} দিন বাকি`})` : ''}`
+          : `যাচাই: ${bnDate(c.lastCheckedAt)}`;
+        tickerItems.push({
+          id: `circular-${c._id}`,
+          type: 'news',
+          badge: 'নিয়োগ সার্কুলার',
+          badgeColor: 'rose',
+          title: `${c.organisation}: ${c.titleBn}`,
+          detail: deadlineText,
+          redirectUrl: '/circulars',
+          secondaryInfo: deadlineText,
+        });
+      }
+    } catch (e) {
+      console.warn('Ticker: Circular fetch warning', e);
+    }
+
+    // 2. Fetch Today's / Recent News Takeaways (always dated)
     try {
       const todayStr = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' });
       const recentNews = await NewsArchive.find({
@@ -42,27 +72,52 @@ export async function GET() {
         .limit(3)
         .lean();
 
-      for (const item of recentNews) {
+      for (const item of recentNews as any[]) {
         tickerItems.push({
           id: `news-${item._id}`,
           type: 'news',
-          badge: '📰 আজকের পত্রিকা',
+          badge: 'আজকের পত্রিকা',
           badgeColor: 'blue',
           title: item.title,
           detail: item.examTakeaway || item.summary,
           redirectUrl: '/news-archive',
-          secondaryInfo: item.source || 'দৈনিক পত্রিকা',
+          secondaryInfo: `${item.source || 'প্রথম আলো'} · ${toBnDigits(item.date)}`,
         });
       }
     } catch (e) {
       console.warn('Ticker: News fetch warning', e);
     }
 
-    // 2. Fetch High-Yield Vocab Words
+    // 3. Fetch Benchmark Economic Stats (exclude stale 2020-2023 / FY23-24 targets, always label timeframe)
+    try {
+      const stats = await EconomicStat.find({
+        examRelevance: 'CRITICAL_HIGH',
+        timeframe: { $exists: true, $ne: '', $not: /2020|2021|2022|2023|২৩-২৪/ },
+      })
+        .limit(2)
+        .lean();
+
+      for (const s of stats as any[]) {
+        tickerItems.push({
+          id: `stat-${s._id}`,
+          type: 'stat',
+          badge: 'ফোকাস রাইটিং ডাটা',
+          badgeColor: 'amber',
+          title: `${s.titleBn} (${toBnDigits(s.timeframe)})`,
+          detail: `${s.benchmarkDataBn} — ${s.examTipBn || s.source}`,
+          redirectUrl: '/focus-writing/stat-vault',
+          secondaryInfo: `${toBnDigits(s.timeframe)} · ${s.source || 'অর্থনীতি তথ্য'}`,
+        });
+      }
+    } catch (e) {
+      console.warn('Ticker: Stat fetch warning', e);
+    }
+
+    // 4. Max 1 High-Yield Vocab Word (never crowd exam/circular news)
     try {
       const words = await Word.aggregate([
         { $match: { word: { $exists: true, $ne: '' } } },
-        { $sample: { size: 3 } },
+        { $sample: { size: 1 } },
       ]);
 
       for (const w of words) {
@@ -77,68 +132,40 @@ export async function GET() {
         tickerItems.push({
           id: `vocab-${w._id}`,
           type: 'vocab',
-          badge: 'গুরুত্বপূর্ণ শব্দ',
+          badge: 'রিভিশন শব্দ',
           badgeColor: 'emerald',
           title: `${w.word} (${w.partOfSpeech || 'word'})`,
           detail: cleanBangla || w.meaning?.slice(0, 120) || 'গুরুত্বপূর্ণ ভোকাবুলারি',
           redirectUrl: '/high-frequency-333',
-          secondaryInfo: 'Barron 333',
+          secondaryInfo: 'Barron 333 · চিরসবুজ',
         });
       }
     } catch (e) {
       console.warn('Ticker: Vocab fetch warning', e);
     }
 
-    // 3. Fetch Rapid Bullets (Constitution & GK)
+    // 5. Max 1 Evergreen Rapid Bullet (explicitly labelled evergreen)
     try {
-      const bullets = await RapidBullet.aggregate([{ $sample: { size: 3 } }]);
+      const bullets = await RapidBullet.aggregate([{ $sample: { size: 1 } }]);
 
       for (const b of bullets) {
         tickerItems.push({
           id: `bullet-${b._id}`,
           type: 'bullet',
-          badge: `⚖️ ${b.categoryBn || 'সংবিধান পয়েন্ট'}`,
-          badgeColor: 'purple',
+          badge: b.categoryBn || 'সংবিধান পয়েন্ট',
+          badgeColor: 'emerald',
           title: b.categoryBn ? `${b.categoryBn} ফ্যাক্ট` : 'পরীক্ষার পয়েন্ট',
           detail: b.fact,
           redirectUrl: '/daily-capsule',
-          secondaryInfo: b.examTags?.[0] || 'বিসিএস ও ব্যাংক',
+          secondaryInfo: `${b.examTags?.[0] || 'বিসিএস ও ব্যাংক'} · চিরসবুজ`,
         });
       }
     } catch (e) {
       console.warn('Ticker: Rapid bullet fetch warning', e);
     }
 
-    // 4. Fetch Benchmark Economic Stats
-    try {
-      const stats = await EconomicStat.find({ examRelevance: 'CRITICAL_HIGH' })
-        .limit(2)
-        .lean();
-
-      for (const s of stats) {
-        tickerItems.push({
-          id: `stat-${s._id}`,
-          type: 'stat',
-          badge: '📊 ফোকাস রাইটিং',
-          badgeColor: 'amber',
-          title: s.titleBn,
-          detail: `${s.benchmarkDataBn} (${s.timeframe}) — ${s.examTipBn || s.source}`,
-          redirectUrl: '/focus-writing/stat-vault',
-          secondaryInfo: 'ব্যাংক লিখিত',
-        });
-      }
-    } catch (e) {
-      console.warn('Ticker: Stat fetch warning', e);
-    }
-
-    // Combine or use fallback if needed
-    const finalPool = tickerItems.length >= 4 ? tickerItems : FALLBACK_TICKER_ITEMS;
-
-    // Shuffle pool slightly for dynamic feel
-    for (let i = finalPool.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [finalPool[i], finalPool[j]] = [finalPool[j], finalPool[i]];
-    }
+    // Combine or use fallback if needed — keep priority order (circulars & news first)
+    const finalPool = tickerItems.length >= 3 ? tickerItems : FALLBACK_TICKER_ITEMS;
 
     cachedTickerPool = finalPool;
     lastCacheTime = now;

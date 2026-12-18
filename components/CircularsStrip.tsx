@@ -24,37 +24,36 @@ export default function CircularsStrip() {
 
   if (loaded && items.length === 0) return null;
 
+  const isSingle = loaded && items.length === 1;
+
   return (
-    <section className="py-10 md:py-14 bg-white border-b border-gray-200 min-h-[220px]">
+    <section className="py-10 md:py-12 bg-[#FAF8F3] border-b border-[#C5A880]/40 min-h-[210px]">
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 m-0">
-              সার্কুলার ও শেষ তারিখ
+            <h2 className="text-xl sm:text-2xl font-black text-[#1A2E2A] m-0">
+              {isSingle ? 'চলমান সার্কুলার ও শেষ তারিখ' : 'সার্কুলার ও শেষ তারিখ'}
             </h2>
-            <p className="text-sm text-slate-600 mt-1 m-0">
-              সূত্রসহ যাচাই করা আসন্ন ডেডলাইন — বানানো তারিখ নেই।
+            <p className="text-sm text-[#1A2E2A]/75 mt-1 m-0">
+              {isSingle
+                ? 'সূত্রসহ যাচাই করা ১টি চলমান নিয়োগ বিজ্ঞপ্তি — বানানো তারিখ নেই।'
+                : 'সূত্রসহ যাচাই করা আসন্ন ডেডলাইন — বানানো তারিখ নেই।'}
             </p>
           </div>
           <Link
             href="/circulars"
-            className="text-sm font-bold text-teal-700 hover:text-teal-800"
+            className="text-sm font-bold text-[#0B5A54] hover:text-[#0F766E]"
           >
-            সব সার্কুলার দেখুন →
+            {isSingle ? 'বিস্তারিত দেখুন →' : 'সব সার্কুলার দেখুন →'}
           </Link>
         </div>
 
         {!loaded ? (
           <div className="grid sm:grid-cols-3 gap-3" aria-busy="true">
-            {[0, 1, 2].map((i) => (
-              <div
-                key={i}
-                className="bg-slate-50 rounded-2xl border border-gray-200 p-4 h-[108px] animate-pulse"
-              />
-            ))}
+            <div className="bg-white rounded-2xl border border-[#C5A880]/40 p-4 h-[108px] animate-pulse" />
           </div>
         ) : (
-        <div className="grid sm:grid-cols-3 gap-3">
+        <div className={`grid gap-3 ${isSingle ? 'sm:grid-cols-1 max-w-xl' : 'sm:grid-cols-3'}`}>
           {items.map((c) => (
             <Link
               key={String(c._id)}

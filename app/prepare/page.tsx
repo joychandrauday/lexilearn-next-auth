@@ -64,7 +64,7 @@ export default async function PrepareLandingPage() {
         </p>
         {totalPublishable > 0 && (
           <p className="m-0 mt-2 text-xs font-bold text-[#0F766E]">
-            প্রশ্নব্যাংকে এখন {toBnDigits(totalPublishable)}টা যাচাই করা বিগত বছরের প্রকাশযোগ্য প্রশ্ন
+            প্রস্তুতি মডিউলে মোট {toBnDigits(totalPublishable)}টি প্রকাশযোগ্য প্রশ্ন রয়েছে (বিগত ও মডেল সেটসহ; প্রশ্নব্যাংক পেজে ডুপ্লিকেট বাদে অনন্য প্রশ্নসংখ্যা দেখানো হয়)।
           </p>
         )}
       </header>

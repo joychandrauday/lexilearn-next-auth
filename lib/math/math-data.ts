@@ -697,7 +697,7 @@ export const FORMULA_VAULTS = [
       {
         name: 'ঘনরাশির মান নির্ণয় শর্টকাট',
         latex: 'x^3 + \\frac{1}{x^3} = \\left(x + \\frac{1}{x}\\right)^3 - 3\\left(x + \\frac{1}{x}\\right) = k^3 - 3k',
-        explanation: 'ঘন সমষ্টি সরাসরি k^3 - 3k দিয়ে ৫ সেকেন্ডে বের করা যায়।',
+        explanation: 'ঘন সমষ্টি সরাসরি k^3 - 3k দিয়ে দ্রুত বের করা যায়।',
         shortcutHack: 'x - 1/x = k হলে x^3 - 1/x^3 = k^3 + 3k।',
         sampleApplication: 'k = 3 হলে 3^3 - 3(3) = 27 - 9 = 18।',
       },

@@ -323,6 +323,14 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
                 </div>
                 <span className="text-[10px] text-muted font-medium block">
                   {post.category?.toUpperCase()} প্রস্তুতি
+                  {post.createdAt
+                    ? ` · ${new Date(post.createdAt).toLocaleDateString('bn-BD', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric',
+                        timeZone: 'Asia/Dhaka',
+                      })}`
+                    : ''}
                 </span>
               </div>
             </div>
@@ -365,6 +373,7 @@ export default function ReelCard({ post, userEmail, onTagClick, onAskAI }: ReelC
           {post.title}
         </h3>
         {post.type === 'exam_mcq' &&
+          (!hasMcq || selectedOption !== null || showExplanation) &&
           post.content?.trim() &&
           post.content.trim() !== post.title?.trim() &&
           post.content.trim() !== post.mcqData?.question?.trim() && (

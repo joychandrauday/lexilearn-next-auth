@@ -193,7 +193,7 @@ export default function MathPreparationPage() {
               </h1>
               <p className="text-sm sm:text-base text-gray-300 max-w-2xl mt-1 leading-relaxed">
                 বাংলাদেশ ব্যাংক (IBA/BIBM প্যাটার্ন), বিসিএস প্রিলি-লিখিত ও প্রাইমারি নিয়োগের বিগত প্রশ্নব্যাংক,
-                ৫ সেকেন্ডের অপশন টেস্ট হ্যাক এবং একনজরে রিভিশন ফর্মুলা ভল্ট।
+                দ্রুত অপশন যাচাই কৌশল এবং একনজরে রিভিশন ফর্মুলা ভল্ট।
               </p>
             </div>
 

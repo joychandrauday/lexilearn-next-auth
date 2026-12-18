@@ -54,12 +54,12 @@ import DynamicExamTeaser from '../components/DynamicExamTeaser';
 import { siteConfig } from '../lib/config/site';
 import { toBnDigits } from '../lib/bn-digits';
 
-// Sample Live Interactive Demos
+// Sample Live Interactive Demos (labels distinct from the 6 tool cards below)
 const DEMO_TABS = [
-  { id: 'reel', label: 'ছোট শব্দ কার্ড', icon: Play },
-  { id: 'mcq', label: 'বিসিএস MCQ চ্যালেঞ্জ', icon: Target },
-  { id: 'ai', label: 'Owl AI-কে জিজ্ঞেস করুন', icon: Bot },
-  { id: 'notebook', label: 'স্টাডি বাইন্ডার ও শিট', icon: BookOpen },
+  { id: 'reel', label: 'মিনিট শব্দ কার্ড', icon: Play },
+  { id: 'mcq', label: 'প্রশ্ন অনুশীলন ডেমো', icon: Target },
+  { id: 'ai', label: 'Owl AI সহায়ক', icon: Bot },
+  { id: 'notebook', label: 'রিভিশন বাইন্ডার', icon: BookOpen },
 ];
 
 const REEL_DEMOS = [
@@ -211,9 +211,9 @@ export default function LandingPage() {
   const activeMcq = MCQ_DEMOS[mcqIndex];
 
   return (
-    <div className="min-h-screen bg-stone-50 font-sans text-stone-800 selection:bg-emerald-800 selection:text-white relative">
+    <div className="min-h-screen bg-[#FAF8F3] font-sans text-[#1A2E2A] selection:bg-[#0B5A54] selection:text-[#FFF9EE] relative">
       {/* 1. HERO BANNER */}
-      <section className="relative overflow-hidden -mt-9 md:-mt-[100px] pt-14 md:pt-32 pb-20 md:pb-32 bg-stone-50 text-stone-900 border-b border-stone-200">
+      <section className="relative overflow-hidden -mt-9 md:-mt-[100px] pt-14 md:pt-32 pb-16 md:pb-24 bg-[#FFF9EE] text-[#1A2E2A] border-b border-[#C5A880]/40">
 
         <div className="max-w-6xl mx-auto px-4 relative z-10">
           {/* Plain line above the headline */}
@@ -232,56 +232,41 @@ export default function LandingPage() {
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-stone-600 font-normal max-w-2xl mx-auto mb-8 leading-relaxed">
-              নীলক্ষেতের ৫০০ পৃষ্ঠার গাইডবই মুখস্থের দিন শেষ। ফেসবুক ডুমস্ক্রলিংয়ের অপরাধবোধ ভুলে দিনে মাত্র ৫ মিনিটে
-              রিভিশন দিন মোস্ট-রিপিটেড ম্যাথ শর্টকাট, সম্পাদকীয় ভোকাব আর মনে রাখার কৌশল—যা সত্যি সত্যি পরীক্ষার হলে কাজে লাগবে।
+            <p className="text-base sm:text-lg text-[#1A2E2A]/80 font-normal max-w-2xl mx-auto mb-8 leading-relaxed">
+              নীলক্ষেতের ভারী গাইডবই মুখস্থের বদলে দিনে মাত্র ৫ মিনিটে রিভিশন দিন পরীক্ষার উপযোগী গণিত সূত্র, সম্পাদকীয় ভোকাব ও মনে রাখার কৌশল।
             </p>
 
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center justify-center gap-3 mb-5">
-              <Link href="/feed">
-                <Button
-                  type="primary"
-                  size="large"
-                  icon={<PlayCircleFilled className="text-white text-lg" />}
-                  className="bg-emerald-800 hover:!bg-emerald-700 font-bold rounded-lg h-12 px-6 text-sm sm:text-base border-0 flex items-center gap-2"
-                >
-                  সরাসরি প্র্যাকটিসে ঢুকুন (ফ্রি)
-                  <ArrowRight className="w-4 h-4 ml-1" />
-                </Button>
+            {/* Primary Journey CTAs: আজকের ১০ -> কনসেপ্ট ল্যাব -> সার্কুলার */}
+            <div className="flex flex-wrap items-center justify-center gap-3 mb-8">
+              <Link
+                href="/daily-10"
+                className="min-h-[48px] px-6 py-3 rounded-xl bg-[#0B5A54] hover:bg-[#0F766E] text-[#FFF9EE] font-bold text-sm sm:text-base inline-flex items-center gap-2 no-underline transition-colors shadow-sm"
+              >
+                <PlayCircleFilled className="text-[#FFF9EE] text-lg" aria-hidden="true" />
+                <span>আজকের ১০ শুরু করুন (ফ্রি)</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
 
-              <Link href="/prepare">
-                <Button
-                  size="large"
-                  icon={<GraduationCap className="w-4 h-4 text-emerald-800" />}
-                  className="bg-white hover:!bg-stone-100 !text-stone-800 font-bold rounded-lg h-12 px-6 text-sm sm:text-base border-stone-300 flex items-center gap-2"
-                >
-                  সব পরীক্ষার প্রস্তুতি (মক টেস্টসহ)
-                </Button>
-              </Link>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-bold mb-10">
-              <Link href="/math" className="text-emerald-800 underline underline-offset-4 decoration-emerald-800/40 hover:decoration-emerald-800">
-                গণিত শর্টকাট ও সূত্র →
-              </Link>
-              <Link href="/notebook" className="text-stone-700 underline underline-offset-4 decoration-stone-300 hover:decoration-stone-600">
-                স্টাডি নোটবুক →
+              <Link
+                href="/prepare"
+                className="min-h-[48px] px-6 py-3 rounded-xl bg-white hover:bg-[#FAF8F3] text-[#1A2E2A] font-bold text-sm sm:text-base border border-[#C5A880]/70 inline-flex items-center gap-2 no-underline transition-colors"
+              >
+                <GraduationCap className="w-4 h-4 text-[#0B5A54]" aria-hidden="true" />
+                <span>সব পরীক্ষার প্রস্তুতি</span>
               </Link>
             </div>
           </div>
 
-          {/* Interactive Dynamic Exam Trick Spotlight (Real dopamine teaser) */}
+          {/* Interactive Dynamic Concept Lab Spotlight */}
           <DynamicExamTeaser />
 
-          {/* Floating Pill Highlights */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-3 max-w-5xl mx-auto border-t border-stone-200 pt-6 text-sm font-semibold text-stone-700">
+          {/* Hero Trust Highlights (merged into hero) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-3 max-w-5xl mx-auto border-t border-[#C5A880]/40 pt-6 text-sm font-semibold text-[#1A2E2A]/85">
             {[
-              { icon: ShieldCheck, text: 'বিগত বছরের বিসিএস প্যাটার্ন' },
-              { icon: Award, text: 'বাংলাদেশ ব্যাংক ও কম্বাইন্ড ৮ ব্যাংক' },
-              { icon: BookmarkCheck, text: '৫ সেকেন্ডের অপশন টেস্ট শর্টকাট' },
-              { icon: Brain, text: 'বিগত বছরের প্রশ্ন দিয়ে প্র্যাকটিস' },
+              { icon: ShieldCheck, text: 'বিসিএস প্রিলি ও লিখিত প্যাটার্ন' },
+              { icon: Award, text: 'বাংলাদেশ ব্যাংক ও সমন্বিত ৮ ব্যাংক' },
+              { icon: BookmarkCheck, text: 'দ্রুত অপশন যাচাই ও সমাধান কৌশল' },
+              { icon: Brain, text: 'বিগত বছরের প্রশ্ন ও ব্যাখ্যা' },
             ].map((item, idx) => {
               const IconComp = item.icon;
               return (
@@ -289,7 +274,7 @@ export default function LandingPage() {
                   key={idx}
                   className="flex items-center justify-center gap-2.5 text-center"
                 >
-                  <IconComp className="w-4 h-4 text-emerald-800 shrink-0" />
+                  <IconComp className="w-4 h-4 text-[#0B5A54] shrink-0" />
                   <span>{item.text}</span>
                 </div>
               );
@@ -301,43 +286,28 @@ export default function LandingPage() {
       {/* Live job circulars strip */}
       <CircularsStrip />
 
-      {/* 3. LIVE INTERACTIVE SIMULATOR (MAKE IT FEEL LIKE USING RIGHT HERE) */}
-      <section className="relative py-16 md:py-24 bg-slate-50 border-b border-gray-200">
+      {/* 3. LIVE INTERACTIVE SIMULATOR */}
+      <section className="relative py-12 md:py-16 bg-[#FAF8F3] border-b border-[#C5A880]/40">
         <div className="relative max-w-5xl mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center max-w-2xl mx-auto mb-10"
+            className="text-center max-w-2xl mx-auto mb-8"
           >
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-black px-3 py-1.5 rounded-full bg-emerald-700 text-white shadow-sm mb-4">
-              <Sparkles className="w-3.5 h-3.5" />
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-black px-3 py-1.5 rounded-full bg-[#0B5A54] text-[#FFF9EE] shadow-sm mb-4">
               লাইভ ডেমো — লগইন লাগবে না
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black text-slate-900 mb-2 tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-black text-[#1A2E2A] mb-2 tracking-tight">
               এখনই সাইটটির{' '}
-              <span className="text-emerald-700">
+              <span className="text-[#0B5A54]">
                 মূল ফিচারগুলো
               </span>{' '}
               চালিয়ে দেখুন
             </h2>
-            <p className="text-xs sm:text-sm text-gray-500 font-medium">
-              লগইন করার আগেই অভিজ্ঞতা নিন কীভাবে {siteConfig.nameBn} আপনার প্রতিদিনের প্রস্তুতি বদলে দেয়।
+            <p className="text-xs sm:text-sm text-[#1A2E2A]/75 font-medium">
+              লগইন করার আগেই অভিজ্ঞতা নিন কীভাবে {siteConfig.nameBn} আপনার প্রতিদিনের প্রস্তুতি সহজ করে।
             </p>
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/80 border border-emerald-200 text-emerald-800 shadow-sm">
-                <Zap className="w-3.5 h-3.5 text-emerald-700" /> ১-মিনিটের শব্দ রিলস
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/80 border border-indigo-200 text-indigo-800 shadow-sm">
-                <Target className="w-3.5 h-3.5 text-indigo-600" /> BCS MCQ চ্যালেঞ্জ
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/80 border border-violet-200 text-violet-800 shadow-sm">
-                <Bot className="w-3.5 h-3.5 text-violet-600" /> লাইভ Owl AI
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/80 border border-amber-200 text-amber-800 shadow-sm">
-                <Printer className="w-3.5 h-3.5 text-amber-600" /> ১-ক্লিক প্রিন্ট শিট
-              </span>
-            </div>
           </motion.div>
 
           {/* Interactive Navigation Pills */}
@@ -502,10 +472,10 @@ export default function LandingPage() {
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.3 }}
                   whileHover={{ y: -4 }}
-                  className="bg-white rounded-3xl border border-indigo-100 p-6 shadow-2xl shadow-indigo-900/10 ring-1 ring-indigo-50 relative overflow-hidden"
+                  className="bg-white rounded-3xl border border-[#C5A880]/50 p-6 shadow-md relative overflow-hidden"
                 >
-                  <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
-                    <span className="bg-indigo-600 text-white text-[10px] font-black px-2.5 py-1 rounded-lg shadow-sm">
+                  <div className="flex items-center justify-between mb-3 pb-2 border-b border-stone-100">
+                    <span className="bg-[#0B5A54] text-[#FFF9EE] text-[10px] font-black px-2.5 py-1 rounded-lg shadow-sm">
                       {activeMcq.exam}
                     </span>
                     <span className="text-xs text-gray-600 font-bold">{activeMcq.topic}</span>
@@ -617,19 +587,19 @@ export default function LandingPage() {
                   exit={{ opacity: 0, scale: 0.96 }}
                   transition={{ duration: 0.3 }}
                   whileHover={{ y: -4 }}
-                  className="bg-white rounded-3xl border border-violet-100 p-6 shadow-2xl shadow-violet-900/10 ring-1 ring-violet-50 relative overflow-hidden"
+                  className="bg-white rounded-3xl border border-[#C5A880]/50 p-6 shadow-md relative overflow-hidden"
                 >
-                  <div className="flex items-center justify-between mb-3 pb-2 border-b border-gray-100">
+                  <div className="flex items-center justify-between mb-3 pb-2 border-b border-stone-100">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center text-white">
+                      <div className="w-8 h-8 rounded-xl bg-[#0B5A54] flex items-center justify-center text-[#FFF9EE]">
                         <Bot className="w-4 h-4" />
                       </div>
                       <div>
-                        <span className="font-black text-xs text-gray-900 block">{siteConfig.bot.name}-কে জিজ্ঞেস করুন</span>
-                        <span className="text-[10px] text-emerald-700 font-medium">নিচে প্রশ্ন লিখুন, সরাসরি উত্তর পাবেন</span>
+                        <span className="font-black text-xs text-[#1A2E2A] block">{siteConfig.bot.name}-কে জিজ্ঞেস করুন</span>
+                        <span className="text-[10px] text-[#0B5A54] font-medium">নিচে প্রশ্ন লিখুন, সরাসরি উত্তর পাবেন</span>
                       </div>
                     </div>
-                    <span className="text-[10px] font-black px-2.5 py-1 rounded-full bg-violet-600 text-white shadow-sm">
+                    <span className="text-[10px] font-black px-2.5 py-1 rounded-full bg-[#0B5A54] text-[#FFF9EE] shadow-sm">
                       লাইভ এআই
                     </span>
                   </div>
@@ -640,7 +610,7 @@ export default function LandingPage() {
                       'Candid vs Cynical পার্থক্য কী?',
                       'সংবিধানের ২৭ ও ২৯ অনুচ্ছেদের পার্থক্য কী?',
                       'কুষ্মাণ্ড ও অকালপক্ব বানান শুদ্ধ কেন?',
-                      'লাভ-ক্ষতির ১০ সেকেন্ড শর্টকাট সূত্র কী?',
+                      'লাভ-ক্ষতির দ্রুত সমাধান কৌশল কী?',
                     ].map((p, idx) => (
                       <button
                         key={idx}
@@ -648,7 +618,7 @@ export default function LandingPage() {
                           setCustomAiQuery(p);
                           handleAskLiveAi(p);
                         }}
-                        className="px-2.5 py-1 rounded-xl text-[11px] font-bold shrink-0 bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 transition cursor-pointer text-gray-700"
+                        className="px-2.5 py-1 rounded-xl text-[11px] font-bold shrink-0 bg-[#FAF8F3] hover:bg-[#FFF9EE] hover:text-[#0B5A54] border border-[#C5A880]/40 transition cursor-pointer text-[#1A2E2A]"
                       >
                         {p}
                       </button>
@@ -673,21 +643,21 @@ export default function LandingPage() {
                       onClick={() => handleAskLiveAi()}
                       disabled={!customAiQuery.trim()}
                       icon={<Send className="w-3.5 h-3.5" />}
-                      className="bg-indigo-600 hover:!bg-indigo-700 font-bold rounded-xl text-xs h-9 px-4 shrink-0 shadow-md shadow-indigo-600/25"
+                      className="bg-[#0B5A54] hover:!bg-[#0F766E] font-bold rounded-xl text-xs h-9 px-4 shrink-0 border-0"
                     >
                       জিজ্ঞাসা করুন
                     </Button>
                   </div>
 
                   {/* AI Response Display */}
-                  <div className="bg-slate-50 p-4 rounded-2xl border border-gray-200/80 mb-3 min-h-[120px] max-h-[220px] overflow-y-auto no-scrollbar">
+                  <div className="bg-[#FAF8F3] p-4 rounded-2xl border border-[#C5A880]/40 mb-3 min-h-[120px] max-h-[220px] overflow-y-auto no-scrollbar">
                     {aiLoading ? (
-                      <div className="flex items-center gap-2 text-xs text-indigo-700 font-semibold py-4 justify-center">
+                      <div className="flex items-center gap-2 text-xs text-[#0B5A54] font-semibold py-4 justify-center">
                         <SyncOutlined spin />
                         <span>{siteConfig.bot.name} নির্ভুল উত্তর তৈরি করছে...</span>
                       </div>
                     ) : (
-                      <div className="text-xs sm:text-sm text-gray-800 leading-relaxed font-normal whitespace-pre-wrap">
+                      <div className="text-xs sm:text-sm text-[#1A2E2A] leading-relaxed font-normal whitespace-pre-wrap">
                         {aiResponse}
                       </div>
                     )}
@@ -696,14 +666,14 @@ export default function LandingPage() {
                   <div className="flex items-center justify-between text-xs">
                     <button
                       onClick={() => handlePronounce(aiResponse.replace(/[#\*`_\[\]]/g, ' '))}
-                      className="text-gray-500 hover:text-indigo-600 flex items-center gap-1 font-semibold cursor-pointer"
+                      className="text-[#1A2E2A]/70 hover:text-[#0B5A54] flex items-center gap-1 font-semibold cursor-pointer"
                     >
                       <Volume2 className="w-3.5 h-3.5" />
                       <span>উত্তর শুনুন</span>
                     </button>
                     <button
                       onClick={triggerAIMentor}
-                      className="text-indigo-700 font-bold hover:underline cursor-pointer"
+                      className="text-[#0B5A54] font-bold hover:underline cursor-pointer"
                     >
                       পূর্ণাঙ্গ চ্যাট উইন্ডো খুলুন &rarr;
                     </button>
@@ -779,25 +749,25 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 5. INTERACTIVE 5-MINUTE DAILY HABIT & EXAM CALCULATOR */}
-      <section className="py-16 md:py-24 bg-emerald-50 text-slate-900 relative overflow-hidden border-b border-gray-200">
+      {/* 5. INTERACTIVE 5-MINUTE DAILY HABIT (Flat Cream/Teal/Gold) */}
+      <section className="py-12 md:py-16 bg-[#FFF9EE] text-[#1A2E2A] relative overflow-hidden border-b border-[#C5A880]/40">
         <div className="max-w-5xl mx-auto px-4 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center max-w-2xl mx-auto mb-10"
+            className="text-center max-w-2xl mx-auto mb-8"
           >
-            <h2 className="text-2xl sm:text-4xl font-black text-slate-900 mb-2 tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-black text-[#1A2E2A] mb-2 tracking-tight">
               সকাল, দুপুর, রাত — তিন ধাপে ছোট রিভিশন
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 font-normal">
+            <p className="text-xs sm:text-sm text-[#1A2E2A]/75 font-normal">
               পরীক্ষা বেছে নিলে নিচের তিন ধাপের কাজ বদলে যাবে।
             </p>
           </motion.div>
 
           {/* Interactive Exam Selector Tabs */}
-          <div className="flex items-center justify-center gap-2 mb-10">
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
             {[
               { id: 'bcs', label: 'বিসিএস প্রিলিমিনারি' },
               { id: 'bank', label: 'বাংলাদেশ ব্যাংক ও ৮ ব্যাংক' },
@@ -808,8 +778,8 @@ export default function LandingPage() {
                 onClick={() => setSelectedTargetExam(tab.id as any)}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   selectedTargetExam === tab.id
-                    ? 'bg-emerald-700 text-white font-black shadow-md shadow-emerald-600/25 scale-105'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:border-emerald-300 hover:text-emerald-700 shadow-sm'
+                    ? 'bg-[#0B5A54] text-[#FFF9EE] font-black shadow-sm'
+                    : 'bg-white text-[#1A2E2A] border border-[#C5A880]/60 hover:border-[#0B5A54] hover:text-[#0B5A54]'
                 }`}
               >
                 {tab.label}
@@ -824,22 +794,22 @@ export default function LandingPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="bg-white border border-amber-200 p-6 rounded-3xl shadow-sm relative"
+              className="bg-white border border-[#C5A880]/50 p-6 rounded-2xl shadow-xs relative"
             >
-              <div className="w-10 h-10 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold mb-4 border border-amber-200">
+              <div className="w-10 h-10 rounded-xl bg-[#FAF8F3] text-[#0B5A54] flex items-center justify-center font-bold mb-4 border border-[#C5A880]/60">
                 <Clock className="w-5 h-5" />
               </div>
-              <span className="text-[11px] font-black uppercase tracking-wider text-amber-700 block mb-1">
+              <span className="text-[11px] font-black uppercase tracking-wider text-[#0B5A54] block mb-1">
                 সকাল ৮:০০ • ঘুম থেকে উঠে
               </span>
-              <h3 className="font-black text-base text-slate-900 mb-2">
+              <h3 className="font-black text-base text-[#1A2E2A] mb-2">
                 {selectedTargetExam === 'bcs'
                   ? '৩টি বিসিএস ভোকাব ও সম্পাদকীয় শব্দ (২ মিনিট)'
                   : selectedTargetExam === 'bank'
                   ? '৪টি হাই-ফ্রিকোয়েন্সি ব্যাংক ভোকাব (২ মিনিট)'
                   : '৩টি বাংলা প্রমিত বানান ও বাগধারা (২ মিনিট)'}
               </h3>
-              <p className="text-xs text-slate-600 leading-relaxed font-normal m-0">
+              <p className="text-xs text-[#1A2E2A]/75 leading-relaxed font-normal m-0">
                 নাস্তার টেবিলে বা বাসে বসে ৩টি সম্পাদকীয় ভোকাব ও ব্যাকরণ ট্র্যাপ পড়ে নিন। কোনো ভারী বই খোলার প্রয়োজন নেই।
               </p>
             </motion.div>
@@ -850,23 +820,23 @@ export default function LandingPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
-              className="bg-white border border-emerald-200 p-6 rounded-3xl shadow-sm relative"
+              className="bg-white border border-[#C5A880]/50 p-6 rounded-2xl shadow-xs relative"
             >
-              <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold mb-4 border border-emerald-200">
+              <div className="w-10 h-10 rounded-xl bg-[#FAF8F3] text-[#0B5A54] flex items-center justify-center font-bold mb-4 border border-[#C5A880]/60">
                 <Target className="w-5 h-5" />
               </div>
-              <span className="text-[11px] font-black uppercase tracking-wider text-emerald-700 block mb-1">
+              <span className="text-[11px] font-black uppercase tracking-wider text-[#0B5A54] block mb-1">
                 দুপুর ২:০০ • লাঞ্চ ব্রেকে
               </span>
-              <h3 className="font-black text-base text-slate-900 mb-2">
+              <h3 className="font-black text-base text-[#1A2E2A] mb-2">
                 {selectedTargetExam === 'bcs'
                   ? '৩টি বিসিএস ব্যাকরণ ও জিকে MCQ (২ মিনিট)'
                   : selectedTargetExam === 'bank'
-                  ? '৩টি ম্যাথ শর্টকাট ও ক্রিটিক্যাল রিজনিং (২ মিনিট)'
+                  ? '৩টি গণিত কৌশল ও ক্রিটিক্যাল রিজনিং (২ মিনিট)'
                   : '৩টি প্রাইমারি বিগত প্রশ্ন ও প্যাডাগজি (২ মিনিট)'}
               </h3>
-              <p className="text-xs text-slate-600 leading-relaxed font-normal m-0">
-                সহপাঠীদের সাথে ভোটে অংশ নিন, তৎক্ষণাৎ ভোট পার্সেন্টেজ দেখুন এবং ভেরিফায়েড ব্যাখ্যা পড়ে নিয়মটি আয়ত্ত করুন।
+              <p className="text-xs text-[#1A2E2A]/75 leading-relaxed font-normal m-0">
+                সহপাঠীদের সাথে অনুশীলনে অংশ নিন, তৎক্ষণাৎ সঠিক উত্তর দেখুন এবং ব্যাখ্যা পড়ে নিয়মটি আয়ত্ত করুন।
               </p>
             </motion.div>
 
@@ -876,16 +846,16 @@ export default function LandingPage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
-              className="bg-white border border-teal-200 p-6 rounded-3xl shadow-sm relative"
+              className="bg-white border border-[#C5A880]/50 p-6 rounded-2xl shadow-xs relative"
             >
-              <div className="w-10 h-10 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold mb-4 border border-teal-200">
+              <div className="w-10 h-10 rounded-xl bg-[#FAF8F3] text-[#0B5A54] flex items-center justify-center font-bold mb-4 border border-[#C5A880]/60">
                 <RotateCcw className="w-5 h-5" />
               </div>
-              <span className="text-[11px] font-black uppercase tracking-wider text-teal-700 block mb-1">
+              <span className="text-[11px] font-black uppercase tracking-wider text-[#0B5A54] block mb-1">
                 রাত ১০:০০ • ঘুমানোর আগে
               </span>
-              <h3 className="font-black text-base text-slate-900 mb-2">ভুলের খাতা ও রিভিশন (১ মিনিট)</h3>
-              <p className="text-xs text-slate-600 leading-relaxed font-normal m-0">
+              <h3 className="font-black text-base text-[#1A2E2A] mb-2">ভুলের খাতা ও রিভিশন (১ মিনিট)</h3>
+              <p className="text-xs text-[#1A2E2A]/75 leading-relaxed font-normal m-0">
                 আজকের দিনের যে প্রশ্নে খটকা লেগেছিল তা ১ নজরে দেখে নিশ্চিন্তে ঘুমান। আপনার ব্রেন রাতে তা স্মৃতিতে সাজিয়ে নেবে।
               </p>
             </motion.div>
@@ -893,242 +863,115 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 5. UNIFIED FREE TOOLS & PLATFORM FEATURES */}
-      <section className="py-16 md:py-24 max-w-6xl mx-auto px-4">
+      {/* 6. UNIFIED TOOLS (Max 6 items, single 3x2 grid, same light family) */}
+      <section className="py-12 md:py-16 max-w-6xl mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center max-w-2xl mx-auto mb-10"
+          className="text-center max-w-2xl mx-auto mb-8"
         >
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 mb-2 tracking-tight">
-            প্রস্তুতির প্রতিটি ধাপের ফ্রি টুলস
+          <h2 className="text-2xl sm:text-4xl font-black text-[#1A2E2A] mb-2 tracking-tight">
+            প্রস্তুতির প্রতিটি ধাপের টুলস
           </h2>
-          <p className="text-sm text-slate-600 m-0">
-            প্রতিদিনের অনুশীলন, রিভিশন ও পরীক্ষার প্রস্তুতির সব টুল এক জায়গায় — সম্পূর্ণ ফ্রি।
+          <p className="text-sm text-[#1A2E2A]/75 m-0">
+            মূল অনুশীলন সবার জন্য ফ্রি — প্রগ্রেস, স্ট্রিক ও নোটবুক সেভ করতে ফ্রি অ্যাকাউন্ট প্রয়োজন।
           </p>
         </motion.div>
 
-        {/* Quick-launch strip for daily study utilities */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {[
-            { href: '/daily-capsule', title: 'ডেইলি ক্যাপসুল', sub: '৫ ভোকাব + ৫ কুইজ' },
-            { href: '/panic-sheet', title: 'প্যানিক শিট', sub: 'শেষ মুহূর্তের ৫০ শব্দ' },
-            { href: '/planner', title: 'প্ল্যানার', sub: 'দৈনিক রুটিন ও স্ট্রিক' },
-            { href: '/mock-test', title: 'প্র্যাকটিস মক', sub: '৫০ প্রশ্ন · ৫০ মিনিট' },
-            { href: '/focus-writing', title: 'ফোকাস রাইটিং', sub: '৩৮ টপিক · ব্যাংক রিটেন' },
-          ].map((t) => (
-            <Link
-              key={t.href}
-              href={t.href}
-              className="block bg-cream rounded-2xl border border-line p-4 hover:border-primary transition"
-            >
-              <span className="block text-sm font-black text-slate-900">{t.title}</span>
-              <span className="block text-xs text-slate-600 mt-1">{t.sub}</span>
-              <span className="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-primary">
-                খুলুন <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Feature 1 */}
-          <motion.div
-            whileHover={{ y: -6 }}
-            className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs flex flex-col justify-between"
-          >
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-emerald-700 text-white flex items-center justify-center mb-4 shadow-sm">
-                <Play className="w-6 h-6" />
-              </div>
-              <h3 className="font-black text-lg text-slate-900 mb-2">প্রস্তুতি ক্যাপসুল ফিড</h3>
-              <p className="text-xs text-gray-600 leading-relaxed font-normal">
-                একটানা স্ক্রলের বদলে ছোট ছোট সাধারণ কার্ড। সম্পাদকীয় শব্দ, বিসিএস ব্যাকরণের ট্র্যাপ আর প্রতিদিনের কুইজ।
-              </p>
-            </div>
-            <Link href="/feed" className="mt-5 block">
-              <span className="text-xs font-black text-emerald-700 hover:text-emerald-800 flex items-center gap-1">
-                ফিড এক্সপ্লোর করুন <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
-          </motion.div>
-
-          {/* Feature 2 */}
-          <motion.div
-            whileHover={{ y: -6 }}
-            className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs flex flex-col justify-between"
-          >
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center mb-4 shadow-sm">
-                <BookOpen className="w-6 h-6" />
-              </div>
-              <h3 className="font-black text-lg text-slate-900 mb-2">স্টাডি নোটবুক ও রিভিশন শিট</h3>
-              <p className="text-xs text-gray-600 leading-relaxed font-normal">
-                যেকোনো শব্দ, বাগধারা, ব্যাকরণ রুল ও প্রশ্ন সাবজেক্ট অনুযায়ী মনে রাখার কৌশলসহ সেভ করুন এবং পরীক্ষার আগে প্রিন্ট করুন।
-              </p>
-            </div>
-            <Link href="/notebook" className="mt-5 block">
-              <span className="text-xs font-black text-emerald-700 hover:text-emerald-800 flex items-center gap-1">
-                নোটবুক খুলুন <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
-          </motion.div>
-
-          {/* Feature 3 */}
-          <motion.div
-            whileHover={{ y: -6 }}
-            className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs flex flex-col justify-between"
-          >
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center mb-4 shadow-sm">
-                <Bot className="w-6 h-6" />
-              </div>
-              <h3 className="font-black text-lg text-slate-900 mb-2">Owl AI-কে জিজ্ঞেস করুন</h3>
-              <p className="text-xs text-gray-600 leading-relaxed font-normal">
-                সাধারণ জ্ঞান, সংবিধান, মুক্তিযুদ্ধ, বাংলা প্রমিত বানান (কুষ্মাণ্ড, অকালপক্ব), ইংরেজি ও গণিত যে কোনো বিষয়ে টু-দ্য-পয়েন্ট ব্যাখ্যা।
-              </p>
-            </div>
-            <button onClick={triggerAIMentor} className="mt-5 text-left cursor-pointer">
-              <span className="text-xs font-black text-indigo-700 hover:text-indigo-800 flex items-center gap-1">
-                Owl AI-কে জিজ্ঞেস করুন <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </button>
-          </motion.div>
-
-          {/* Feature 4 */}
-          <motion.div
-            whileHover={{ y: -6 }}
-            className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs flex flex-col justify-between"
-          >
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center mb-4 shadow-sm">
-                <BookmarkCheck className="w-6 h-6" />
-              </div>
-              <h3 className="font-black text-lg text-slate-900 mb-2">প্রমিত বাগধারা কোষ</h3>
-              <p className="text-xs text-gray-600 leading-relaxed font-normal">
-                ণ-ত্ব/ষ-ত্ব বিধান অনুযায়ী প্রমিত বানান শুদ্ধিকরণ, এবং বিগত বিসিএস/ব্যাংক পরীক্ষার আসল ট্যাগ।
-              </p>
-            </div>
-            <Link href="/bangla/baghdhara" className="mt-5 block">
-              <span className="text-xs font-black text-rose-700 hover:text-rose-800 flex items-center gap-1">
-                বাগধারা ডিরেক্টরি <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
-          </motion.div>
-
-          {/* Feature: Bengali Word Origin */}
-          <motion.div
-            whileHover={{ y: -6 }}
-            className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs flex flex-col justify-between"
-          >
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-cyan-700 text-white flex items-center justify-center mb-4 shadow-sm">
-                <Globe className="w-6 h-6" />
-              </div>
-              <Tag color="cyan" style={{ color: '#0e7490', backgroundColor: '#ecfeff', borderColor: '#a5f3fc' }} className="font-bold text-[10px] rounded-md mb-2">
-                শব্দতত্ত্ব ও ব্যুৎপত্তি
-              </Tag>
-              <h3 className="font-black text-lg text-slate-900 mb-2">বাংলা শব্দ উৎস (কোন দেশি শব্দ)</h3>
-              <p className="text-xs text-gray-600 leading-relaxed font-normal">
-                পর্তুগিজ, আরবি, ফারসি, তুর্কি, ওলন্দাজ, ফরাসি, তৎসম ও তদ্ভব শব্দের উৎস ও বিগত বিসিএস-ব্যাংক পরীক্ষার অথেনটিক প্রশ্নব্যাংক।
-              </p>
-            </div>
-            <Link href="/bangla/shobdo" className="mt-5 block">
-              <span className="text-xs font-black text-cyan-700 hover:text-cyan-800 flex items-center gap-1">
-                শব্দ উৎস ডিরেক্টরি <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
-          </motion.div>
-
-          {/* Feature 5 */}
-          <motion.div
-            whileHover={{ y: -6 }}
-            className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs flex flex-col justify-between"
-          >
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center mb-4 shadow-sm">
-                <Flame className="w-6 h-6" />
-              </div>
-              <h3 className="font-black text-lg text-slate-900 mb-2">সার্ভাইভার ক্যাম্পেইন</h3>
-              <p className="text-xs text-gray-600 leading-relaxed font-normal">
-                ৩টি লাইফলাইন নিয়ে আসল পরীক্ষার চাপ ও নেগেটিভ মার্কিং সামলানোর যুদ্ধ। কম সময়ে নির্ভুল উত্তর দেওয়ার মানসিক দৃঢ়তা গড়ুন।
-              </p>
-            </div>
-            <Link href="/campaign" className="mt-5 block">
-              <span className="text-xs font-black text-amber-700 hover:text-amber-800 flex items-center gap-1">
-                ক্যাম্পেইনে অংশ নিন <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
-          </motion.div>
-
-          {/* Feature 6 */}
-          <motion.div
-            whileHover={{ y: -6 }}
-            className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs flex flex-col justify-between"
-          >
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center mb-4 shadow-sm">
-                <RotateCcw className="w-6 h-6" />
-              </div>
-              <h3 className="font-black text-lg text-slate-900 mb-2">ভুলের খাতা ও SM-2 কার্ড</h3>
-              <p className="text-xs text-gray-600 leading-relaxed font-normal">
-                কুইজে যেসব প্রশ্নে ভুল হয় তা স্বয়ংক্রিয়ভাবে সংরক্ষিত থাকে এবং নির্দিষ্ট সময় পর পর রিভিশনে এসে তথ্য স্মৃতিতে স্থায়ী করে।
-              </p>
-            </div>
-            <Link href="/flashcards" className="mt-5 block">
-              <span className="text-xs font-black text-blue-700 hover:text-blue-800 flex items-center gap-1">
-                রিভিশন কার্ড প্র্যাকটিস <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
-          </motion.div>
-
-          {/* Feature 7: Pomodoro Focus Timer */}
-          <motion.div
-            whileHover={{ y: -6 }}
-            className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs flex flex-col justify-between"
-          >
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-teal-600 text-white flex items-center justify-center mb-4 shadow-sm">
-                <Clock className="w-6 h-6 text-white" />
-              </div>
-              <h3 className="font-black text-lg text-slate-900 mb-2">পোমোডোরো ফোকাস টাইমার</h3>
-              <p className="text-xs text-gray-600 leading-relaxed font-normal">
-                কাস্টমাইজেবল ব্যাকগ্রাউন্ড, অটো ফুলস্ক্রিন, বাংলা-ইংরেজি ভাষা পরিবর্তন এবং দিনভিত্তিক পড়ার ঘণ্টা ও মিনিটের নির্ভরযোগ্য অ্যানালিটিক্স।
-              </p>
-            </div>
-            <Link href="/pomodoro" className="mt-5 block">
-              <span className="text-xs font-black text-emerald-700 hover:text-emerald-800 flex items-center gap-1">
-                ফোকাস টাইমার খুলুন <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
-          </motion.div>
+            {
+              href: '/feed',
+              icon: Play,
+              title: 'প্রস্তুতি ক্যাপসুল ফিড',
+              desc: 'একটানা স্ক্রলের বদলে ছোট ছোট কার্ডে সম্পাদকীয় শব্দ, ব্যাকরণ নিয়ম ও প্রতিদিনের কুইজ।',
+              cta: 'ফিড এক্সপ্লোর করুন',
+            },
+            {
+              href: '/daily-capsule',
+              icon: Zap,
+              title: 'ডেইলি ক্যাপসুল',
+              desc: 'প্রতিদিন ৫টি নির্বাচিত শব্দ ও ৫টি কুইজ — গেস্ট হিসেবেই সরাসরি অনুশীলন শুরু করা যায়।',
+              cta: 'ক্যাপসুল খুলুন',
+            },
+            {
+              href: '/bangla/baghdhara',
+              icon: BookmarkCheck,
+              title: 'প্রমিত বাগধারা ও শব্দতত্ত্ব',
+              desc: 'ণ-ত্ব/ষ-ত্ব বিধান অনুযায়ী প্রমিত বানান শুদ্ধিকরণ এবং বিগত বিসিএস/ব্যাংক পরীক্ষার প্রশ্ন।',
+              cta: 'বাগধারা ডিরেক্টরি',
+            },
+            {
+              href: '/focus-writing',
+              icon: BookOpen,
+              title: 'ফোকাস রাইটিং ও ডাটা ভল্ট',
+              desc: 'ব্যাংক ও বিসিএস লিখিত পরীক্ষার জন্য ৩৮টি গুরুত্বপূর্ণ টপিক ও যাচাইকৃত তথ্য-উপাত্ত।',
+              cta: 'রাইটিং ভল্ট দেখুন',
+            },
+            {
+              href: '/flashcards',
+              icon: RotateCcw,
+              title: 'ভুলের খাতা ও SM-2 কার্ড',
+              desc: 'কুইজে ভুল হওয়া প্রশ্ন নির্দিষ্ট সময় পর পর রিভিশনে এসে তথ্য স্মৃতিতে স্থায়ী করতে সাহায্য করে।',
+              cta: 'রিভিশন কার্ড প্র্যাকটিস',
+            },
+            {
+              href: '/pomodoro',
+              icon: Clock,
+              title: 'পোমোডোরো ফোকাস টাইমার',
+              desc: 'কাস্টমাইজেবল ব্যাকগ্রাউন্ড, অটো ফুলস্ক্রিন ও পড়ার ঘণ্টা-মিনিটের নির্ভরযোগ্য অ্যানালিটিক্স।',
+              cta: 'ফোকাস টাইমার খুলুন',
+            },
+          ].map((tool) => {
+            const IconComp = tool.icon;
+            return (
+              <Link
+                key={tool.href}
+                href={tool.href}
+                className="bg-white p-6 rounded-2xl border border-[#C5A880]/50 hover:border-[#0B5A54] shadow-2xs flex flex-col justify-between no-underline transition-colors"
+              >
+                <div>
+                  <div className="w-11 h-11 rounded-xl bg-[#0B5A54] text-[#FFF9EE] flex items-center justify-center mb-4">
+                    <IconComp className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-black text-lg text-[#1A2E2A] mb-2">{tool.title}</h3>
+                  <p className="text-xs text-[#1A2E2A]/75 leading-relaxed font-normal m-0">
+                    {tool.desc}
+                  </p>
+                </div>
+                <span className="mt-5 text-xs font-black text-[#0B5A54] flex items-center gap-1">
+                  {tool.cta} <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
       {/* 7. COVERED COMPETITIVE EXAMS */}
-      <section className="bg-slate-100/80 border-y border-gray-200 py-14">
+      <section className="bg-[#FFF9EE] border-y border-[#C5A880]/40 py-10">
         <div className="max-w-5xl mx-auto px-4 text-center">
-          <span className="text-xs font-bold text-slate-600 block mb-2">
+          <span className="text-xs font-bold text-[#0B5A54] block mb-2">
             লক্ষ্য পরীক্ষা
           </span>
-          <h3 className="text-xl sm:text-2xl font-black text-slate-900 mb-6">
+          <h3 className="text-xl sm:text-2xl font-black text-[#1A2E2A] mb-6">
             যেসব নিয়োগ পরীক্ষার জন্য {siteConfig.nameBn} ডিজাইন করা হয়েছে
           </h3>
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
             {[
               'বিসিএস প্রিলিমিনারি ও লিখিত',
               'বাংলাদেশ ব্যাংক সহকারী পরিচালক (AD)',
-              'সমন্বিত ৮ ও ১০ ব্যাংক অফিসার / সিনিয়র অফিসার',
+              'সমন্বিত ৮ ব্যাংক অফিসার / সিনিয়র অফিসার',
               'প্রাথমিক বিদ্যালয় সহকারী শিক্ষক নিয়োগ (DPE)',
               'এনটিআরসিএ (NTRCA) শিক্ষক নিবন্ধন',
               'পিএসসি নন-ক্যাডার ও মন্ত্রণালয় পদ',
             ].map((exam, idx) => (
               <span
                 key={idx}
-                className="bg-white border border-gray-200 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-slate-800 shadow-2xs flex items-center gap-2"
+                className="bg-white border border-[#C5A880]/50 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-[#1A2E2A] shadow-2xs flex items-center gap-2"
               >
-                <ShieldCheck className="w-4 h-4 text-emerald-700" />
+                <ShieldCheck className="w-4 h-4 text-[#0B5A54]" />
                 <span>{exam}</span>
               </span>
             ))}
@@ -1137,39 +980,30 @@ export default function LandingPage() {
       </section>
 
       {/* 8. CALL TO ACTION FINALE */}
-      <section className="py-16 md:py-24 max-w-5xl mx-auto px-4">
-        <div className="bg-emerald-50 border border-emerald-200 text-slate-900 rounded-3xl p-8 sm:p-14 shadow-sm relative overflow-hidden text-center">
+      <section className="py-10 md:py-14 max-w-5xl mx-auto px-4">
+        <div className="bg-[#FFF9EE] border border-[#C5A880]/70 text-[#1A2E2A] rounded-3xl p-8 sm:p-12 shadow-sm relative overflow-hidden text-center">
           <div className="relative z-10 max-w-2xl mx-auto">
-            <h2 className="text-2xl sm:text-4xl font-black text-slate-900 mb-4 tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-4xl font-black text-[#1A2E2A] mb-4 tracking-tight leading-tight">
               আজকের ১০ দিয়ে শুরু করুন
             </h2>
-            <p className="text-xs sm:text-base text-slate-600 font-normal mb-8 leading-relaxed">
+            <p className="text-xs sm:text-base text-[#1A2E2A]/80 font-normal mb-8 leading-relaxed">
               প্রতিদিন ১০টি যাচাই করা প্রশ্ন — ৫ মিনিট লাগে, গেস্ট হিসেবেই ফ্রি অনুশীলন করা যায়। ফ্রি অ্যাকাউন্টে লগইন করলে আপনার স্কোর ও স্ট্রিক সংরক্ষিত থাকে।
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <Link href="/feed">
-                <Button
-                  type="primary"
-                  size="large"
-                  icon={<PlayCircleFilled className="text-amber-300" />}
-                  className="bg-emerald-500 hover:!bg-emerald-400 !text-slate-950 font-black rounded-2xl h-13 px-8 text-sm sm:text-base border-0 shadow-xl"
-                >
-                  ফিডে প্রবেশ করুন
-                </Button>
+              <Link
+                href="/daily-10"
+                className="min-h-[48px] px-8 py-3 rounded-2xl bg-[#0B5A54] hover:bg-[#0F766E] text-[#FFF9EE] font-black text-sm sm:text-base inline-flex items-center gap-2 no-underline transition-colors shadow-sm"
+              >
+                <PlayCircleFilled className="text-[#FFF9EE]" aria-hidden="true" />
+                <span>আজকের ১০ শুরু করুন</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
-              <Link href="/profile">
-                <Button
-                  size="large"
-                  className="bg-white hover:!bg-emerald-50 !text-emerald-900 font-bold rounded-2xl h-13 px-6 text-sm sm:text-base border-emerald-200 shadow-sm"
-                >
-                  আমার প্রোফাইল সেট করুন
-                </Button>
+              <Link
+                href="/prepare"
+                className="min-h-[48px] px-6 py-3 rounded-2xl bg-white hover:bg-[#FAF8F3] text-[#1A2E2A] font-bold text-sm sm:text-base border border-[#C5A880]/70 inline-flex items-center gap-2 no-underline transition-colors"
+              >
+                <span>সব পরীক্ষার প্রস্তুতি দেখুন</span>
               </Link>
-              <div className="w-full text-center">
-                <Link href="/prepare" className="text-sm font-bold text-emerald-700 hover:text-emerald-900 underline underline-offset-4">
-                  সব পরীক্ষার এক জায়গায় প্রস্তুতি দেখুন →
-                </Link>
-              </div>
             </div>
           </div>
         </div>

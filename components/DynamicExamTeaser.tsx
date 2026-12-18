@@ -22,6 +22,7 @@ import {
   SUBJECT_LABEL_MAP,
   getDailyFeaturedIndex,
   getDhakaDateStr,
+  pickDiverseSliderConcepts,
   validatePublicTrick,
 } from '../lib/exam-tricks/helpers';
 import { AUDITED_EXAM_TRICKS, TOP_6_FALLBACK_TRICKS } from '../lib/exam-tricks/seed-data';
@@ -56,6 +57,8 @@ export default function DynamicExamTeaser() {
   const [answersById, setAnswersById] = useState<Record<string, number>>({});
   const [savedIds, setSavedIds] = useState<Record<string, boolean>>({});
   const [savingId, setSavingId] = useState<string | null>(null);
+  const [guestSaveConcept, setGuestSaveConcept] = useState<ExamTrickDTO | null>(null);
+  const autoSavedRef = useRef<boolean>(false);
 
   const touchStartXRef = useRef<number | null>(null);
 
@@ -107,20 +110,11 @@ export default function DynamicExamTeaser() {
     };
   }, []);
 
-  // Build ordered slider concepts: today's concept first, followed by next concepts
-  const sliderConcepts = useMemo(() => {
-    if (concepts.length === 0) return [];
-    const startIdx = Math.max(
-      0,
-      concepts.findIndex((c) => c.id === featuredId)
-    );
-    const ordered: ExamTrickDTO[] = [];
-    const limit = Math.min(MAX_SLIDER_CONCEPTS, concepts.length);
-    for (let i = 0; i < limit; i++) {
-      ordered.push(concepts[(startIdx + i) % concepts.length]);
-    }
-    return ordered;
-  }, [concepts, featuredId]);
+  // Build ordered slider concepts: today's concept first, then 1 from each remaining subject (5 subjects total)
+  const sliderConcepts = useMemo(
+    () => pickDiverseSliderConcepts(concepts, featuredId, MAX_SLIDER_CONCEPTS),
+    [concepts, featuredId]
+  );
 
   // Last slide is the CTA slide to /concept-lab
   const totalSlides = sliderConcepts.length + 1;
@@ -160,14 +154,7 @@ export default function DynamicExamTeaser() {
     setAnswersById((prev) => ({ ...prev, [conceptId]: optionIdx }));
   };
 
-  const handleSaveConcept = async (concept: ExamTrickDTO) => {
-    const callbackPath = `/concept-lab?concept=${encodeURIComponent(concept.id)}`;
-    if (sessionStatus !== 'authenticated') {
-      toast.info('নোটবুকে সেভ করতে অনুগ্রহ করে লগইন করুন');
-      router.push(`/login?callbackUrl=${encodeURIComponent(callbackPath)}`);
-      return;
-    }
-
+  const persistConceptToNotebook = async (concept: ExamTrickDTO) => {
     setSavingId(concept.id);
     try {
       const res = await fetch('/api/user/notebook', {
@@ -186,18 +173,58 @@ export default function DynamicExamTeaser() {
         }),
       });
       if (res.status === 401) {
-        toast.info('নোটবুকে সেভ করতে অনুগ্রহ করে লগইন করুন');
-        router.push(`/login?callbackUrl=${encodeURIComponent(callbackPath)}`);
+        try {
+          sessionStorage.setItem('owl-pending-concept-save', concept.id);
+        } catch {
+          /* ignore */
+        }
+        setGuestSaveConcept(concept);
         return;
       }
       if (!res.ok) throw new Error('Save failed');
       setSavedIds((prev) => ({ ...prev, [concept.id]: true }));
+      try {
+        sessionStorage.removeItem('owl-pending-concept-save');
+      } catch {
+        /* ignore */
+      }
       toast.success('কনসেপ্টটি আপনার স্টাডি নোটবুকে সেভ হয়েছে');
     } catch {
       toast.error('সেভ করা যায়নি, অনুগ্রহ করে আবার চেষ্টা করুন');
     } finally {
       setSavingId(null);
     }
+  };
+
+  useEffect(() => {
+    if (sessionStatus !== 'authenticated' || autoSavedRef.current || concepts.length === 0) return;
+    let targetId: string | null = null;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      targetId = params.get('pendingSave') || sessionStorage.getItem('owl-pending-concept-save');
+    } catch {
+      return;
+    }
+    if (!targetId) return;
+    const match = concepts.find((c) => c.id === targetId);
+    if (!match) return;
+    autoSavedRef.current = true;
+    const idx = sliderConcepts.findIndex((c) => c.id === match.id);
+    if (idx >= 0) setSlideIndex(idx);
+    persistConceptToNotebook(match);
+  }, [sessionStatus, concepts, sliderConcepts]);
+
+  const handleSaveConcept = async (concept: ExamTrickDTO) => {
+    if (sessionStatus !== 'authenticated') {
+      try {
+        sessionStorage.setItem('owl-pending-concept-save', concept.id);
+      } catch {
+        /* ignore */
+      }
+      setGuestSaveConcept(concept);
+      return;
+    }
+    await persistConceptToNotebook(concept);
   };
 
   return (
@@ -423,15 +450,17 @@ export default function DynamicExamTeaser() {
 
         {/* Slider Controls + Primary/Secondary CTA Row */}
         <div className="pt-3 border-t border-[#C5A880]/45 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          {/* Primary & Secondary CTAs */}
+          {/* Primary & Secondary CTAs (hide primary on final CTA slide to avoid duplicate button) */}
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link
-              href="/concept-lab"
-              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0B5A54] hover:bg-[#0F766E] text-[#FFF9EE] text-sm font-bold inline-flex items-center gap-2 no-underline transition-colors motion-reduce:transition-none"
-            >
-              <span>সব কনসেপ্ট দেখুন</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
+            {!isCtaSlide && (
+              <Link
+                href="/concept-lab"
+                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0B5A54] hover:bg-[#0F766E] text-[#FFF9EE] text-sm font-bold inline-flex items-center gap-2 no-underline transition-colors motion-reduce:transition-none"
+              >
+                <span>সব কনসেপ্ট দেখুন</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            )}
 
             <Link
               href="/daily-10"
@@ -442,7 +471,7 @@ export default function DynamicExamTeaser() {
           </div>
 
           {/* Manual Slider Arrows + Dots */}
-          <div className="flex items-center justify-between sm:justify-end gap-2">
+          <div className="flex items-center justify-between sm:justify-end gap-1.5">
             <button
               type="button"
               onClick={() => goToSlide(slideIndex - 1)}
@@ -452,7 +481,7 @@ export default function DynamicExamTeaser() {
               <ChevronLeft className="w-4 h-4" />
             </button>
 
-            <div className="flex items-center gap-1.5" role="tablist" aria-label="কনসেপ্ট স্লাইড">
+            <div className="flex items-center gap-0.5" role="tablist" aria-label="কনসেপ্ট স্লাইড">
               {Array.from({ length: totalSlides }).map((_, i) => {
                 const active = i === slideIndex;
                 return (
@@ -463,7 +492,7 @@ export default function DynamicExamTeaser() {
                     aria-selected={active}
                     aria-label={`স্লাইড ${toBnDigits(i + 1)}`}
                     onClick={() => goToSlide(i)}
-                    className={`min-h-[44px] px-1 inline-flex items-center justify-center bg-transparent border-0 cursor-pointer`}
+                    className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center bg-transparent border-0 cursor-pointer"
                   >
                     <span
                       className={`block h-2 rounded-full transition-all motion-reduce:transition-none ${
@@ -486,6 +515,50 @@ export default function DynamicExamTeaser() {
           </div>
         </div>
       </div>
+
+      {/* Inline Guest Save Modal (keeps visitor in place without forced redirect) */}
+      {guestSaveConcept && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="guest-save-dialog-title"
+          className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4"
+          onClick={() => setGuestSaveConcept(null)}
+        >
+          <div
+            className="bg-[#FFF9EE] border border-[#C5A880] rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl text-[#1A2E2A]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <p className="text-xs font-bold text-[#0B5A54] mb-1">নোটবুকে সংরক্ষণ</p>
+            <h3 id="guest-save-dialog-title" className="text-lg font-extrabold text-[#1A2E2A] mb-2">
+              নোটবুকে সেভ করতে ফ্রি অ্যাকাউন্টে লগইন করুন
+            </h3>
+            <p className="text-xs sm:text-sm text-[#1A2E2A]/80 leading-relaxed mb-4">
+              অনুশীলন ও কুইজ সবার জন্য ফ্রি। শুধুমাত্র আপনার ব্যক্তিগত নোটবুকে{' '}
+              <strong>“{guestSaveConcept.titleBn}”</strong> সংরক্ষণ করতে লগইন প্রয়োজন — লগইন শেষে স্বয়ংক্রিয়ভাবে সেভ হয়ে যাবে।
+            </p>
+            <div className="flex flex-wrap items-center justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setGuestSaveConcept(null)}
+                className="min-h-[44px] px-4 py-2 rounded-xl bg-white hover:bg-stone-50 text-[#1A2E2A] border border-[#C5A880]/70 text-xs sm:text-sm font-bold cursor-pointer"
+              >
+                পরে সেভ করব
+              </button>
+              <Link
+                href={`/login?callbackUrl=${encodeURIComponent(
+                  `/concept-lab?concept=${encodeURIComponent(guestSaveConcept.id)}&pendingSave=${encodeURIComponent(
+                    guestSaveConcept.id
+                  )}`
+                )}`}
+                className="min-h-[44px] px-5 py-2 rounded-xl bg-[#0B5A54] hover:bg-[#0F766E] text-[#FFF9EE] text-xs sm:text-sm font-bold inline-flex items-center no-underline"
+              >
+                লগইন করে সেভ করুন
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

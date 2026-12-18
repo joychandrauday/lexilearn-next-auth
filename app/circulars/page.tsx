@@ -46,11 +46,18 @@ export default async function CircularsPage({
   await connectDb();
   await closeExpiredCirculars();
 
+  const allOpenDocs = await Circular.find({ status: { $in: ['open', 'exam'] } }).lean();
+  const categoryCounts: Record<string, number> = { all: allOpenDocs.length };
+  for (const d of allOpenDocs as any[]) {
+    if (d.category) {
+      categoryCounts[d.category] = (categoryCounts[d.category] || 0) + 1;
+    }
+  }
+
   const filter: any = { status: { $in: ['open', 'exam'] } };
   if (category !== 'all') filter.category = category;
 
   const docs = await Circular.find(filter).lean();
-  const totalDocs = await Circular.countDocuments({});
   const circulars = (docs as any[])
     .map((d) => ({ ...d, daysLeft: daysLeftFrom(d.deadline), examDaysLeft: daysLeftFrom(d.examDate) }))
     .sort((a, b) => {
@@ -59,14 +66,18 @@ export default async function CircularsPage({
       return da - dbb;
     });
 
+  const activeFilterEntries = Object.entries(CIRCULAR_CATEGORY_LABEL_BN).filter(
+    ([key]) => (categoryCounts[key] || 0) > 0
+  );
+
   return (
-    <div className="min-h-screen bg-gray-50 pb-20">
-      <section className="bg-white border-b border-gray-200 pt-6 pb-6 px-4">
+    <div className="min-h-screen bg-[#FAF8F3] pb-20">
+      <section className="bg-[#FFF9EE] border-b border-[#C5A880]/40 pt-6 pb-6 px-4">
         <div className="max-w-3xl mx-auto">
-          <h1 className="text-xl sm:text-2xl font-black text-gray-900 m-0 tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-black text-[#1A2E2A] m-0 tracking-tight">
             সার্কুলার ও শেষ তারিখ
           </h1>
-          <p className="text-gray-500 text-xs sm:text-sm m-0 mt-1.5 leading-relaxed">
+          <p className="text-[#1A2E2A]/75 text-xs sm:text-sm m-0 mt-1.5 leading-relaxed">
             বিসিএস, ব্যাংক, প্রাইমারি, এনটিআরসিএ ও অন্যান্য সরকারি চাকরির চলমান সার্কুলার।
             প্রতিটি তারিখের পাশে সূত্রের লিংক আর শেষ যাচাইয়ের তারিখ দেওয়া আছে।
           </p>
@@ -74,21 +85,22 @@ export default async function CircularsPage({
       </section>
 
       <div className="max-w-3xl mx-auto px-4 mt-5 space-y-4">
-        {/* category filter — only when there is data to filter */}
-        {totalDocs > 0 ? (
-        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-2 flex flex-wrap gap-1.5">
-          {[{ key: 'all', label: 'সব' }, ...Object.entries(CIRCULAR_CATEGORY_LABEL_BN).map(([key, label]) => ({ key, label }))].map(
+        {/* category filter — only show when >1 active category has circulars */}
+        {activeFilterEntries.length > 1 ? (
+        <div className="bg-white rounded-2xl border border-[#C5A880]/50 shadow-sm p-2 flex flex-wrap gap-1.5">
+          {[{ key: 'all', label: 'সব' }, ...activeFilterEntries.map(([key, label]) => ({ key, label }))].map(
             (c) => {
               const active = category === c.key;
+              const cnt = categoryCounts[c.key] || 0;
               return (
                 <Link
                   key={c.key}
                   href={c.key === 'all' ? '/circulars' : `/circulars?category=${c.key}`}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                    active ? 'bg-emerald-700 text-white' : 'text-gray-600 hover:bg-gray-100'
+                    active ? 'bg-[#0B5A54] text-[#FFF9EE]' : 'text-[#1A2E2A]/80 hover:bg-[#FAF8F3]'
                   }`}
                 >
-                  {c.label}
+                  {c.label} ({toBnDigits(cnt)})
                 </Link>
               );
             }
@@ -106,9 +118,9 @@ export default async function CircularsPage({
             </p>
             <Link
               href="/today"
-              className="inline-flex items-center gap-1 mt-3 text-xs font-black text-emerald-800 hover:underline"
+              className="inline-flex items-center gap-1 mt-3 text-xs font-black text-[#0B5A54] hover:underline"
             >
-              আজকের দিন দেখো →
+              আজকের দিন দেখুন →
             </Link>
           </div>
         ) : (
@@ -139,7 +151,7 @@ export default async function CircularsPage({
                     ) : null}
                     {daysChip(c.daysLeft)}
                     {c.examDate ? (
-                      <span className="text-[11px] font-bold text-indigo-800 bg-indigo-50 border border-indigo-100 rounded-full px-2 py-0.5">
+                      <span className="text-[11px] font-bold text-[#0B5A54] bg-[#FFF9EE] border border-[#C5A880]/60 rounded-full px-2 py-0.5">
                         পরীক্ষা: {bnDate(c.examDate)}
                         {c.examDaysLeft !== null ? ` · ${toBnDigits(c.examDaysLeft)} দিন` : ''}
                       </span>

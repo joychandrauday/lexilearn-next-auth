@@ -6,5 +6,6 @@ export default async function TrickSlugRedirectPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  redirect(`/concept-lab/${encodeURIComponent(slug)}`);
+  const decoded = decodeURIComponent(slug).replace(/^trick-/, 'concept-');
+  redirect(`/concept-lab/${encodeURIComponent(decoded)}`);
 }

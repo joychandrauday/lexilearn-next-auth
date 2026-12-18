@@ -2,9 +2,20 @@ import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import ConceptLibrary from '../../components/concept-lab/ConceptLibrary';
 import Footer from '../../components/Footer';
+import { connectDb } from '../../lib/db';
+import ExamTrick from '../../lib/models/ExamTrick';
+import {
+  ExamTrickDTO,
+  getDailyFeaturedIndex,
+  getDhakaDateStr,
+  validatePublicTrick,
+} from '../../lib/exam-tricks/helpers';
+import { AUDITED_EXAM_TRICKS } from '../../lib/exam-tricks/seed-data';
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'কনসেপ্ট ল্যাব — নিয়ম, সঠিক প্রয়োগ ও সাধারণ ভুল | OwlPrep',
+  title: 'কনসেপ্ট ল্যাব — নিয়ম, সঠিক প্রয়োগ ও সাধারণ ভুল',
   description:
     'বিসিএস, ব্যাংক ও সরকারি চাকরির পরীক্ষার গুরুত্বপূর্ণ সূত্র, নিয়ম, প্রয়োগ ও সাধারণ ভুল এড়ানোর পূর্ণাঙ্গ কনসেপ্ট ল্যাব।',
   alternates: {
@@ -12,16 +23,82 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ConceptLabPage() {
+async function loadInitialConcepts(): Promise<{
+  concepts: ExamTrickDTO[];
+  dailyId: string;
+  dateStr: string;
+}> {
+  const dateStr = getDhakaDateStr();
+  try {
+    await connectDb();
+    const docs = await ExamTrick.find({
+      status: 'published',
+      publishDate: { $lte: dateStr },
+    })
+      .sort({ publishDate: -1, createdAt: 1 })
+      .lean();
+
+    const sanitized: ExamTrickDTO[] = [];
+    for (const d of docs) {
+      const valid = validatePublicTrick({
+        id: d.id,
+        titleBn: d.titleBn,
+        titleEn: d.titleEn,
+        subject: d.subject,
+        examTags: d.examTags,
+        practice: d.practice,
+        latex: d.latex,
+        plain: d.plain,
+        whenToUse: d.whenToUse,
+        example: d.example,
+        trap: d.trap,
+        hookQuestion: d.hookQuestion,
+        options: d.options,
+        correctIndex: d.correctIndex,
+        whyLine: d.whyLine,
+        trapLine: d.trapLine,
+        repeatVerified: Boolean(d.repeatVerified),
+        redirectUrl: d.redirectUrl,
+        status: d.status,
+        publishDate: d.publishDate,
+        source: d.source,
+        updatedAt: d.updatedAt ? new Date(d.updatedAt).toISOString() : undefined,
+      });
+      if (valid) sanitized.push(valid);
+    }
+    const pool = sanitized.length > 0 ? sanitized : AUDITED_EXAM_TRICKS;
+    const featuredIdx = getDailyFeaturedIndex(pool.length, dateStr);
+    return {
+      concepts: pool,
+      dailyId: pool[featuredIdx]?.id || pool[0].id,
+      dateStr,
+    };
+  } catch {
+    const featuredIdx = getDailyFeaturedIndex(AUDITED_EXAM_TRICKS.length, dateStr);
+    return {
+      concepts: AUDITED_EXAM_TRICKS,
+      dailyId: AUDITED_EXAM_TRICKS[featuredIdx]?.id || AUDITED_EXAM_TRICKS[0].id,
+      dateStr,
+    };
+  }
+}
+
+export default async function ConceptLabPage() {
+  const { concepts, dailyId, dateStr } = await loadInitialConcepts();
+
   return (
     <div className="min-h-screen bg-[#FAF8F3] flex flex-col">
       <main className="flex-1 pt-24 pb-16 px-4">
         <Suspense
           fallback={
-            <div className="max-w-6xl mx-auto h-96 rounded-2xl bg-stone-200/50 animate-pulse" />
+            <div className="max-w-6xl mx-auto h-[520px] rounded-2xl bg-stone-200/50 animate-pulse" />
           }
         >
-          <ConceptLibrary />
+          <ConceptLibrary
+            initialConcepts={concepts}
+            initialDailyId={dailyId}
+            initialDate={dateStr}
+          />
         </Suspense>
       </main>
       <Footer />

@@ -111,6 +111,99 @@ export function buildTrickNormalizedKey(titleEn: string, latexOrPlain: string): 
   return `${normFormula}::${normTitle}`;
 }
 
+const BN_TO_EN_DIGIT: Record<string, string> = {
+  '০': '0',
+  '১': '1',
+  '২': '2',
+  '৩': '3',
+  '৪': '4',
+  '৫': '5',
+  '৬': '6',
+  '৭': '7',
+  '৮': '8',
+  '৯': '9',
+};
+
+export function extractNumericTokens(text: string): string[] {
+  if (!text) return [];
+  const ascii = text.replace(/[০-৯]/g, (d) => BN_TO_EN_DIGIT[d] || d).replace(/,/g, '');
+  const matches = ascii.match(/\d+(?:\.\d+)?/g);
+  return matches ? Array.from(new Set(matches)) : [];
+}
+
+/**
+ * Ensures the interactive hookQuestion does not repeat the exact same numbers or text
+ * as the worked example (which would spoil the answer before the user attempts it).
+ */
+export function validateHookNotSpoiledByExample(
+  example: { question?: string; solution?: string } | undefined,
+  hookQuestion: string | undefined
+): { ok: true } | { ok: false; error: string } {
+  if (!hookQuestion || !example?.question) return { ok: true };
+  const norm = (s: string) => s.replace(/\s+/g, ' ').trim().toLowerCase();
+  if (norm(example.question) === norm(hookQuestion)) {
+    return { ok: false, error: 'hookQuestion must not be identical to example.question' };
+  }
+  const exNums = extractNumericTokens(`${example.question} ${example.solution || ''}`);
+  const hookNums = extractNumericTokens(hookQuestion);
+  if (exNums.length >= 2 && hookNums.length >= 2) {
+    const overlap = hookNums.filter((n) => exNums.includes(n));
+    if (overlap.length === hookNums.length) {
+      return {
+        ok: false,
+        error: `hookQuestion reuses the same numbers as example (${overlap.join(', ')})`,
+      };
+    }
+  }
+  return { ok: true };
+}
+
+const ORDERED_SUBJECTS: ExamTrickSubject[] = ['math', 'banking', 'english', 'bangla', 'gk'];
+
+/**
+ * Picks up to 5 slider concepts starting with today's featured concept,
+ * then ensuring one concept from each of the 5 subjects (math, banking, english, bangla, gk).
+ */
+export function pickDiverseSliderConcepts(
+  concepts: ExamTrickDTO[],
+  featuredId: string,
+  maxCount = 5
+): ExamTrickDTO[] {
+  if (concepts.length === 0) return [];
+  const startIdx = Math.max(
+    0,
+    concepts.findIndex((c) => c.id === featuredId)
+  );
+  const featured = concepts[startIdx];
+  const picked: ExamTrickDTO[] = [featured];
+  const usedIds = new Set<string>([featured.id]);
+  const usedSubjects = new Set<ExamTrickSubject>([featured.subject]);
+
+  // Rotate remaining subjects deterministically based on startIdx
+  const remainingSubjects = ORDERED_SUBJECTS.filter((s) => !usedSubjects.has(s));
+  for (const subj of remainingSubjects) {
+    if (picked.length >= maxCount) break;
+    const pool = concepts.filter((c) => c.subject === subj && !usedIds.has(c.id));
+    if (pool.length > 0) {
+      const choice = pool[startIdx % pool.length];
+      picked.push(choice);
+      usedIds.add(choice.id);
+      usedSubjects.add(subj);
+    }
+  }
+
+  // Fill any remaining slots if fewer than 5 subjects exist in pool
+  for (let i = 1; i < concepts.length && picked.length < maxCount; i++) {
+    const cand = concepts[(startIdx + i) % concepts.length];
+    if (!usedIds.has(cand.id)) {
+      picked.push(cand);
+      usedIds.add(cand.id);
+    }
+  }
+
+  return picked;
+}
+
 export function validateTrickFormulaAndPlain(
   latex: string,
   plainInput?: string

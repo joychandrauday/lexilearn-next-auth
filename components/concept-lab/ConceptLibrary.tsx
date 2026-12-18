@@ -62,31 +62,44 @@ function getExamBadgeText(concept: ExamTrickDTO): string {
 
 interface ConceptLibraryProps {
   initialConceptSlug?: string;
+  initialConcepts?: ExamTrickDTO[];
+  initialDailyId?: string;
+  initialDate?: string;
 }
 
-export default function ConceptLibrary({ initialConceptSlug }: ConceptLibraryProps) {
+export default function ConceptLibrary({
+  initialConceptSlug,
+  initialConcepts,
+  initialDailyId,
+  initialDate,
+}: ConceptLibraryProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { status: sessionStatus } = useSession();
 
-  const querySlug = searchParams?.get('concept') || searchParams?.get('trick') || undefined;
-  const requestedSlug = initialConceptSlug || querySlug;
+  const rawQuerySlug = searchParams?.get('concept') || searchParams?.get('trick') || undefined;
+  const requestedSlug = (initialConceptSlug || rawQuerySlug)?.replace(/^trick-/, 'concept-');
 
-  const [allConcepts, setAllConcepts] = useState<ExamTrickDTO[]>(AUDITED_EXAM_TRICKS);
-  const [dailyFeaturedId, setDailyFeaturedId] = useState<string>(INITIAL_DAILY_ID);
+  const seedPool = initialConcepts && initialConcepts.length > 0 ? initialConcepts : AUDITED_EXAM_TRICKS;
+  const resolvedInitDaily = initialDailyId || INITIAL_DAILY_ID;
+
+  const [allConcepts, setAllConcepts] = useState<ExamTrickDTO[]>(seedPool);
+  const [dailyFeaturedId, setDailyFeaturedId] = useState<string>(resolvedInitDaily);
   const [selectedId, setSelectedId] = useState<string>(() => {
-    if (requestedSlug && AUDITED_EXAM_TRICKS.some((t) => t.id === requestedSlug)) {
+    if (requestedSlug && seedPool.some((t) => t.id === requestedSlug)) {
       return requestedSlug;
     }
-    return INITIAL_DAILY_ID;
+    return resolvedInitDaily;
   });
-  const [todayDate, setTodayDate] = useState<string>(INITIAL_DATE);
+  const [todayDate, setTodayDate] = useState<string>(initialDate || INITIAL_DATE);
   const [activeSubject, setActiveSubject] = useState<'all' | ExamTrickSubject>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [showAllGrid, setShowAllGrid] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [savedIds, setSavedIds] = useState<Record<string, boolean>>({});
   const [savingId, setSavingId] = useState<string | null>(null);
+  const [guestSaveConcept, setGuestSaveConcept] = useState<ExamTrickDTO | null>(null);
+  const autoSavedRef = useRef<boolean>(false);
 
   const touchStartXRef = useRef<number | null>(null);
   const gridTopRef = useRef<HTMLDivElement | null>(null);
@@ -222,14 +235,7 @@ export default function ConceptLibrary({ initialConceptSlug }: ConceptLibraryPro
     }
   };
 
-  const handleSaveToNotebook = async (concept: ExamTrickDTO) => {
-    const callbackPath = `/concept-lab?concept=${encodeURIComponent(concept.id)}`;
-    if (sessionStatus !== 'authenticated') {
-      toast.info('নোটবুকে সেভ করতে অনুগ্রহ করে লগইন করুন');
-      router.push(`/login?callbackUrl=${encodeURIComponent(callbackPath)}`);
-      return;
-    }
-
+  const persistConceptToNotebook = async (concept: ExamTrickDTO) => {
     setSavingId(concept.id);
     try {
       const res = await fetch('/api/user/notebook', {
@@ -248,18 +254,59 @@ export default function ConceptLibrary({ initialConceptSlug }: ConceptLibraryPro
         }),
       });
       if (res.status === 401) {
-        toast.info('নোটবুকে সেভ করতে অনুগ্রহ করে লগইন করুন');
-        router.push(`/login?callbackUrl=${encodeURIComponent(callbackPath)}`);
+        try {
+          sessionStorage.setItem('owl-pending-concept-save', concept.id);
+        } catch {
+          /* ignore */
+        }
+        setGuestSaveConcept(concept);
         return;
       }
       if (!res.ok) throw new Error('Save failed');
       setSavedIds((prev) => ({ ...prev, [concept.id]: true }));
+      try {
+        sessionStorage.removeItem('owl-pending-concept-save');
+      } catch {
+        /* ignore */
+      }
       toast.success('কনসেপ্টটি আপনার স্টাডি নোটবুকে সেভ হয়েছে');
     } catch {
       toast.error('সেভ করা যায়নি, অনুগ্রহ করে আবার চেষ্টা করুন');
     } finally {
       setSavingId(null);
     }
+  };
+
+  useEffect(() => {
+    if (sessionStatus !== 'authenticated' || autoSavedRef.current || allConcepts.length === 0) return;
+    let targetId: string | null = searchParams?.get('pendingSave') || null;
+    if (!targetId) {
+      try {
+        targetId = sessionStorage.getItem('owl-pending-concept-save');
+      } catch {
+        /* ignore */
+      }
+    }
+    if (!targetId) return;
+    const normalized = targetId.replace(/^trick-/, 'concept-');
+    const match = allConcepts.find((c) => c.id === normalized);
+    if (!match) return;
+    autoSavedRef.current = true;
+    setSelectedId(match.id);
+    persistConceptToNotebook(match);
+  }, [sessionStatus, allConcepts, searchParams]);
+
+  const handleSaveToNotebook = async (concept: ExamTrickDTO) => {
+    if (sessionStatus !== 'authenticated') {
+      try {
+        sessionStorage.setItem('owl-pending-concept-save', concept.id);
+      } catch {
+        /* ignore */
+      }
+      setGuestSaveConcept(concept);
+      return;
+    }
+    await persistConceptToNotebook(concept);
   };
 
   const handleShareConcept = async (concept: ExamTrickDTO) => {
@@ -710,6 +757,50 @@ export default function ConceptLibrary({ initialConceptSlug }: ConceptLibraryPro
           </div>
         )}
       </div>
+
+      {/* Inline Guest Save Modal */}
+      {guestSaveConcept && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="library-guest-save-dialog-title"
+          className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4"
+          onClick={() => setGuestSaveConcept(null)}
+        >
+          <div
+            className="bg-[#FFF9EE] border border-[#C5A880] rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl text-[#1A2E2A]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <p className="text-xs font-bold text-[#0B5A54] mb-1">নোটবুকে সংরক্ষণ</p>
+            <h3 id="library-guest-save-dialog-title" className="text-lg font-extrabold text-[#1A2E2A] mb-2">
+              নোটবুকে সেভ করতে ফ্রি অ্যাকাউন্টে লগইন করুন
+            </h3>
+            <p className="text-xs sm:text-sm text-[#1A2E2A]/80 leading-relaxed mb-4">
+              অনুশীলন সবার জন্য ফ্রি। শুধুমাত্র আপনার ব্যক্তিগত নোটবুকে{' '}
+              <strong>“{guestSaveConcept.titleBn}”</strong> সংরক্ষণ করতে লগইন প্রয়োজন — লগইন শেষে স্বয়ংক্রিয়ভাবে সেভ হয়ে যাবে।
+            </p>
+            <div className="flex flex-wrap items-center justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setGuestSaveConcept(null)}
+                className="min-h-[44px] px-4 py-2 rounded-xl bg-white hover:bg-stone-50 text-[#1A2E2A] border border-[#C5A880]/70 text-xs sm:text-sm font-bold cursor-pointer"
+              >
+                পরে সেভ করব
+              </button>
+              <Link
+                href={`/login?callbackUrl=${encodeURIComponent(
+                  `/concept-lab?concept=${encodeURIComponent(guestSaveConcept.id)}&pendingSave=${encodeURIComponent(
+                    guestSaveConcept.id
+                  )}`
+                )}`}
+                className="min-h-[44px] px-5 py-2 rounded-xl bg-[#0B5A54] hover:bg-[#0F766E] text-[#FFF9EE] text-xs sm:text-sm font-bold inline-flex items-center no-underline"
+              >
+                লগইন করে সেভ করুন
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

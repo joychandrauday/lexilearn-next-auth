@@ -82,7 +82,8 @@ const bnText = (s: string) =>
 
 export default function NavbarTicker({ isTransparent = false }: NavbarTickerProps) {
   const router = useRouter();
-  const [items, setItems] = useState<TickerItem[]>(FALLBACK_TICKER_ITEMS);
+  const [items, setItems] = useState<TickerItem[]>([]);
+  const [loaded, setLoaded] = useState<boolean>(false);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isPaused, setIsPaused] = useState<boolean>(false);
   const [animating, setAnimating] = useState<boolean>(false);
@@ -96,10 +97,16 @@ export default function NavbarTicker({ isTransparent = false }: NavbarTickerProp
       .then((data) => {
         if (isMounted && data?.success && Array.isArray(data.items) && data.items.length > 0) {
           setItems(data.items);
+        } else if (isMounted) {
+          setItems(FALLBACK_TICKER_ITEMS);
         }
       })
       .catch((err) => {
         console.warn('NavbarTicker: fetch error', err);
+        if (isMounted) setItems(FALLBACK_TICKER_ITEMS);
+      })
+      .finally(() => {
+        if (isMounted) setLoaded(true);
       });
 
     return () => {
@@ -133,6 +140,25 @@ export default function NavbarTicker({ isTransparent = false }: NavbarTickerProp
       setAnimating(false);
     }, 200);
   };
+
+  if (!loaded) {
+    return (
+      <div
+        role="region"
+        aria-label="পরীক্ষা সংবাদ টিকার"
+        aria-busy="true"
+        className={`w-full bg-transparent select-none relative z-50 ${
+          isTransparent ? 'border-b border-white/10' : 'border-b border-slate-200/60'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 h-9 flex items-center justify-between gap-3">
+          <div className="h-3.5 w-24 rounded bg-stone-200/60 animate-pulse" />
+          <div className="flex-1 h-3.5 max-w-md rounded bg-stone-200/60 animate-pulse" />
+          <div className="h-3.5 w-12 rounded bg-stone-200/60 animate-pulse" />
+        </div>
+      </div>
+    );
+  }
 
   if (items.length === 0) return null;
 

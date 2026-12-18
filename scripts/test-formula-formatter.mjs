@@ -5,6 +5,11 @@ import {
   hasStrayLatexCommands,
   normalizeFormulaForDedup,
 } from '../lib/math/format-math.ts';
+import {
+  pickDiverseSliderConcepts,
+  validateHookNotSpoiledByExample,
+} from '../lib/exam-tricks/helpers.ts';
+import { AUDITED_EXAM_TRICKS } from '../lib/exam-tricks/seed-data.ts';
 
 const cases = [
   {
@@ -69,4 +74,43 @@ assert.equal(
   'CI/SI duplicate formulas normalize identically'
 );
 
-console.log(`PASS: all ${cases.length} formula formatting + validation + dedup assertions passed.`);
+// Concept Lab: all 15 seed concepts must have concept-* slugs and non-spoiled hookQuestion
+assert.equal(AUDITED_EXAM_TRICKS.length, 15, 'Expected 15 audited concepts');
+for (const c of AUDITED_EXAM_TRICKS) {
+  assert.ok(c.id.startsWith('concept-'), `Expected concept-* slug, got ${c.id}`);
+  const check = validateHookNotSpoiledByExample(c.example, c.hookQuestion);
+  assert.equal(check.ok, true, `${c.id}: ${'error' in check ? check.error : ''}`);
+}
+
+// Negative hook-spoiler test
+assert.equal(
+  validateHookNotSpoiledByExample(
+    { question: 'বার্ষিক ১০% হারে ৫,০০০ টাকার পার্থক্য কত?', solution: '৫০ টাকা' },
+    'বার্ষিক ১০% হারে ৫,০০০ টাকার পার্থক্য কত?'
+  ).ok,
+  false,
+  'Detects identical hookQuestion'
+);
+assert.equal(
+  validateHookNotSpoiledByExample(
+    { question: 'বার্ষিক ১০% হারে ৫,০০০ টাকার পার্থক্য কত?', solution: '৫০ টাকা' },
+    '১০% হারে ৫,০০০ টাকার ২ বছরের সুদের পার্থক্য?'
+  ).ok,
+  true,
+  'Allows when different numbers (2) are introduced, but catches exact same number set'
+);
+assert.equal(
+  validateHookNotSpoiledByExample(
+    { question: 'ক ১২ দিনে ও খ ২৪ দিনে করে।', solution: '৮ দিন' },
+    '১২ দিনে ও ২৪ দিনে একসাথে কত দিন?'
+  ).ok,
+  false,
+  'Detects identical numeric tokens in hookQuestion'
+);
+
+// Diverse 5-subject slider test
+const slider = pickDiverseSliderConcepts(AUDITED_EXAM_TRICKS, AUDITED_EXAM_TRICKS[0].id, 5);
+assert.equal(slider.length, 5, 'Slider has 5 concepts');
+assert.equal(new Set(slider.map((s) => s.subject)).size, 5, 'Slider mixes all 5 subjects');
+
+console.log(`PASS: all ${cases.length} formula formatting + validation + dedup + concept-lab assertions passed.`);

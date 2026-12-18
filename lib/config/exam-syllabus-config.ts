@@ -332,7 +332,7 @@ export const EXAM_SYLLABUS_CONFIG: Record<ExamId, ExamConfig> = {
   bank_so: {
     id: 'bank_so',
     name: 'Combined Bank Officer / SO',
-    banglaName: 'সমন্বিত ৮/৯ ব্যাংক অফিসার ও সিনিয়র অফিসার',
+    banglaName: 'সমন্বিত ৮ ব্যাংক অফিসার ও সিনিয়র অফিসার',
     badge: 'State-Owned Banks',
     organizer: 'Bankers Selection Committee (BPSC/BSCS)',
     description: 'Sonali, Janata, Agrani, Rupali, BDBL, Krishi, RAKUB & PKB recruitment.',
