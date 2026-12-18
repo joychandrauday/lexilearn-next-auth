@@ -3,6 +3,20 @@ import type { NextRequest } from 'next/server';
 import { getToken } from 'next-auth/jwt';
 import { isAdminEmail } from './lib/config/admin';
 
+const KEY_AUTH_ADMIN_ROUTES = new Set([
+  '/api/admin/daily-data',
+  '/api/admin/circulars',
+  '/api/admin/news',
+  '/api/admin/feed',
+  '/api/admin/daily-10',
+  '/api/admin/question-bank',
+  '/api/admin/notes',
+  '/api/admin/exam-tricks',
+  '/api/admin/leads',
+  '/api/admin/health',
+  '/api/admin/openapi',
+]);
+
 const PROTECTED_PREFIXES = [
   '/dashboard',
   '/high-frequency-333',
@@ -46,14 +60,18 @@ export async function proxy(request: NextRequest) {
       const response = new NextResponse(null, { status: 200 });
       response.headers.set('Access-Control-Allow-Origin', '*');
       response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS, PATCH');
-      response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+      response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With, x-owlprep-key, x-owlprep-actor, idempotency-key');
       response.headers.set('Access-Control-Allow-Max-Age', '86400');
       return response;
     }
 
-    // Admin APIs require an authenticated admin (the password login endpoint
-    // is exempt because it is how that session can be established).
-    if (pathname.startsWith('/api/admin') && pathname !== '/api/admin/auth') {
+    // Admin APIs require an authenticated admin session OR x-owlprep-key (validated in route handlers).
+    if (
+      pathname.startsWith('/api/admin') &&
+      pathname !== '/api/admin/auth' &&
+      !KEY_AUTH_ADMIN_ROUTES.has(pathname) &&
+      !request.headers.has('x-owlprep-key')
+    ) {
       const admin = await getAdminIdentity(request);
       if (!admin) {
         return NextResponse.json({ error: 'অ্যাডমিন অনুমতি নেই' }, { status: 403 });
@@ -63,7 +81,7 @@ export async function proxy(request: NextRequest) {
     const response = NextResponse.next();
     response.headers.set('Access-Control-Allow-Origin', '*');
     response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS, PATCH');
-    response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+    response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With, x-owlprep-key, x-owlprep-actor, idempotency-key');
     return response;
   }
 
