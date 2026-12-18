@@ -83,10 +83,18 @@ export function getDhakaDateStr(date: Date = new Date()): string {
 }
 
 /**
- * Deterministic daily index from Asia/Dhaka date string (YYYY-MM-DD).
+ * Deterministic day-wise rotation index from Asia/Dhaka date string (YYYY-MM-DD).
+ * Uses UTC day-number of the Dhaka calendar date so every consecutive day
+ * strictly rotates to the next concept across month/year boundaries.
  */
 export function getDailyFeaturedIndex(length: number, dateStr: string): number {
   if (length <= 0) return 0;
+  const parts = dateStr.split('-').map(Number);
+  if (parts.length === 3 && parts.every((n) => Number.isFinite(n))) {
+    const [y, m, d] = parts;
+    const dayNumber = Math.floor(Date.UTC(y, m - 1, d) / 86_400_000);
+    return ((dayNumber % length) + length) % length;
+  }
   let hash = 0;
   for (let i = 0; i < dateStr.length; i++) {
     hash = (hash * 31 + dateStr.charCodeAt(i)) >>> 0;

@@ -210,24 +210,24 @@ export default function DynamicExamTeaser() {
     >
       <span id="trick-library" className="sr-only" />
 
-      {/* Deep Teal Header Band (theme teal premium gradient, gold #C5A880 border) */}
-      <div className="bg-gradient-to-br from-[#0B5A54] via-[#0F766E] to-[#115E59] border-b border-[#C5A880]/70 px-5 py-4 sm:px-7 sm:py-5 text-[#FFF9EE]">
+      {/* Owl Mark Brand Banner (#FF005A premium gradient, gold #C5A880 border) */}
+      <div className="bg-gradient-to-br from-[#8F0032] via-[#CC0047] to-[#FF005A] border-b border-[#C5A880]/70 px-5 py-4 sm:px-7 sm:py-5 text-[#FFF9EE]">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
           <div>
-            <p className="text-xs font-bold tracking-wide text-[#E7D3B3] mb-1">
-              কনসেপ্ট ল্যাব · {toBnDigits(todayDate)}
+            <p className="text-xs font-bold tracking-wide text-[#FFE6B8] mb-1">
+              কনসেপ্ট ল্যাব · প্রতিদিন নতুন নিয়ম · {toBnDigits(todayDate)}
             </p>
             <h2 className="text-xl sm:text-2xl font-extrabold text-[#FFF9EE] leading-tight m-0">
               একটি নিয়ম, সঠিক প্রয়োগ।
             </h2>
-            <p className="text-xs sm:text-sm text-[#E6F4F1] mt-1 mb-0">
+            <p className="text-xs sm:text-sm text-[#FFF0F5] mt-1 mb-0">
               ১০ সেকেন্ডে নিয়মটি যাচাই করুন — পরীক্ষার হলে সাধারণ ভুল এড়ান।
             </p>
           </div>
 
-          <div className="flex items-center gap-3 text-xs font-semibold text-[#FFF9EE]/90">
+          <div className="flex items-center gap-3 text-xs font-semibold text-[#FFF9EE]">
             <span>{toBnDigits(totalCount)}টি কনসেপ্ট</span>
-            <span aria-hidden="true" className="text-[#C5A880]">
+            <span aria-hidden="true" className="text-[#FFE6B8]">
               ·
             </span>
             <span>{toBnDigits(activeSubjectCount)}টি বিষয়</span>

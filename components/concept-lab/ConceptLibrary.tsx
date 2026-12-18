@@ -16,7 +16,6 @@ import {
   RotateCcw,
   Search,
   Share2,
-  Sparkles,
   X,
 } from 'lucide-react';
 import MathKatexRenderer from '../math/MathKatexRenderer';
@@ -314,7 +313,15 @@ export default function ConceptLibrary({ initialConceptSlug }: ConceptLibraryPro
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-1.5">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-md bg-teal-800 text-white">
-              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                className="w-3.5 h-3.5 shrink-0"
+                aria-hidden="true"
+              >
+                <rect x="2" y="2.5" width="12" height="11" rx="2" stroke="currentColor" strokeWidth="1.5" />
+                <path d="M5 6h6M5 9.5h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
               কনসেপ্ট ল্যাব
             </span>
             <span className="text-xs font-semibold text-stone-600">
