@@ -51,6 +51,18 @@ async function getAdminIdentity(request: NextRequest) {
   }
 }
 
+function requestOrigin(request: NextRequest) {
+  const host =
+    request.headers.get('x-forwarded-host') ||
+    request.headers.get('host') ||
+    request.nextUrl.host;
+  const proto =
+    request.headers.get('x-forwarded-proto') ||
+    request.nextUrl.protocol.replace(/:$/, '') ||
+    'http';
+  return `${proto}://${host}`;
+}
+
 const SPAM_QUERY_KEYS = ['p', 'u', 'n', 'l', 'k', 'a', 'g', 'x'];
 
 function goneResponse() {
@@ -134,7 +146,7 @@ export async function proxy(request: NextRequest) {
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
     const admin = await getAdminIdentity(request);
     if (!admin) {
-      return NextResponse.redirect(new URL('/', request.url));
+      return NextResponse.redirect(new URL('/', requestOrigin(request)));
     }
     return NextResponse.next();
   }
@@ -149,7 +161,7 @@ export async function proxy(request: NextRequest) {
       request.cookies.get('__Secure-next-auth.session-token');
 
     if (!sessionToken) {
-      const loginUrl = new URL('/login', request.url);
+      const loginUrl = new URL('/login', requestOrigin(request));
       loginUrl.searchParams.set('callbackUrl', pathname);
       return NextResponse.redirect(loginUrl);
     }
