@@ -22,6 +22,7 @@ import {
   Languages,
   PlusCircle,
   LogOut,
+  Inbox,
 } from 'lucide-react';
 import { Fragment, type ReactNode } from 'react';
 
@@ -36,6 +37,7 @@ const NAV = [
   { href: '/admin/prepare/editorial', label: 'এডিটরিয়াল', icon: PenLine, group: 'কনটেন্ট' },
   { href: '/admin/language', label: 'বাগধারা / জিকে', icon: Languages, group: 'কনটেন্ট' },
   { href: '/admin/users', label: 'ইউজার ও লিড', icon: Users, group: 'অডিয়েন্স' },
+  { href: '/admin/inbox', label: 'ইমেইল ইনবক্স', icon: Inbox, group: 'অডিয়েন্স' },
   { href: '/admin/feedback', label: 'ফিডব্যাক', icon: MessageSquareWarning, group: 'অডিয়েন্স' },
   { href: '/admin/notifications', label: 'নোটিফিকেশন', icon: Bell, group: 'অডিয়েন্স' },
   { href: '/admin/newsletter', label: 'নিউজলেটার', icon: Mail, group: 'অডিয়েন্স' },

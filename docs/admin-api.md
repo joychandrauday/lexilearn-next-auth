@@ -135,3 +135,13 @@ Live counts only: users, subscriber leads, active newsletter subscribers, today'
 - `GET /api/admin/analytics` (`read`): first-party events, top events/paths, GA4 measurement id and link.
 - `GET /api/admin/audit?actor=&endpoint=&ok=&page=` (`read`): paginated `adminAuditLogs`.
 - `POST /api/events` (public, rate-limited, no PII): internal event capture used by `trackGa4Event`.
+
+### 21. Email Inbox (IMAP) — `/api/admin/inbox` (`read` / `content-write`)
+- `GET ?status=&q=&page=` or `?id=<mailId>`: synced inbound mail, status counts, IMAP config presence. Bodies are plain text; HTML is never rendered.
+- `POST { action }`:
+  - `sync` (`limit` max 50): fetches new INBOX messages by UID. Never marks mail read, never deletes it.
+  - `mark` (`id`, `status: new|read|archived`).
+  - `convert-feedback` (`id`): creates a FeedbackRequest and links it.
+  - `reply` (`id`, `body`): sends via SMTP and stores the reply on the mail.
+- Auto-processing on sync: explicit unsubscribe mail unsubscribes the sender; bounces are flagged; support/feedback subjects become feedback tickets; everything else stays `new`.
+- `GET|POST /api/cron/inbox?limit=20` with `x-owlprep-key` for an external cron (no mailbox contents returned, counts only).

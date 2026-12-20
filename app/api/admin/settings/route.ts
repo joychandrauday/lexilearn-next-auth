@@ -24,6 +24,15 @@ const INTEGRATIONS = [
   'GOOGLE_CLIENT_SECRET',
   'RESEND_API_KEY',
   'MAIL_FROM',
+  'SMTP_HOST',
+  'SMTP_PORT',
+  'SMTP_USER',
+  'SMTP_PASS',
+  'SMTP_FROM',
+  'IMAP_HOST',
+  'IMAP_PORT',
+  'IMAP_USER',
+  'IMAP_PASS',
   'OWL_PREP_ADMIN_KEY',
   'OWL_PREP_MUSE_KEY',
   'OWL_PREP_READ_KEY',
@@ -59,7 +68,8 @@ export async function GET(req: NextRequest) {
     mail: {
       resend: Boolean(process.env.RESEND_API_KEY),
       smtp: Boolean(process.env.SMTP_HOST),
-      from: Boolean(process.env.MAIL_FROM),
+      imap: Boolean(process.env.IMAP_HOST && (process.env.IMAP_PASS || process.env.SMTP_PASS)),
+      from: Boolean(process.env.MAIL_FROM || process.env.SMTP_FROM),
     },
   });
 }

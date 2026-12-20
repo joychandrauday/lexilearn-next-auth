@@ -25,6 +25,7 @@ const KEY_AUTH_ADMIN_ROUTES = new Set([
   '/api/admin/settings',
   '/api/admin/language',
   '/api/admin/words',
+  '/api/admin/inbox',
 ]);
 
 const PROTECTED_PREFIXES = [
