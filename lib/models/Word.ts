@@ -96,7 +96,7 @@ const wordSchema = new Schema<IWord>(
     examHistory: { type: [{ exam: String, year: String }], default: [] },
 
     // Multi-Deck Categorization & SSOT Association
-    decks: { type: [String], default: [], index: true },
+    decks: { type: [String], default: [] },
     questionBankIds: [{ type: Schema.Types.ObjectId, ref: 'QuestionBank', default: [] }],
 
     // View & Engagement Analytics

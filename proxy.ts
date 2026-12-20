@@ -122,12 +122,14 @@ export async function proxy(request: NextRequest) {
       return response;
     }
 
-    // Admin APIs require an authenticated admin session OR x-owlprep-key (validated in route handlers).
+    // Admin APIs require an authenticated admin session, except the explicit
+    // key-auth routes whose handlers validate x-owlprep-key themselves.
+    // Merely sending an x-owlprep-key header must NOT bypass the session check
+    // for other admin routes: several of them have no handler-level guard.
     if (
       pathname.startsWith('/api/admin') &&
       pathname !== '/api/admin/auth' &&
-      !KEY_AUTH_ADMIN_ROUTES.has(pathname) &&
-      !request.headers.has('x-owlprep-key')
+      !KEY_AUTH_ADMIN_ROUTES.has(pathname)
     ) {
       const admin = await getAdminIdentity(request);
       if (!admin) {
