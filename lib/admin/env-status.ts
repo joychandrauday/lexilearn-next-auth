@@ -54,6 +54,20 @@ export function getEnvStatuses(): EnvStatus[] {
       fallback: '',
       purpose: 'রিড-অনলি অ্যাডমিন API কী',
     },
+    {
+      name: 'TELEGRAM_BOT_TOKEN',
+      present: has('TELEGRAM_BOT_TOKEN'),
+      effective: has('TELEGRAM_BOT_TOKEN') && has('TELEGRAM_CHAT_ID'),
+      fallback: '',
+      purpose: 'নতুন রেজিস্ট্রেশনের Telegram অ্যালার্ট',
+    },
+    {
+      name: 'TELEGRAM_CHAT_ID',
+      present: has('TELEGRAM_CHAT_ID'),
+      effective: has('TELEGRAM_BOT_TOKEN') && has('TELEGRAM_CHAT_ID'),
+      fallback: '',
+      purpose: 'Telegram অ্যালার্ট কোন চ্যাটে যাবে',
+    },
   ];
 }
 

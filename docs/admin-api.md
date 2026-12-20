@@ -95,40 +95,40 @@ Checks DB ping latency, last write timestamps per collection, and news cron stat
 ### 11. OpenAPI Spec â€” `GET /api/admin/openapi` (`read`)
 Returns OpenAPI 3.1 JSON spec.
 
-### 12. Overview KPIs — `GET /api/admin/overview` (`read`)
-Live counts only: users, subscriber leads, active newsletter subscribers, today's Daily-10 completions and average score, feed posts today (Asia/Dhaka), pending feedback, pending contributions, 14-day signup trend.
+### 12. Overview KPIs â€” `GET /api/admin/overview` (`read`)
+Live counts only: users, subscriber leads, active newsletter subscribers, today's Daily-10 completions and average score, feed posts today (Asia/Dhaka), pending feedback, pending contributions, and 14-day signup/attempt trends.
 
-### 13. Feedback Queue — `/api/admin/feedback` (`read` / `content-write`)
-- `GET ?status=&type=&priority=&q=&page=&limit=` or `?id=<feedbackId>` for one request + comments.
+### 13. Feedback Queue â€” `/api/admin/feedback` (`read` / `content-write`)
+- `GET ?status=&type=&priority=&q=&page=&limit=` or `?id=<feedbackId>` for one request plus comments.
 - `PATCH { id, status?, priority?, adminReply?, releaseUrl?, releaseNote?, customMessage?, comment? }`
-- Status flow: `new ? reviewing ? planned ? in-progress ? done | rejected`. A status change creates an in-app notification and an email (logged in `email_log` even when no provider is configured).
+- Status flow: `new â†’ reviewing â†’ planned â†’ in-progress â†’ done | rejected`. A status change creates an in-app notification and an email (logged in `email_log` even when no provider is configured).
 
-### 14. Notifications — `/api/admin/notifications` (`read` / `admin`)
-- `GET` recent in-app notifications, email log, unread counts, Bangla templates.
+### 14. Notifications â€” `/api/admin/notifications` (`read` / `admin`)
+- `GET` recent in-app notifications, email log, unread counts and Bangla templates.
 - `POST { mode: "single"|"segment"|"broadcast", email?, segment?, title, body, link?, sendEmail?, emailSubject? }`
-- In-app goes to registered users; email goes to users + leads + active newsletter subscribers (max 200 per send).
+- In-app goes to registered users; email goes to users, leads and active newsletter subscribers (max 200 per send).
 
-### 15. Newsletter — `/api/admin/newsletter` (`read` / `content-write`)
+### 15. Newsletter â€” `/api/admin/newsletter` (`read` / `content-write`, send/test needs `admin`)
 - `GET ?resource=summary|subscribers|campaigns|deliveries&...`; subscribers support `export=csv`.
 - `POST` actions: `import-subscribers`, `unsubscribe`, `resubscribe`, `campaign-create`, `campaign-update`, `campaign-schedule`, `campaign-cancel`, `campaign-test`, `campaign-send`, `campaign-process-due`.
 - A campaign must be test-sent before it can be sent. Delivery attempts are written to `newsletterdeliveries` and `email_log`.
 
-### 16. Users & Leads — `/api/admin/users` (`read` / `admin`)
+### 16. Users & Leads â€” `/api/admin/users` (`read` / `admin`)
 - `GET ?kind=users|leads&q=&role=&page=&export=csv`
 - `PATCH { email, role: "STUDENT"|"ADMIN" }` (the last admin cannot be demoted).
 - Muse/read-key callers see masked emails and names.
 
-### 17. Words — `/api/admin/words` (`read` / `content-write`)
+### 17. Words â€” `/api/admin/words` (`read` / `content-write`)
 - `GET ?q=&page=` recent vocabulary.
 - `POST` add a verified word: `word`, `bangla`, optional `meaning`, `partOfSpeech`, `exam`, `examTags`, `mnemonic`, `example`, `synonyms`, `antonyms`, `verificationScore`.
 
-### 18. Language (Idioms / GK) — `/api/admin/language` (`read` / `content-write` / `admin` for delete)
+### 18. Language (Idioms / GK) â€” `/api/admin/language` (`read` / `content-write` / `admin` for delete)
 - `GET ?kind=idiom|gk&q=&page=`
 - `POST` upsert (`kind`, plus idiom fields or economic-stat fields).
 - `DELETE ?kind=&id=` (admin scope).
 
-### 19. Settings — `/api/admin/settings` (`read` / `admin`)
-- `GET` SEO/contact defaults, integration presence booleans (never values), masked admin list, role matrix.
+### 19. Settings â€” `/api/admin/settings` (`read` / `admin`)
+- `GET` SEO/contact defaults, integration presence booleans (never values), env report (name/purpose/effective only), masked admin list and role matrix.
 - `PUT { settings: { seo_default_title?, seo_default_description?, seo_keywords?, site_url?, support_email? } }`
 
 ### 20. Analytics & Audit
@@ -136,12 +136,12 @@ Live counts only: users, subscriber leads, active newsletter subscribers, today'
 - `GET /api/admin/audit?actor=&endpoint=&ok=&page=` (`read`): paginated `adminAuditLogs`.
 - `POST /api/events` (public, rate-limited, no PII): internal event capture used by `trackGa4Event`.
 
-### 21. Email Inbox (IMAP) — `/api/admin/inbox` (`read` / `content-write`)
+### 21. Email Inbox (IMAP) â€” `/api/admin/inbox` (`read` / `content-write`)
 - `GET ?status=&q=&page=` or `?id=<mailId>`: synced inbound mail, status counts, IMAP config presence. Bodies are plain text; HTML is never rendered.
 - `POST { action }`:
-  - `sync` (`limit` max 50): fetches new INBOX messages by UID. Never marks mail read, never deletes it.
+  - `sync` (`limit` max 50): fetch new INBOX messages by UID. Never marks mail read, never deletes it.
   - `mark` (`id`, `status: new|read|archived`).
   - `convert-feedback` (`id`): creates a FeedbackRequest and links it.
   - `reply` (`id`, `body`): sends via SMTP and stores the reply on the mail.
 - Auto-processing on sync: explicit unsubscribe mail unsubscribes the sender; bounces are flagged; support/feedback subjects become feedback tickets; everything else stays `new`.
-- `GET|POST /api/cron/inbox?limit=20` with `x-owlprep-key` for an external cron (no mailbox contents returned, counts only).
+- `GET|POST /api/cron/inbox?limit=20` with `x-owlprep-key` for an external cron (counts only, no mailbox contents).

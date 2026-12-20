@@ -7,6 +7,7 @@ import VocabWord from '../lib/models/VocabWord';
 import { hashPassword } from '../lib/password';
 import { auth } from '../lib/auth';
 import { sendWelcomeEmail } from '../lib/welcome';
+import { notifyNewRegistration } from '../lib/telegram';
 
 export interface RegisterInput {
   name: string;
@@ -53,6 +54,7 @@ export async function registerUser(input: RegisterInput) {
       legacySynced: false,
     });
     void sendWelcomeEmail({ email: created.email, name: created.name }).catch(() => {});
+    void notifyNewRegistration({ email: created.email, name: created.name, source: 'ওয়েব রেজিস্ট্রেশন' }).catch(() => {});
 
     return { success: true, message: 'রেজিস্ট্রেশন সফল হয়েছে' };
   } catch (err: any) {

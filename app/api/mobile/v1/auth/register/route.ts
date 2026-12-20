@@ -4,6 +4,7 @@ import UserProfile from '@/lib/models/UserProfile';
 import { hashPassword } from '@/lib/password';
 import { signMobileToken } from '@/lib/jwt';
 import { sendWelcomeEmail } from '@/lib/welcome';
+import { notifyNewRegistration } from '@/lib/telegram';
 
 export async function POST(req: Request) {
   try {
@@ -57,6 +58,7 @@ export async function POST(req: Request) {
         lastActiveAt: new Date(),
       });
       void sendWelcomeEmail({ email: user.email, name: user.name }).catch(() => {});
+      void notifyNewRegistration({ email: user.email, name: user.name, source: 'মোবাইল অ্যাপ রেজিস্ট্রেশন' }).catch(() => {});
     }
 
     const accessToken = await signMobileToken({

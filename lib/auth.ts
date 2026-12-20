@@ -7,6 +7,7 @@ import SubscriberLead from "./models/SubscriberLead";
 import AdminSetting from "./models/AdminSetting";
 import { verifyPassword } from "./password";
 import { sendWelcomeEmail } from "./welcome";
+import { notifyNewRegistration } from "./telegram";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   // One secret everywhere: NextAuth v5 prefers AUTH_SECRET, while older code
@@ -171,6 +172,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
           if (!existed) {
             void sendWelcomeEmail({ email: cleanEmail, name: fullName }).catch(() => {});
+            void notifyNewRegistration({
+              email: cleanEmail,
+              name: fullName,
+              source: account?.provider ? `${account.provider} সাইন-আপ` : 'লগইন সাইন-আপ',
+            }).catch(() => {});
           }
         } catch (e) {
           console.error("Error auto-syncing UserProfile on login:", e);
