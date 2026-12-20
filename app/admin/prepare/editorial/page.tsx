@@ -10,10 +10,10 @@ export default async function EditorialPage() {
   if (!session?.user?.email) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-16 text-center space-y-3">
-        <h1 className="text-lg font-black text-slate-900 m-0">এই পেজটি দেখতে লগইন করো</h1>
+        <h1 className="text-lg font-black text-slate-900 m-0">এই পেজটি দেখতে লগইন করুন</h1>
         <p className="text-sm text-slate-600 m-0">সম্পাদনা প্যানেল শুধু সম্পাদকদের জন্য।</p>
         <Link href="/login?callbackUrl=/admin/prepare/editorial" className="inline-block text-sm font-bold text-[#0F766E] hover:underline">
-          লগইন করো
+          লগইন করুন
         </Link>
       </div>
     );

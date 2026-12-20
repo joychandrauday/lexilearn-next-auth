@@ -256,7 +256,7 @@ export default function EditorialPanel() {
         categorySlug: pCategory || null,
         difficulty: pDifficulty,
       });
-      toast.success('অনুশীলনী প্রশ্ন ড্রাফট হিসেবে যুক্ত হয়েছে — রিভিউ সারিতে দেখো');
+      toast.success('অনুশীলনী প্রশ্ন ড্রাফট হিসেবে যুক্ত হয়েছে — রিভিউ সারিতে দেখুন');
       setPQuestion('');
       setPOptions(['', '', '', '']);
       setPExplanation('');
@@ -374,7 +374,7 @@ export default function EditorialPanel() {
             <label className={labelCls} htmlFor="note-body">
               নোট (বাংলায়) — কাঠামো: সারসংক্ষেপ → মূল নিয়ম/তথ্য → উদাহরণ
             </label>
-            <textarea id="note-body" className={`${inputCls} min-h-[180px] leading-relaxed`} value={noteBn} onChange={(e) => setNoteBn(e.target.value)} placeholder="এখানে টপিকের নোট লেখো…" />
+            <textarea id="note-body" className={`${inputCls} min-h-[180px] leading-relaxed`} value={noteBn} onChange={(e) => setNoteBn(e.target.value)} placeholder="এখানে টপিকের নোট লিখুন…" />
           </div>
           <div className="grid sm:grid-cols-2 gap-3">
             <div>
@@ -411,11 +411,11 @@ export default function EditorialPanel() {
               </select>
             </div>
             <button type="button" onClick={saveNote} disabled={savingNote || !noteTopicKey} className="rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-black px-5 py-2.5 disabled:opacity-60">
-              {savingNote ? 'সেভ হচ্ছে…' : 'সেভ করো'}
+              {savingNote ? 'সেভ হচ্ছে…' : 'সেভ করুন'}
             </button>
           </div>
           <p className="m-0 text-[11px] text-slate-400 leading-relaxed">
-            লেখার ক্রম = বৈশ্বিক ফ্রিকোয়েন্সি। লো-কনফিডেন্স ট্যাগওয়ালা টপিকের নোট প্রকাশের আগে প্রশ্নগুলো human-review করো।
+            লেখার ক্রম = বৈশ্বিক ফ্রিকোয়েন্সি। লো-কনফিডেন্স ট্যাগওয়ালা টপিকের নোট প্রকাশের আগে প্রশ্নগুলো human-review করুন।
             AI ড্রাফট হলেও প্রকাশের আগে মানুষের অনুমোদন লাগবে।
           </p>
         </section>
@@ -469,7 +469,7 @@ export default function EditorialPanel() {
               </div>
             </div>
             <button type="button" onClick={createPractice} className="rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-black px-5 py-2.5">
-              ড্রাফট হিসেবে যোগ করো
+              ড্রাফট হিসেবে যোগ করুন
             </button>
             <p className="m-0 text-[11px] text-slate-400">
               অনুশীলনী প্রশ্নে কখনো exam tag যুক্ত হবে না; টপিক টেস্টে সর্বোচ্চ ৩০% অনুশীলনী প্রশ্ন মিশবে (প্রকাশিত হলে)।
@@ -504,13 +504,13 @@ export default function EditorialPanel() {
                     {it.explanationBn && <p className="m-0 mt-1 text-xs text-slate-600">{it.explanationBn}</p>}
                     <div className="mt-2 flex flex-wrap gap-2">
                       {it.reviewStatus === 'draft' && (
-                        <button type="button" onClick={() => practiceAction(it.sourceId, 'review-practice')} className="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#C5A880]/25 border border-[#C5A880]/60 text-[#7a5f36]">রিভিউ করা হিসেবে চিহ্নিত করো</button>
+                        <button type="button" onClick={() => practiceAction(it.sourceId, 'review-practice')} className="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#C5A880]/25 border border-[#C5A880]/60 text-[#7a5f36]">রিভিউ করা হিসেবে চিহ্নিত করুন</button>
                       )}
                       {it.reviewStatus !== 'published' && (
-                        <button type="button" onClick={() => practiceAction(it.sourceId, 'publish-practice')} className="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#0F766E] text-white">প্রকাশ করো</button>
+                        <button type="button" onClick={() => practiceAction(it.sourceId, 'publish-practice')} className="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#0F766E] text-white">প্রকাশ করুন</button>
                       )}
                       {it.reviewStatus === 'published' && (
-                        <button type="button" onClick={() => practiceAction(it.sourceId, 'unpublish-practice')} className="text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700">অপ্রকাশিত করো</button>
+                        <button type="button" onClick={() => practiceAction(it.sourceId, 'unpublish-practice')} className="text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700">অপ্রকাশিত করুন</button>
                       )}
                       {it.reviewStatus !== 'published' && (
                         <button type="button" onClick={() => practiceAction(it.sourceId, 'reject-practice')} className="text-xs font-bold px-3 py-1.5 rounded-lg border border-rose-300 text-rose-700">বাদ দাও (মুছো)</button>
@@ -530,7 +530,7 @@ export default function EditorialPanel() {
             <div>
               <label className={labelCls} htmlFor="conf-topic">টপিক (লো-কনফিডেন্স প্রশ্নসহ)</label>
               <select id="conf-topic" className={inputCls} value={confTopicKey} onChange={(e) => setConfTopicKey(e.target.value)}>
-                <option value="">টপিক বাছাই করো</option>
+                <option value="">টপিক বাছাই করুন</option>
                 {topics
                   .filter((t) => (t.lowConfidenceCount ?? 0) > 0 || (t.lowConfidenceReviewedCount ?? 0) > 0)
                   .map((t) => (
@@ -582,7 +582,7 @@ export default function EditorialPanel() {
                 disabled={savingConf}
                 className="rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-black px-5 py-2.5 disabled:opacity-60"
               >
-                {savingConf ? 'সেভ হচ্ছে…' : 'রিভিউ সেভ করো'}
+                {savingConf ? 'সেভ হচ্ছে…' : 'রিভিউ সেভ করুন'}
               </button>
             </div>
           )}
@@ -610,10 +610,10 @@ export default function EditorialPanel() {
                     className={`${inputCls} mt-2 min-h-[60px]`}
                     value={explainDrafts[it.sourceId] || ''}
                     onChange={(e) => setExplainDrafts((p) => ({ ...p, [it.sourceId]: e.target.value }))}
-                    placeholder="বাংলা ব্যাখ্যা লেখো…"
+                    placeholder="বাংলা ব্যাখ্যা লিখুন…"
                   />
                   <button type="button" onClick={() => saveExplanation(it.sourceId)} className="mt-2 text-xs font-bold px-3 py-1.5 rounded-lg bg-[#0F766E] text-white">
-                    ব্যাখ্যা সেভ করো
+                    ব্যাখ্যা সেভ করুন
                   </button>
                 </article>
               ))}
