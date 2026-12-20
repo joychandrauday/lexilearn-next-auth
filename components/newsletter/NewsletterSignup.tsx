@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import { Mail } from 'lucide-react';
 
-/** Footer newsletter opt-in. Posts to /api/newsletter/subscribe. */
+/** Newsletter opt-in used in the footer top band. */
 export default function NewsletterSignup() {
   const [email, setEmail] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
@@ -30,11 +31,12 @@ export default function NewsletterSignup() {
   };
 
   return (
-    <form onSubmit={submit} className="mt-4 max-w-xs">
-      <label htmlFor="footer-newsletter" className="block text-[11px] font-black text-gray-700">
-        নতুন নোট ও আপডেট ইমেইলে পান
+    <form onSubmit={submit} className="w-full">
+      <label htmlFor="footer-newsletter" className="sr-only">
+        নিউজলেটারের জন্য আপনার ইমেইল
       </label>
-      <div className="mt-1.5 flex gap-1.5">
+      <div className="flex items-center gap-1.5 rounded-2xl border border-[#D9C9A3] bg-white p-1.5 shadow-sm transition focus-within:border-[#0F766E] focus-within:ring-2 focus-within:ring-[#0F766E]/10">
+        <Mail className="ml-2 h-4 w-4 shrink-0 text-[#0F766E]" aria-hidden="true" />
         <input
           id="footer-newsletter"
           type="email"
@@ -42,18 +44,22 @@ export default function NewsletterSignup() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="name@example.com"
-          className="min-w-0 flex-1 rounded-xl border border-gray-300 px-3 py-1.5 text-xs text-gray-800 focus:border-emerald-500 focus:outline-none"
+          autoComplete="email"
+          className="min-w-0 flex-1 border-0 bg-transparent px-1 py-2 text-sm text-gray-800 outline-none placeholder:text-gray-400"
         />
         <button
           type="submit"
           disabled={state === 'sending' || !email.trim()}
-          className="rounded-xl bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-800 disabled:opacity-50"
+          className="shrink-0 rounded-xl bg-[#0F766E] px-4 py-2 text-xs font-black text-white transition hover:bg-[#115E59] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {state === 'sending' ? '…' : 'সাবস্ক্রাইব'}
         </button>
       </div>
       {message && (
-        <p className={`m-0 mt-1 text-[10px] font-semibold ${state === 'done' ? 'text-emerald-700' : 'text-rose-600'}`}>
+        <p
+          role="status"
+          className={`m-0 mt-1.5 text-[11px] font-semibold ${state === 'done' ? 'text-emerald-700' : 'text-rose-600'}`}
+        >
           {message}
         </p>
       )}

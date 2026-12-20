@@ -983,9 +983,14 @@ export default function LandingPage() {
       {/* 7.5 FEEDBACK REQUEST */}
       <section className="border-b border-[#C5A880]/40 bg-[#FAF8F3] py-12 md:py-16">
         <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <span className="text-xs font-bold text-[#0B5A54]">আপনার মতামত</span>
-            <h2 className="mt-2 text-2xl font-black leading-tight text-[#1A2E2A] sm:text-3xl">
+          <div className="relative">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#0B5A54] text-[#FFF9EE] shadow-sm">
+                <Sparkles className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span className="text-xs font-black uppercase tracking-wider text-[#0B5A54]">আপনার মতামত</span>
+            </div>
+            <h2 className="mt-3 text-2xl font-black leading-tight text-[#1A2E2A] sm:text-3xl">
               কী দরকার, কী আটকে রাখছে?
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#1A2E2A]/75">

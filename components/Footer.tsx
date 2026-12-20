@@ -64,6 +64,26 @@ const COLUMNS: Array<{ title: string; links: Array<{ href: string; label: string
 export default function Footer() {
   return (
     <footer className="border-t border-gray-200 bg-white">
+      {/* Footer top: newsletter */}
+      <section className="border-b border-[#E7DFD0] bg-[#FBF7EF]">
+        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-5 px-4 py-8 md:flex-row md:items-center">
+          <div className="max-w-xl">
+            <p className="m-0 text-[11px] font-black uppercase tracking-wider text-[#0F766E]">
+              নিউজলেটার
+            </p>
+            <h2 className="m-0 mt-1 text-lg font-black text-gray-900 sm:text-xl">
+              নতুন নোট, প্রশ্ন ও সার্কুলার আপডেট সবার আগে পান
+            </h2>
+            <p className="m-0 mt-1 text-xs leading-relaxed text-gray-500">
+              সপ্তাহে একবার, কোনো স্প্যাম নয়। যেকোনো সময় আনসাবস্ক্রাইব করতে পারবেন।
+            </p>
+          </div>
+          <div className="w-full md:max-w-sm">
+            <NewsletterSignup />
+          </div>
+        </div>
+      </section>
+
       <div className="max-w-6xl mx-auto px-4 py-12">
         <div className="grid grid-cols-2 md:grid-cols-6 gap-8">
           <div className="col-span-2">
@@ -112,7 +132,6 @@ export default function Footer() {
                 <Globe className="w-4 h-4" />
               </a>
             </div>
-            <NewsletterSignup />
           </div>
 
           {COLUMNS.map((col) => (

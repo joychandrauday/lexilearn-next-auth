@@ -17,17 +17,18 @@ function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get('callbackUrl') || '/dashboard';
+  const emailHint = searchParams.get('email') || '';
 
   const [tab, setTab] = useState<'login' | 'register'>('login');
   const [submitting, setSubmitting] = useState(false);
 
   // Login form state
-  const [loginEmail, setLoginEmail] = useState('');
+  const [loginEmail, setLoginEmail] = useState(emailHint);
   const [loginPassword, setLoginPassword] = useState('');
 
   // Register form state
   const [regName, setRegName] = useState('');
-  const [regEmail, setRegEmail] = useState('');
+  const [regEmail, setRegEmail] = useState(emailHint);
   const [regPassword, setRegPassword] = useState('');
   const [regTargetExam, setRegTargetExam] = useState('বিসিএস প্রিলিমিনারি (BCS)');
 
