@@ -16,10 +16,10 @@ import {
 /**
  * BottomNav shell (performance refactor): the visible bar stays in the
  * initial bundle (plain links/icons only); the antd Drawer ("সকল মেনু")
- * lives in components/navbar/BottomNavDrawer.tsx and loads on first
+ * lives in components/navbar/MobileDrawer.tsx and loads on first
  * hamburger interaction. Markup/behaviour unchanged after load.
  */
-const BottomNavDrawer = dynamic(() => import('./navbar/BottomNavDrawer'), { ssr: false });
+const MobileMenuDrawer = dynamic(() => import('./navbar/MobileDrawer'), { ssr: false });
 
 const navItems = [
   { label: 'হোম', href: '/', icon: HomeOutlined },
@@ -36,14 +36,14 @@ export default function BottomNav() {
 
   const preloadDrawer = useCallback(() => {
     if (drawerReady) return;
-    void import('./navbar/BottomNavDrawer');
+    void import('./navbar/MobileDrawer');
     setDrawerReady(true);
   }, [drawerReady]);
 
   const toggleDrawer = async () => {
     if (!drawerOpen && !drawerReady) {
       preloadDrawer();
-      await import('./navbar/BottomNavDrawer').catch(() => {});
+      await import('./navbar/MobileDrawer').catch(() => {});
     }
     setDrawerOpen((prev) => !prev);
   };
@@ -124,7 +124,7 @@ export default function BottomNav() {
 
       {/* Comprehensive All-Routes Mobile Drawer (antd chunk loads on first interaction) */}
       {drawerReady && (
-        <BottomNavDrawer
+        <MobileMenuDrawer
           open={drawerOpen}
           onClose={closeDrawer}
           pathname={pathname}

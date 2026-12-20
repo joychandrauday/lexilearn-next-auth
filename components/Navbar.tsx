@@ -14,16 +14,17 @@ import {
   MenuOutlined,
   FireOutlined,
   ThunderboltOutlined,
-  BookOutlined,
-  PlusOutlined,
   UserOutlined,
-  HomeOutlined,
-  TrophyOutlined,
   DownOutlined,
-  AppstoreOutlined,
+  BookOutlined,
+  ReadOutlined,
+  TrophyOutlined,
+  CalendarOutlined,
+  FileTextOutlined,
 } from '@ant-design/icons';
 import { siteConfig } from '../lib/config/site';
 import NavbarTicker from './NavbarTicker';
+import { isGroupActive, isHrefActive, MENU_GROUPS } from '../lib/nav/menu';
 
 /**
  * Navbar shell (performance refactor): the antd-heavy parts — desktop
@@ -35,8 +36,8 @@ import NavbarTicker from './NavbarTicker';
  * after load are unchanged.
  */
 const PrepDropdown = dynamic(() => import('./navbar/NavDropdowns').then((m) => m.PrepDropdown), { ssr: false });
+const ReadDropdown = dynamic(() => import('./navbar/NavDropdowns').then((m) => m.ReadDropdown), { ssr: false });
 const PracticeDropdown = dynamic(() => import('./navbar/NavDropdowns').then((m) => m.PracticeDropdown), { ssr: false });
-const ResourceDropdown = dynamic(() => import('./navbar/NavDropdowns').then((m) => m.ResourceDropdown), { ssr: false });
 const UserMenu = dynamic(() => import('./navbar/UserMenu'), { ssr: false });
 const MobileDrawer = dynamic(() => import('./navbar/MobileDrawer'), { ssr: false });
 const NotificationBell = dynamic(() => import('./notifications/NotificationBell'), { ssr: false });
@@ -135,17 +136,11 @@ export default function Navbar() {
   }
 
   // Active state detectors for desktop navbar
-  const isDashboardActive = pathname === '/dashboard' || pathname.startsWith('/dashboard/');
-  const isCapsuleActive = pathname === '/daily-capsule' || pathname.startsWith('/daily-capsule/');
-  const isPrepActive = ['/bank-ad-60', '/focus-writing', '/math', '/translation', '/high-frequency-333', '/words', '/bangla'].some(
-    (p) => pathname === p || pathname.startsWith(p + '/')
-  );
-  const isPracticeActive = ['/battle', '/quiz', '/flashcards', '/cloze', '/spelling', '/question-bank'].some(
-    (p) => pathname === p || pathname.startsWith(p + '/')
-  );
-  const isResourcesActive = ['/pomodoro', '/planner', '/notebook', '/news-archive', '/feed', '/mistakes', '/panic-sheet', '/about'].some(
-    (p) => pathname === p || pathname.startsWith(p + '/')
-  );
+  const isPrepActive = isGroupActive(pathname, MENU_GROUPS[0]);
+  const isReadActive = isGroupActive(pathname, MENU_GROUPS[1]);
+  const isPracticeActive = isGroupActive(pathname, MENU_GROUPS[2]);
+  const isTodayActive = isHrefActive(pathname, '/today');
+  const isCircularsActive = isHrefActive(pathname, '/circulars');
 
   const dropdownBtnClass = (active: boolean) =>
     `px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border-none bg-transparent ${
@@ -263,15 +258,8 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Center: Desktop Navigation Links (Clean & Spacious) */}
+          {/* Center: exactly five primary items */}
           <div className="hidden md:flex items-center gap-1 lg:gap-2">
-            {/* Dashboard */}
-            <Link href="/dashboard" className={navLinkClass(isDashboardActive)}>
-              <HomeOutlined />
-              <span>ড্যাশবোর্ড</span>
-            </Link>
-
-            {/* Preparation Modules Dropdown */}
             {menusReady ? (
               <PrepDropdown buttonClassName={dropdownBtnClass(isPrepActive)} open={openMenu === 'prep'} onOpenChange={(o) => setOpenMenu(o ? 'prep' : null)} />
             ) : (
@@ -282,13 +270,16 @@ export default function Navbar() {
               </button>
             )}
 
-            {/* Daily Capsule */}
-            <Link href="/daily-capsule" className={navLinkClass(isCapsuleActive)}>
-              <ThunderboltOutlined className={isTransparent ? 'text-amber-300' : 'text-amber-500'} />
-              <span>দৈনিক ক্যাপসুল</span>
-            </Link>
+            {menusReady ? (
+              <ReadDropdown buttonClassName={dropdownBtnClass(isReadActive)} open={openMenu === 'read'} onOpenChange={(o) => setOpenMenu(o ? 'read' : null)} />
+            ) : (
+              <button type="button" className={dropdownBtnClass(isReadActive)} {...intent('read')}>
+                <ReadOutlined />
+                <span>পড়া</span>
+                <DownOutlined className="text-[9px] opacity-60" />
+              </button>
+            )}
 
-            {/* Practice & Tests Dropdown */}
             {menusReady ? (
               <PracticeDropdown buttonClassName={dropdownBtnClass(isPracticeActive)} open={openMenu === 'practice'} onOpenChange={(o) => setOpenMenu(o ? 'practice' : null)} />
             ) : (
@@ -299,36 +290,28 @@ export default function Navbar() {
               </button>
             )}
 
-            {/* Tools & Resources Dropdown */}
-            {menusReady ? (
-              <ResourceDropdown buttonClassName={dropdownBtnClass(isResourcesActive)} open={openMenu === 'resources'} onOpenChange={(o) => setOpenMenu(o ? 'resources' : null)} />
-            ) : (
-              <button type="button" className={dropdownBtnClass(isResourcesActive)} {...intent('resources')}>
-                <AppstoreOutlined />
-                <span>রিসোর্স</span>
-                <DownOutlined className="text-[9px] opacity-60" />
-              </button>
-            )}
+            <Link href="/today" className={navLinkClass(isTodayActive)}>
+              <CalendarOutlined />
+              <span>আজকের পড়া</span>
+            </Link>
+
+            <Link href="/circulars" className={navLinkClass(isCircularsActive)}>
+              <FileTextOutlined />
+              <span>সার্কুলার</span>
+            </Link>
           </div>
 
-          {/* Right: Quick Add + Streak + Profile */}
+          {/* Right: CTA + streak + profile */}
           <div className="flex items-center gap-2">
-            {/* Quick Add Word Button (visible on lg+, hidden where the page has its own add CTA) */}
-            {pathname !== '/bangla/shobdo' && (
-              <Link href="/add" className="hidden lg:inline-block">
+            <Link href="/daily-10" className="hidden lg:inline-flex">
               <button
                 type="button"
-                className={`inline-flex items-center justify-center gap-2 px-[15px] py-1 h-9 border border-solid border-transparent text-white text-sm leading-[1.5714] cursor-pointer select-none transition-all duration-200 ${
-                  isTransparent
-                    ? 'bg-emerald-500/90 hover:!bg-emerald-400 border-0'
-                    : 'bg-emerald-700 hover:!bg-emerald-800'
-                } rounded-xl font-bold shadow-xs text-xs`}
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#0B5A54] px-4 text-xs font-black text-[#FFF9EE] shadow-xs transition-colors hover:bg-[#0F766E]"
               >
-                <PlusOutlined />
-                শব্দ যোগ
+                <ThunderboltOutlined />
+                Daily 10 শুরু করুন
               </button>
             </Link>
-            )}
 
             {/* Notifications bell (logged-in only) */}
             {session?.user && <NotificationBell />}

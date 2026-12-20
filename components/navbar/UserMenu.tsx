@@ -2,16 +2,17 @@
 
 import Link from 'next/link';
 import { signOut } from 'next-auth/react';
-import { Avatar, Dropdown, MenuProps } from 'antd';
-import {
+import { Avatar, Dropdown, MenuProps } from 'antd';import {
   UserOutlined,
   LogoutOutlined,
   ReadOutlined,
   ThunderboltFilled,
-  PlusOutlined,
-  HomeOutlined,
   BookOutlined,
+  MessageOutlined,
+  SettingOutlined,
 } from '@ant-design/icons';
+import { PROFILE_LINKS } from '../../lib/nav/menu';
+import type { ReactNode } from 'react';
 
 /**
  * Logged-in avatar dropdown (antd), code-split out of the Navbar shell and
@@ -26,6 +27,14 @@ export interface SessionUserInfo {
 }
 
 export default function UserMenu({ user, open, onOpenChange }: { user: SessionUserInfo; open?: boolean; onOpenChange?: (open: boolean) => void }) {
+  const iconFor: Record<string, ReactNode> = {
+    notebook: <BookOutlined />,
+    mistakes: <ReadOutlined />,
+    progress: <ThunderboltFilled />,
+    feedback: <MessageOutlined />,
+    settings: <SettingOutlined />,
+  };
+
   const userMenuItems: MenuProps['items'] = [
     {
       key: 'user-info',
@@ -38,36 +47,11 @@ export default function UserMenu({ user, open, onOpenChange }: { user: SessionUs
       disabled: true,
     },
     { type: 'divider' },
-    {
-      key: 'profile',
-      label: <Link href="/profile">আমার প্রোফাইল (My Profile)</Link>,
-      icon: <UserOutlined />,
-    },
-    {
-      key: 'dashboard',
-      label: <Link href="/dashboard">স্টুডেন্ট ড্যাশবোর্ড (Dashboard)</Link>,
-      icon: <HomeOutlined />,
-    },
-    {
-      key: 'my-words',
-      label: <Link href="/my-words">আমার সংরক্ষিত শব্দ</Link>,
-      icon: <BookOutlined />,
-    },
-    {
-      key: 'mistakes',
-      label: <Link href="/mistakes">ভুলের খাতা (Mistake Vault)</Link>,
-      icon: <ReadOutlined />,
-    },
-    {
-      key: 'panic-sheet',
-      label: <Link href="/panic-sheet">পরীক্ষার রিভিশন শিট</Link>,
-      icon: <ThunderboltFilled />,
-    },
-    {
-      key: 'add-word',
-      label: <Link href="/add">নতুন শব্দ যোগ করুন</Link>,
-      icon: <PlusOutlined />,
-    },
+    ...PROFILE_LINKS.map((link) => ({
+      key: link.key,
+      label: <Link href={link.href}>{link.label}</Link>,
+      icon: iconFor[link.key] || <UserOutlined />,
+    })),
     { type: 'divider' },
     {
       key: 'logout',

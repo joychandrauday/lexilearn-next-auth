@@ -17,7 +17,8 @@
     "test:editorial": "node scripts/test-editorial-e2e.mjs",
     "test:welcome": "node scripts/test-welcome-e2e.mjs",
     "test:admin-actions": "node scripts/test-admin-actions-e2e.mjs",
-    "test:events": "node scripts/test-events-e2e.mjs"
+    "test:events": "node scripts/test-events-e2e.mjs",
+    "test:nav": "node scripts/test-nav-routes.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.90.7",
