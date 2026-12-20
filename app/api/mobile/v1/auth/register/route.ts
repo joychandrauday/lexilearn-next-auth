@@ -3,6 +3,7 @@ import { connectDb } from '@/lib/db';
 import UserProfile from '@/lib/models/UserProfile';
 import { hashPassword } from '@/lib/password';
 import { signMobileToken } from '@/lib/jwt';
+import { sendWelcomeEmail } from '@/lib/welcome';
 
 export async function POST(req: Request) {
   try {
@@ -55,6 +56,7 @@ export async function POST(req: Request) {
         dailyGoal: 20,
         lastActiveAt: new Date(),
       });
+      void sendWelcomeEmail({ email: user.email, name: user.name }).catch(() => {});
     }
 
     const accessToken = await signMobileToken({

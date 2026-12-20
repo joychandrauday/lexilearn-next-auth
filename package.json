@@ -14,7 +14,8 @@
     "lint": "next lint",
     "test:admin-guard": "node scripts/test-admin-guard.mjs",
     "test:feedback": "node scripts/test-feedback-e2e.mjs",
-    "test:editorial": "node scripts/test-editorial-e2e.mjs"
+    "test:editorial": "node scripts/test-editorial-e2e.mjs",
+    "test:welcome": "node scripts/test-welcome-e2e.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.90.7",

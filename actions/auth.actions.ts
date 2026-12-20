@@ -6,6 +6,7 @@ import UserWordProgress from '../lib/models/UserWordProgress';
 import VocabWord from '../lib/models/VocabWord';
 import { hashPassword } from '../lib/password';
 import { auth } from '../lib/auth';
+import { sendWelcomeEmail } from '../lib/welcome';
 
 export interface RegisterInput {
   name: string;
@@ -42,7 +43,7 @@ export async function registerUser(input: RegisterInput) {
       return { success: true, message: 'অ্যাকাউন্ট সফলভাবে হালনাগাদ করা হয়েছে' };
     }
 
-    await UserProfile.create({
+    const created = await UserProfile.create({
       email: cleanEmail,
       name: input.name?.trim() || cleanEmail.split('@')[0],
       passwordHash,
@@ -51,6 +52,7 @@ export async function registerUser(input: RegisterInput) {
       streakCount: 0,
       legacySynced: false,
     });
+    void sendWelcomeEmail({ email: created.email, name: created.name }).catch(() => {});
 
     return { success: true, message: 'রেজিস্ট্রেশন সফল হয়েছে' };
   } catch (err: any) {

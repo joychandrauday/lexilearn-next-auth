@@ -6,6 +6,7 @@ import UserProfile from "./models/UserProfile";
 import SubscriberLead from "./models/SubscriberLead";
 import AdminSetting from "./models/AdminSetting";
 import { verifyPassword } from "./password";
+import { sendWelcomeEmail } from "./welcome";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   // One secret everywhere: NextAuth v5 prefers AUTH_SECRET, while older code
@@ -135,6 +136,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           const fullName = user.name || profile?.name || cleanEmail.split("@")[0];
           const avatar = user.image || profile?.picture || "";
 
+          const existed = await UserProfile.exists({ email: cleanEmail });
+
           await UserProfile.findOneAndUpdate(
             { email: cleanEmail },
             {
@@ -165,6 +168,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             },
             { upsert: true }
           );
+
+          if (!existed) {
+            void sendWelcomeEmail({ email: cleanEmail, name: fullName }).catch(() => {});
+          }
         } catch (e) {
           console.error("Error auto-syncing UserProfile on login:", e);
         }

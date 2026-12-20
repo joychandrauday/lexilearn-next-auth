@@ -36,6 +36,7 @@ export interface IUserProfile extends Document {
   firstTouchMedium?: string;
   firstTouchCampaign?: string;
   firstTouchAt?: Date;
+  welcomeEmailSentAt?: Date | null;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -175,6 +176,7 @@ const userProfileSchema = new Schema<IUserProfile>(
     firstTouchMedium: { type: String, default: '' },
     firstTouchCampaign: { type: String, default: '' },
     firstTouchAt: { type: Date, default: null },
+    welcomeEmailSentAt: { type: Date, default: null },
   },
   { timestamps: true }
 );
