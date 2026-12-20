@@ -1,5 +1,12 @@
+import nodemailer from 'nodemailer';
+import type { Transporter } from 'nodemailer';
 import { connectDb } from './db';
 import EmailLog from './models/EmailLog';
+
+declare global {
+  // eslint-disable-next-line no-var
+  var __owlSmtpTransport: Transporter | undefined;
+}
 
 export interface MailInput {
   to: string;
@@ -19,11 +26,14 @@ export interface MailResult {
 }
 
 /**
- * Mail provider is intentionally adapter-based.
+ * Mail provider is adapter-based.
  *
- * Configured today: RESEND_API_KEY (+ optional MAIL_FROM) via HTTPS.
- * SMTP_* is detected but cannot be used until a transport exists; deliveries
- * are logged as queued instead of pretending they were sent.
+ * - Resend via HTTPS when RESEND_API_KEY is set.
+ * - SMTP via nodemailer when SMTP_HOST, SMTP_PORT, SMTP_USER and SMTP_PASS
+ *   are all set (port 465 = implicit TLS, otherwise STARTTLS).
+ *
+ * When nothing is configured every attempt is still written to `email_log`
+ * with status "skipped" - mail is never faked as sent.
  *
  * Required env names when nothing is configured:
  *   RESEND_API_KEY, MAIL_FROM
@@ -31,15 +41,43 @@ export interface MailResult {
  */
 export function mailProviderInfo() {
   const hasResend = Boolean(process.env.RESEND_API_KEY);
-  const hasSmtp = Boolean(
-    process.env.SMTP_HOST && process.env.SMTP_PORT && process.env.SMTP_USER && process.env.SMTP_PASS
-  );
+  const smtpFields = ['SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS'] as const;
+  const smtpPresent = smtpFields.filter((k) => Boolean(process.env[k]));
+  const smtpConfigured = smtpPresent.length === smtpFields.length;
+  const smtpPartial = smtpPresent.length > 0;
+
   return {
-    configured: hasResend || hasSmtp,
-    transport: hasResend ? 'resend' : hasSmtp ? 'smtp' : 'none',
-    needs: hasResend || hasSmtp ? [] : ['RESEND_API_KEY', 'MAIL_FROM'],
-    smtpNeeds: hasSmtp && !hasResend ? ['SMTP transport (nodemailer) not installed'] : [],
+    configured: hasResend || smtpConfigured,
+    transport: hasResend ? 'resend' : smtpConfigured ? 'smtp' : smtpPartial ? 'smtp-incomplete' : 'none',
+    needs: hasResend || smtpConfigured ? [] : smtpPartial ? smtpFields.filter((k) => !process.env[k]) : ['RESEND_API_KEY', 'MAIL_FROM'],
+    smtpNeeds: [],
   };
+}
+
+function getSmtpTransport(): Transporter {
+  if (global.__owlSmtpTransport) return global.__owlSmtpTransport;
+  const port = Number(process.env.SMTP_PORT || 465);
+  const secure = process.env.SMTP_SECURE
+    ? process.env.SMTP_SECURE === 'true'
+    : port === 465;
+  global.__owlSmtpTransport = nodemailer.createTransport({
+    host: process.env.SMTP_HOST,
+    port,
+    secure,
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 20_000,
+  });
+  return global.__owlSmtpTransport;
+}
+
+/** Strip credentials from provider errors before they reach the DB/UI. */
+function safeMailError(err: unknown): string {
+  let message = String((err as any)?.message || err || 'Unknown mail error');
+  const pass = process.env.SMTP_PASS;
+  if (pass) message = message.split(pass).join('[redacted]');
+  return message.slice(0, 500);
 }
 
 async function logEmail(params: {
@@ -114,11 +152,22 @@ export async function sendEmail(input: MailInput): Promise<MailResult> {
       result = { status: 'failed', provider: 'resend', error: String(err?.message || err).slice(0, 500) };
     }
   } else if (info.transport === 'smtp') {
-    result = {
-      status: 'queued',
-      provider: 'smtp',
-      error: 'SMTP transport is not installed in this app; delivery not attempted',
-    };
+    try {
+      const from =
+        process.env.SMTP_FROM ||
+        process.env.MAIL_FROM ||
+        `OwlPrep <${process.env.SMTP_USER}>`;
+      const sent = await getSmtpTransport().sendMail({
+        from,
+        to,
+        subject: input.subject,
+        html: input.html,
+        text: input.text || undefined,
+      });
+      result = { status: 'sent', provider: 'smtp', providerMessageId: sent.messageId || '' };
+    } catch (err) {
+      result = { status: 'failed', provider: 'smtp', error: safeMailError(err) };
+    }
   } else {
     result = { status: 'skipped', provider: 'none', error: 'NO_MAIL_PROVIDER' };
   }

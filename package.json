@@ -28,6 +28,7 @@
     "mongoose": "^8.6.0",
     "next": "^16.1.1",
     "next-auth": "^5.0.0-beta.30",
+    "nodemailer": "^7.0.13",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "react-highlight-words": "^0.21.0",
@@ -38,6 +39,7 @@
   "devDependencies": {
     "@types/canvas-confetti": "^1.9.0",
     "@types/node": "24.10.0",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "19.2.2",
     "@types/react-highlight-words": "^0.20.0",
     "autoprefixer": "^10.4.19",
