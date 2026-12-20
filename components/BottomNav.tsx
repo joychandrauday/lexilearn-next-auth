@@ -50,8 +50,14 @@ export default function BottomNav() {
 
   const closeDrawer = () => setDrawerOpen(false);
 
-  // Completely hide BottomNav on Pomodoro focus mode and Bank AD 60-Day suite
-  if (pathname === '/pomodoro' || pathname?.startsWith('/bank-ad-60')) {
+  // Completely hide BottomNav on Pomodoro focus mode, Bank AD 60-Day suite
+  // and the admin panel (which has its own shell).
+  if (
+    pathname === '/pomodoro' ||
+    pathname?.startsWith('/bank-ad-60') ||
+    pathname === '/admin' ||
+    pathname?.startsWith('/admin/')
+  ) {
     return null;
   }
 
