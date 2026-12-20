@@ -48,9 +48,11 @@ const NAV = [
 export default function AdminShell({
   children,
   adminEmail,
+  envWarnings = [],
 }: {
   children: ReactNode;
   adminEmail: string;
+  envWarnings?: string[];
 }) {
   const pathname = usePathname();
   const active = NAV.filter(
@@ -135,6 +137,12 @@ export default function AdminShell({
         </header>
 
         <main className="mx-auto w-full max-w-[1500px] p-4 md:p-6 lg:p-8">
+          {envWarnings.length > 0 && (
+            <div className="mb-4 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs font-semibold text-amber-900">
+              পরিবেশ ভেরিয়েবল প্রয়োজন: {envWarnings.join(', ')}। মান সেট করা হলে সার্ভার রিস্টার্ট করুন —{' '}
+              <Link href="/admin/settings" className="underline">সেটিংস দেখুন</Link>।
+            </div>
+          )}
           {children}
         </main>
       </div>

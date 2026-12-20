@@ -14,6 +14,7 @@ const FIELDS: Array<{ key: string; label: string; long?: boolean }> = [
 export default function AdminSettingsPage() {
   const [settings, setSettings] = useState<Record<string, string>>({});
   const [integrations, setIntegrations] = useState<Array<{ name: string; configured: boolean }>>([]);
+  const [envReport, setEnvReport] = useState<Array<{ name: string; present: boolean; effective: boolean; fallback: string; purpose: string }>>([]);
   const [admins, setAdmins] = useState<string[]>([]);
   const [roles, setRoles] = useState<any[]>([]);
   const [mail, setMail] = useState<any>(null);
@@ -30,6 +31,7 @@ export default function AdminSettingsPage() {
       if (!res.ok) throw new Error(json?.error?.message || json?.error || 'লোড করা যায়নি');
       setSettings(json.data?.settings || {});
       setIntegrations(json.data?.integrations || []);
+      setEnvReport(json.data?.envReport || []);
       setAdmins(json.data?.admins || []);
       setRoles(json.data?.roles || []);
       setMail(json.data?.mail || null);
@@ -119,12 +121,33 @@ export default function AdminSettingsPage() {
             </section>
 
             <section className="rounded-2xl border border-slate-200 bg-white p-5">
-              <h2 className="m-0 text-sm font-black text-slate-900">ইন্টিগ্রেশন</h2>
+              <h2 className="m-0 text-sm font-black text-slate-900">প্রয়োজনীয় env রিপোর্ট</h2>
+              <p className="m-0 mt-1 text-[11px] text-slate-500">নাম ও উদ্দেশ্য ছাড়া কোনো মান কখনো দেখানো হয় না।</p>
+              <ul className="m-0 mt-2 list-none space-y-1.5 p-0 text-[11px]">
+                {envReport.map((e) => (
+                  <li key={e.name} className="rounded-lg bg-slate-50 px-2.5 py-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="truncate font-mono text-slate-700">{e.name}</span>
+                      <span className={`shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-black ${
+                        e.effective ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                      }`}>
+                        {e.effective ? 'চালু' : 'দরকার'}
+                      </span>
+                    </div>
+                    <p className="m-0 mt-0.5 text-[10px] text-slate-500">{e.purpose}</p>
+                    {e.fallback && <p className="m-0 text-[10px] text-slate-400">{e.fallback}</p>}
+                  </li>
+                ))}
+              </ul>
               {mail && !mail.resend && !mail.smtp && (
                 <p className="m-0 mt-2 rounded-lg bg-amber-50 px-2.5 py-2 text-[11px] font-semibold text-amber-900">
                   ইমেইল প্রোভাইডার নেই — RESEND_API_KEY ও MAIL_FROM দরকার।
                 </p>
               )}
+            </section>
+
+            <section className="rounded-2xl border border-slate-200 bg-white p-5">
+              <h2 className="m-0 text-sm font-black text-slate-900">সব ইন্টিগ্রেশন</h2>
               <ul className="m-0 mt-2 grid list-none grid-cols-2 gap-1.5 p-0 text-[11px]">
                 {integrations.map((i) => (
                   <li key={i.name} className="flex items-center justify-between rounded-lg bg-slate-50 px-2.5 py-1.5">

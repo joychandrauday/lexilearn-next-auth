@@ -74,7 +74,7 @@ export default function AdminUsersPage() {
           <h1 className="m-0 text-2xl font-black text-slate-900">ইউজার ও লিড</h1>
           <p className="m-0 mt-1 text-sm text-slate-500">
             {masked ? 'স্কোপড কী/মিউজ অ্যাক্সেসে ইমেইল ও নাম মাস্ক করা। ' : ''}
-            মোট {pagination.total}টি রেকর্ড।
+            {loading ? 'লোড হচ্ছে…' : `মোট ${pagination.total}টি রেকর্ড।`}
           </p>
         </div>
         <button type="button" onClick={exportCsv} className="rounded-xl border border-[#0F766E] bg-white px-4 py-2 text-xs font-bold text-[#0F766E]">

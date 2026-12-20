@@ -83,7 +83,9 @@ export default function AdminWordsPage() {
     <div className="space-y-5">
       <header>
         <h1 className="m-0 text-2xl font-black text-slate-900">শব্দ যোগ করুন</h1>
-        <p className="m-0 mt-1 text-sm text-slate-500">যাচাই করা ভোকাবুলারি সরাসরি ডাটাবেসে যোগ করুন। মোট শব্দ {pagination.total}টি।</p>
+        <p className="m-0 mt-1 text-sm text-slate-500">
+          {loading ? 'লোড হচ্ছে…' : `মোট শব্দ ${pagination.total}টি।`}
+        </p>
       </header>
 
       <div className="grid gap-5 xl:grid-cols-[.9fr_1.1fr]">

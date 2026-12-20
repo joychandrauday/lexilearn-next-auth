@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { toBnDigits } from '../../lib/bn-digits';
 
@@ -12,6 +12,7 @@ interface TopicRow {
   score: number;
   questions: number;
   noteStatus: string;
+  noteCategorySlug?: string | null;
   lowConfidenceCount?: number;
   lowConfidenceReviewedCount?: number;
 }
@@ -67,10 +68,14 @@ export default function EditorialPanel() {
   const [resourcesText, setResourcesText] = useState('');
   const [noteStatus, setNoteStatus] = useState<'draft' | 'published'>('draft');
   const [lowReviewed, setLowReviewed] = useState(false);
+  const [noteLoading, setNoteLoading] = useState(false);
+  const [noteError, setNoteError] = useState('');
+  const [loadedNote, setLoadedNote] = useState<{ noteBn: string; status: string } | null>(null);
+  const noteReqRef = useRef(0);
 
   useEffect(() => {
     setLowReviewed(false);
-  }, [noteTopicKey]);
+  }, [noteTopicKey, noteCategory]);
   const [savingNote, setSavingNote] = useState(false);
 
   // Practice state
@@ -103,10 +108,12 @@ export default function EditorialPanel() {
       const json = await apiGet('/api/admin/prepare?mode=topics');
       setTopics(json.topics || []);
       if ((json.topics || []).length && !noteTopicKey) {
-        setNoteTopicKey(json.topics[0].topicKey);
-        setPTopicKey(json.topics[0].topicKey);
-        setExplainTopicKey(json.topics[0].topicKey);
-        setConfTopicKey(json.topics[0].topicKey);
+        const first = json.topics[0];
+        setNoteTopicKey(first.topicKey);
+        setNoteCategory(first.noteCategorySlug || '');
+        setPTopicKey(first.topicKey);
+        setExplainTopicKey(first.topicKey);
+        setConfTopicKey(first.topicKey);
       }
     } catch (e: any) {
       setTopics([]);
@@ -124,24 +131,46 @@ export default function EditorialPanel() {
 
   const loadNote = useCallback(async () => {
     if (!noteTopicKey) return;
+    const reqId = ++noteReqRef.current;
+    setNoteLoading(true);
+    setNoteError('');
     try {
       const json = await apiGet(
         `/api/admin/prepare?mode=note&topicKey=${encodeURIComponent(noteTopicKey)}&categorySlug=${encodeURIComponent(noteCategory)}`
       );
+      if (reqId !== noteReqRef.current) return;
       const n = json.note;
+      setLoadedNote(n ? { noteBn: n.noteBn || '', status: n.status || 'draft' } : null);
       setNoteBn(n?.noteBn || '');
       setTricksText((n?.tricks || []).join('\n'));
       setTrapsText((n?.traps || []).join('\n'));
       setResourcesText((n?.linkedResources || []).map((r: any) => `${r.labelBn} | ${r.url}`).join('\n'));
       setNoteStatus(n?.status === 'published' ? 'published' : 'draft');
     } catch (e: any) {
+      if (reqId !== noteReqRef.current) return;
+      setNoteError(e.message || 'নোট লোড করা যায়নি');
+      setLoadedNote(null);
+      // Never keep another topic's text in the form after a failed load.
+      setNoteBn('');
+      setTricksText('');
+      setTrapsText('');
+      setResourcesText('');
+      setNoteStatus('draft');
       toast.error(e.message);
+    } finally {
+      if (reqId === noteReqRef.current) setNoteLoading(false);
     }
   }, [noteTopicKey, noteCategory]);
 
   useEffect(() => {
     if (tab === 'notes') loadNote();
   }, [tab, loadNote]);
+
+  const selectNoteTopic = (key: string) => {
+    setNoteTopicKey(key);
+    const t = topics.find((x) => x.topicKey === key);
+    setNoteCategory(t?.noteCategorySlug || '');
+  };
 
   const loadQueue = useCallback(async () => {
     try {
@@ -213,6 +242,25 @@ export default function EditorialPanel() {
   };
 
   const saveNote = async () => {
+    if (!noteTopicKey || noteLoading) return;
+    if (noteError) {
+      toast.error('নোট লোড না হওয়া পর্যন্ত সেভ করা যাবে না — আগে আবার লোড করুন');
+      return;
+    }
+    const original = loadedNote;
+    if (original?.status === 'published') {
+      if (!noteBn.trim()) {
+        toast.error('প্রকাশিত নোটের লেখা খালি করে সেভ করা যাবে না — আগে নোটটি অপ্রকাশিত করুন');
+        return;
+      }
+      if (noteStatus === 'draft' && !window.confirm('প্রকাশিত নোট ড্রাফট করতে চান? পাবলিক পেজ থেকে সরে যাবে।')) {
+        return;
+      }
+      if (noteBn.trim() !== original.noteBn.trim() && !window.confirm('প্রকাশিত নোটের লেখা বদলাতে চান?')) {
+        return;
+      }
+    }
+
     setSavingNote(true);
     try {
       const linkedResources = resourcesText
@@ -234,8 +282,11 @@ export default function EditorialPanel() {
         linkedResources,
         status: noteStatus,
         lowConfidenceReviewed: lowReviewed,
+        confirmOverwrite: original?.status === 'published' && noteBn.trim() !== original.noteBn.trim(),
+        confirmUnpublish: noteStatus === 'draft',
       });
       toast.success(noteStatus === 'published' ? 'নোট প্রকাশ করা হয়েছে' : 'ড্রাফট সেভ করা হয়েছে');
+      await loadNote();
       loadTopics();
     } catch (e: any) {
       toast.error(e.message);
@@ -356,7 +407,7 @@ export default function EditorialPanel() {
           <div className="grid sm:grid-cols-2 gap-3">
             <div>
               <label className={labelCls} htmlFor="note-topic">টপিক (ফ্রিকোয়েন্সি ক্রমে)</label>
-              <select id="note-topic" className={inputCls} value={noteTopicKey} onChange={(e) => setNoteTopicKey(e.target.value)}>
+              <select id="note-topic" className={inputCls} value={noteTopicKey} onChange={(e) => selectNoteTopic(e.target.value)}>
                 {topicOptions}
               </select>
             </div>
@@ -370,6 +421,37 @@ export default function EditorialPanel() {
             </div>
           </div>
 
+          {noteLoading ? (
+            <div className="space-y-2" aria-busy="true" aria-label="নোট লোড হচ্ছে">
+              <div className="h-4 w-40 animate-pulse rounded bg-slate-200" />
+              <div className="h-24 w-full animate-pulse rounded-xl bg-slate-100" />
+            </div>
+          ) : noteError ? (
+            <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+              <p className="m-0 font-bold">নোট লোড করা যায়নি</p>
+              <p className="m-0 mt-1 text-xs">{noteError}</p>
+              <button type="button" onClick={loadNote} className="mt-2 rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-xs font-bold text-rose-700">
+                আবার লোড করুন
+              </button>
+            </div>
+          ) : (
+            <div className="flex flex-wrap items-center gap-2 text-[11px]">
+              {loadedNote ? (
+                <span className={`rounded-full border px-2.5 py-0.5 font-black ${loadedNote.status === 'published' ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-800'}`}>
+                  {loadedNote.status === 'published' ? 'প্রকাশিত নোট (DB)' : 'ড্রাফট নোট (DB)'}
+                </span>
+              ) : (
+                <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 font-black text-slate-500">
+                  এই টপিক/ভ্যারিয়েন্টে নোট নেই
+                </span>
+              )}
+              <span className="text-slate-400">
+                {noteCategory ? `ভ্যারিয়েন্ট: ${CATEGORY_OPTIONS.find((c) => c.slug === noteCategory)?.label || noteCategory}` : 'শেয়ার্ড নোট'}
+              </span>
+            </div>
+          )}
+
+          <fieldset disabled={noteLoading || Boolean(noteError)} className="m-0 min-w-0 space-y-4 border-0 p-0">
           <div>
             <label className={labelCls} htmlFor="note-body">
               নোট (বাংলায়) — কাঠামো: সারসংক্ষেপ → মূল নিয়ম/তথ্য → উদাহরণ
@@ -394,7 +476,7 @@ export default function EditorialPanel() {
             <div className="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-3">
               <p className="m-0 text-sm text-amber-900 leading-relaxed">
                 এই টপিকে {toBnDigits(topics.find((t) => t.topicKey === noteTopicKey)?.lowConfidenceCount || 0)}টা লো-কনফিডেন্স ট্যাগের
-                প্রশ্ন আছে। নোট প্রকাশের আগে সেগুলো human-review করে নিচের বাক্সে টিক দাও।
+                প্রশ্ন আছে। নোট প্রকাশের আগে সেগুলো human-review করে নিচের বাক্সে টিক দিন।
               </p>
               <label className="flex items-center gap-2 text-sm font-bold text-amber-950 mt-2 cursor-pointer">
                 <input type="checkbox" checked={lowReviewed} onChange={(e) => setLowReviewed(e.target.checked)} className="accent-[#0F766E]" />
@@ -410,10 +492,11 @@ export default function EditorialPanel() {
                 <option value="published">প্রকাশিত (সবার কাছে যাবে)</option>
               </select>
             </div>
-            <button type="button" onClick={saveNote} disabled={savingNote || !noteTopicKey} className="rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-black px-5 py-2.5 disabled:opacity-60">
+            <button type="button" onClick={saveNote} disabled={savingNote || !noteTopicKey || noteLoading || Boolean(noteError)} className="rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-black px-5 py-2.5 disabled:opacity-60">
               {savingNote ? 'সেভ হচ্ছে…' : 'সেভ করুন'}
             </button>
           </div>
+          </fieldset>
           <p className="m-0 text-[11px] text-slate-400 leading-relaxed">
             লেখার ক্রম = বৈশ্বিক ফ্রিকোয়েন্সি। লো-কনফিডেন্স ট্যাগওয়ালা টপিকের নোট প্রকাশের আগে প্রশ্নগুলো human-review করুন।
             AI ড্রাফট হলেও প্রকাশের আগে মানুষের অনুমোদন লাগবে।

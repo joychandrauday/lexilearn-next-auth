@@ -8,6 +8,7 @@ import { withQuestionLabels, toPracticeQuestion } from '../../../lib/question-ba
 import { getTopicLabelBn } from '../../../lib/question-bank-taxonomy';
 import { recordAttempt } from '../../../lib/attempts';
 import { addMistakeToVault } from '../../../lib/mistakes';
+import { publishableFilter } from '../../../lib/prepare/queries';
 
 const CATEGORIES = ['bcs', 'bank', 'primary', 'ntrca', 'psc-noncadre'];
 const EXAM_ALIASES: Record<string, string> = {
@@ -52,7 +53,6 @@ export async function GET(req: NextRequest) {
     const category = searchParams.get('category') || 'all';
     const exam = searchParams.get('exam') || 'all';
     const year = searchParams.get('year') || '';
-    const verifiedOnly = searchParams.get('verifiedOnly') !== 'false'; // default true
     const mode = searchParams.get('mode') || 'study';
     const sort = searchParams.get('sort') || 'repeat';
     const search = (searchParams.get('search') || '').trim();
@@ -60,38 +60,51 @@ export async function GET(req: NextRequest) {
     const limit = Math.min(50, Math.max(1, parseInt(searchParams.get('limit') || '15', 10)));
     const skip = (page - 1) * limit;
 
-    // Public queries only ever see published, cross-checked, non-cancelled items.
-    const query: any = { isPublished: true, stale: { $ne: true } };
-    if (verifiedOnly) query.verified = 'cross-checked';
+    // Public queries only ever see items allowed by the canonical
+    // publishableFilter (published+cross-checked PY or published practice),
+    // never cancelled/stale rows. Every count below derives from this rule.
+    const filters: any[] = [
+      { cancelled: { $ne: true }, stale: { $ne: true } },
+      {
+        $or: [
+          { isPublished: true, verified: 'cross-checked' },
+          { isPractice: true, reviewStatus: 'published' },
+        ],
+      },
+    ];
 
-    if (subject !== 'all') query.subject = subject;
-    if (subjectCanonical !== 'all') query.subjectCanonical = subjectCanonical;
-    if (topic !== 'all') query.topic = topic;
-    if (repeatLevel !== 'all') query.repeatLevel = repeatLevel;
-    if (repeatOnly) query.repeatCount = { $gte: 2 };
+    if (subject !== 'all') filters.push({ subject });
+    if (subjectCanonical !== 'all') filters.push({ subjectCanonical });
+    if (topic !== 'all') filters.push({ topic });
+    if (repeatLevel !== 'all') filters.push({ repeatLevel });
+    if (repeatOnly) filters.push({ repeatCount: { $gte: 2 } });
 
     if (category !== 'all' && CATEGORIES.includes(category)) {
-      query.category = category;
+      filters.push({ category });
     }
 
     if (exam !== 'all') {
       const alias = EXAM_ALIASES[exam];
-      if (alias) query.category = alias;
-      else query.exam = exam;
+      if (alias) filters.push({ category: alias });
+      else filters.push({ exam });
     }
 
-    if (year && Number.isInteger(Number(year))) query.year = Number(year);
+    if (year && Number.isInteger(Number(year))) filters.push({ year: Number(year) });
 
     if (search) {
       const rx = new RegExp(escapeRegex(search), 'i');
-      query.$or = [
-        { question: rx },
-        { topic: rx },
-        { topicLabelBn: rx },
-        { exam: rx },
-        { examTags: rx },
-      ];
+      filters.push({
+        $or: [
+          { question: rx },
+          { topic: rx },
+          { topicLabelBn: rx },
+          { exam: rx },
+          { examTags: rx },
+        ],
+      });
     }
+
+    const query: any = { $and: filters };
 
     const sortSpec: any =
       sort === 'source'
@@ -130,7 +143,7 @@ export async function GET(req: NextRequest) {
       // Summary counts the same deduped representatives the list paginates,
       // so total / pages / headline counters always agree.
       QuestionBankItem.aggregate([
-        { $match: { isPublished: true, verified: 'cross-checked', stale: { $ne: true } } },
+        { $match: publishableFilter() },
         { $sort: { repeatCount: -1, sourceId: 1 } },
         { $addFields: { _groupKey: { $ifNull: ['$repeatGroupId', '$sourceId'] } } },
         { $group: { _id: '$_groupKey', doc: { $first: '$$ROOT' } } },
@@ -162,7 +175,7 @@ export async function GET(req: NextRequest) {
       ]),
       // Rows before dedupe — the counting-rule sentence on /question-bank
       // explains sourceRows -> totalItems (unique) -> pages, in one place.
-      QuestionBankItem.countDocuments({ isPublished: true, verified: 'cross-checked', stale: { $ne: true } }),
+      QuestionBankItem.countDocuments(publishableFilter()),
     ]);
 
     const questions = rawQuestions.map((q) => {

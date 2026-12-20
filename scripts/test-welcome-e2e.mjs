@@ -119,8 +119,13 @@ try {
   ]);
   assert.ok(String(raw).includes(email), 'captured mail does not address the new user');
 
-  await new Promise((r) => setTimeout(r, 500));
-  const logs = await conn.db.collection('email_log').find({ template: 'welcome', to: email }).toArray();
+  // The SMTP capture resolves before the fire-and-forget log/stamp tail runs.
+  let logs = [];
+  for (let i = 0; i < 20; i++) {
+    logs = await conn.db.collection('email_log').find({ template: 'welcome', to: email }).toArray();
+    if (logs.length) break;
+    await new Promise((r) => setTimeout(r, 300));
+  }
   assert.equal(logs.length, 1, `expected 1 welcome email log, got ${logs.length}`);
   assert.equal(logs[0].status, 'sent');
   assert.equal(logs[0].provider, 'smtp');

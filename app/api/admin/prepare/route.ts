@@ -139,10 +139,11 @@ export async function GET(req: NextRequest) {
     if (mode === 'note') {
       const topicKey = searchParams.get('topicKey') || '';
       const categorySlug = searchParams.get('categorySlug') || '';
-      const note = await TopicNote.findOne({
-        topicKey,
-        categorySlug: categorySlug || null,
-      }).lean();
+      // Older rows may store '' instead of null for the shared variant.
+      const categoryFilter = categorySlug ? categorySlug : { $in: [null, ''] };
+      const note = await TopicNote.findOne({ topicKey, categorySlug: categoryFilter })
+        .sort({ updatedAt: -1 })
+        .lean();
       return NextResponse.json({ success: true, note });
     }
 
@@ -255,6 +256,33 @@ export async function POST(req: NextRequest) {
         .map((r: any) => ({ labelBn: String(r.labelBn || '').trim(), url: String(r.url || '').trim() }))
         .filter((r: any) => r.labelBn && r.url);
       const subject = getPrepareSubject(topic.subjectKey);
+      const existingNote: any = await TopicNote.findOne({
+        topicKey,
+        categorySlug: categorySlug ?? { $in: [null, ''] },
+      }).sort({ updatedAt: -1 });
+
+      // Never silently blank/unpublish/overwrite a published note.
+      if (existingNote?.status === 'published') {
+        if (!noteBn.trim()) {
+          return NextResponse.json(
+            { success: false, error: 'প্রকাশিত নোটের লেখা খালি করে সেভ করা যাবে না — আগে নোটটি অপ্রকাশিত করুন' },
+            { status: 400 }
+          );
+        }
+        if (noteBn.trim() !== String(existingNote.noteBn || '').trim() && !body.confirmOverwrite) {
+          return NextResponse.json(
+            { success: false, error: 'প্রকাশিত নোটের লেখা বদলাচ্ছে — নিশ্চিত করে আবার সেভ করুন (confirmOverwrite)' },
+            { status: 409 }
+          );
+        }
+        if (status === 'draft' && !body.confirmUnpublish) {
+          return NextResponse.json(
+            { success: false, error: 'প্রকাশিত নোট ড্রাফট করতে হলে নিশ্চিত করুন (confirmUnpublish)' },
+            { status: 409 }
+          );
+        }
+      }
+
       const lowConfidenceCount = await QuestionBankItem.countDocuments({
         subjectCanonical: subject?.canonical,
         topicCanonical: topic.canonical,
@@ -267,11 +295,20 @@ export async function POST(req: NextRequest) {
       });
       if (errors.length) return NextResponse.json({ success: false, errors }, { status: 400 });
 
-      const note = await TopicNote.findOneAndUpdate(
-        { topicKey, categorySlug },
-        { $set: { noteBn, tricks, traps, linkedResources, status } },
-        { upsert: true, new: true }
-      ).lean();
+      let note: any;
+      if (existingNote) {
+        existingNote.noteBn = noteBn;
+        existingNote.tricks = tricks;
+        existingNote.traps = traps;
+        existingNote.linkedResources = linkedResources;
+        existingNote.status = status;
+        existingNote.categorySlug = categorySlug;
+        note = (await existingNote.save()).toObject();
+      } else {
+        note = (
+          await TopicNote.create({ topicKey, categorySlug, noteBn, tricks, traps, linkedResources, status })
+        ).toObject();
+      }
       return NextResponse.json({ success: true, note });
     }
 

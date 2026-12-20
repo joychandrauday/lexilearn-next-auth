@@ -54,16 +54,20 @@ export async function queryMathProblems(opts: MathQueryOptions = {}) {
 
   if (difficulty !== 'all') query.difficulty = difficulty;
   if (examTag !== 'all' && !examTag.startsWith('সকল') && !examTag.startsWith('All')) {
-    query.examTags = { $regex: examTag, $options: 'i' };
+    // Exam tag labels contain parentheses (e.g. "(NTRCA)") - never treat them as regex.
+    const escapedTag = examTag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    query.examTags = { $regex: escapedTag, $options: 'i' };
   }
 
   if (search) {
+    const escapedSearch = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const searchRx = new RegExp(escapedSearch, 'i');
     query.$or = [
-      { question: { $regex: search, $options: 'i' } },
-      { topic: { $regex: search, $options: 'i' } },
-      { detailedSolution: { $regex: search, $options: 'i' } },
-      { shortcutSolution: { $regex: search, $options: 'i' } },
-      { examTags: { $in: [new RegExp(search, 'i')] } },
+      { question: searchRx },
+      { topic: searchRx },
+      { detailedSolution: searchRx },
+      { shortcutSolution: searchRx },
+      { examTags: { $in: [searchRx] } },
     ];
   }
 

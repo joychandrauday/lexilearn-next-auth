@@ -242,7 +242,9 @@ export default function AdminNewsletterPage() {
         <div>
           <h1 className="m-0 text-2xl font-black text-slate-900">নিউজলেটার</h1>
           <p className="m-0 mt-1 text-sm text-slate-500">
-            মোট {counts.total} · সক্রিয় {counts.active} · আনসাবস্ক্রাইব {counts.unsubscribed}
+            {loadingSummary
+              ? 'লোড হচ্ছে…'
+              : `মোট ${counts.total} · সক্রিয় ${counts.active} · আনসাবস্ক্রাইব ${counts.unsubscribed}`}
           </p>
         </div>
         <div className="flex gap-2">

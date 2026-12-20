@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { getAdminIdentity } from '@/lib/admin/session';
+import { getAdminEnvWarnings } from '@/lib/admin/env-status';
 import AdminShell from '@/components/admin/AdminShell';
 
 export const dynamic = 'force-dynamic';
@@ -31,5 +32,5 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     );
   }
 
-  return <AdminShell adminEmail={admin.email}>{children}</AdminShell>;
+  return <AdminShell adminEmail={admin.email} envWarnings={getAdminEnvWarnings()}>{children}</AdminShell>;
 }

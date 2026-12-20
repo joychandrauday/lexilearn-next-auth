@@ -370,6 +370,9 @@ export default function DynamicExamTeaser() {
 
             {/* Interactive 10-second Try-It */}
             {(() => {
+              // Never fall back to the worked example question here: its
+              // solution is already visible above, which would spoil the answer.
+              if (!currentConcept.hookQuestion) return null;
               const picked = answersById[currentConcept.id];
               const isAnswered = picked !== undefined;
               const correctIdx =
@@ -383,7 +386,7 @@ export default function DynamicExamTeaser() {
               return (
                 <div className="mb-4">
                   <p className="text-sm sm:text-base font-bold text-[#1A2E2A] mb-2.5">
-                    {currentConcept.hookQuestion || currentConcept.example.question}
+                    {currentConcept.hookQuestion}
                   </p>
 
                   {opts && (

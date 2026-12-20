@@ -8,6 +8,10 @@ export const INITIAL_FORMULA_VAULTS = FORMULA_VAULTS;
 
 let mathSanitizedThisBoot = false;
 
+function sanitizeCurrencyText(value: unknown): string {
+  return String(value || '').replace(/\$([0-9০-৯][0-9০-৯,.]*)/g, '৳$1');
+}
+
 export async function sanitizeCorruptedMathRecords(): Promise<string[]> {
   if (mathSanitizedThisBoot) return [];
   mathSanitizedThisBoot = true;
@@ -15,29 +19,33 @@ export async function sanitizeCorruptedMathRecords(): Promise<string[]> {
   const fixedIds: string[] = [];
   const existing = await MathProblem.find({
     $or: [
-      { question: { $regex: '\\$\\d' } },
-      { shortcutSolution: { $regex: '\\$\\d' } },
-      { detailedSolution: { $regex: '\\$\\d' } },
+      { question: { $regex: '\\$[0-9০-৯]' } },
+      { shortcutSolution: { $regex: '\\$[0-9০-৯]' } },
+      { detailedSolution: { $regex: '\\$[0-9০-৯]' } },
+      { options: { $regex: '\\$[0-9০-৯]' } },
       { options: '১০ জন অতিরিক্ত' },
     ],
   });
 
   for (const doc of existing) {
+    // Sanitize the document's own text instead of overwriting it with seed
+    // values - admin edits must survive every boot.
+    doc.question = sanitizeCurrencyText(doc.question);
+    doc.shortcutSolution = sanitizeCurrencyText(doc.shortcutSolution || '');
+    doc.detailedSolution = sanitizeCurrencyText(doc.detailedSolution);
+
     const clean = INITIAL_MATH_PROBLEMS.find(
       (p) =>
         p.stream === doc.stream &&
         p.topic === doc.topic &&
         (p.subtopic || '') === (doc.subtopic || '')
     );
-    if (clean) {
-      doc.question = clean.question;
-      doc.options = clean.options;
-      doc.correctAnswer = clean.correctAnswer;
-      doc.shortcutSolution = clean.shortcutSolution || '';
-      doc.detailedSolution = clean.detailedSolution;
-      await doc.save();
-      fixedIds.push(doc._id.toString());
-    }
+    doc.options = (doc.options || []).map((opt: string, idx: number) =>
+      opt === '১০ জন অতিরিক্ত' ? clean?.options[idx] || opt : sanitizeCurrencyText(opt)
+    );
+
+    await doc.save();
+    fixedIds.push(doc._id.toString());
   }
 
   if (fixedIds.length > 0) {

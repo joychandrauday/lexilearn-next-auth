@@ -157,6 +157,11 @@ export async function POST(req: NextRequest) {
   const body = parsed.body as Record<string, any>;
   const action = String(body.action || '');
 
+  // Sending mail (even a test) is reserved for the full admin scope.
+  if (['campaign-test', 'campaign-send', 'campaign-process-due'].includes(action) && !auth.ctx.scopes.includes('admin')) {
+    return apiError('Forbidden: admin scope required for sending', 403);
+  }
+
   try {
     await connectDb();
     let result: any = null;

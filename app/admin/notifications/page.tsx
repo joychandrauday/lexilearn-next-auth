@@ -99,7 +99,7 @@ export default function AdminNotificationsPage() {
       <header>
         <h1 className="m-0 text-2xl font-black text-slate-900">নোটিফিকেশন পাঠান</h1>
         <p className="m-0 mt-1 text-sm text-slate-500">
-          ইন-অ্যাপ বেল + ইমেইল। মোট ইন-অ্যাপ নোটিফিকেশন {counts.total}টি, অপঠিত {counts.unreadTotal}টি।
+          ইন-অ্যাপ বেল + ইমেইল। {loading ? 'লোড হচ্ছে…' : `মোট ইন-অ্যাপ নোটিফিকেশন ${counts.total}টি, অপঠিত ${counts.unreadTotal}টি।`}
         </p>
       </header>
 

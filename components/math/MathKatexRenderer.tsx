@@ -10,9 +10,25 @@ interface MathKatexRendererProps {
 }
 
 function renderWithSubSup(text: string): React.ReactNode {
-  const tokens = text.split(/(_[0-9a-zA-Z]+|\^\([^)]+\))/g);
+  const tokens = text.split(
+    /(\^\{[^}]+\}|_\{[^}]+\}|\^[0-9০-৯a-zA-Z°√]+|_[0-9০-৯a-zA-Z√]+)/g
+  );
   if (tokens.length === 1) return text;
   return tokens.map((tok, i) => {
+    if (tok.startsWith('_{') && tok.endsWith('}')) {
+      return (
+        <sub key={i} className="text-[0.75em] align-sub leading-none">
+          {tok.slice(2, -1)}
+        </sub>
+      );
+    }
+    if (tok.startsWith('^{') && tok.endsWith('}')) {
+      return (
+        <sup key={i} className="text-[0.75em] align-super leading-none">
+          {tok.slice(2, -1)}
+        </sup>
+      );
+    }
     if (tok.startsWith('_') && tok.length > 1) {
       return (
         <sub key={i} className="text-[0.75em] align-sub leading-none">
@@ -20,10 +36,10 @@ function renderWithSubSup(text: string): React.ReactNode {
         </sub>
       );
     }
-    if (tok.startsWith('^(') && tok.endsWith(')')) {
+    if (tok.startsWith('^') && tok.length > 1) {
       return (
         <sup key={i} className="text-[0.75em] align-super leading-none">
-          {tok.slice(2, -1)}
+          {tok.slice(1)}
         </sup>
       );
     }

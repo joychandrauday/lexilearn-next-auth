@@ -76,15 +76,78 @@ try {
   assert.equal(topics.status, 200, `topics failed: ${JSON.stringify(topics.json)}`);
 
   const noteText = `E2E নোট ${Date.now()} — এই টপিকের মূল নিয়ম ও উদাহরণ।`;
-  const saved = await call('/api/admin/prepare', {
-    method: 'POST',
-    body: JSON.stringify({ action: 'save-note', topicKey: topic.key, categorySlug: null, noteBn: noteText, status: 'draft' }),
-  });
-  assert.equal(saved.status, 200, `save-note failed: ${JSON.stringify(saved.json)}`);
+  const noteAlt = `${noteText} (সংস্করণ ২)`;
+  const saveNote = (extra = {}) =>
+    call('/api/admin/prepare', {
+      method: 'POST',
+      body: JSON.stringify({
+        action: 'save-note',
+        topicKey: topic.key,
+        categorySlug: null,
+        noteBn: noteText,
+        status: 'draft',
+        ...extra,
+      }),
+    });
+  const readNote = async (categorySlug = '') => {
+    const r = await call(
+      `/api/admin/prepare?mode=note&topicKey=${encodeURIComponent(topic.key)}&categorySlug=${encodeURIComponent(categorySlug)}`
+    );
+    assert.equal(r.status, 200);
+    return r.json.note;
+  };
 
-  const readBack = await call(`/api/admin/prepare?mode=note&topicKey=${encodeURIComponent(topic.key)}&categorySlug=`);
-  assert.equal(readBack.status, 200);
-  assert.equal(readBack.json.note?.noteBn, noteText);
+  assert.equal((await saveNote()).status, 200);
+  assert.equal((await readNote())?.noteBn, noteText);
+
+  // Draft edit + restore.
+  assert.equal((await saveNote({ noteBn: noteAlt })).status, 200);
+  assert.equal((await readNote())?.noteBn, noteAlt);
+  assert.equal((await saveNote({ noteBn: noteText })).status, 200);
+  assert.equal((await readNote())?.noteBn, noteText);
+
+  // A category variant must not leak into the shared note.
+  const bankText = `${noteText} (ব্যাংক ভ্যারিয়েন্ট)`;
+  assert.equal((await saveNote({ categorySlug: 'bank', noteBn: bankText })).status, 200);
+  assert.equal((await readNote('bank'))?.noteBn, bankText);
+  assert.equal((await readNote())?.noteBn, noteText);
+
+  // Legacy rows stored categorySlug '' must still resolve as shared.
+  const legacyTopic = taxonomy.topics[1].key;
+  await conn.db.collection('topicnotes').insertOne({
+    topicKey: legacyTopic,
+    categorySlug: '',
+    noteBn: 'legacy-shared',
+    tricks: [],
+    traps: [],
+    linkedResources: [],
+    status: 'draft',
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  });
+  const legacy = await call(
+    `/api/admin/prepare?mode=note&topicKey=${encodeURIComponent(legacyTopic)}&categorySlug=`
+  );
+  assert.equal(legacy.json.note?.noteBn, 'legacy-shared');
+
+  // Published-note guards: blank, unpublish, overwrite.
+  assert.equal((await saveNote({ status: 'published' })).status, 200);
+  const blank = await saveNote({ status: 'draft', noteBn: '' });
+  assert.equal(blank.status, 400, 'blank save over published must be blocked');
+  const unpublish = await saveNote({ status: 'draft' });
+  assert.equal(unpublish.status, 409, 'unpublish needs confirmation');
+  assert.equal((await saveNote({ status: 'draft', confirmUnpublish: true })).status, 200);
+  assert.equal((await saveNote({ status: 'published' })).status, 200);
+  const overwrite = await saveNote({ status: 'published', noteBn: `${noteText} পরিবর্তিত` });
+  assert.equal(overwrite.status, 409, 'overwrite needs confirmation');
+  assert.equal(
+    (await saveNote({ status: 'published', noteBn: `${noteText} পরিবর্তিত`, confirmOverwrite: true })).status,
+    200
+  );
+  assert.equal(
+    (await saveNote({ status: 'published', noteBn: noteText, confirmOverwrite: true })).status,
+    200
+  );
 
   const question = `E2E প্রশ্ন ${Date.now()}: নিচের কোনটি সঠিক?`;
   const created = await call('/api/admin/prepare', {
@@ -116,6 +179,12 @@ try {
     topicsStatus: topics.status,
     noteSaved: true,
     noteReadBack: true,
+    draftEditRestore: true,
+    categoryVariant: true,
+    legacyEmptyCategory: true,
+    blankOverPublished: blank.status,
+    unpublishGuard: unpublish.status,
+    overwriteGuard: overwrite.status,
     practiceCreated: sourceId,
     practicePublished: published.json.reviewStatus,
   });

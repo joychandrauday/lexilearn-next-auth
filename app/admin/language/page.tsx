@@ -139,7 +139,9 @@ export default function AdminLanguagePage() {
     <div className="space-y-5">
       <header>
         <h1 className="m-0 text-2xl font-black text-slate-900">বাগধারা / জিকে ম্যানেজমেন্ট</h1>
-        <p className="m-0 mt-1 text-sm text-slate-500">ইংরেজি বাগধারা ও অর্থনৈতিক জিকে যোগ, এডিট ও ডিলিট করুন। মোট {pagination.total}টি।</p>
+        <p className="m-0 mt-1 text-sm text-slate-500">
+          ইংরেজি বাগধারা ও অর্থনৈতিক জিকে যোগ, এডিট ও ডিলিট করুন। {loading ? 'লোড হচ্ছে…' : `মোট ${pagination.total}টি।`}
+        </p>
       </header>
 
       <div className="flex flex-wrap gap-2">

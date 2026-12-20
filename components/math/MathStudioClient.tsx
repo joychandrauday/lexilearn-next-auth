@@ -311,6 +311,8 @@ export default function MathStudioClient({
     setDrillSeconds(0);
     setDrillFinished(false);
     setDrillSkippedIds({});
+    // A restart must unlock every previously answered question.
+    setAnsweredMap({});
     setPage(1);
     drillSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };

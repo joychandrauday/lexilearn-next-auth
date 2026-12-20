@@ -316,12 +316,12 @@ export function splitMathSegments(raw: string): MathSegment[] {
 
     if (safe[i] === '$') {
       const afterDollar = safe.slice(i + 1);
-      const looksLikeCurrency = /^\d+(?:,\d{3})*(?:\.\d+)?(?=\s+[a-zA-Z\u0980-\u09FF]{2,}|[.,;:](?!\d)|\s*$)/.test(afterDollar);
+      const looksLikeCurrency = /^[\d০-৯]+(?:,[\d০-৯]{3})*(?:\.[\d০-৯]+)?(?=\s+[a-zA-Z\u0980-\u09FF]{2,}|[.,;:](?![\d০-৯])|\s*$)/.test(afterDollar);
       if (!looksLikeCurrency) {
         const closeIdx = safe.indexOf('$', i + 1);
         if (closeIdx !== -1 && !safe.slice(i + 1, closeIdx).includes('\n\n')) {
           const inner = safe.slice(i + 1, closeIdx);
-          const proseSwallow = /^\d[\d,.]*\s+[a-zA-Z]{2,}/.test(inner) && !/[=\\^_+*/]/.test(inner);
+          const proseSwallow = /^[\d০-৯][\d০-৯,.]*\s+[a-zA-Z]{2,}/.test(inner) && !/[=\\^_+*/]/.test(inner);
           if (!proseSwallow && inner.trim().length > 0) {
             if (i > textStart) {
               segments.push({ type: 'text', value: safe.slice(textStart, i).replaceAll(ESCAPED_DOLLAR_TOKEN, '$') });

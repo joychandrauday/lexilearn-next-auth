@@ -153,7 +153,7 @@ export default function AdminFeedbackPage() {
       <header>
         <h1 className="m-0 text-2xl font-black text-slate-900">ফিডব্যাক কিউ</h1>
         <p className="m-0 mt-1 text-sm text-slate-500">
-          মোট {total}টি অনুরোধ · স্ট্যাটাস বদলালে রিকোয়েস্টারকে ইন-অ্যাপ ও ইমেইল জানানো হয় (ইমেইল প্রোভাইডার থাকলে)।
+          {loading ? 'লোড হচ্ছে…' : `মোট ${total}টি অনুরোধ`} · স্ট্যাটাস বদলালে রিকোয়েস্টারকে ইন-অ্যাপ ও ইমেইল জানানো হয় (ইমেইল প্রোভাইডার থাকলে)।
         </p>
       </header>
 
@@ -163,7 +163,7 @@ export default function AdminFeedbackPage() {
           onClick={() => setStatus('all')}
           className={`rounded-xl border px-3 py-1.5 text-xs font-bold ${status === 'all' ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-300 bg-white text-slate-600'}`}
         >
-          সব ({total})
+          সব ({loading ? '…' : total})
         </button>
         {STATUSES.map((s) => (
           <button
@@ -172,7 +172,7 @@ export default function AdminFeedbackPage() {
             onClick={() => setStatus(s.value)}
             className={`rounded-xl border px-3 py-1.5 text-xs font-bold ${status === s.value ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-300 bg-white text-slate-600'}`}
           >
-            {s.label} ({statusCounts[s.value] || 0})
+            {s.label} ({loading ? '…' : statusCounts[s.value] || 0})
           </button>
         ))}
       </div>

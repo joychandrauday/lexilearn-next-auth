@@ -229,7 +229,7 @@ export default function QuestionBankPage() {
           >
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
               <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider block">
-                মোট প্রশ্ন
+                মোট ইউনিক প্রশ্ন
               </span>
               {summary ? (
                 <span className="text-2xl font-black text-slate-900 mt-0.5 block">
@@ -282,8 +282,8 @@ export default function QuestionBankPage() {
             </div>
           </div>
           <p className="text-[10px] text-slate-600 m-0">
-            গণনা: দুটি সূত্রে মিলিয়ে দেখা {summary ? toBnDigits(summary.sourceRows ?? summary.totalItems) : '—'}টি
-            সারি থেকে একই প্রশ্নের রিপিট ভার্সন বাদ দিলে {summary ? toBnDigits(summary.totalItems) : '—'}টি অনন্য
+            গণনা: একই ক্যাননিক্যাল প্রকাশযোগ্য তালিকায় {summary ? toBnDigits(summary.sourceRows ?? 0) : '—'}টি সারি;
+            একই প্রশ্নের রিপিট ভার্সন বাদ দিলে {summary ? toBnDigits(summary.totalItems) : '—'}টি অনন্য
             প্রশ্ন থাকে (প্রতি পেজে ১২টি করে {summary ? toBnDigits(Math.ceil(summary.totalItems / 12)) : '—'} পেজ)।
           </p>
         </div>

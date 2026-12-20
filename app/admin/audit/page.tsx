@@ -42,7 +42,9 @@ export default function AdminAuditPage() {
     <div className="space-y-5">
       <header>
         <h1 className="m-0 text-2xl font-black text-slate-900">অডিট লগ</h1>
-        <p className="m-0 mt-1 text-sm text-slate-500">প্রতিটি অ্যাডমিন লেখা, কে করেছে ও কখন — মোট {pagination.total}টি এন্ট্রি।</p>
+        <p className="m-0 mt-1 text-sm text-slate-500">
+          প্রতিটি অ্যাডমিন লেখা, কে করেছে ও কখন — {loading ? 'লোড হচ্ছে…' : `মোট ${pagination.total}টি এন্ট্রি।`}
+        </p>
       </header>
 
       <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-3">

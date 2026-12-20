@@ -1,21 +1,37 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { redirect } from 'next/navigation';
+import { redirect, notFound } from 'next/navigation';
 import ConceptLibrary from '../../../components/concept-lab/ConceptLibrary';
 import Footer from '../../../components/Footer';
 import { AUDITED_EXAM_TRICKS } from '../../../lib/exam-tricks/seed-data';
 import JsonLd from '../../../components/seo/JsonLd';
 import { buildArticleSchema, buildBreadcrumbSchema } from '../../../lib/seo/schema';
 import { buildCanonicalAlternates } from '../../../lib/seo/metadata';
+import { connectDb } from '../../../lib/db';
+import ExamTrick from '../../../lib/models/ExamTrick';
 
 interface ConceptSlugPageProps {
   params: Promise<{ slug: string }>;
 }
 
+/** Static audited concept first, then a published DB concept. */
+async function findConcept(id: string): Promise<{ concept: any; checked: boolean }> {
+  const seed = AUDITED_EXAM_TRICKS.find((t) => t.id === id);
+  if (seed) return { concept: seed, checked: true };
+  try {
+    await connectDb();
+    const doc = await ExamTrick.findOne({ id, status: 'published' }).lean();
+    return { concept: doc, checked: true };
+  } catch {
+    // DB unavailable: render the library rather than a false 404.
+    return { concept: null, checked: false };
+  }
+}
+
 export async function generateMetadata({ params }: ConceptSlugPageProps): Promise<Metadata> {
   const { slug } = await params;
   const decoded = decodeURIComponent(slug).replace(/^trick-/, 'concept-');
-  const concept = AUDITED_EXAM_TRICKS.find((t) => t.id === decoded);
+  const { concept } = await findConcept(decoded);
 
   if (!concept) {
     return {
@@ -39,7 +55,8 @@ export default async function ConceptSlugPage({ params }: ConceptSlugPageProps) 
     redirect(`/concept-lab/${encodeURIComponent(decoded.replace(/^trick-/, 'concept-'))}`);
   }
 
-  const concept = AUDITED_EXAM_TRICKS.find((t) => t.id === decoded);
+  const { concept, checked } = await findConcept(decoded);
+  if (checked && !concept) notFound();
 
   return (
     <div className="min-h-screen bg-[#FAF8F3] flex flex-col">

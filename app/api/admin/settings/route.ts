@@ -3,6 +3,7 @@ import { connectDb } from '@/lib/db';
 import AdminSetting from '@/lib/models/AdminSetting';
 import { apiError, apiOk, authorizeAdmin, parseJsonWithLimit, recordAuditLog } from '@/lib/admin/api-guard';
 import { adminAllowlist } from '@/lib/config/admin';
+import { getEnvStatuses } from '@/lib/admin/env-status';
 
 export const runtime = 'nodejs';
 
@@ -60,6 +61,7 @@ export async function GET(req: NextRequest) {
   return apiOk({
     settings,
     integrations: INTEGRATIONS.map((name) => ({ name, configured: Boolean(process.env[name]) })),
+    envReport: getEnvStatuses(),
     admins: adminAllowlist().map(maskEmail),
     roles: [
       { role: 'ADMIN', permissions: ['সব অ্যাডমিন পেজ', 'ইউজার রোল বদল', 'নোটিফিকেশন/নিউজলেটার পাঠানো', 'সেটিংস ও অডিট লগ'] },

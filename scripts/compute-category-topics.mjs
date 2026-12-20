@@ -63,9 +63,8 @@ const docs = await QB.find(
       { isPublished: true, verified: 'cross-checked' },
       { isPractice: true, reviewStatus: 'published' },
     ],
-    sourceId: { $ne: null },
   },
-  { sourceId: 1, category: 1, exam: 1, year: 1, repeatGroupId: 1, subjectCanonical: 1, topicCanonical: 1 }
+  { category: 1, exam: 1, year: 1, repeatGroupId: 1, subjectCanonical: 1, topicCanonical: 1 }
 ).lean();
 
 console.log(`Publishable questions read: ${docs.length}`);

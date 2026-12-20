@@ -142,7 +142,7 @@ export default function AdminInboxPage() {
         <div>
           <h1 className="m-0 text-2xl font-black text-slate-900">ইমেইল ইনবক্স</h1>
           <p className="m-0 mt-1 text-sm text-slate-500">
-            IMAP থেকে পড়া হয় — মেইল ডিলিট বা “পঠিত” হিসেবে চিহ্নিত করা হয় না। মোট {total}টি।
+            IMAP থেকে পড়া হয় — মেইল ডিলিট বা “পঠিত” হিসেবে চিহ্নিত করা হয় না। {loading ? 'লোড হচ্ছে…' : `মোট ${total}টি।`}
           </p>
         </div>
         <button type="button" onClick={sync} disabled={syncing || !imap?.configured} className="rounded-xl bg-[#0F766E] px-4 py-2 text-xs font-bold text-white disabled:opacity-50">
@@ -157,10 +157,10 @@ export default function AdminInboxPage() {
       )}
 
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" onClick={() => { setStatus('all'); setPage(1); }} className={`rounded-xl border px-3 py-1.5 text-xs font-bold ${status === 'all' ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-300 bg-white text-slate-600'}`}>সব ({total})</button>
+        <button type="button" onClick={() => { setStatus('all'); setPage(1); }} className={`rounded-xl border px-3 py-1.5 text-xs font-bold ${status === 'all' ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-300 bg-white text-slate-600'}`}>সব ({loading ? '…' : total})</button>
         {STATUSES.map((s) => (
           <button key={s.value} type="button" onClick={() => { setStatus(s.value); setPage(1); }} className={`rounded-xl border px-3 py-1.5 text-xs font-bold ${status === s.value ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-300 bg-white text-slate-600'}`}>
-            {s.label} ({statusCounts[s.value] || 0})
+            {s.label} ({loading ? '…' : statusCounts[s.value] || 0})
           </button>
         ))}
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="বিষয় / প্রেরক / লেখা…" className="min-w-[200px] flex-1 rounded-xl border border-slate-300 px-3 py-1.5 text-xs" />

@@ -98,12 +98,14 @@ export default function ConceptLibrary({
   const [savingId, setSavingId] = useState<string | null>(null);
   const [guestSaveConcept, setGuestSaveConcept] = useState<ExamTrickDTO | null>(null);
   const autoSavedRef = useRef<boolean>(false);
+  const userSelectedRef = useRef<boolean>(false);
 
   const touchStartXRef = useRef<number | null>(null);
   const gridTopRef = useRef<HTMLDivElement | null>(null);
   const spotlightTopRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
+    if (userSelectedRef.current) return;
     if (requestedSlug && allConcepts.some((t) => t.id === requestedSlug)) {
       setSelectedId(requestedSlug);
     }
@@ -189,8 +191,9 @@ export default function ConceptLibrary({
   const hiddenCount = Math.max(0, gridConcepts.length - visibleGridConcepts.length);
 
   const selectConcept = (id: string, scrollIntoSpotlight = false) => {
+    userSelectedRef.current = true;
     setSelectedId(id);
-    if (typeof window !== 'undefined') {
+    if (typeof window !== 'undefined' && window.location.pathname.startsWith('/concept-lab/')) {
       window.history.replaceState(null, '', `/concept-lab/${encodeURIComponent(id)}`);
     }
     if (scrollIntoSpotlight && spotlightTopRef.current) {
@@ -242,7 +245,7 @@ export default function ConceptLibrary({
         body: JSON.stringify({
           title: concept.titleBn,
           itemType: 'rule',
-          subject: concept.subject === 'banking' ? 'math' : concept.subject,
+          subject: concept.subject,
           category: SUBJECT_LABEL_MAP[concept.subject],
           secondaryText: concept.plain,
           content: `কখন প্রয়োগ করবেন: ${concept.whenToUse}\nউদাহরণ: ${concept.example.question}\nসমাধান: ${concept.example.solution}`,
@@ -266,6 +269,13 @@ export default function ConceptLibrary({
         sessionStorage.removeItem('owl-pending-concept-save');
       } catch {
         /* ignore */
+      }
+      if (typeof window !== 'undefined') {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has('pendingSave')) {
+          url.searchParams.delete('pendingSave');
+          window.history.replaceState(null, '', url.pathname + (url.search || '') + url.hash);
+        }
       }
       toast.success('কনসেপ্টটি আপনার স্টাডি নোটবুকে সেভ হয়েছে');
     } catch {
@@ -661,13 +671,7 @@ export default function ConceptLibrary({
                         </div>
 
                         <h3 className="text-sm sm:text-base font-bold text-stone-900 mb-1.5 leading-snug">
-                          <button
-                            type="button"
-                            onClick={() => selectConcept(concept.id, true)}
-                            className="text-left bg-transparent border-0 p-0 text-stone-900 hover:text-teal-800 cursor-pointer font-bold"
-                          >
-                            {concept.titleBn}
-                          </button>
+                          {concept.titleBn}
                         </h3>
 
                         <div className="my-1.5">
