@@ -1,92 +1,35 @@
-'use client';
-
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import {
-  LayoutDashboard,
-  FileText,
-  CalendarDays,
-  Upload,
-  BookOpen,
-  PenLine,
-  ArrowLeft,
-  ShieldCheck,
-} from 'lucide-react';
 import type { ReactNode } from 'react';
+import { getAdminIdentity } from '@/lib/admin/session';
+import AdminShell from '@/components/admin/AdminShell';
 
-const NAV = [
-  { href: '/admin', label: 'ড্যাশবোর্ড', icon: LayoutDashboard },
-  { href: '/admin/circulars', label: 'সার্কুলার', icon: FileText },
-  { href: '/admin/date-events', label: 'তারিখ-ইভেন্ট', icon: CalendarDays },
-  { href: '/admin/importer', label: 'ইম্পোর্টার', icon: Upload },
-  { href: '/admin/prepare', label: 'প্রিপেয়ার', icon: BookOpen },
-  { href: '/admin/prepare/editorial', label: 'এডিটরিয়াল', icon: PenLine },
-];
+export const dynamic = 'force-dynamic';
 
-export default function AdminLayout({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
-  const active = NAV.filter(
-    (n) => pathname === n.href || pathname.startsWith(n.href + '/')
-  ).sort((a, b) => b.href.length - a.href.length)[0]?.href;
+/**
+ * Server-side admin gate (defence in depth after proxy.ts).
+ * Any /admin page reachable here is wrapped by this layout.
+ */
+export default async function AdminLayout({ children }: { children: ReactNode }) {
+  const admin = await getAdminIdentity();
 
-  const nav = (
-    <nav className="flex gap-1.5 overflow-x-auto lg:flex-col lg:overflow-visible">
-      {NAV.map(({ href, label, icon: Icon }) => (
-        <Link
-          key={href}
-          href={href}
-          className={`flex items-center gap-2.5 whitespace-nowrap rounded-xl px-3.5 py-2.5 text-sm font-bold transition-colors ${
-            active === href
-              ? 'bg-emerald-600 text-white shadow-sm'
-              : 'text-slate-600 hover:bg-slate-100'
-          }`}
-        >
-          <Icon size={17} />
-          {label}
-        </Link>
-      ))}
-    </nav>
-  );
-
-  return (
-    <div className="min-h-screen bg-slate-50 font-sans">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-slate-200 bg-white px-4 py-6 lg:flex">
-        <Link href="/admin" className="mb-8 flex items-center gap-2.5 px-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white">
-            <ShieldCheck size={20} />
-          </span>
-          <span className="text-lg font-black tracking-tight text-slate-900">
-            OwlPrep Admin
-          </span>
-        </Link>
-        {nav}
-        <div className="mt-auto pt-6">
+  if (!admin) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#FBF7EF] px-4 font-sans">
+        <div className="w-full max-w-md rounded-3xl border border-[#E7DFD0] bg-white p-8 text-center shadow-sm">
+          <h1 className="m-0 text-xl font-black text-slate-900">অ্যাডমিন অনুমতি নেই</h1>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            এই প্যানেল শুধু অ্যাডমিনের জন্য। অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করুন।
+          </p>
           <Link
-            href="/"
-            className="flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-500 hover:bg-slate-100"
+            href="/login?callbackUrl=/admin"
+            className="mt-5 inline-block rounded-xl bg-[#0F766E] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#115E59]"
           >
-            <ArrowLeft size={16} /> সাইটে ফিরুন
+            লগইন করুন
           </Link>
         </div>
-      </aside>
-
-      <div className="lg:pl-64">
-        <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur lg:hidden">
-          <div className="mb-2 flex items-center justify-between">
-            <Link href="/admin" className="flex items-center gap-2 font-black text-slate-900">
-              <ShieldCheck size={18} className="text-emerald-600" /> OwlPrep Admin
-            </Link>
-            <Link href="/" className="text-xs font-semibold text-slate-500">
-              সাইটে ফিরুন
-            </Link>
-          </div>
-          {nav}
-        </header>
-
-        <main className="mx-auto w-full max-w-[1500px] p-4 md:p-6 lg:p-8">
-          {children}
-        </main>
       </div>
-    </div>
-  );
+    );
+  }
+
+  return <AdminShell adminEmail={admin.email}>{children}</AdminShell>;
 }

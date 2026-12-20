@@ -39,6 +39,7 @@ const PracticeDropdown = dynamic(() => import('./navbar/NavDropdowns').then((m) 
 const ResourceDropdown = dynamic(() => import('./navbar/NavDropdowns').then((m) => m.ResourceDropdown), { ssr: false });
 const UserMenu = dynamic(() => import('./navbar/UserMenu'), { ssr: false });
 const MobileDrawer = dynamic(() => import('./navbar/MobileDrawer'), { ssr: false });
+const NotificationBell = dynamic(() => import('./notifications/NotificationBell'), { ssr: false });
 
 export default function Navbar() {
   const { data: session } = useSession();
@@ -323,6 +324,9 @@ export default function Navbar() {
               </button>
             </Link>
             )}
+
+            {/* Notifications bell (logged-in only) */}
+            {session?.user && <NotificationBell />}
 
             {/* Daily Streak Badge */}
             {streak !== null && streak > 0 && (

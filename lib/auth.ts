@@ -4,9 +4,15 @@ import CredentialsProvider from "next-auth/providers/credentials";
 import { connectDb } from "./db";
 import UserProfile from "./models/UserProfile";
 import SubscriberLead from "./models/SubscriberLead";
+import AdminSetting from "./models/AdminSetting";
 import { verifyPassword } from "./password";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  // One secret everywhere: NextAuth v5 prefers AUTH_SECRET, while older code
+  // (and proxy.ts) uses NEXTAUTH_SECRET. Accept either, never diverge.
+  secret: process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET,
+  // Runs behind nginx on the VPS; the forwarded host is the real public host.
+  trustHost: true,
   providers: [
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID || "",
@@ -23,6 +29,29 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         try {
           await connectDb();
           const cleanEmail = (credentials.email as string).toLowerCase().trim();
+
+          // Env-configured admin can sign in through the normal login form.
+          // ADMIN_PASSWORD may be overridden by the DB setting changed via
+          // /api/admin/change-password.
+          const adminEmail = (process.env.ADMIN_EMAIL || "").toLowerCase().trim();
+          if (adminEmail && cleanEmail === adminEmail) {
+            const customPass = await AdminSetting.findOne({ key: "admin_password" }).lean();
+            const activeAdminPassword =
+              (customPass as any)?.value || process.env.ADMIN_PASSWORD || "";
+            if (
+              activeAdminPassword &&
+              (credentials.password as string) === activeAdminPassword
+            ) {
+              return {
+                id: `admin:${cleanEmail}`,
+                name: "Joy Chandra Uday",
+                email: cleanEmail,
+                image: "",
+                role: "ADMIN",
+              } as any;
+            }
+          }
+
           const user = await UserProfile.findOne({ email: cleanEmail });
           if (!user || !user.passwordHash) return null;
 
@@ -53,7 +82,19 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async jwt({ token, user, account, profile, trigger, session }: any) {
       if (user) {
         token.id = user.id || token.sub;
-        token.role = user.role || "STUDENT";
+        let role = String(user.role || '').toUpperCase();
+        const email = String(user.email || profile?.email || '').toLowerCase().trim();
+        // OAuth sign-ins don't carry the DB role on the provider user object.
+        if (!role && email) {
+          try {
+            await connectDb();
+            const dbUser: any = await UserProfile.findOne({ email }).select('role').lean();
+            role = String(dbUser?.role || '').toUpperCase();
+          } catch {
+            /* keep default */
+          }
+        }
+        token.role = role || 'STUDENT';
         token.name = user.name || profile?.name || token.name;
         token.email = user.email || profile?.email || token.email;
         token.picture = user.image || profile?.picture || token.picture;

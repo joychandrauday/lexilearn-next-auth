@@ -3,6 +3,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import type { ZodError } from 'zod';
 import { connectDb } from '@/lib/db';
 import AdminAuditLog from '@/lib/models/AdminAuditLog';
+import { auth } from '@/lib/auth';
+import { isAdminIdentity } from '@/lib/config/admin';
 
 export type AdminScope = 'read' | 'daily-write' | 'content-write' | 'admin';
 
@@ -116,6 +118,40 @@ export function requireAdminApi(
     return { response: apiError('Rate limit exceeded', 429) };
   }
   return { ctx };
+}
+
+/**
+ * Admin API auth that accepts either an scoped x-owlprep-key or a signed-in
+ * admin session (allowlisted email / role ADMIN). Use this for routes that
+ * both the admin UI and Muse call.
+ */
+export async function authorizeAdmin(
+  req: NextRequest,
+  requiredScope: AdminScope
+): Promise<{ ctx: AdminAuthContext; isKeyAuth: boolean } | { response: NextResponse }> {
+  if (req.headers.has('x-owlprep-key')) {
+    const keyRes = requireAdminApi(req, requiredScope);
+    if ('response' in keyRes) return keyRes;
+    return { ctx: keyRes.ctx, isKeyAuth: true };
+  }
+
+  const session = await auth().catch(() => null);
+  const email = session?.user?.email?.trim().toLowerCase();
+  if (!email) return { response: apiError('Unauthorized', 401) };
+  if (!isAdminIdentity(email, session?.user?.role)) {
+    return { response: apiError('Forbidden: admin only', 403) };
+  }
+  if (!checkRateLimit(`session:${email}`)) {
+    return { response: apiError('Rate limit exceeded', 429) };
+  }
+  return {
+    ctx: {
+      actor: email,
+      scopes: ['read', 'daily-write', 'content-write', 'admin'],
+      keyType: 'admin',
+    },
+    isKeyAuth: false,
+  };
 }
 
 export function isDryRun(req: NextRequest): boolean {

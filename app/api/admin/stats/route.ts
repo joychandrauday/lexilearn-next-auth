@@ -4,8 +4,11 @@ import Word from '../../../../lib/models/Word';
 import Baghdhara from '../../../../lib/models/Baghdhara';
 import MistakeVault from '../../../../lib/models/MistakeVault';
 import { enrichWordWithAI } from '../../../../lib/ai';
+import { requireAdminSession } from '../../../../lib/admin/session';
 
 export async function GET(req: NextRequest) {
+  const denied = await requireAdminSession();
+  if (denied) return denied;
   try {
     await connectDb();
 
@@ -74,6 +77,8 @@ export async function GET(req: NextRequest) {
 
 // Update word details or verification status
 export async function PATCH(req: NextRequest) {
+  const denied = await requireAdminSession();
+  if (denied) return denied;
   try {
     await connectDb();
     const body = await req.json();

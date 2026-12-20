@@ -1,11 +1,11 @@
 # OwlPrep অ্যাডমিন সেটআপ — Joy Chandra Uday
 
 অ্যাডমিন: **Joy Chandra Uday <joychandrauday@gmail.com>** (অনুমোদিত ৯ ডিসেম্বর ২০২৬)।
-কোনো পাসওয়ার্ড এই রেপোতে লেখা নেই — পাসওয়ার্ড Joy নিজে Vercel-এ বসাবেন।
+কোনো পাসওয়ার্ড এই রেপোতে লেখা নেই — পাসওয়ার্ড Joy নিজে সার্ভারে বসাবেন।
 
-## ১. Vercel-এ যা বসাতে হবে (Production + Preview)
+## ১. সার্ভারে যা বসাতে হবে (Hostinger VPS · PM2)
 
-Vercel Dashboard → Project → Settings → Environment Variables:
+PM2 প্রসেসের Environment Variables বা `.env.production`-এ:
 
 | ভেরিয়েবল | মান |
 |---|---|
@@ -14,7 +14,7 @@ Vercel Dashboard → Project → Settings → Environment Variables:
 | `ADMIN_EMAIL` | `joychandrauday@gmail.com` |
 | `ADMIN_PASSWORD` | Joy-এর নিজের পছন্দের শক্ত পাসওয়ার্ড (নিজে বসাবেন, কাউকে জানাবেন না) |
 
-বসানোর পর **Redeploy** করতে হবে (env var বদলালে নতুন deploy ছাড়া কার্যকর হয় না)।
+বসানোর পর **PM2 রিস্টার্ট** করতে হবে (`pm2 restart lexilearn`)।
 লোকাল ডেভেলপমেন্টে `.env.local`-এ একই মানগুলো বসান (`.env.example` দেখুন)।
 
 ## ২. অ্যাডমিন হিসেবে কী কী করা যায়
@@ -27,10 +27,11 @@ Vercel Dashboard → Project → Settings → Environment Variables:
   (ক্লায়েন্ট) বা `ADMIN_EMAILS` (সার্ভার) allowlist।
 
 ### খ. অ্যাডমিন প্যানেল (`/admin`)
-- `/admin` খুলুন → অ্যাডমিন লগইন: ইমেইল `joychandrauday@gmail.com` +
-  Vercel-এ বসানো `ADMIN_PASSWORD`।
-- মেকানিজম: `POST /api/admin/auth` (ইমেইল + পাসওয়ার্ড যাচাই; DB-তে
-  `adminsettings` কালেকশনে বদলানো পাসওয়ার্ড থাকলে সেটাই চলে)।
+- `/admin` খুলতে NextAuth সেশনে অ্যাডমিন হিসেবে লগইন থাকতে হবে —
+  Google (`joychandrauday@gmail.com`) অথবা `/login`-এ ইমেইল + পাসওয়ার্ড
+  (`ADMIN_EMAIL` + `ADMIN_PASSWORD`, অথবা ডেটাবেসে বদলানো পাসওয়ার্ড)।
+- মেকানিজম: `proxy.ts` সেশন যাচাই করে; `/api/admin/auth`-এর পুরোনো টোকেন
+  আর অ্যাক্সেস দেয় না।
 - পাসওয়ার্ড বদলাতে: `POST /api/admin/change-password` (বর্তমান + নতুন পাসওয়ার্ড)।
 
 ### গ. প্রোফাইল রোল (ডেটাবেস)
@@ -48,11 +49,10 @@ Vercel Dashboard → Project → Settings → Environment Variables:
 থাকলে অ্যাডমিন লগইন ৫০৩ দিয়ে বন্ধ হয়ে যায় (fail-closed)। পুরোনো ডিফল্ট
 ক্রেডেনশিয়াল আর কাজ করবে না — এটাই উদ্দেশ্য।
 
-## ৪. এখনো খোলা সীমা (জানা থাকুক)
+## ৪. অ্যাডমিন সুরক্ষা (২০ ডিসেম্বর ২০২৬ হালনাগাদ)
 
-- `/admin` পেজ ও `/api/admin/*` রুটে সেশন-ভিত্তিক গার্ড নেই — অ্যাডমিন প্যানেল
-  খোলা থাকলেও ভেতরের অ্যাকশনগুলো (stats/import/contributions) আলাদা করে
-  যাচাই করে না। এটা পরের ধাপের কাজ; আপাতত অ্যাডমিন লগইন গেটটাই ভরসা।
-- অ্যাডমিন লগইনের টোকেনটি সাধারণ base64 `email:timestamp` — শক্ত সেশন
-  সিস্টেম নয়। শুধু Joy-এর ব্যবহারের জন্য যথেষ্ট; অন্য কাউকে অ্যাডমিন
-  বানাতে হলে env allowlist-এ ইমেইল যোগ করাই যথেষ্ট, পাসওয়ার্ড শেয়ার করবেন না।
+- `/admin` এবং `/api/admin/*` এখন `proxy.ts`-এ সেশন-ভিত্তিক অ্যাডমিন গার্ড দিয়ে সুরক্ষিত। অননুমোদিত ক্লায়েন্ট `/login?callbackUrl=/admin`-এ রিডাইরেক্ট হয়।
+- Admin চেনার একটাই নিয়ম (`lib/config/admin.ts`): `ADMIN_EMAILS` allowlist (সার্ভারে আগে), অথবা সেশনে `role: ADMIN`। `NEXT_PUBLIC_ADMIN_EMAILS` শুধু ব্যাকওয়ার্ড কম্প্যাটিবিলিটির জন্য।
+- সার্ভার কম্পোনেন্ট লেয়ার (`app/admin/layout.tsx`) ও হ্যান্ডলার-লেভেল `requireAdminSession()` ডিফেন্স-ইন-ডেপথ হিসেবে আছে; শুধু proxy-র উপর ভরসা করা হয় না।
+- `/api/admin/auth`-এর পুরোনো base64 টোকেন আর কোনো অ্যাক্সেস দেয় না — অ্যাডমিন অ্যাক্সেস NextAuth সেশনের উপর নির্ভর করে।
+- `x-owlprep-key` (Muse/Admin API) শুধু `docs/admin-api.md`-তে তালিকাভুক্ত রুটে চলে; অন্য `/api/admin` রুটে শুধু দিয়ে প্রবেশ করা যায় না।

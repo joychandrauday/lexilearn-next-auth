@@ -94,3 +94,44 @@ Checks DB ping latency, last write timestamps per collection, and news cron stat
 
 ### 11. OpenAPI Spec â€” `GET /api/admin/openapi` (`read`)
 Returns OpenAPI 3.1 JSON spec.
+
+### 12. Overview KPIs — `GET /api/admin/overview` (`read`)
+Live counts only: users, subscriber leads, active newsletter subscribers, today's Daily-10 completions and average score, feed posts today (Asia/Dhaka), pending feedback, pending contributions, 14-day signup trend.
+
+### 13. Feedback Queue — `/api/admin/feedback` (`read` / `content-write`)
+- `GET ?status=&type=&priority=&q=&page=&limit=` or `?id=<feedbackId>` for one request + comments.
+- `PATCH { id, status?, priority?, adminReply?, releaseUrl?, releaseNote?, customMessage?, comment? }`
+- Status flow: `new ? reviewing ? planned ? in-progress ? done | rejected`. A status change creates an in-app notification and an email (logged in `email_log` even when no provider is configured).
+
+### 14. Notifications — `/api/admin/notifications` (`read` / `admin`)
+- `GET` recent in-app notifications, email log, unread counts, Bangla templates.
+- `POST { mode: "single"|"segment"|"broadcast", email?, segment?, title, body, link?, sendEmail?, emailSubject? }`
+- In-app goes to registered users; email goes to users + leads + active newsletter subscribers (max 200 per send).
+
+### 15. Newsletter — `/api/admin/newsletter` (`read` / `content-write`)
+- `GET ?resource=summary|subscribers|campaigns|deliveries&...`; subscribers support `export=csv`.
+- `POST` actions: `import-subscribers`, `unsubscribe`, `resubscribe`, `campaign-create`, `campaign-update`, `campaign-schedule`, `campaign-cancel`, `campaign-test`, `campaign-send`, `campaign-process-due`.
+- A campaign must be test-sent before it can be sent. Delivery attempts are written to `newsletterdeliveries` and `email_log`.
+
+### 16. Users & Leads — `/api/admin/users` (`read` / `admin`)
+- `GET ?kind=users|leads&q=&role=&page=&export=csv`
+- `PATCH { email, role: "STUDENT"|"ADMIN" }` (the last admin cannot be demoted).
+- Muse/read-key callers see masked emails and names.
+
+### 17. Words — `/api/admin/words` (`read` / `content-write`)
+- `GET ?q=&page=` recent vocabulary.
+- `POST` add a verified word: `word`, `bangla`, optional `meaning`, `partOfSpeech`, `exam`, `examTags`, `mnemonic`, `example`, `synonyms`, `antonyms`, `verificationScore`.
+
+### 18. Language (Idioms / GK) — `/api/admin/language` (`read` / `content-write` / `admin` for delete)
+- `GET ?kind=idiom|gk&q=&page=`
+- `POST` upsert (`kind`, plus idiom fields or economic-stat fields).
+- `DELETE ?kind=&id=` (admin scope).
+
+### 19. Settings — `/api/admin/settings` (`read` / `admin`)
+- `GET` SEO/contact defaults, integration presence booleans (never values), masked admin list, role matrix.
+- `PUT { settings: { seo_default_title?, seo_default_description?, seo_keywords?, site_url?, support_email? } }`
+
+### 20. Analytics & Audit
+- `GET /api/admin/analytics` (`read`): first-party events, top events/paths, GA4 measurement id and link.
+- `GET /api/admin/audit?actor=&endpoint=&ok=&page=` (`read`): paginated `adminAuditLogs`.
+- `POST /api/events` (public, rate-limited, no PII): internal event capture used by `trackGa4Event`.

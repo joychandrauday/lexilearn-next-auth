@@ -1,12 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectDb } from '../../../../lib/db';
 import FocusTopic from '../../../../lib/models/FocusTopic';
+import { requireAdminSession } from '../../../../lib/admin/session';
 
 export async function OPTIONS() {
   return new NextResponse(null, { status: 204 });
 }
 
 export async function GET(req: NextRequest) {
+  const denied = await requireAdminSession();
+  if (denied) return denied;
   try {
     await connectDb();
 
@@ -65,6 +68,8 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const denied = await requireAdminSession();
+  if (denied) return denied;
   try {
     await connectDb();
     const body = await req.json();

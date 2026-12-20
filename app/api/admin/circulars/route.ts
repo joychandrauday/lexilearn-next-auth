@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { connectDb } from '@/lib/db';
 import Circular from '@/lib/models/Circular';
 import { auth as sessionAuth } from '@/lib/auth';
-import { adminEmailsConfigured, isAdminEmail } from '@/lib/config/admin';
+import { isAdminIdentity } from '@/lib/config/admin';
 import {
   AdminAuthContext,
   AdminScope,
@@ -19,6 +19,7 @@ import {
   zodErrorResponse,
 } from '@/lib/admin/api-guard';
 import { pingIndexNow } from '@/lib/seo/indexnow';
+import { closeExpiredCirculars } from '@/lib/circulars';
 
 export const runtime = 'nodejs';
 
@@ -87,15 +88,12 @@ async function authorizeOrSession(
     if ('response' in keyRes) return keyRes;
     return { ctx: keyRes.ctx, isKeyAuth: true };
   }
-  if (!adminEmailsConfigured()) {
-    return {
-      ctx: { actor: 'session-admin', scopes: ['read', 'daily-write', 'content-write', 'admin'], keyType: 'admin' },
-      isKeyAuth: false,
-    };
-  }
-  const session = await sessionAuth();
-  if (!isAdminEmail(session?.user?.email)) {
+  const session = await sessionAuth().catch(() => null);
+  if (!session?.user?.email) {
     return { response: apiError('Unauthorized', 401) };
+  }
+  if (!isAdminIdentity(session.user.email, session.user.role)) {
+    return { response: apiError('Forbidden: admin only', 403) };
   }
   return {
     ctx: {
@@ -112,27 +110,41 @@ export async function GET(req: NextRequest) {
   if ('response' in auth) return auth.response;
 
   await connectDb();
+  // Same lazy status maintenance as the public /circulars page, so the admin
+  // list can never disagree with what visitors see.
+  await closeExpiredCirculars();
   const sp = new URL(req.url).searchParams;
   const status = sp.get('status');
   const category = sp.get('category');
+
   const { page, limit, skip } = parsePagination(req, 50, 200);
 
   const filter: Record<string, unknown> = {};
   if (status) filter.status = status;
   if (category) filter.category = category;
 
-  const [total, circulars] = await Promise.all([
+  const publicFilter: Record<string, unknown> = { status: { $in: ['open', 'exam'] } };
+  if (category) publicFilter.category = category;
+
+  const [total, circulars, publicVisible, statusRows] = await Promise.all([
     Circular.countDocuments(filter),
     Circular.find(filter).sort({ deadline: 1, createdAt: -1 }).skip(skip).limit(limit).lean(),
+    Circular.countDocuments(publicFilter),
+    Circular.aggregate([{ $group: { _id: '$status', n: { $sum: 1 } } }]),
   ]);
+
+  const statusCounts: Record<string, number> = {};
+  for (const row of statusRows as any[]) statusCounts[String(row._id)] = row.n;
 
   return apiOk(
     {
       items: circulars,
+      publicVisible,
+      statusCounts,
       pagination: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
     },
     200,
-    { success: true, circulars }
+    { success: true, circulars, publicVisible, statusCounts }
   );
 }
 

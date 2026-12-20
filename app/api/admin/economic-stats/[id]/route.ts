@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import mongoose from 'mongoose';
 import { connectDb } from '../../../../../lib/db';
 import { EconomicStat } from '../../../../../lib/models/EconomicStat';
+import { requireAdminSession } from '../../../../../lib/admin/session';
 
 export async function OPTIONS() {
   return new NextResponse(null, { status: 204 });
@@ -11,6 +12,8 @@ export async function GET(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const denied = await requireAdminSession();
+  if (denied) return denied;
   try {
     await connectDb();
     const { id } = await params;
@@ -38,6 +41,8 @@ export async function PUT(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const denied = await requireAdminSession();
+  if (denied) return denied;
   try {
     await connectDb();
     const { id } = await params;
@@ -92,6 +97,8 @@ export async function DELETE(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const denied = await requireAdminSession();
+  if (denied) return denied;
   try {
     await connectDb();
     const { id } = await params;

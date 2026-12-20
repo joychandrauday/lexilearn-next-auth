@@ -3,21 +3,22 @@ import { connectDb } from '../../../../lib/db';
 import DateEvent from '../../../../lib/models/DateEvent';
 import TodayEdition from '../../../../lib/models/TodayEdition';
 import { auth } from '../../../../lib/auth';
-import { adminEmailsConfigured, isAdminEmail } from '../../../../lib/config/admin';
+import { isAdminIdentity } from '../../../../lib/config/admin';
 
 /**
  * Admin CRUD for DateEvent.
  *
- * Access follows the existing /admin pattern: if ADMIN_EMAILS is configured,
- * a matching NextAuth session is required; if the allowlist is not configured
- * (as on the current deployment) admin surfaces stay open like the rest of
- * /admin. Configure ADMIN_EMAILS on Vercel to lock this down.
+ * Access: signed-in admin session (allowlisted email or role ADMIN). The
+ * shared proxy.ts guard is the first line; this is defence in depth so the
+ * handler is never open even if the proxy matcher changes.
  */
 async function guard(): Promise<NextResponse | null> {
-  if (!adminEmailsConfigured()) return null;
-  const session = await auth();
-  if (!isAdminEmail(session?.user?.email)) {
-    return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+  const session = await auth().catch(() => null);
+  if (!session?.user?.email) {
+    return NextResponse.json({ success: false, error: 'লগইন করুন' }, { status: 401 });
+  }
+  if (!isAdminIdentity(session.user.email, session.user.role)) {
+    return NextResponse.json({ success: false, error: 'অ্যাডমিন অনুমতি নেই' }, { status: 403 });
   }
   return null;
 }

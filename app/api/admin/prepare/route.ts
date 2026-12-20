@@ -52,11 +52,46 @@ export async function GET(req: NextRequest) {
     const mode = searchParams.get('mode') || 'topics';
 
     if (mode === 'topics') {
-      const agg = await CategoryTopic.aggregate([
+      let agg = await CategoryTopic.aggregate([
         { $group: { _id: '$topicKey', score: { $sum: '$frequencyScore' }, questions: { $sum: '$questionCount' } } },
         { $sort: { score: -1 } },
         { $limit: 80 },
       ]);
+      // CategoryTopic can be empty on a fresh deployment. Never show an empty
+      // editor because of that: derive the ranking from the question bank itself.
+      let source: 'category-topic' | 'question-bank' = 'category-topic';
+      if (!agg.length) {
+        source = 'question-bank';
+        const byTopic = await QuestionBankItem.aggregate([
+          {
+            $match: {
+              subjectCanonical: { $nin: [null, ''] },
+              topicCanonical: { $nin: [null, ''] },
+            },
+          },
+          {
+            $group: {
+              _id: { subjectCanonical: '$subjectCanonical', topicCanonical: '$topicCanonical' },
+              questions: { $sum: 1 },
+            },
+          },
+          { $sort: { questions: -1 } },
+          { $limit: 400 },
+        ]);
+        const totals = new Map<string, { score: number; questions: number }>();
+        for (const row of byTopic as any[]) {
+          const tk = topicKeyForBankRow(row._id.subjectCanonical, row._id.topicCanonical);
+          if (!tk) continue;
+          const cur = totals.get(tk) || { score: 0, questions: 0 };
+          cur.questions += row.questions;
+          cur.score += row.questions;
+          totals.set(tk, cur);
+        }
+        agg = [...totals.entries()]
+          .map(([topicKey, v]) => ({ _id: topicKey, ...v }))
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 80);
+      }
       const lowAgg = await QuestionBankItem.aggregate([
         { $match: { confidence: 'low' } },
         {
@@ -98,7 +133,7 @@ export async function GET(req: NextRequest) {
           lowConfidenceReviewedCount: lowByTopic.get(a._id)?.reviewed || 0,
         };
       });
-      return NextResponse.json({ success: true, topics });
+      return NextResponse.json({ success: true, source, topics });
     }
 
     if (mode === 'note') {

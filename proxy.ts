@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { getToken } from 'next-auth/jwt';
-import { isAdminEmail } from './lib/config/admin';
+import { isAdminIdentity } from './lib/config/admin';
 
 const KEY_AUTH_ADMIN_ROUTES = new Set([
   '/api/admin/daily-data',
@@ -15,6 +15,16 @@ const KEY_AUTH_ADMIN_ROUTES = new Set([
   '/api/admin/leads',
   '/api/admin/health',
   '/api/admin/openapi',
+  '/api/admin/users',
+  '/api/admin/overview',
+  '/api/admin/feedback',
+  '/api/admin/notifications',
+  '/api/admin/newsletter',
+  '/api/admin/analytics',
+  '/api/admin/audit',
+  '/api/admin/settings',
+  '/api/admin/language',
+  '/api/admin/words',
 ]);
 
 const PROTECTED_PREFIXES = [
@@ -25,13 +35,20 @@ const PROTECTED_PREFIXES = [
 ];
 
 async function getAdminIdentity(request: NextRequest) {
-  const isSecure = request.nextUrl.protocol === 'https:';
+  // Behind nginx the internal URL may be http while the browser is on https;
+  // the forwarded proto decides which session cookie name the browser sent.
+  const proto = (
+    request.headers.get('x-forwarded-proto') ||
+    request.nextUrl.protocol ||
+    'http'
+  ).replace(/:$/, '');
+  const isSecure = proto === 'https';
   const cookieName = isSecure ? '__Secure-authjs.session-token' : 'authjs.session-token';
 
   try {
     const token = await getToken({
       req: request,
-      secret: process.env.NEXTAUTH_SECRET,
+      secret: process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET,
       cookieName,
       salt: cookieName,
       secureCookie: isSecure,
@@ -40,12 +57,8 @@ async function getAdminIdentity(request: NextRequest) {
 
     const email = String(token.email || '').toLowerCase().trim();
     const role = String((token as any).role || '').toUpperCase();
-    const configuredAdmin = (process.env.ADMIN_EMAIL || '').toLowerCase().trim();
 
-    const isAdmin =
-      role === 'ADMIN' || isAdminEmail(email) || (!!configuredAdmin && email === configuredAdmin);
-
-    return isAdmin ? { email } : null;
+    return isAdminIdentity(email, role) ? { email } : null;
   } catch {
     return null;
   }
@@ -148,7 +161,9 @@ export async function proxy(request: NextRequest) {
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
     const admin = await getAdminIdentity(request);
     if (!admin) {
-      return NextResponse.redirect(new URL('/', requestOrigin(request)));
+      const loginUrl = new URL('/login', requestOrigin(request));
+      loginUrl.searchParams.set('callbackUrl', pathname);
+      return NextResponse.redirect(loginUrl);
     }
     return NextResponse.next();
   }

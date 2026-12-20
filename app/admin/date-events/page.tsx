@@ -23,6 +23,7 @@ import {
   Table,
   Tag,
   InputNumber,
+  Skeleton,
   message,
 } from 'antd';
 
@@ -42,6 +43,7 @@ const CATEGORY_OPTIONS = [
 export default function AdminDateEventsPage() {
   const [events, setEvents] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState('');
   const [search, setSearch] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<any>(null);
@@ -57,11 +59,13 @@ export default function AdminDateEventsPage() {
 
   const load = useCallback(async () => {
     setLoading(true);
+    setLoadError('');
     try {
       const res = await axios.get('/api/admin/date-events', { params: { q: search } });
       setEvents(res.data.events || []);
-    } catch {
-      message.error('লোড করা যায়নি');
+    } catch (err: any) {
+      setEvents([]);
+      setLoadError(err?.response?.data?.error || 'তারিখ-ইভেন্ট লোড করা যায়নি');
     } finally {
       setLoading(false);
     }
@@ -177,16 +181,27 @@ export default function AdminDateEventsPage() {
             খুঁজো
           </Button>
           <span className="text-[11px] text-gray-400 ml-auto">
-            মোট {events.length}টি এন্ট্রি
+            {loading ? 'লোড হচ্ছে…' : loadError ? 'লোড হয়নি' : `মোট ${events.length}টি এন্ট্রি`}
           </span>
         </div>
 
+        {loadError ? (
+          <div className="bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl px-4 py-3 text-sm font-semibold">
+            {loadError}
+            <button onClick={load} className="ml-3 underline font-bold">আবার চেষ্টা করুন</button>
+          </div>
+        ) : loading && events.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-gray-200 p-6">
+            <Skeleton active paragraph={{ rows: 6 }} />
+          </div>
+        ) : (
         <Table
           rowKey="_id"
           loading={loading}
           dataSource={events}
           pagination={{ pageSize: 15, size: 'small' }}
           size="small"
+          locale={{ emptyText: 'কোনো ইভেন্ট নেই' }}
           className="bg-white rounded-2xl overflow-hidden"
           columns={[
             { title: 'তারিখ', dataIndex: 'monthDay', width: 80, render: (v) => <b>{v}</b> },
@@ -245,6 +260,7 @@ export default function AdminDateEventsPage() {
             },
           ]}
         />
+        )}
       </div>
 
       <Modal

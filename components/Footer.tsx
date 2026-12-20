@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Facebook, Globe, Mail } from 'lucide-react';
 import { siteConfig } from '../lib/config/site';
+import NewsletterSignup from './newsletter/NewsletterSignup';
 
 const COLUMNS: Array<{ title: string; links: Array<{ href: string; label: string }> }> = [
   {
@@ -111,6 +112,7 @@ export default function Footer() {
                 <Globe className="w-4 h-4" />
               </a>
             </div>
+            <NewsletterSignup />
           </div>
 
           {COLUMNS.map((col) => (

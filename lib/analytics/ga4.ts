@@ -30,6 +30,25 @@ export function trackGa4Event(
     } else if (Array.isArray(window.dataLayer)) {
       window.dataLayer.push({ event, ...(params || {}) });
     }
+
+    // Mirror into first-party analytics so the admin dashboard has data even
+    // when GA4 is blocked by an ad blocker.
+    const payload = JSON.stringify({
+      name: event,
+      path: window.location?.pathname || '',
+      referrer: document?.referrer || '',
+      params: params || {},
+    });
+    if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+      navigator.sendBeacon('/api/events', new Blob([payload], { type: 'application/json' }));
+    } else {
+      void fetch('/api/events', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+        keepalive: true,
+      }).catch(() => {});
+    }
   } catch {
     // Analytics must never interrupt UX
   }

@@ -18,6 +18,7 @@ import {
   Modal,
   Popconfirm,
   Select,
+  Skeleton,
   Table,
   Tag,
   message,
@@ -53,6 +54,10 @@ const bnDate = (value?: string | null) =>
 export default function AdminCircularsPage() {
   const [circulars, setCirculars] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState('');
+  const [publicVisible, setPublicVisible] = useState<number | null>(null);
+  const [statusCounts, setStatusCounts] = useState<Record<string, number>>({});
+  const [statusFilter, setStatusFilter] = useState<string>('');
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<any>(null);
   const [saving, setSaving] = useState(false);
@@ -60,15 +65,23 @@ export default function AdminCircularsPage() {
 
   const load = useCallback(async () => {
     setLoading(true);
+    setLoadError('');
     try {
-      const res = await axios.get('/api/admin/circulars');
-      setCirculars(res.data.circulars || []);
-    } catch {
-      message.error('লোড করা যায়নি');
+      const res = await axios.get('/api/admin/circulars', {
+        params: statusFilter ? { status: statusFilter } : {},
+      });
+      const items = res.data?.data?.items ?? res.data?.circulars ?? [];
+      setCirculars(items);
+      setPublicVisible(res.data?.data?.publicVisible ?? res.data?.publicVisible ?? null);
+      setStatusCounts(res.data?.data?.statusCounts ?? res.data?.statusCounts ?? {});
+    } catch (err: any) {
+      setCirculars([]);
+      setPublicVisible(null);
+      setLoadError(err?.response?.data?.error?.message || err?.response?.data?.error || 'সার্কুলার লোড করা যায়নি');
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [statusFilter]);
 
   useEffect(() => {
     load();
@@ -112,9 +125,13 @@ export default function AdminCircularsPage() {
   };
 
   const remove = async (id: string) => {
-    await axios.delete(`/api/admin/circulars?id=${id}`);
-    message.success('মুছে ফেলা হয়েছে');
-    load();
+    try {
+      await axios.delete(`/api/admin/circulars?id=${id}`);
+      message.success('সার্কুলারটি বন্ধ/মুছে ফেলা হয়েছে');
+      load();
+    } catch (err: any) {
+      message.error(err?.response?.data?.error?.message || err?.response?.data?.error || 'মুছে ফেলা যায়নি');
+    }
   };
 
   return (
@@ -149,12 +166,46 @@ export default function AdminCircularsPage() {
           হবে না। কোনো তারিখ অনুমান করে লেখা যাবে না।
         </div>
 
+        <div className="flex flex-wrap items-center gap-2">
+          <Tag color="green" className="m-0 font-bold">
+            পাবলিক পেজে দেখাচ্ছে: {publicVisible === null ? '—' : publicVisible}টি
+          </Tag>
+          {Object.entries(statusCounts).map(([s, n]) => (
+            <Tag key={s} className="m-0">
+              {STATUS_OPTIONS.find((o) => o.value === s)?.label || s}: {n}
+            </Tag>
+          ))}
+          <Select
+            value={statusFilter}
+            onChange={setStatusFilter}
+            className="w-44"
+            options={[{ value: '', label: 'সব স্ট্যাটাস' }, ...STATUS_OPTIONS]}
+            placeholder="স্ট্যাটাস ফিল্টার"
+          />
+          <Button onClick={load} loading={loading} className="rounded-xl">
+            রিফ্রেশ
+          </Button>
+        </div>
+
+        {loadError ? (
+          <div className="bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl px-4 py-3 text-sm font-semibold">
+            {loadError}
+            <button onClick={load} className="ml-3 underline font-bold">
+              আবার চেষ্টা করুন
+            </button>
+          </div>
+        ) : loading && circulars.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-gray-200 p-6">
+            <Skeleton active paragraph={{ rows: 6 }} title />
+          </div>
+        ) : (
         <Table
           rowKey="_id"
           loading={loading}
           dataSource={circulars}
           size="small"
           pagination={{ pageSize: 15, size: 'small' }}
+          locale={{ emptyText: 'এখনো কোনো সার্কুলার নেই — উপরের “নতুন সার্কুলার” দিয়ে যোগ করুন' }}
           className="bg-white rounded-2xl overflow-hidden"
           columns={[
             {
@@ -214,6 +265,16 @@ export default function AdminCircularsPage() {
               ),
             },
             {
+              title: 'পাবলিক',
+              width: 80,
+              render: (_, r: any) =>
+                ['open', 'exam'].includes(r.status) ? (
+                  <Tag color="green" className="text-[9px] m-0">দেখাচ্ছে</Tag>
+                ) : (
+                  <Tag className="text-[9px] m-0">লুকানো</Tag>
+                ),
+            },
+            {
               title: '',
               width: 100,
               render: (_, r: any) => (
@@ -227,6 +288,7 @@ export default function AdminCircularsPage() {
             },
           ]}
         />
+        )}
       </div>
 
       <Modal

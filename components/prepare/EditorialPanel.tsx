@@ -56,6 +56,7 @@ export default function EditorialPanel() {
   const [tab, setTab] = useState<Tab>('notes');
   const [topics, setTopics] = useState<TopicRow[]>([]);
   const [loadingTopics, setLoadingTopics] = useState(true);
+  const [topicsError, setTopicsError] = useState('');
 
   // Notes state
   const [noteTopicKey, setNoteTopicKey] = useState('');
@@ -97,6 +98,7 @@ export default function EditorialPanel() {
 
   const loadTopics = useCallback(async () => {
     setLoadingTopics(true);
+    setTopicsError('');
     try {
       const json = await apiGet('/api/admin/prepare?mode=topics');
       setTopics(json.topics || []);
@@ -107,6 +109,8 @@ export default function EditorialPanel() {
         setConfTopicKey(json.topics[0].topicKey);
       }
     } catch (e: any) {
+      setTopics([]);
+      setTopicsError(e.message || 'টপিক তালিকা লোড করা যায়নি');
       toast.error(e.message);
     } finally {
       setLoadingTopics(false);
@@ -285,7 +289,9 @@ export default function EditorialPanel() {
 
   const topicOptions = (
     <>
-      <option value="">টপিক বাছাই করো</option>
+      <option value="">
+        {loadingTopics ? 'টপিক তালিকা লোড হচ্ছে…' : topicsError ? 'টপিক তালিকা লোড হয়নি' : 'টপিক বাছাই করুন'}
+      </option>
       {topics.map((t) => (
         <option key={t.topicKey} value={t.topicKey}>
           {t.labelBn} ({t.subjectLabelBn}) — {toBnDigits(t.questions)} প্রশ্ন · নোট: {t.noteStatus === 'published' ? 'প্রকাশিত' : t.noteStatus === 'draft' ? 'ড্রাফট' : 'নেই'}{(t.lowConfidenceCount ?? 0) > 0 ? ` · লো-কনফিডেন্স ${toBnDigits(t.lowConfidenceCount)}টা` : ''}
@@ -318,7 +324,32 @@ export default function EditorialPanel() {
         ))}
       </div>
 
-      {loadingTopics && <p className="text-sm text-slate-500">টপিক তালিকা লোড হচ্ছে…</p>}
+      {loadingTopics && (
+        <div className="space-y-2" aria-busy="true" aria-label="টপিক তালিকা লোড হচ্ছে">
+          <div className="h-4 w-48 animate-pulse rounded bg-slate-200" />
+          <div className="h-10 w-full animate-pulse rounded-xl bg-slate-100" />
+        </div>
+      )}
+
+      {!loadingTopics && topicsError && (
+        <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+          <p className="m-0 font-bold">টপিক তালিকা লোড করা যায়নি</p>
+          <p className="m-0 mt-1 text-xs">{topicsError}</p>
+          <button
+            type="button"
+            onClick={loadTopics}
+            className="mt-2 rounded-lg border border-rose-300 bg-white px-3 py-1.5 text-xs font-bold text-rose-700"
+          >
+            আবার চেষ্টা করুন
+          </button>
+        </div>
+      )}
+
+      {!loadingTopics && !topicsError && topics.length === 0 && (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          এখনো কোনো টপিক পাওয়া যায়নি — প্রশ্ন ব্যাংকে টপিক ট্যাগযুক্ত প্রশ্ন যোগ হলে এখানে দেখা যাবে।
+        </div>
+      )}
 
       {tab === 'notes' && (
         <section className="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">

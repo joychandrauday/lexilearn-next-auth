@@ -3,8 +3,11 @@ import { connectDb } from '../../../../lib/db';
 import FeedPost from '../../../../lib/models/FeedPost';
 import Word from '../../../../lib/models/Word';
 import UserProfile from '../../../../lib/models/UserProfile';
+import { requireAdminSession } from '../../../../lib/admin/session';
 
 export async function GET(req: NextRequest) {
+  const denied = await requireAdminSession();
+  if (denied) return denied;
   try {
     await connectDb();
 
@@ -204,6 +207,8 @@ export async function GET(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
+  const denied = await requireAdminSession();
+  if (denied) return denied;
   try {
     await connectDb();
     const body = await req.json();

@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import {
   DashboardOutlined,
@@ -35,7 +34,6 @@ import {
   Button,
   Table,
   Tag,
-  Spin,
   Modal,
   Form,
   Input,
@@ -46,16 +44,24 @@ import {
   Slider,
   Badge,
   Popconfirm,
+  Skeleton,
 } from 'antd';
-import { useSession } from 'next-auth/react';
+import { toBnDigits } from '../../lib/bn-digits';
 
 const { TextArea } = Input;
 const { Option } = Select;
 
-export default function AdminPage() {
-  const { data: session } = useSession();
-  const router = useRouter();
+function KpiCard({ label, value, sub }: { label: string; value: string | number; sub?: string }) {
+  return (
+    <div className="rounded-2xl border border-gray-200 bg-white p-4">
+      <span className="block text-[11px] font-bold text-gray-400">{label}</span>
+      <span className="mt-0.5 block text-2xl font-black text-slate-900">{toBnDigits(value)}</span>
+      {sub && <span className="mt-0.5 block text-[10px] font-semibold text-[#0F766E]">{sub}</span>}
+    </div>
+  );
+}
 
+export default function AdminPage() {
   const [activeTab, setActiveTab] = useState<string>('overview');
 
   // Stats Data
@@ -64,6 +70,10 @@ export default function AdminPage() {
   const [recentWords, setRecentWords] = useState<any[]>([]);
   const [topMistakes, setTopMistakes] = useState<any[]>([]);
   const [loadingStats, setLoadingStats] = useState(true);
+
+  // Operational KPIs
+  const [overview, setOverview] = useState<any>(null);
+  const [loadingOverview, setLoadingOverview] = useState(true);
 
   // Vocabulary Tab State
   const [words, setWords] = useState<any[]>([]);
@@ -78,12 +88,6 @@ export default function AdminPage() {
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [editForm] = Form.useForm();
   const [savingEdit, setSavingEdit] = useState(false);
-
-  // AI Past-Paper Importer State
-  const [rawExamText, setRawExamText] = useState('');
-  const [importerExamName, setImporterExamName] = useState('45th BCS Preliminary');
-  const [importing, setImporting] = useState(false);
-  const [parsedQuestions, setParsedQuestions] = useState<any[]>([]);
 
   // Contribution Moderation State
   const [contributions, setContributions] = useState<any[]>([]);
@@ -109,6 +113,18 @@ export default function AdminPage() {
       message.error('অ্যাডমিন পরিসংখ্যান লোড করতে সমস্যা হয়েছে');
     } finally {
       setLoadingStats(false);
+    }
+  }, []);
+
+  const fetchOverview = useCallback(async () => {
+    setLoadingOverview(true);
+    try {
+      const res = await axios.get('/api/admin/overview');
+      if (res.data?.ok) setOverview(res.data.data);
+    } catch {
+      setOverview(null);
+    } finally {
+      setLoadingOverview(false);
     }
   }, []);
 
@@ -163,6 +179,7 @@ export default function AdminPage() {
 
   useEffect(() => {
     fetchStats();
+    fetchOverview();
     axios
       .get('/api/admin/contributions?status=pending')
       .then((res) => {
@@ -313,31 +330,6 @@ export default function AdminPage() {
     });
   };
 
-  // AI Past-Paper Question Importer
-  const handleParseQuestions = async () => {
-    if (!rawExamText.trim()) return;
-    setImporting(true);
-    try {
-      const res = await axios.post('/api/admin/import', {
-        rawText: rawExamText,
-        exam: importerExamName,
-        saveDirectly: true,
-      });
-
-      if (res.data.success && res.data.questions) {
-        setParsedQuestions(res.data.questions);
-        message.success(res.data.message || 'প্রশ্ন সফলভাবে পার্স ও সংরক্ষণ করা হয়েছে!');
-        fetchStats();
-      } else {
-        message.error(res.data.message || 'প্রশ্ন পার্স করা সম্ভব হয়নি');
-      }
-    } catch {
-      message.error('ইম্পোর্ট প্রক্রিয়ায় ত্রুটি হয়েছে');
-    } finally {
-      setImporting(false);
-    }
-  };
-
   // Columns for Vocabulary Management
   const wordColumns = [
     {
@@ -471,6 +463,7 @@ export default function AdminPage() {
               icon={<ReloadOutlined />}
               onClick={() => {
                 fetchStats();
+                fetchOverview();
                 if (activeTab === 'words') fetchWordsList();
                 if (activeTab === 'contributions') fetchContributions();
               }}
@@ -515,7 +508,6 @@ export default function AdminPage() {
               badge: pendingCounts.total,
             },
             { key: 'words', label: 'ভোকাবুলারি ডাটাবেস', icon: BookOutlined },
-            { key: 'importer', label: 'এআই প্রশ্ন ইম্পোর্টার', icon: RobotOutlined },
             { key: 'mistakes', label: 'শিক্ষার্থীদের ভুল ব্যাংক', icon: WarningOutlined },
           ].map((tab) => {
             const Icon = tab.icon;
@@ -575,10 +567,73 @@ export default function AdminPage() {
               </div>
             )}
 
+            {/* Operational KPIs (live DB counts only) */}
+            {loadingOverview ? (
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" aria-busy="true" aria-label="ওভারভিউ লোড হচ্ছে">
+                {Array.from({ length: 7 }).map((_, i) => (
+                  <div key={i} className="rounded-2xl border border-gray-200 bg-white p-4">
+                    <Skeleton active paragraph={{ rows: 1 }} title={{ width: '55%' }} />
+                  </div>
+                ))}
+              </div>
+            ) : !overview ? (
+              <div className="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm font-semibold text-rose-800">
+                ওভারভিউ লোড করা যায়নি।
+                <button onClick={fetchOverview} className="ml-2 underline">আবার চেষ্টা করুন</button>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                  <KpiCard label="মোট ইউজার" value={overview.users} sub="নিবন্ধিত প্রোফাইল" />
+                  <KpiCard label="সাবস্ক্রাইবার লিড" value={overview.subscriberLeads} sub="ইমেইল ক্যাপচার" />
+                  <KpiCard label="নিউজলেটার সক্রিয়" value={overview.newsletterSubscribers} sub="ইমেইল গ্রাহক" />
+                  <KpiCard
+                    label="আজকের ডেইলি-১০"
+                    value={overview.daily10?.completions ?? 0}
+                    sub={overview.daily10?.avgScore != null ? `গড় স্কোর ${toBnDigits(overview.daily10.avgScore)}` : 'আজো কেউ শেষ করেনি'}
+                  />
+                  <KpiCard label="আজকের ফিড পোস্ট" value={overview.feedPostsToday} sub="ঢাকা দিন অনুযায়ী" />
+                  <KpiCard label="ফিডব্যাক অপেক্ষমাণ" value={overview.pendingFeedback} sub="নতুন + পর্যালোচনায়" />
+                  <KpiCard
+                    label="কন্ট্রিবিউশন অপেক্ষমাণ"
+                    value={overview.pendingContributions?.total ?? 0}
+                    sub="ফিড + শব্দ + ট্যাগ"
+                  />
+                </div>
+
+                <div className="rounded-2xl border border-gray-200 bg-white p-5">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="m-0 text-sm font-black text-slate-900">১৪ দিনের সাইনআপ</h3>
+                    <span className="text-[10px] font-semibold text-gray-400">সর্বোচ্চ {toBnDigits(Math.max(1, ...overview.signupsTrend.map((d: any) => d.count)))}/দিন</span>
+                  </div>
+                  <div className="flex h-24 items-end gap-1.5" role="img" aria-label="১৪ দিনের সাইনআপ চার্ট">
+                    {overview.signupsTrend.length === 0 ? (
+                      <p className="m-0 text-xs text-gray-400">এই সময়ে কোনো সাইনআপ নেই</p>
+                    ) : (
+                      overview.signupsTrend.map((d: any) => {
+                        const max = Math.max(1, ...overview.signupsTrend.map((x: any) => x.count));
+                        return (
+                          <div key={d.date} className="flex flex-1 flex-col items-center gap-1" title={`${d.date}: ${d.count}`}>
+                            <div className="w-full rounded-t bg-[#0F766E]" style={{ height: `${Math.max(4, Math.round((d.count / max) * 80))}px` }} />
+                            <span className="text-[8px] font-semibold text-gray-400">{toBnDigits(d.date.slice(8))}</span>
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
+                  <p className="m-0 mt-2 text-[10px] text-gray-400">ডেটা: UserProfile.createdAt · Asia/Dhaka</p>
+                </div>
+              </div>
+            )}
+
             {/* Stat Cards */}
             {loadingStats ? (
-              <div className="py-20 text-center">
-                <Spin size="large" tip="পরিসংখ্যান লোড হচ্ছে..." />
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5" aria-busy="true" aria-label="পরিসংখ্যান লোড হচ্ছে">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <div key={i} className="rounded-2xl border border-gray-200 bg-white p-5">
+                    <Skeleton active paragraph={{ rows: 1 }} title={{ width: '60%' }} />
+                  </div>
+                ))}
               </div>
             ) : (
               <>
@@ -832,8 +887,10 @@ export default function AdminPage() {
 
             {/* Contributions List */}
             {loadingContributions ? (
-              <div className="py-20 text-center bg-white rounded-3xl border border-gray-200">
-                <Spin size="large" tip="কন্ট্রিবিউশন তালিকা লোড হচ্ছে..." />
+              <div className="space-y-3 rounded-3xl border border-gray-200 bg-white p-5" aria-busy="true" aria-label="কন্ট্রিবিউশন লোড হচ্ছে">
+                {Array.from({ length: 3 }).map((_, i) => (
+                  <Skeleton key={i} active paragraph={{ rows: 2 }} title={{ width: '40%' }} />
+                ))}
               </div>
             ) : contributions.length === 0 ? (
               <div className="py-16 text-center bg-white rounded-3xl border border-gray-200 space-y-2">
@@ -1121,101 +1178,6 @@ export default function AdminPage() {
               scroll={{ x: 900 }}
               className="font-sans"
             />
-          </div>
-        )}
-
-        {/* TAB 3: AI PAST-PAPER IMPORTER */}
-        {activeTab === 'importer' && (
-          <div className="bg-white rounded-3xl border border-gray-200 shadow-lg p-6 sm:p-8 max-w-4xl mx-auto">
-            <div className="flex items-center gap-2 mb-2">
-              <RobotOutlined className="text-emerald-600 text-xl" />
-              <h2 className="text-xl font-black text-gray-900 m-0">এআই পাস্ট-পেপার প্রশ্ন ইম্পোর্টার</h2>
-            </div>
-            <p className="text-xs text-gray-500 mb-6 leading-relaxed">
-              বিসিএস, ব্যাংক বা প্রাইমারি পরীক্ষার বিগত প্রশ্নপত্রের টেক্সট বা শিটের লেখা হুবহু পেস্ট করুন।
-              Groq (Llama 3.3 70B) ও Gemini AI স্বয়ংক্রিয়ভাবে প্রশ্ন, চারটি অপশন, সঠিক উত্তর ও বাংলা ব্যাখ্যা
-              নির্ধারণ করে ডেটাবেসে রূপান্তর করবে।
-            </p>
-
-            <div className="space-y-4 mb-6">
-              <div>
-                <label className="text-xs font-bold text-gray-700 block mb-1">পরীক্ষার নাম ও সংস্করণ</label>
-                <Input
-                  value={importerExamName}
-                  onChange={(e) => setImporterExamName(e.target.value)}
-                  placeholder="যেমন: 45th BCS Preliminary, Bangladesh Bank AD 2023..."
-                  className="rounded-xl font-bold py-2"
-                />
-              </div>
-
-              <div>
-                <label className="text-xs font-bold text-gray-700 block mb-1">
-                  কাঁচা প্রশ্ন টেক্সট (Raw Question Paper Text)
-                </label>
-                <TextArea
-                  rows={8}
-                  value={rawExamText}
-                  onChange={(e) => setRawExamText(e.target.value)}
-                  placeholder="এখানে পরীক্ষার প্রশ্ন পেস্ট করুন...
-যেমন:
-1. What is the synonym of 'CANDID'?
-a) Frank b) Shy c) Secretive d) False
-Answer: a
-
-2. He died ___ overeating.
-a) of b) from c) by d) for
-Answer: b"
-                  className="rounded-xl font-mono text-xs sm:text-sm"
-                />
-              </div>
-
-              <div className="flex justify-end gap-3 pt-2">
-                <Button
-                  type="primary"
-                  size="large"
-                  onClick={handleParseQuestions}
-                  loading={importing}
-                  disabled={!rawExamText.trim()}
-                  icon={<ThunderboltOutlined />}
-                  className="bg-emerald-600 hover:!bg-emerald-500 font-black rounded-xl h-11 px-8 border-none"
-                >
-                  এআই দিয়ে পার্স ও সংরক্ষণ করুন
-                </Button>
-              </div>
-            </div>
-
-            {/* Parsed Output Preview */}
-            {parsedQuestions.length > 0 && (
-              <div className="mt-8 pt-6 border-t border-gray-200">
-                <h3 className="text-sm font-black text-emerald-800 mb-4 flex items-center gap-1.5">
-                  <CheckCircleFilled className="text-emerald-600" />
-                  <span>সফলভাবে পার্সকৃত {parsedQuestions.length}টি প্রশ্ন ডেটাবেসে সংরক্ষিত হয়েছে</span>
-                </h3>
-
-                <div className="space-y-3">
-                  {parsedQuestions.map((q: any, i: number) => (
-                    <div key={i} className="bg-gray-50 border border-gray-200 rounded-2xl p-4 text-xs">
-                      <div className="font-bold text-gray-900 text-sm mb-2">{q.question}</div>
-                      <div className="grid grid-cols-2 gap-2 mb-2 text-gray-600">
-                        {q.options?.map((opt: string, idx: number) => (
-                          <div
-                            key={idx}
-                            className={`p-2 rounded-lg border ${
-                              opt === q.correctAnswer
-                                ? 'bg-emerald-50 border-emerald-300 font-bold text-emerald-800'
-                                : 'bg-white border-gray-200'
-                            }`}
-                          >
-                            {opt}
-                          </div>
-                        ))}
-                      </div>
-                      <p className="text-[11px] text-gray-500 m-0 leading-relaxed">{q.explanation}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
         )}
 
