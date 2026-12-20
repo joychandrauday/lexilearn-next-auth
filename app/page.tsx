@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import CircularsStrip from '../components/CircularsStrip';
+import FeedbackRequestForm from '../components/Feedback/FeedbackRequestForm';
 import { Button, Tag, Input } from 'antd';
 import {
   Sparkles,
@@ -976,6 +977,39 @@ export default function LandingPage() {
               </span>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* 7.5 FEEDBACK REQUEST */}
+      <section className="border-b border-[#C5A880]/40 bg-[#FAF8F3] py-12 md:py-16">
+        <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <span className="text-xs font-bold text-[#0B5A54]">আপনার মতামত</span>
+            <h2 className="mt-2 text-2xl font-black leading-tight text-[#1A2E2A] sm:text-3xl">
+              কী দরকার, কী আটকে রাখছে?
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#1A2E2A]/75">
+              নতুন ফিচার, রিসোর্স, বাগ বা যেকোনো পরামর্শ লিখে পাঠান। প্রতিটি অনুরোধ অ্যাডমিন
+              প্যানেলে যায়, আর আপনি <Link href="/feedback" className="font-bold text-[#0B5A54] underline">/feedback</Link>-এ
+              স্ট্যাটাস ও উত্তর দেখতে পাবেন।
+            </p>
+            <ul className="mt-5 list-none space-y-2.5 p-0 text-sm text-[#1A2E2A]/80">
+              {[
+                'প্রতিটি অনুরোধ পড়া হয় — কোনোটা হারিয়ে যায় না',
+                'স্ট্যাটাস: নতুন → পর্যালোচনায় → পরিকল্পিত → কাজ চলছে → সম্পন্ন',
+                'সম্পন্ন হলে ইন-অ্যাপ নোটিফিকেশন ও ইমেইল পাবেন',
+              ].map((line) => (
+                <li key={line} className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0B5A54]" aria-hidden="true" />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 rounded-2xl border border-[#C5A880]/50 bg-[#FFF9EE] px-4 py-3 text-[11px] leading-relaxed text-[#1A2E2A]/70">
+              গেস্ট হিসেবে লিখে রাখতে পারেন — পাঠানোর সময় শুধু লগইন লাগবে, লেখা হারাবে না।
+            </p>
+          </div>
+          <FeedbackRequestForm />
         </div>
       </section>
 

@@ -85,6 +85,20 @@ export default function FeedbackClient() {
     if (status === 'unauthenticated') setLoading(false);
   }, [status, load]);
 
+  // Restore a draft saved by the landing-page form before login.
+  useEffect(() => {
+    try {
+      const raw = sessionStorage.getItem('owl_feedback_draft');
+      if (!raw) return;
+      const draft = JSON.parse(raw);
+      if (draft.type) setType(draft.type);
+      if (draft.title) setTitle(draft.title);
+      if (draft.description) setDescription(draft.description);
+      if (draft.exam) setExam(draft.exam);
+      sessionStorage.removeItem('owl_feedback_draft');
+    } catch {}
+  }, []);
+
   const loadDetail = useCallback(async (id: string) => {
     try {
       const res = await fetch(`/api/feedback/${id}`);
