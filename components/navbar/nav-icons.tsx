@@ -1,0 +1,96 @@
+'use client';
+
+import type { LucideIcon } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  Award,
+  BookA,
+  BookMarked,
+  BookOpenCheck,
+  BookmarkCheck,
+  Briefcase,
+  Building2,
+  Calculator,
+  CalendarCheck2,
+  CalendarClock,
+  ClipboardCheck,
+  Clock,
+  Database,
+  FileEdit,
+  Flag,
+  Flame,
+  GraduationCap,
+  Landmark,
+  Languages,
+  Layers,
+  Library,
+  Lightbulb,
+  Newspaper,
+  NotebookText,
+  PenTool,
+  Pill,
+  PlusCircle,
+  Puzzle,
+  Quote,
+  Radar,
+  Rss,
+  ScrollText,
+  SpellCheck,
+  Swords,
+  Target,
+  Timer,
+  Zap,
+} from 'lucide-react';
+import type { NavIconKey } from '../../lib/nav/menu';
+
+const ICON_MAP: Record<NavIconKey, LucideIcon> = {
+  award: Award,
+  landmark: Landmark,
+  building: Building2,
+  graduation: GraduationCap,
+  'book-check': BookOpenCheck,
+  briefcase: Briefcase,
+  target: Target,
+  'calendar-clock': CalendarClock,
+  'pen-tool': PenTool,
+  'file-edit': FileEdit,
+  notebook: NotebookText,
+  lightbulb: Lightbulb,
+  'book-a': BookA,
+  quote: Quote,
+  languages: Languages,
+  library: Library,
+  'book-marked': BookMarked,
+  flame: Flame,
+  newspaper: Newspaper,
+  rss: Rss,
+  pill: Pill,
+  'arrow-lr': ArrowLeftRight,
+  'bookmark-check': BookmarkCheck,
+  zap: Zap,
+  'plus-circle': PlusCircle,
+  database: Database,
+  'scroll-text': ScrollText,
+  'clipboard-check': ClipboardCheck,
+  timer: Timer,
+  layers: Layers,
+  puzzle: Puzzle,
+  'spell-check': SpellCheck,
+  radar: Radar,
+  flag: Flag,
+  calculator: Calculator,
+  swords: Swords,
+  clock: Clock,
+  'calendar-check': CalendarCheck2,
+};
+
+export function NavIcon({
+  name,
+  className = 'w-4 h-4',
+}: {
+  name?: NavIconKey;
+  className?: string;
+}) {
+  const Icon = (name && ICON_MAP[name]) || BookOpenCheck;
+  return <Icon className={className} strokeWidth={2} />;
+}

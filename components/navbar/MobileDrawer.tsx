@@ -23,6 +23,7 @@ import {
 } from '@ant-design/icons';
 import { siteConfig } from '../../lib/config/site';
 import { CTA_LINK, DIRECT_LINKS, MENU_GROUPS, PROFILE_LINKS, isHrefActive } from '../../lib/nav/menu';
+import { NavIcon } from './nav-icons';
 import type { SessionUserInfo } from './UserMenu';
 
 interface Props {
@@ -95,11 +96,30 @@ export default function MobileDrawer({ open, onClose, pathname, user }: Props) {
                         <p className="m-0 px-3 pb-1 text-[10px] font-black uppercase tracking-wider text-gray-400">
                           {section.title}
                         </p>
-                        {section.links.map((link) => (
-                          <Link key={link.key} href={link.href} onClick={onClose} className={linkClass(isHrefActive(pathname, link.href))}>
-                            {link.label}
-                          </Link>
-                        ))}
+                        {section.links.map((link) => {
+                          const active = isHrefActive(pathname, link.href);
+                          return (
+                            <Link key={link.key} href={link.href} onClick={onClose} className={linkClass(active)}>
+                              <span
+                                className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg ${
+                                  active ? 'bg-white/20 text-white' : 'bg-emerald-50 text-emerald-700'
+                                }`}
+                              >
+                                <NavIcon name={link.icon} className="w-3.5 h-3.5" />
+                              </span>
+                              <span className="truncate">{link.label}</span>
+                              {link.badge && (
+                                <span
+                                  className={`ml-auto rounded-full px-1.5 py-0.5 text-[9px] font-black leading-none ${
+                                    active ? 'bg-white/25 text-white' : 'bg-emerald-100 text-emerald-700'
+                                  }`}
+                                >
+                                  {link.badge}
+                                </span>
+                              )}
+                            </Link>
+                          );
+                        })}
                       </div>
                     ))}
                   </div>

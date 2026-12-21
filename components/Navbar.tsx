@@ -15,13 +15,10 @@ import {
   FireOutlined,
   ThunderboltOutlined,
   UserOutlined,
-  DownOutlined,
-  BookOutlined,
-  ReadOutlined,
-  TrophyOutlined,
   CalendarOutlined,
   FileTextOutlined,
 } from '@ant-design/icons';
+import { BookOpen, ChevronDown, Compass, Trophy } from 'lucide-react';
 import { siteConfig } from '../lib/config/site';
 import NavbarTicker from './NavbarTicker';
 import { isGroupActive, isHrefActive, MENU_GROUPS } from '../lib/nav/menu';
@@ -210,7 +207,7 @@ export default function Navbar() {
         {!pathname?.startsWith('/circulars') && <NavbarTicker isTransparent={isTransparent} />}
 
         {/* Desktop Navbar Row */}
-        <div className="flex max-w-7xl mx-auto px-4 h-16 items-center justify-between">
+        <div className="relative flex max-w-7xl mx-auto px-4 h-14 items-center justify-between">
           {/* Left: Mobile hamburger & Brand */}
           <div className="flex items-center gap-3">
             <button
@@ -264,9 +261,9 @@ export default function Navbar() {
               <PrepDropdown buttonClassName={dropdownBtnClass(isPrepActive)} open={openMenu === 'prep'} onOpenChange={(o) => setOpenMenu(o ? 'prep' : null)} />
             ) : (
               <button type="button" className={dropdownBtnClass(isPrepActive)} {...intent('prep')}>
-                <BookOutlined />
+                <Compass className="w-3.5 h-3.5" strokeWidth={2.2} />
                 <span>প্রস্তুতি</span>
-                <DownOutlined className="text-[9px] opacity-60" />
+                <ChevronDown className="w-3 h-3 opacity-65" strokeWidth={2.4} />
               </button>
             )}
 
@@ -274,9 +271,9 @@ export default function Navbar() {
               <ReadDropdown buttonClassName={dropdownBtnClass(isReadActive)} open={openMenu === 'read'} onOpenChange={(o) => setOpenMenu(o ? 'read' : null)} />
             ) : (
               <button type="button" className={dropdownBtnClass(isReadActive)} {...intent('read')}>
-                <ReadOutlined />
+                <BookOpen className="w-3.5 h-3.5" strokeWidth={2.2} />
                 <span>পড়া</span>
-                <DownOutlined className="text-[9px] opacity-60" />
+                <ChevronDown className="w-3 h-3 opacity-65" strokeWidth={2.4} />
               </button>
             )}
 
@@ -284,9 +281,9 @@ export default function Navbar() {
               <PracticeDropdown buttonClassName={dropdownBtnClass(isPracticeActive)} open={openMenu === 'practice'} onOpenChange={(o) => setOpenMenu(o ? 'practice' : null)} />
             ) : (
               <button type="button" className={dropdownBtnClass(isPracticeActive)} {...intent('practice')}>
-                <TrophyOutlined />
+                <Trophy className="w-3.5 h-3.5" strokeWidth={2.2} />
                 <span>অনুশীলন</span>
-                <DownOutlined className="text-[9px] opacity-60" />
+                <ChevronDown className="w-3 h-3 opacity-65" strokeWidth={2.4} />
               </button>
             )}
 
