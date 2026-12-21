@@ -129,7 +129,7 @@ function GroupDropdown({
           aria-label={group.label}
           className="absolute left-1/2 top-full z-[1100] w-[min(94vw,880px)] -translate-x-1/2 pt-2"
         >
-          <div className="overflow-hidden rounded-2xl border border-gray-200/90 bg-white/98 shadow-2xl shadow-slate-900/10 backdrop-blur-xl">
+          <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl shadow-slate-900/15">
             {/* Compact header strip */}
             <div className="flex items-center justify-between border-b border-gray-100 bg-slate-50/70 px-5 py-2.5">
               <div className="flex items-center gap-2">

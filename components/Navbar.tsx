@@ -197,7 +197,7 @@ export default function Navbar() {
     <>
       {/* Top Navbar */}
       <header
-        className={`sticky top-0 z-40 transition-all duration-300 ${
+        className={`sticky top-0 z-50 transition-all duration-300 ${
           isTransparent
             ? 'bg-transparent border-transparent shadow-none'
             : 'bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-xs'
