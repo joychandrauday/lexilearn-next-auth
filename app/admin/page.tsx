@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
+import { MailOutlined } from '@ant-design/icons';
 import axios from 'axios';
 import {
   DashboardOutlined,
@@ -484,6 +485,14 @@ export default function AdminPage() {
                 </span>
               )}
             </Button>
+            <Link href="/admin/emails">
+              <Button
+                icon={<MailOutlined />}
+                className="rounded-xl font-bold bg-sky-600 hover:!bg-sky-500 !text-white border-none"
+              >
+                ইমেইল সেন্টার
+              </Button>
+            </Link>
             <Button
               type="primary"
               icon={<PlusOutlined />}

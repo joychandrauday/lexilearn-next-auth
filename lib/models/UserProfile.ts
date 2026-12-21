@@ -37,6 +37,13 @@ export interface IUserProfile extends Document {
   firstTouchCampaign?: string;
   firstTouchAt?: Date;
   welcomeEmailSentAt?: Date | null;
+  emailPreferences?: {
+    marketing?: boolean;
+    productUpdates?: boolean;
+    studyReminders?: boolean;
+  };
+  unsubscribedAt?: Date | null;
+  emailBounced?: boolean;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -177,6 +184,13 @@ const userProfileSchema = new Schema<IUserProfile>(
     firstTouchCampaign: { type: String, default: '' },
     firstTouchAt: { type: Date, default: null },
     welcomeEmailSentAt: { type: Date, default: null },
+    emailPreferences: {
+      marketing: { type: Boolean, default: true },
+      productUpdates: { type: Boolean, default: true },
+      studyReminders: { type: Boolean, default: true },
+    },
+    unsubscribedAt: { type: Date, default: null },
+    emailBounced: { type: Boolean, default: false },
   },
   { timestamps: true }
 );
