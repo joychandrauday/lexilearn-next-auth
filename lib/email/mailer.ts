@@ -1,5 +1,7 @@
 import { createHmac, timingSafeEqual } from 'crypto';
 import { Resend } from 'resend';
+import nodemailer from 'nodemailer';
+import type { Transporter } from 'nodemailer';
 
 let resendClient: Resend | null = null;
 
@@ -15,7 +17,60 @@ function getResendClient(): Resend {
 }
 
 export function getFromAddress(): string {
-  return process.env.RESEND_FROM_EMAIL || 'PrepOwl <onboarding@resend.dev>';
+  return (
+    process.env.RESEND_FROM_EMAIL ||
+    process.env.MAIL_FROM ||
+    process.env.SMTP_FROM ||
+    'PrepOwl <onboarding@resend.dev>'
+  );
+}
+
+function isSmtpConfigured(): boolean {
+  return Boolean(
+    process.env.SMTP_HOST &&
+      process.env.SMTP_USER &&
+      process.env.SMTP_PASS
+  );
+}
+
+let smtpTransport: Transporter | null = null;
+function getSmtpTransport(): Transporter {
+  if (!smtpTransport) {
+    const port = Number(process.env.SMTP_PORT || 465);
+    const secure = process.env.SMTP_SECURE
+      ? process.env.SMTP_SECURE === 'true'
+      : port === 465;
+    smtpTransport = nodemailer.createTransport({
+      host: process.env.SMTP_HOST,
+      port,
+      secure,
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
+      },
+    });
+  }
+  return smtpTransport;
+}
+
+async function sendViaSmtp(params: {
+  to: string;
+  subject: string;
+  html: string;
+  replyTo?: string;
+}): Promise<{ id?: string; error?: string }> {
+  try {
+    const info = await getSmtpTransport().sendMail({
+      from: process.env.SMTP_FROM || process.env.MAIL_FROM || getFromAddress(),
+      to: params.to,
+      subject: params.subject,
+      html: params.html,
+      ...(params.replyTo ? { replyTo: params.replyTo } : {}),
+    });
+    return { id: info.messageId };
+  } catch (err: any) {
+    return { error: err?.message || 'SMTP send failed' };
+  }
 }
 
 export function getAppBaseUrl(): string {
@@ -171,23 +226,35 @@ export async function sendSingleEmail(params: {
   html: string;
   replyTo?: string;
 }): Promise<{ id?: string; error?: string }> {
-  const resend = getResendClient();
-  const { data, error } = await resend.emails.send({
-    from: getFromAddress(),
-    to: [params.to],
-    subject: params.subject,
-    html: params.html,
-    ...(params.replyTo ? { replyTo: params.replyTo } : {}),
-  });
+  if (process.env.RESEND_API_KEY) {
+    const resend = getResendClient();
+    const { data, error } = await resend.emails.send({
+      from: getFromAddress(),
+      to: [params.to],
+      subject: params.subject,
+      html: params.html,
+      ...(params.replyTo ? { replyTo: params.replyTo } : {}),
+    });
 
-  if (error) {
-    return { error: error.message || 'Failed to send email' };
+    if (!error) {
+      return { id: data?.id };
+    }
+    if (!isSmtpConfigured()) {
+      return { error: error.message || 'Failed to send email' };
+    }
+    console.warn('Resend failed, falling back to SMTP:', error.message);
   }
-  return { id: data?.id };
+
+  if (isSmtpConfigured()) {
+    return sendViaSmtp(params);
+  }
+
+  return { error: 'No working email provider configured' };
 }
 
 /**
- * Sends personalized emails in chunks of up to 100 via Resend Batch API.
+ * Sends personalized emails in chunks of up to 100 via Resend Batch API,
+ * falling back to SMTP if Resend fails (e.g. unverified domain) and SMTP is configured.
  */
 export async function sendPersonalizedBatch(params: {
   recipients: BatchRecipient[];
@@ -196,14 +263,13 @@ export async function sendPersonalizedBatch(params: {
   emailType: 'direct' | 'transactional' | 'announcement' | 'newsletter';
   replyTo?: string;
 }): Promise<BatchSendResult[]> {
-  const resend = getResendClient();
   const from = getFromAddress();
   const results: BatchSendResult[] = [];
   const CHUNK_SIZE = 100;
 
   for (let i = 0; i < params.recipients.length; i += CHUNK_SIZE) {
     const chunk = params.recipients.slice(i, i + CHUNK_SIZE);
-    const payload = chunk.map((r) => {
+    const renderedChunk = chunk.map((r) => {
       const subject = interpolateTemplate(params.subjectTemplate, r);
       const bodyHtml = interpolateTemplate(params.bodyTemplate, r);
       const unsubscribeUrl = buildUnsubscribeUrl(r.email);
@@ -213,37 +279,70 @@ export async function sendPersonalizedBatch(params: {
         emailType: params.emailType,
         unsubscribeUrl,
       });
-
-      return {
-        from,
-        to: [r.email],
-        subject,
-        html,
-        ...(params.replyTo ? { replyTo: params.replyTo } : {}),
-      };
+      return { r, subject, html };
     });
 
-    try {
-      const { data, error } = await resend.batch.send(payload);
-      if (error) {
-        for (const r of chunk) {
-          results.push({ email: r.email, status: 'failed', error: error.message || 'Batch send error' });
-        }
-        continue;
-      }
+    let useSmtpFallback = !process.env.RESEND_API_KEY;
 
-      const items = data?.data || [];
-      chunk.forEach((r, idx) => {
-        const item = items[idx];
-        if (item?.id) {
-          results.push({ email: r.email, status: 'sent', messageId: item.id });
+    if (!useSmtpFallback) {
+      try {
+        const resend = getResendClient();
+        const payload = renderedChunk.map(({ r, subject, html }) => ({
+          from,
+          to: [r.email],
+          subject,
+          html,
+          ...(params.replyTo ? { replyTo: params.replyTo } : {}),
+        }));
+
+        const { data, error } = await resend.batch.send(payload);
+        if (error) {
+          if (isSmtpConfigured()) {
+            console.warn('Resend batch failed, falling back to SMTP:', error.message);
+            useSmtpFallback = true;
+          } else {
+            for (const r of chunk) {
+              results.push({ email: r.email, status: 'failed', error: error.message || 'Batch send error' });
+            }
+            continue;
+          }
         } else {
-          results.push({ email: r.email, status: 'failed', error: 'No message ID returned' });
+          const items = data?.data || [];
+          chunk.forEach((r, idx) => {
+            const item = items[idx];
+            if (item?.id) {
+              results.push({ email: r.email, status: 'sent', messageId: item.id });
+            } else {
+              results.push({ email: r.email, status: 'failed', error: 'No message ID returned' });
+            }
+          });
+          continue;
         }
-      });
-    } catch (err: any) {
-      for (const r of chunk) {
-        results.push({ email: r.email, status: 'failed', error: err?.message || 'Batch exception' });
+      } catch (err: any) {
+        if (isSmtpConfigured()) {
+          useSmtpFallback = true;
+        } else {
+          for (const r of chunk) {
+            results.push({ email: r.email, status: 'failed', error: err?.message || 'Batch exception' });
+          }
+          continue;
+        }
+      }
+    }
+
+    if (useSmtpFallback && isSmtpConfigured()) {
+      for (const { r, subject, html } of renderedChunk) {
+        const smtpRes = await sendViaSmtp({
+          to: r.email,
+          subject,
+          html,
+          replyTo: params.replyTo,
+        });
+        if (smtpRes.id) {
+          results.push({ email: r.email, status: 'sent', messageId: smtpRes.id });
+        } else {
+          results.push({ email: r.email, status: 'failed', error: smtpRes.error || 'SMTP send failed' });
+        }
       }
     }
   }
