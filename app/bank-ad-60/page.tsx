@@ -11,22 +11,19 @@ import {
   Award,
   BookOpen,
   ArrowRight,
-  TrendingUp,
-  AlertCircle,
   Play,
   RotateCcw,
   Sparkles,
-  Layers,
   ChevronRight,
-  FileText,
-  ExternalLink,
-  Zap,
   Target,
   Settings,
   PauseCircle,
   PlayCircle,
   Star,
   FileEdit,
+  AlertTriangle,
+  FolderArchive,
+  RefreshCw,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import StudyTimerModal from '@/components/bank-ad/StudyTimerModal';
@@ -106,6 +103,8 @@ interface OverviewData {
 export default function BankAdDashboardPage() {
   const [data, setData] = useState<OverviewData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
   const [startDateInput, setStartDateInput] = useState('');
   const [targetScoreInput, setTargetScoreInput] = useState(70);
   const [savingConfig, setSavingConfig] = useState(false);
@@ -114,19 +113,27 @@ export default function BankAdDashboardPage() {
 
   // Timer modal state
   const [timerModalOpen, setTimerModalOpen] = useState(false);
-  const [activeTimerBlock, setActiveTimerBlock] = useState<{ id: string; title: string; minutes: number } | null>(null);
+  const [activeTimerBlock, setActiveTimerBlock] = useState<{
+    id: string;
+    title: string;
+    minutes: number;
+  } | null>(null);
 
   const fetchData = async () => {
+    setLoadError(null);
     try {
       const res = await fetch('/api/bank-ad/overview', { cache: 'no-store' });
       const json = await res.json();
-      if (json && json.stats) {
-        setData(json);
-        setStartDateInput(json.enrollment?.startDate || getDhakaDateStr());
-        setTargetScoreInput(json.enrollment?.targetPreliNetScore || 70);
+      if (!res.ok || !json?.stats) {
+        throw new Error(json?.error || 'তথ্য লোড করা যায়নি');
       }
-    } catch (err) {
-      toast.error('তথ্য লোড করতে সমস্যা হয়েছে');
+      setData(json);
+      setStartDateInput(json.enrollment?.startDate || getDhakaDateStr());
+      setTargetScoreInput(json.enrollment?.targetPreliNetScore || 70);
+    } catch (err: any) {
+      const msg = err?.message || 'তথ্য লোড করতে সমস্যা হয়েছে';
+      setLoadError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
@@ -136,8 +143,17 @@ export default function BankAdDashboardPage() {
     fetchData();
   }, []);
 
+  const requireAuthToast = () => {
+    if (data?.isGuest) {
+      toast.info('অগ্রগতি সেভ করতে অনুগ্রহ করে লগইন করুন');
+      return true;
+    }
+    return false;
+  };
+
   const handleSaveConfig = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (requireAuthToast()) return;
     setSavingConfig(true);
     try {
       const res = await fetch('/api/bank-ad/enroll', {
@@ -165,6 +181,7 @@ export default function BankAdDashboardPage() {
   };
 
   const handleToggleDayOff = async () => {
+    if (requireAuthToast()) return;
     setTogglingDayOff(true);
     try {
       const res = await fetch('/api/bank-ad/day-off', {
@@ -176,8 +193,8 @@ export default function BankAdDashboardPage() {
       if (res.ok) {
         toast.success(
           json.isTodayDayOff
-            ? 'আজকের দিনটি Day Off হিসেবে বিরতি নেওয়া হয়েছে। রুটিন ১ দিন পিছিয়ে দেওয়া হয়েছে!'
-            : 'বিরতি বাতিল করে আজকের রুটিন পুনরায় চালু করা হয়েছে!'
+            ? 'আজকের দিনটি Day Off নেওয়া হয়েছে। রুটিন ১ দিন পিছিয়ে গেছে!'
+            : 'বিরতি বাতিল করে আজকের রুটিন পুনরায় চালু হয়েছে!'
         );
         await fetchData();
         window.dispatchEvent(new Event('bank-ad-updated'));
@@ -191,36 +208,39 @@ export default function BankAdDashboardPage() {
     }
   };
 
-  const handleUpdateBlockStatus = async (blockId: string, nextStatus: 'Done' | 'In Progress' | 'Not Started') => {
-    try {
-      setData((prev) =>
-        prev
-          ? {
-              ...prev,
-              todayBlocks: prev.todayBlocks.map((b) =>
-                b._id === blockId
-                  ? {
-                      ...b,
-                      progress: {
-                        status: nextStatus,
-                        actualMinutes: b.progress?.actualMinutes || 0,
-                        confidence: b.progress?.confidence || 0,
-                        notes: b.progress?.notes || '',
-                      },
-                    }
-                  : b
-              ),
-            }
-          : prev
-      );
+  const handleUpdateBlockStatus = async (
+    blockId: string,
+    nextStatus: 'Done' | 'In Progress' | 'Not Started'
+  ) => {
+    if (requireAuthToast()) return;
 
+    const prevSnapshot = data;
+    setData((prev) =>
+      prev
+        ? {
+            ...prev,
+            todayBlocks: prev.todayBlocks.map((b) =>
+              b._id === blockId
+                ? {
+                    ...b,
+                    progress: {
+                      status: nextStatus,
+                      actualMinutes: b.progress?.actualMinutes || 0,
+                      confidence: b.progress?.confidence || 0,
+                      notes: b.progress?.notes || '',
+                    },
+                  }
+                : b
+            ),
+          }
+        : prev
+    );
+
+    try {
       const res = await fetch('/api/bank-ad/blocks/progress', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          blockId,
-          status: nextStatus,
-        }),
+        body: JSON.stringify({ blockId, status: nextStatus }),
       });
       if (res.ok) {
         toast.success(
@@ -228,43 +248,87 @@ export default function BankAdDashboardPage() {
             ? '🎉 ব্লক সম্পন্ন হয়েছে!'
             : nextStatus === 'In Progress'
             ? 'ব্লক চলমান হিসেবে চিহ্নিত হয়েছে'
-            : 'ব্লক স্ট্যাটাস পেন্ডিং করা হয়েছে'
+            : 'ব্লক স্ট্যাটাস বাকি হিসেবে সেট হয়েছে'
         );
         await fetchData();
         window.dispatchEvent(new Event('bank-ad-updated'));
       } else {
-        const err = await res.json();
+        const err = await res.json().catch(() => ({}));
         toast.error(err.error || 'আপডেট করতে ব্যর্থ হয়েছে');
-        fetchData();
+        setData(prevSnapshot);
       }
     } catch {
-      toast.error('আপডেট করতে ব্যর্থ হয়েছে');
-      fetchData();
+      toast.error('সার্ভারে যোগাযোগ করা যায়নি');
+      setData(prevSnapshot);
     }
   };
 
-  const handleLogTimerMinutes = async (minutes: number) => {
+  const handleLogTimerMinutes = async (minutes: number, markDone: boolean) => {
     if (!activeTimerBlock) return;
+    if (data?.isGuest) {
+      toast.info(`আপনি ${minutes} মিনিট পড়েছেন! সেভ করতে লগইন করুন।`);
+      return;
+    }
+
     try {
-      await fetch('/api/bank-ad/blocks/progress', {
+      const res = await fetch('/api/bank-ad/blocks/progress', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           blockId: activeTimerBlock.id,
-          status: 'Done',
-          actualMinutes: minutes,
+          status: markDone ? 'Done' : 'In Progress',
+          addMinutes: minutes,
         }),
       });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        toast.error(json?.error || 'সময় সংরক্ষণ করা যায়নি');
+        return;
+      }
+      toast.success(
+        markDone
+          ? `🎉 ${minutes} মিনিট লগ করে ব্লক সম্পন্ন করা হয়েছে!`
+          : `⏱️ ${minutes} মিনিট যোগ করা হয়েছে!`
+      );
       await fetchData();
       window.dispatchEvent(new Event('bank-ad-updated'));
-    } catch {}
+    } catch {
+      toast.error('সময় সংরক্ষণের সময় নেটওয়ার্ক সমস্যা হয়েছে');
+    }
   };
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[50vh] space-y-4">
-        <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-        <p className="text-sm text-muted">ড্যাশবোর্ড লোড হচ্ছে…</p>
+      <div className="space-y-6 animate-pulse">
+        <div className="h-44 rounded-3xl bg-cream border border-line" />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="h-28 rounded-2xl bg-cream border border-line" />
+          ))}
+        </div>
+        <div className="h-72 rounded-3xl bg-cream border border-line" />
+      </div>
+    );
+  }
+
+  if (loadError && !data) {
+    return (
+      <div className="bg-white border border-line rounded-3xl p-8 text-center space-y-4">
+        <AlertTriangle className="w-10 h-10 text-warning-text mx-auto" />
+        <div className="space-y-1">
+          <h3 className="text-base font-bold text-ink">মিশন ড্যাশবোর্ড লোড করা যায়নি</h3>
+          <p className="text-xs text-muted">{loadError}</p>
+        </div>
+        <button
+          onClick={() => {
+            setLoading(true);
+            fetchData();
+          }}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-white text-xs font-bold hover:bg-primary-dark transition"
+        >
+          <RefreshCw className="w-3.5 h-3.5" />
+          <span>আবার চেষ্টা করুন</span>
+        </button>
       </div>
     );
   }
@@ -274,123 +338,139 @@ export default function BankAdDashboardPage() {
   const startDateStr = data?.enrollment?.startDate || getDhakaDateStr();
   const endDateStr = data?.endDate || startDateStr;
   const totalDayOffs = data?.totalDayOffs || 0;
+  const todayCompletedCount = (data?.todayBlocks || []).filter(
+    (b) => b.progress?.status === 'Done'
+  ).length;
+  const dayPercent = Math.round((currentDay / 60) * 100);
 
   return (
-    <div className="space-y-6 sm:space-y-8 animate-in fade-in">
-      {/* Guest Notice Banner */}
+    <div className="space-y-6 animate-in fade-in">
+      {/* Guest Notice */}
       {data?.isGuest && (
         <div className="p-3.5 sm:p-4 rounded-2xl bg-primary-tint border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-ink">
           <div className="flex items-center gap-2.5">
             <Sparkles className="w-4 h-4 text-primary flex-shrink-0" />
-            <p className="text-xs sm:text-sm">
-              আপনি গেস্ট হিসেবে আছেন। অগ্রগতি, নোট ও মক টেস্ট ডাটা সেভ রাখতে লগইন বা রেজিস্ট্রেশন করুন।
+            <p className="text-xs sm:text-sm font-medium">
+              আপনি প্রিভিউ মোডে আছেন। প্রতিদিনের ব্লক সম্পন্ন ও নোট সেভ রাখতে লগইন করুন।
             </p>
           </div>
           <Link
             href="/login"
-            className="px-3.5 py-1.5 rounded-xl bg-primary hover:bg-primary-dark text-white font-semibold text-xs whitespace-nowrap self-start sm:self-auto transition"
+            className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-xs whitespace-nowrap self-start sm:self-auto transition"
           >
-            লগইন / রেজিস্ট্রেশন করুন
+            লগইন / রেজিস্ট্রেশন
           </Link>
         </div>
       )}
 
-      {/* Hero Welcome & Quick Settings Header */}
-      <div className="bg-cream border border-line rounded-3xl p-5 sm:p-8 relative overflow-hidden">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 relative z-10">
+      {/* Mission Hero Card */}
+      <div className="bg-cream border border-line rounded-3xl p-5 sm:p-7 space-y-5">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-tint border border-teal-200 text-primary text-xs font-semibold">
-              <Zap className="w-3.5 h-3.5 text-warning-text fill-amber-500" />
-              <span>বাংলাদেশ ব্যাংক AD মিশন ২০২৬ • ২৪০ ব্লক ব্লুপ্রিন্ট</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-line text-primary text-xs font-bold">
+                <Flame className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+                <span>দিন {toBnDigits(currentDay)} / ৬০</span>
+              </span>
+              <span className="text-xs font-semibold text-muted">
+                • আজ সম্পন্ন: <strong className="text-ink">{toBnDigits(todayCompletedCount)}/৪</strong> সেশন
+              </span>
             </div>
-            <h2 className="text-xl sm:text-3xl font-black text-ink tracking-tight">
-              আজকের দিন: Day {currentDay} / ৬০
+
+            <h2 className="text-xl sm:text-2xl font-black text-ink tracking-tight">
+              বাংলাদেশ ব্যাংক AD ৬০ দিনের মিশন
             </h2>
             <p className="text-muted text-xs sm:text-sm leading-relaxed">
-              সকাল ৬০মি, সন্ধ্যা ৭৫মি, রাত ৬০মি ও র‍্যাপ-আপ ৩০মি সেশন শেষ করে ৮০/২০ উচ্চ-ফলাফল নিশ্চিত করুন।
+              প্রতিদিন ৪টি ফোকাসড সেশন শেষ করুন — নিচের আজকের টাস্কগুলো এক ক্লিকে ট্র্যাক করুন।
             </p>
           </div>
 
-          {/* Quick Date & Target Actions */}
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               onClick={handleToggleDayOff}
               disabled={togglingDayOff}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl font-semibold text-xs border transition disabled:opacity-50 ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-semibold text-xs border transition disabled:opacity-50 ${
                 isTodayDayOff
                   ? 'bg-primary hover:bg-primary-dark text-white border-primary'
-                  : 'bg-rose-50 hover:bg-rose-100 text-danger border-rose-200'
+                  : 'bg-white hover:bg-rose-50 text-danger border-rose-200'
               }`}
             >
               {isTodayDayOff ? (
                 <>
                   <PlayCircle className="w-4 h-4" />
-                  <span>{togglingDayOff ? 'আপডেট হচ্ছে…' : 'বিরতি বাতিল (Resume)'}</span>
+                  <span>{togglingDayOff ? 'আপডেট…' : 'বিরতি বাতিল'}</span>
                 </>
               ) : (
                 <>
                   <PauseCircle className="w-4 h-4" />
-                  <span>{togglingDayOff ? 'আপডেট হচ্ছে…' : 'আজ Day Off নিন'}</span>
+                  <span>{togglingDayOff ? 'আপডেট…' : 'আজ বিরতি নিন'}</span>
                 </>
               )}
             </button>
 
             <button
               onClick={() => setShowConfigModal(true)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white hover:bg-primary-tint text-ink font-semibold text-xs border border-line transition"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-primary-tint text-ink font-semibold text-xs border border-line transition"
             >
               <Settings className="w-3.5 h-3.5 text-muted" />
-              <span>প্ল্যান তারিখ পরিবর্তন ({formatDhakaCalendarDate(startDateStr, { day: 'numeric', month: 'short' })})</span>
+              <span>তারিখ ও টার্গেট</span>
             </button>
 
             <Link
               href="/bank-ad-60/routine"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-primary hover:bg-primary-dark text-white font-bold text-xs transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary hover:bg-primary-dark text-white font-bold text-xs transition"
             >
-              <span>রুটিনে যান</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>পূর্ণ রুটিন</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
 
-        {/* Schedule Timeline summary */}
-        <div className="mt-5 pt-5 border-t border-line flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
-          <div className="flex flex-wrap items-center gap-2">
-            <Calendar className="w-3.5 h-3.5 text-muted" />
-            <span>
-              শুরু: <strong className="text-ink">{formatDhakaCalendarDate(startDateStr, { day: 'numeric', month: 'short', year: 'numeric' })}</strong>
-            </span>
-            <span>•</span>
-            <span>
-              সমাপ্তি: <strong className="text-ink">{formatDhakaCalendarDate(endDateStr, { day: 'numeric', month: 'short', year: 'numeric' })}</strong>
-            </span>
-            {totalDayOffs > 0 && (
-              <span className="px-2 py-0.5 rounded-full bg-rose-50 text-danger border border-rose-200 text-[10px] font-semibold">
-                {totalDayOffs} দিন Day Off
-              </span>
-            )}
+        {/* 60-day timeline bar */}
+        <div className="space-y-2 pt-4 border-t border-line">
+          <div className="w-full h-2 rounded-full bg-white border border-line overflow-hidden">
+            <div
+              className="h-full bg-primary rounded-full transition-all duration-500"
+              style={{ width: `${dayPercent}%` }}
+            />
           </div>
-
-          <div className="flex items-center gap-2">
-            <Target className="w-3.5 h-3.5 text-primary" />
-            <span>
-              টার্গেট কাটঅফ: <strong className="text-primary">{data?.enrollment.targetPreliNetScore || 70}+</strong> নেট
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+            <div className="flex flex-wrap items-center gap-2">
+              <Calendar className="w-3.5 h-3.5" />
+              <span>
+                শুরু: <strong className="text-ink">{formatDhakaCalendarDate(startDateStr, { day: 'numeric', month: 'short', year: 'numeric' })}</strong>
+              </span>
+              <span>•</span>
+              <span>
+                সমাপ্তি: <strong className="text-ink">{formatDhakaCalendarDate(endDateStr, { day: 'numeric', month: 'short', year: 'numeric' })}</strong>
+              </span>
+              {totalDayOffs > 0 && (
+                <span className="px-2 py-0.5 rounded-full bg-rose-50 text-danger border border-rose-200 text-[10px] font-bold">
+                  {toBnDigits(totalDayOffs)} দিন বিরতি
+                </span>
+              )}
+            </div>
+            <div className="flex items-center gap-1.5">
+              <Target className="w-3.5 h-3.5 text-primary" />
+              <span>
+                টার্গেট প্রিলি কাটঅফ: <strong className="text-primary">{toBnDigits(data?.enrollment.targetPreliNetScore || 70)}+</strong>
+              </span>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Day Off Active Banner */}
       {isTodayDayOff && (
-        <div className="p-4 sm:p-5 rounded-2xl bg-rose-50 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-ink">
+        <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-ink">
           <div className="flex items-start sm:items-center gap-3">
             <PauseCircle className="w-5 h-5 text-danger flex-shrink-0 mt-0.5 sm:mt-0" />
             <div className="space-y-0.5">
               <p className="text-xs sm:text-sm font-bold text-ink">
-                আজকের দিনটি Day Off (বিরতি) হিসেবে চিহ্নিত আছে
+                আজ আপনার বিরতির দিন (Day Off)
               </p>
-              <p className="text-[11px] sm:text-xs text-muted">
-                আপনার রুটিন আজ থেকে ১ দিন পিছিয়ে দেওয়া হয়েছে — আগামীকাল থেকে Day {Math.min(60, currentDay + 1)} শুরু হবে।
+              <p className="text-xs text-muted">
+                রুটিন ১ দিন পিছিয়ে দেওয়া হয়েছে — চাইলে এখনই বিরতি বাতিল করে পড়া শুরু করতে পারেন।
               </p>
             </div>
           </div>
@@ -404,124 +484,26 @@ export default function BankAdDashboardPage() {
         </div>
       )}
 
-      {/* Doc 1 Insight: 80/20 High-Yield Strategy Banner */}
-      <div className="bg-warning-bg/50 border border-amber-200 rounded-3xl p-5 sm:p-6 space-y-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Flame className="w-5 h-5 text-warning-text fill-amber-500" />
-            <h3 className="text-sm sm:text-base font-bold text-ink">
-              ৮০/২০ কৌশলগত ডিক্রি (Doc 1 PYQ Analysis)
+      {/* PRIMARY ACTION: Today's 4 Study Blocks */}
+      <div className="bg-white border border-line rounded-3xl p-5 sm:p-7 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 className="text-base sm:text-lg font-black text-ink">
+              আজকের ৪টি স্টাডি ব্লক (Day {toBnDigits(currentDay)})
             </h3>
-          </div>
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-warning-bg text-warning-text border border-amber-300 uppercase">
-            হাই-ইম্প্যাক্ট
-          </span>
-        </div>
-        <p className="text-xs text-ink leading-relaxed">
-          <strong className="text-warning-text">প্রিলিমিনারি ডিসাইডার (৬০% মার্কস):</strong> গণিত (২০), অ্যানালিটিক্যাল (২০) এবং ইংরেজি (২০) — প্রতিটিতে নেগেটিভ মার্কিং এড়িয়ে গতি অর্জন করুন।<br />
-          <strong className="text-primary">রিটেন ডিসাইডার (১২০/২০০ মার্কস):</strong> ফোকাস রাইটিং (বাংলা ৩০ + ইংরেজি ৩০), আর্গুমেন্টেটিভ রাইটিং (৪০) ও বঙ্গানুবাদ (২০)।
-        </p>
-      </div>
-
-      {/* 5 Hero KPI Metric Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-        {/* Card 1 */}
-        <div className="bg-white border border-line rounded-2xl p-4 sm:p-5 relative overflow-hidden group">
-          <div className="flex items-center justify-between text-muted mb-1.5">
-            <span className="text-xs font-medium">ব্লক সম্পন্ন</span>
-            <CheckCircle2 className="w-4 h-4 text-primary" />
-          </div>
-          <div className="text-2xl sm:text-3xl font-black text-ink">
-            {data?.stats.completedBlocks}
-            <span className="text-xs font-normal text-muted"> / ২৪০</span>
-          </div>
-          <p className="text-[10px] sm:text-[11px] text-muted mt-1">নির্ধারিত ২৪০ স্টাডি ব্লক</p>
-        </div>
-
-        {/* Card 2 */}
-        <div className="bg-white border border-line rounded-2xl p-4 sm:p-5 relative overflow-hidden group">
-          <div className="flex items-center justify-between text-muted mb-1.5">
-            <span className="text-xs font-medium">সামগ্রিক অগ্রগতি</span>
-            <Flame className="w-4 h-4 text-warning-text" />
-          </div>
-          <div className="text-2xl sm:text-3xl font-black text-warning-text">
-            {data?.stats.routineProgressPercent}%
-          </div>
-          <div className="w-full bg-primary-tint rounded-full h-1.5 mt-2">
-            <div
-              className="bg-primary h-1.5 rounded-full transition-all duration-500"
-              style={{ width: `${data?.stats.routineProgressPercent || 0}%` }}
-            />
-          </div>
-        </div>
-
-        {/* Card 3 */}
-        <div className="bg-white border border-line rounded-2xl p-4 sm:p-5 relative overflow-hidden group">
-          <div className="flex items-center justify-between text-muted mb-1.5">
-            <span className="text-xs font-medium">সিলেবাস মাস্টারি</span>
-            <BookOpen className="w-4 h-4 text-primary" />
-          </div>
-          <div className="text-2xl sm:text-3xl font-black text-ink">
-            {data?.stats.masteredTopics}
-            <span className="text-xs font-normal text-muted"> / {data?.stats.totalTopics}</span>
-          </div>
-          <p className="text-[10px] sm:text-[11px] text-muted mt-1">{data?.stats.syllabusMasteryPercent}% টপিক রিভাইজড</p>
-        </div>
-
-        {/* Card 4 */}
-        <div className="bg-white border border-line rounded-2xl p-4 sm:p-5 relative overflow-hidden group">
-          <div className="flex items-center justify-between text-muted mb-1.5">
-            <span className="text-xs font-medium">গড় মক স্কোর</span>
-            <Award className="w-4 h-4 text-primary" />
-          </div>
-          <div className="text-2xl sm:text-3xl font-black text-primary">
-            {data?.stats.avgMockNetScore || 0}
-            <span className="text-xs font-normal text-muted"> / ১০০</span>
-          </div>
-          <p className="text-[10px] sm:text-[11px] text-muted mt-1">টার্গেট: {data?.enrollment.targetPreliNetScore || 70}+</p>
-        </div>
-
-        {/* Card 5 */}
-        <div className="col-span-2 lg:col-span-1 bg-white border border-line rounded-2xl p-4 sm:p-5 relative overflow-hidden group">
-          <div className="flex items-center justify-between text-muted mb-1.5">
-            <span className="text-xs font-medium">স্টাডি টাইম</span>
-            <Clock className="w-4 h-4 text-primary" />
-          </div>
-          <div className="text-2xl sm:text-3xl font-black text-ink">
-            {data?.stats.hoursLogged || 0}
-            <span className="text-xs font-normal text-muted"> ঘণ্টা</span>
-          </div>
-          <p className="text-[10px] sm:text-[11px] text-muted mt-1">অ্যাকচুয়াল পড়াশোনা লগ</p>
-        </div>
-      </div>
-
-      {/* Today's 4 Blocks (Mobile-First Touch Cards) */}
-      <div className="bg-white border border-line rounded-3xl p-5 sm:p-8 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-primary-tint text-primary text-xs font-bold border border-teal-200">
-                আজকের সূচি
-              </span>
-              <h3 className="text-base sm:text-xl font-bold text-ink">
-                Day {currentDay} এর ৪টি স্টাডি সেশন
-              </h3>
-            </div>
             <p className="text-xs text-muted">
-              একটি করে সেশন শেষ করুন এবং টাইমার চালু রেখে অ্যাকচুয়াল মিনিট রেকর্ড করুন।
+              পড়া শুরু করতে টাইমার চাপুন অথবা কাজ শেষ হলে &ldquo;সম্পন্ন&rdquo; বাটনে ক্লিক করুন।
             </p>
           </div>
-
           <Link
             href="/bank-ad-60/routine"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary-dark transition self-start sm:self-auto"
+            className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:text-primary-dark transition self-start sm:self-auto"
           >
-            <span>২৪০ ব্লকের ফুল রুটিন</span>
+            <span>সকল ৬০ দিনের রুটিন</span>
             <ChevronRight className="w-4 h-4" />
           </Link>
         </div>
 
-        {/* 4 Block Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {data?.todayBlocks && data.todayBlocks.length > 0 ? (
             data.todayBlocks.map((block) => {
@@ -530,16 +512,15 @@ export default function BankAdDashboardPage() {
               const actualMinutes = block.progress?.actualMinutes || 0;
               const confidence = block.progress?.confidence || 0;
               const hasNotes = Boolean(block.progress?.notes);
+
               return (
                 <div
                   key={block._id}
-                  className={`p-4 sm:p-5 rounded-2xl border transition-all duration-200 flex flex-col justify-between gap-3.5 ${
+                  className={`p-4 sm:p-5 rounded-2xl border transition-all flex flex-col justify-between gap-3.5 ${
                     isDone
                       ? 'bg-primary-tint/50 border-teal-200'
                       : status === 'In Progress'
                       ? 'bg-sky-50/70 border-sky-200'
-                      : status === 'Needs Revision'
-                      ? 'bg-warning-bg/50 border-amber-200'
                       : 'bg-cream/60 border-line hover:border-primary'
                   }`}
                 >
@@ -551,7 +532,7 @@ export default function BankAdDashboardPage() {
                       <div className="flex items-center gap-1.5">
                         {actualMinutes > 0 && (
                           <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-white border border-line text-muted">
-                            {actualMinutes}মি
+                            {toBnDigits(actualMinutes)} মি.
                           </span>
                         )}
                         {confidence > 0 && (
@@ -561,17 +542,17 @@ export default function BankAdDashboardPage() {
                           </span>
                         )}
                         {hasNotes && (
-                          <span className="inline-flex items-center text-[10px] px-1.5 py-0.5 rounded bg-warning-bg text-warning-text" title="নোট সংরক্ষিত আছে">
+                          <span className="inline-flex items-center text-[10px] px-1.5 py-0.5 rounded bg-warning-bg text-warning-text" title="নোট আছে">
                             <FileEdit className="w-2.5 h-2.5" />
                           </span>
                         )}
-                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-primary-tint text-primary border border-teal-200">
+                        <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-primary-tint text-primary border border-teal-200">
                           {decodeHtml(block.subject)}
                         </span>
                       </div>
                     </div>
 
-                    <h4 className="text-sm font-semibold text-ink leading-relaxed">
+                    <h4 className="text-sm font-bold text-ink leading-relaxed">
                       {decodeHtml(block.topics)}
                     </h4>
                   </div>
@@ -581,6 +562,7 @@ export default function BankAdDashboardPage() {
                       {(['Done', 'In Progress', 'Not Started'] as const).map((s) => (
                         <button
                           key={s}
+                          type="button"
                           onClick={() => handleUpdateBlockStatus(block._id, s)}
                           className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${
                             status === s
@@ -592,25 +574,25 @@ export default function BankAdDashboardPage() {
                               : 'text-muted hover:text-ink'
                           }`}
                         >
-                          {s === 'Done' ? 'সম্পন্ন' : s === 'In Progress' ? 'চলমান' : 'পেন্ডিং'}
+                          {s === 'Done' ? 'সম্পন্ন' : s === 'In Progress' ? 'চলমান' : 'বাকি'}
                         </button>
                       ))}
                     </div>
 
                     <button
+                      type="button"
                       onClick={() => {
                         setActiveTimerBlock({
                           id: block._id,
-                          title: `${block.timeBlock} • ${block.subject}`,
+                          title: `${block.timeBlock} • ${decodeHtml(block.subject)}`,
                           minutes: block.estimatedMinutes || 60,
                         });
                         setTimerModalOpen(true);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-primary-tint hover:bg-primary text-primary hover:text-white border border-teal-200 transition"
-                      title="টাইমার চালু করুন"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-primary-tint hover:bg-primary text-primary hover:text-white border border-teal-200 transition"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
-                      <span>টাইমার ({block.estimatedMinutes}মি)</span>
+                      <span>টাইমার ({toBnDigits(block.estimatedMinutes)}মি)</span>
                     </button>
                   </div>
                 </div>
@@ -618,81 +600,155 @@ export default function BankAdDashboardPage() {
             })
           ) : (
             <div className="col-span-2 text-center py-8 text-muted text-xs">
-              আজকের কোনো নির্দিষ্ট ব্লক পাওয়া যায়নি।
+              আজকের কোনো ব্লক পাওয়া যায়নি।
             </div>
           )}
         </div>
       </div>
 
-      {/* Subject-Wise Syllabus Mastery Matrix */}
-      <div className="bg-white border border-line rounded-3xl p-5 sm:p-8 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="space-y-1">
-            <h3 className="text-base sm:text-xl font-bold text-ink">
-              বিষয়ভিত্তিক সিলেবাস মাস্টারি ম্যাট্রিক্স
-            </h3>
-            <p className="text-xs text-muted">
-              {toBnDigits(data?.subjectSummary?.length || 0)}টি বিষয়ের{' '}
-              {toBnDigits((data?.subjectSummary || []).reduce((acc, s) => acc + (s.total || 0), 0))}টি টপিকের অগ্রগতি ও লাস্ট-মিনিট ফ্ল্যাগিং।
-            </p>
+      {/* 4 Key Progress Cards */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <Link href="/bank-ad-60/routine" className="bg-white border border-line hover:border-primary rounded-2xl p-4 sm:p-5 transition group">
+          <div className="flex items-center justify-between text-muted mb-1.5">
+            <span className="text-xs font-semibold">রুটিন অগ্রগতি</span>
+            <CheckCircle2 className="w-4 h-4 text-primary" />
           </div>
+          <div className="text-2xl font-black text-ink">
+            {toBnDigits(data?.stats.completedBlocks || 0)}
+            <span className="text-xs font-normal text-muted"> / ২৪০</span>
+          </div>
+          <div className="w-full bg-primary-tint rounded-full h-1.5 mt-2">
+            <div
+              className="bg-primary h-1.5 rounded-full transition-all duration-500"
+              style={{ width: `${data?.stats.routineProgressPercent || 0}%` }}
+            />
+          </div>
+        </Link>
 
+        <Link href="/bank-ad-60/syllabus" className="bg-white border border-line hover:border-primary rounded-2xl p-4 sm:p-5 transition group">
+          <div className="flex items-center justify-between text-muted mb-1.5">
+            <span className="text-xs font-semibold">সিলেবাস মাস্টারি</span>
+            <BookOpen className="w-4 h-4 text-primary" />
+          </div>
+          <div className="text-2xl font-black text-ink">
+            {toBnDigits(data?.stats.masteredTopics || 0)}
+            <span className="text-xs font-normal text-muted"> / {toBnDigits(data?.stats.totalTopics || 0)}</span>
+          </div>
+          <p className="text-[11px] text-muted mt-1">{toBnDigits(data?.stats.syllabusMasteryPercent || 0)}% টপিক রিভাইজড</p>
+        </Link>
+
+        <Link href="/bank-ad-60/mocks" className="bg-white border border-line hover:border-primary rounded-2xl p-4 sm:p-5 transition group">
+          <div className="flex items-center justify-between text-muted mb-1.5">
+            <span className="text-xs font-semibold">গড় মক স্কোর</span>
+            <Award className="w-4 h-4 text-primary" />
+          </div>
+          <div className="text-2xl font-black text-primary">
+            {toBnDigits(data?.stats.avgMockNetScore || 0)}
+            <span className="text-xs font-normal text-muted"> / ১০০</span>
+          </div>
+          <p className="text-[11px] text-muted mt-1">টার্গেট: {toBnDigits(data?.enrollment.targetPreliNetScore || 70)}+</p>
+        </Link>
+
+        <div className="bg-white border border-line rounded-2xl p-4 sm:p-5">
+          <div className="flex items-center justify-between text-muted mb-1.5">
+            <span className="text-xs font-semibold">মোট স্টাডি টাইম</span>
+            <Clock className="w-4 h-4 text-primary" />
+          </div>
+          <div className="text-2xl font-black text-ink">
+            {toBnDigits(data?.stats.hoursLogged || 0)}
+            <span className="text-xs font-normal text-muted"> ঘণ্টা</span>
+          </div>
+          <p className="text-[11px] text-muted mt-1">টাইমার থেকে লগ করা</p>
+        </div>
+      </div>
+
+      {/* Quick Vault Links + 80/20 Reminder */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <Link
+          href="/bank-ad-60/mistakes"
+          className="bg-white border border-line hover:border-primary rounded-2xl p-4 flex items-center justify-between transition"
+        >
+          <div className="flex items-center gap-3">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-danger">
+              <AlertTriangle className="w-5 h-5" />
+            </span>
+            <div>
+              <p className="text-sm font-bold text-ink">মিসটেক ভল্ট</p>
+              <p className="text-xs text-muted">
+                সমাধান বাকি: {toBnDigits(data?.stats.pendingErrors || 0)}টি ভুল
+              </p>
+            </div>
+          </div>
+          <ChevronRight className="w-4 h-4 text-muted" />
+        </Link>
+
+        <Link
+          href="/bank-ad-60/resources"
+          className="bg-white border border-line hover:border-primary rounded-2xl p-4 flex items-center justify-between transition"
+        >
+          <div className="flex items-center gap-3">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary-tint text-primary">
+              <FolderArchive className="w-5 h-5" />
+            </span>
+            <div>
+              <p className="text-sm font-bold text-ink">রিসোর্স ভল্ট</p>
+              <p className="text-xs text-muted">বই, শিট ও জরুরি লিংক</p>
+            </div>
+          </div>
+          <ChevronRight className="w-4 h-4 text-muted" />
+        </Link>
+
+        <div className="bg-warning-bg/45 border border-amber-200 rounded-2xl p-4 flex items-center gap-3">
+          <Flame className="w-5 h-5 text-warning-text fill-amber-500 flex-shrink-0" />
+          <p className="text-xs text-ink leading-relaxed">
+            <strong>৮০/২০ ফোকাস:</strong> প্রিলিতে Math, Analytical ও English (৬০ নম্বর) এবং রিটেনে Focus Writing + Translation।
+          </p>
+        </div>
+      </div>
+
+      {/* Subject-Wise Syllabus Mastery Grid */}
+      <div className="bg-white border border-line rounded-3xl p-5 sm:p-7 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 className="text-base sm:text-lg font-black text-ink">বিষয়ভিত্তিক সিলেবাস অগ্রগতি</h3>
+            <p className="text-xs text-muted">যেকোনো বিষয়ে ক্লিক করে বিস্তারিত টপিক চেকলিস্ট খুলুন।</p>
+          </div>
           <Link
             href="/bank-ad-60/syllabus"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary-dark transition self-start sm:self-auto"
+            className="inline-flex items-center gap-1 text-xs font-bold text-primary hover:text-primary-dark transition self-start sm:self-auto"
           >
-            <span>সিলেবাস ও চেকলিস্ট খুলুন</span>
+            <span>সম্পূর্ণ সিলেবাস</span>
             <ChevronRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-ink">
-            <thead className="bg-cream text-muted uppercase text-[10px] tracking-wider border-b border-line">
-              <tr>
-                <th className="py-3 px-3 sm:px-4">বিষয়</th>
-                <th className="py-3 px-2 sm:px-4 text-center">মোট টপিক</th>
-                <th className="py-3 px-2 sm:px-4 text-center">শুরু হয়নি</th>
-                <th className="py-3 px-2 sm:px-4 text-center">কনসেপ্ট শেষ</th>
-                <th className="py-3 px-2 sm:px-4 text-center">মাস্টার্ড</th>
-                <th className="py-3 px-2 sm:px-4 text-center">অগ্রগতি %</th>
-                <th className="py-3 px-2 sm:px-4 text-center">ফ্ল্যাগড ★</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line font-medium">
-              {data?.subjectSummary.map((sub) => (
-                <tr key={sub.subject} className="hover:bg-cream/60 transition">
-                  <td className="py-3 px-3 sm:px-4 font-bold text-ink whitespace-nowrap">
-                    {sub.subject}
-                  </td>
-                  <td className="py-3 px-2 sm:px-4 text-center text-muted">{sub.total}</td>
-                  <td className="py-3 px-2 sm:px-4 text-center text-muted">{sub.notStarted}</td>
-                  <td className="py-3 px-2 sm:px-4 text-center text-warning-text">{sub.conceptDone}</td>
-                  <td className="py-3 px-2 sm:px-4 text-center text-success font-bold">{sub.mastered}</td>
-                  <td className="py-3 px-2 sm:px-4 text-center whitespace-nowrap">
-                    <div className="flex items-center justify-center gap-1.5">
-                      <div className="w-12 sm:w-16 bg-primary-tint rounded-full h-1.5 overflow-hidden">
-                        <div
-                          className="bg-primary h-1.5 rounded-full"
-                          style={{ width: `${sub.masteryPercent}%` }}
-                        />
-                      </div>
-                      <span className="text-primary font-bold">{sub.masteryPercent}%</span>
-                    </div>
-                  </td>
-                  <td className="py-3 px-2 sm:px-4 text-center">
-                    {sub.lastMinFlagged > 0 ? (
-                      <span className="px-2 py-0.5 rounded-full bg-warning-bg text-warning-text font-bold border border-amber-200">
-                        {sub.lastMinFlagged}★
-                      </span>
-                    ) : (
-                      <span className="text-muted">—</span>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {(data?.subjectSummary || []).map((sub) => (
+            <Link
+              key={sub.subject}
+              href="/bank-ad-60/syllabus"
+              className="p-4 rounded-2xl border border-line bg-cream/40 hover:border-primary hover:bg-white transition space-y-2.5"
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-bold text-ink">{sub.subject}</span>
+                <span className="text-xs font-black text-primary">{toBnDigits(sub.masteryPercent)}%</span>
+              </div>
+              <div className="w-full h-1.5 rounded-full bg-primary-tint overflow-hidden">
+                <div
+                  className="h-full bg-primary rounded-full transition-all"
+                  style={{ width: `${sub.masteryPercent}%` }}
+                />
+              </div>
+              <div className="flex items-center justify-between text-[11px] text-muted">
+                <span>মাস্টার্ড: {toBnDigits(sub.mastered)} / {toBnDigits(sub.total)}</span>
+                {sub.lastMinFlagged > 0 && (
+                  <span className="px-1.5 py-0.5 rounded bg-warning-bg text-warning-text font-bold">
+                    {toBnDigits(sub.lastMinFlagged)}★
+                  </span>
+                )}
+              </div>
+            </Link>
+          ))}
         </div>
       </div>
 
@@ -700,10 +756,10 @@ export default function BankAdDashboardPage() {
       {showConfigModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white border border-line rounded-3xl w-full max-w-sm p-6 shadow-xl relative text-ink space-y-4">
-            <h3 className="text-base font-bold text-ink">প্ল্যান কনফিগারেশন পরিবর্তন</h3>
+            <h3 className="text-base font-bold text-ink">প্ল্যান কনফিগারেশন</h3>
             <form onSubmit={handleSaveConfig} className="space-y-4 text-xs">
               <div>
-                <label className="block text-muted mb-1">প্ল্যান শুরুর তারিখ (Day 1)</label>
+                <label className="block text-muted mb-1 font-semibold">প্ল্যান শুরুর তারিখ (Day 1)</label>
                 <input
                   type="date"
                   value={startDateInput}
@@ -713,7 +769,7 @@ export default function BankAdDashboardPage() {
               </div>
 
               <div>
-                <label className="block text-muted mb-1">টার্গেট প্রিলি নেট স্কোর</label>
+                <label className="block text-muted mb-1 font-semibold">টার্গেট প্রিলি নেট স্কোর</label>
                 <input
                   type="number"
                   min="50"
@@ -728,14 +784,14 @@ export default function BankAdDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setShowConfigModal(false)}
-                  className="px-3 py-1.5 rounded-xl text-muted hover:text-ink"
+                  className="px-3 py-2 rounded-xl text-muted hover:text-ink font-semibold"
                 >
                   বাতিল
                 </button>
                 <button
                   type="submit"
                   disabled={savingConfig}
-                  className="px-4 py-1.5 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold transition disabled:opacity-50"
+                  className="px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-xl font-bold transition disabled:opacity-50"
                 >
                   {savingConfig ? 'সেভ হচ্ছে…' : 'সংরক্ষণ করুন'}
                 </button>
