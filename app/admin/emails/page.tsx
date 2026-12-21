@@ -167,9 +167,12 @@ export default function AdminEmailsPage() {
   }, []);
 
   useEffect(() => {
-    if (activeTab === 'users') fetchUsers();
+    fetchUsers();
+  }, [fetchUsers]);
+
+  useEffect(() => {
     if (activeTab === 'history') fetchHistory();
-  }, [activeTab, fetchUsers, fetchHistory]);
+  }, [activeTab, fetchHistory]);
 
   const getEffectiveSelectedEmails = () => {
     const manual = manualEmailInput
