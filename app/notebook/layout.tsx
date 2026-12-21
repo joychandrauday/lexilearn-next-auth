@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     canonical: 'https://growwithowl.com/notebook',
     languages: { 'bn-BD': 'https://growwithowl.com/notebook', bn: 'https://growwithowl.com/notebook' },
   },
-  robots: { index: false, follow: true },
+  robots: { index: false, follow: false },
   openGraph: {
     title: 'প্রস্তুতি নোটবুক ও রিভিশন ভল্ট',
     description:

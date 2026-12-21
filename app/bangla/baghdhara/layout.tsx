@@ -4,7 +4,8 @@ import JsonLd from '../../../components/seo/JsonLd';
 import { buildBreadcrumbSchema } from '../../../lib/seo/schema';
 
 export const metadata: Metadata = {
-  title: 'বাংলা বাগধারা কোষ অর্থসহ',
+  // absolute: the root title template does not reach two layout levels down.
+  title: { absolute: 'বাংলা বাগধারা কোষ অর্থসহ | OwlPrep (Grow With Owl)' },
   description:
     'বিসিএস, ব্যাংক ও সরকারি চাকরির বিগত পরীক্ষার বাংলা বাগধারা: অর্থ, উদাহরণ, ফ্ল্যাশকার্ড ও কুইজসহ প্রস্তুতি।',
   alternates: {

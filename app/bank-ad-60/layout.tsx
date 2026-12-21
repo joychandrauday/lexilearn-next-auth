@@ -1,11 +1,13 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import BankAdNav from '@/components/bank-ad/BankAdNav';
+import { buildCanonicalAlternates } from '@/lib/seo/metadata';
 
 export const metadata: Metadata = {
   title: 'বাংলাদেশ ব্যাংক AD ৬০ দিনের স্টাডি প্ল্যান ও ট্র্যাকার',
   description:
     'বাংলাদেশ ব্যাংক সহকারী পরিচালক (AD) পরীক্ষার ২৪০টি নির্ধারিত স্টাডি ব্লক, ১৪০টি টপিক সিলেবাস, ২৫টি মক টেস্ট এবং মিসটেক ভল্ট সমন্বিত ইন্টারেক্টিভ প্রস্তুতি ড্যাশবোর্ড।',
+  alternates: buildCanonicalAlternates('/bank-ad-60'),
 };
 
 export default function BankAdLayout({ children }: { children: React.ReactNode }) {

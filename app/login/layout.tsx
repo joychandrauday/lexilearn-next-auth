@@ -8,6 +8,7 @@ export const metadata: Metadata = {
     canonical: '/login',
     languages: { 'bn-BD': '/login', bn: '/login' },
   },
+  robots: { index: false, follow: false },
 };
 
 export default function LoginLayout({ children }: { children: React.ReactNode }) {

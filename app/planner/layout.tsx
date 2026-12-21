@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     canonical: 'https://growwithowl.com/planner',
     languages: { 'bn-BD': 'https://growwithowl.com/planner', bn: 'https://growwithowl.com/planner' },
   },
-  robots: { index: false, follow: true },
+  robots: { index: false, follow: false },
   openGraph: {
     title: 'স্টাডি প্ল্যানার ও ফোকাস টাইমার',
     description:

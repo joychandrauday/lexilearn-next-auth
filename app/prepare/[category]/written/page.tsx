@@ -6,6 +6,7 @@ import FocusTopic from '../../../../lib/models/FocusTopic';
 import { getCategory, formatLastCheckedBn } from '../../../../lib/prepare/blueprints';
 import { getBlueprintForTrack } from '../../../../lib/prepare/queries';
 import { toBnDigits } from '../../../../lib/bn-digits';
+import { buildCanonicalAlternates } from '../../../../lib/seo/metadata';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,7 +19,10 @@ export async function generateMetadata({
   const cat = getCategory(category);
   return {
     title: cat ? `${cat.labelBn} লিখিত পরীক্ষার প্রস্তুতি` : 'লিখিত প্রস্তুতি',
-    description: 'লিখিত পরীক্ষার লেখার অনুশীলন: ফোকাস রাইটিং টপিক, অনুবাদ স্টুডিও এবং যুক্তিভিত্তিক লেখার গাইড।',
+    description: cat
+      ? `${cat.labelBn} লিখিত পরীক্ষার লেখার অনুশীলন: ফোকাস রাইটিং টপিক, অনুবাদ স্টুডিও এবং যুক্তিভিত্তিক লেখার গাইড।`
+      : 'লিখিত পরীক্ষার লেখার অনুশীলন: ফোকাস রাইটিং টপিক, অনুবাদ স্টুডিও এবং যুক্তিভিত্তিক লেখার গাইড।',
+    alternates: buildCanonicalAlternates(`/prepare/${category}/written`),
   };
 }
 

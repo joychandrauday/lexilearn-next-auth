@@ -1,4 +1,13 @@
+import type { Metadata } from 'next';
 import { auth } from '@/lib/auth';
+import { buildCanonicalAlternates } from '@/lib/seo/metadata';
+
+export const metadata: Metadata = {
+  title: 'মোবাইল সাইন-ইন ব্রিজ',
+  description: 'মোবাইল অ্যাপের জন্য Google সাইন-ইন সম্পন্ন করে অ্যাপে ফিরে যান।',
+  alternates: buildCanonicalAlternates('/auth/mobile-google'),
+  robots: { index: false, follow: false },
+};
 import { connectDb } from '@/lib/db';
 import UserProfile from '@/lib/models/UserProfile';
 import { signMobileToken } from '@/lib/jwt';

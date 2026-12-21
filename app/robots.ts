@@ -5,7 +5,10 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/', '/admin/'],
+      // Only /api/ is disallowed. Auth/private pages are deliberately NOT
+      // disallowed here: crawlers must fetch them to see their
+      // noindex,nofollow metadata / X-Robots-Tag header.
+      disallow: ['/api/'],
     },
     sitemap: [
       'https://growwithowl.com/sitemap.xml',

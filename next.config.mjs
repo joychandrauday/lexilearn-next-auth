@@ -3,13 +3,8 @@ const nextConfig = {
   reactStrictMode: true,
   async redirects() {
     return [
-      // Enforce non-www canonical host consistently.
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: 'www.growwithowl.com' }],
-        destination: 'https://growwithowl.com/:path*',
-        permanent: true,
-      },
+      // www -> apex (301) is handled in proxy.ts: config redirects run before
+      // proxy and `permanent: true` there emits 308, not the required 301.
       // Legacy typo URL seen in the wild and in old sitemaps.
       { source: '/bangla/bagdhhara', destination: '/bangla/baghdhara', permanent: true },
       // Duplicate overview alias consolidated into /bank-ad-60 (Phase 5 IA).

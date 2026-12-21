@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     canonical: 'https://growwithowl.com/panic-sheet',
     languages: { 'bn-BD': 'https://growwithowl.com/panic-sheet', bn: 'https://growwithowl.com/panic-sheet' },
   },
-  robots: { index: false, follow: true },
+  robots: { index: false, follow: false },
 };
 
 export default function PanicSheetLayout({ children }: { children: ReactNode }) {

@@ -35,6 +35,51 @@ const PROTECTED_PREFIXES = [
   '/profile',
 ];
 
+const CANONICAL_HOST = 'growwithowl.com';
+const WWW_HOST = 'www.growwithowl.com';
+
+// Auth/private pages. They carry noindex,nofollow metadata in their layouts
+// and get an X-Robots-Tag header here (also on login-redirect responses, so
+// unauthenticated crawlers still see noindex). Deliberately absent from
+// robots.txt disallow: crawlers must be able to fetch these URLs.
+const PRIVATE_PREFIXES = [
+  '/admin',
+  '/dashboard',
+  '/profile',
+  '/translation',
+  '/high-frequency-333',
+  '/notebook',
+  '/mistakes',
+  '/my-words',
+  '/panic-sheet',
+  '/planner',
+  '/login',
+  '/auth',
+  '/notifications',
+  '/unsubscribe',
+  '/english/idioms/history',
+  '/bank-ad-60/routine',
+  '/bank-ad-60/mocks',
+  '/bank-ad-60/mistakes',
+  '/bank-ad-60/resources',
+  '/tests/',
+];
+
+function isPrivatePath(pathname: string): boolean {
+  if (
+    PRIVATE_PREFIXES.some((p) =>
+      p.endsWith('/') ? pathname.startsWith(p) : pathname === p || pathname.startsWith(`${p}/`),
+    )
+  ) {
+    return true;
+  }
+  // Focus-writing studio drafts are per-user; catalog + stat-vault stay public.
+  if (pathname.startsWith('/focus-writing/') && pathname !== '/focus-writing/stat-vault') {
+    return true;
+  }
+  return false;
+}
+
 async function getAdminIdentity(request: NextRequest) {
   // Behind nginx the internal URL may be http while the browser is on https;
   // the forwarded proto decides which session cookie name the browser sent.
@@ -107,8 +152,35 @@ function isLegacyGonePath(pathname: string): boolean {
   return pathname.startsWith('/wp-');
 }
 
+// Apex is canonical: www -> apex with a 301 before any other handling.
+// Behind nginx the original host arrives via x-forwarded-host.
+function canonicalHostRedirect(request: NextRequest): NextResponse | null {
+  const host = (
+    request.headers.get('x-forwarded-host') ||
+    request.headers.get('host') ||
+    request.nextUrl.host
+  )
+    .split(':')[0]
+    .toLowerCase();
+  if (host !== WWW_HOST) return null;
+  const url = new URL(
+    `${request.nextUrl.pathname}${request.nextUrl.search}`,
+    `https://${CANONICAL_HOST}`,
+  );
+  return NextResponse.redirect(url, 301);
+}
+
 export async function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
+
+  const hostRedirect = canonicalHostRedirect(request);
+  if (hostRedirect) return hostRedirect;
+
+  const isPrivate = isPrivatePath(pathname);
+  const withRobots = (res: NextResponse) => {
+    if (isPrivate) res.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return res;
+  };
 
   // 0. Return 410 Gone for legacy WordPress/spam query params on / and legacy WP paths.
   if (pathname === '/') {
@@ -118,7 +190,7 @@ export async function proxy(request: NextRequest) {
         return goneResponse();
       }
     }
-    return NextResponse.next();
+    return withRobots(NextResponse.next());
   }
 
   if (isLegacyGonePath(pathname)) {
@@ -133,7 +205,7 @@ export async function proxy(request: NextRequest) {
       response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS, PATCH');
       response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With, x-owlprep-key, x-owlprep-actor, idempotency-key');
       response.headers.set('Access-Control-Allow-Max-Age', '86400');
-      return response;
+      return withRobots(response);
     }
 
     // Admin APIs require an authenticated admin session, except the explicit
@@ -155,7 +227,7 @@ export async function proxy(request: NextRequest) {
     response.headers.set('Access-Control-Allow-Origin', '*');
     response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS, PATCH');
     response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With, x-owlprep-key, x-owlprep-actor, idempotency-key');
-    return response;
+    return withRobots(response);
   }
 
   // 2. Admin UI
@@ -164,9 +236,9 @@ export async function proxy(request: NextRequest) {
     if (!admin) {
       const loginUrl = new URL('/login', requestOrigin(request));
       loginUrl.searchParams.set('callbackUrl', pathname);
-      return NextResponse.redirect(loginUrl);
+      return withRobots(NextResponse.redirect(loginUrl));
     }
-    return NextResponse.next();
+    return withRobots(NextResponse.next());
   }
 
   // 3. Student Route Protection
@@ -181,42 +253,17 @@ export async function proxy(request: NextRequest) {
     if (!sessionToken) {
       const loginUrl = new URL('/login', requestOrigin(request));
       loginUrl.searchParams.set('callbackUrl', pathname);
-      return NextResponse.redirect(loginUrl);
+      return withRobots(NextResponse.redirect(loginUrl));
     }
   }
 
-  return NextResponse.next();
+  return withRobots(NextResponse.next());
 }
 
 export const config = {
+  // Run on all page/API routes (host canonicalization + noindex headers must
+  // apply everywhere); skip Next internals and static asset files.
   matcher: [
-    '/',
-    '/shop',
-    '/shop/:path*',
-    '/product',
-    '/product/:path*',
-    '/product-category',
-    '/product-category/:path*',
-    '/category',
-    '/category/:path*',
-    '/2021/:path*',
-    '/wp-:slug(.*)',
-    '/cgi-sys',
-    '/cgi-sys/:path*',
-    '/home-2',
-    '/home-2/:path*',
-    '/author',
-    '/author/:path*',
-    '/api/:path*',
-    '/admin/:path*',
-    '/admin',
-    '/dashboard/:path*',
-    '/dashboard',
-    '/high-frequency-333/:path*',
-    '/high-frequency-333',
-    '/translation/:path*',
-    '/translation',
-    '/profile/:path*',
-    '/profile',
+    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif|ico|css|js|map|woff|woff2|ttf)$).*)',
   ],
 };

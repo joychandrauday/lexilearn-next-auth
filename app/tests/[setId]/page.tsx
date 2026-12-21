@@ -4,6 +4,7 @@ import { connectDb } from '../../../lib/db';
 import TestSet from '../../../lib/models/TestSet';
 import { PREPARE_TRACKS, getSeedBlueprint, formatNegativeBn } from '../../../lib/prepare/blueprints';
 import { toBnDigits } from '../../../lib/bn-digits';
+import { buildCanonicalAlternates } from '../../../lib/seo/metadata';
 
 export const dynamic = 'force-dynamic';
 
@@ -46,7 +47,8 @@ export async function generateMetadata({
   return {
     title,
     description,
-    robots: { index: false, follow: true },
+    alternates: buildCanonicalAlternates(`/tests/${encodeURIComponent(slug)}`),
+    robots: { index: false, follow: false },
     openGraph: { title, description, type: 'website' },
   };
 }

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     canonical: 'https://growwithowl.com/mistakes',
     languages: { 'bn-BD': 'https://growwithowl.com/mistakes', bn: 'https://growwithowl.com/mistakes' },
   },
-  robots: { index: false, follow: true },
+  robots: { index: false, follow: false },
   openGraph: {
     title: 'ভুলের খাতা ও রিভিশন',
     description:

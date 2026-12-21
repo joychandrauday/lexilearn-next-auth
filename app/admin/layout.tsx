@@ -1,10 +1,17 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { getAdminIdentity } from '@/lib/admin/session';
 import { getAdminEnvWarnings } from '@/lib/admin/env-status';
 import AdminShell from '@/components/admin/AdminShell';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'অ্যাডমিন প্যানেল',
+  description: 'OwlPrep অ্যাডমিন প্যানেল — শুধু অনুমোদিত অ্যাডমিনের জন্য।',
+  robots: { index: false, follow: false },
+};
 
 /**
  * Server-side admin gate (defence in depth after proxy.ts).

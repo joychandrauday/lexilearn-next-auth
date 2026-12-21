@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     canonical: 'https://growwithowl.com/profile',
     languages: { 'bn-BD': 'https://growwithowl.com/profile', bn: 'https://growwithowl.com/profile' },
   },
-  robots: { index: false, follow: true },
+  robots: { index: false, follow: false },
 };
 
 export default function ProfileLayout({ children }: { children: ReactNode }) {

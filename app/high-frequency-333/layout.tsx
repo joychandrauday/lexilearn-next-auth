@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     canonical: 'https://growwithowl.com/high-frequency-333',
     languages: { 'bn-BD': 'https://growwithowl.com/high-frequency-333', bn: 'https://growwithowl.com/high-frequency-333' },
   },
-  robots: { index: false, follow: true },
+  robots: { index: false, follow: false },
 };
 
 export default function HF333Layout({ children }: { children: ReactNode }) {

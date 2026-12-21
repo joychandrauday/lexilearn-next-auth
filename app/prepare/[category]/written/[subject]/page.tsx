@@ -10,6 +10,7 @@ import {
 import { getBlueprintForTrack } from '../../../../../lib/prepare/queries';
 import { getPrepareSubject, getTopicsForSubject } from '../../../../../lib/prepare/taxonomy';
 import { toBnDigits } from '../../../../../lib/bn-digits';
+import { buildCanonicalAlternates } from '../../../../../lib/seo/metadata';
 
 export const dynamic = 'force-dynamic';
 
@@ -82,9 +83,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { category, subject } = await params;
   const cat = getCategory(category);
+  const subjectLabel = getPrepareSubject(subject)?.labelBn || subject.replace(/-/g, ' ');
   return {
-    title: cat ? `${cat.labelBn} লিখিত — ${subject}` : 'লিখিত প্রস্তুতি',
-    description: 'বিসিএস লিখিত পরীক্ষার বিষয়ভিত্তিক নম্বর বণ্টন, সিলেবাস টপিক ও লেখার অনুশীলন।',
+    title: cat ? `${cat.labelBn} লিখিত — ${subjectLabel}` : `লিখিত প্রস্তুতি — ${subjectLabel}`,
+    description: cat
+      ? `${cat.labelBn} লিখিত পরীক্ষায় ${subjectLabel} বিষয়ের নম্বর বণ্টন, সিলেবাস টপিক ও লেখার অনুশীলন।`
+      : `${subjectLabel} বিষয়ের লিখিত পরীক্ষার নম্বর বণ্টন, সিলেবাস টপিক ও লেখার অনুশীলন।`,
+    alternates: buildCanonicalAlternates(`/prepare/${category}/written/${subject}`),
   };
 }
 

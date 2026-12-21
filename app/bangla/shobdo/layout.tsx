@@ -5,7 +5,8 @@ import { buildCanonicalAlternates, buildOgMetadata } from '../../../lib/seo/meta
 import { buildBreadcrumbSchema } from '../../../lib/seo/schema';
 
 export const metadata: Metadata = {
-  title: 'বাংলা শব্দের উৎস ও ব্যুৎপত্তি',
+  // absolute: the root title template does not reach two layout levels down.
+  title: { absolute: 'বাংলা শব্দের উৎস ও ব্যুৎপত্তি | OwlPrep (Grow With Owl)' },
   description:
     'পর্তুগিজ, আরবি, ফারসি, তুর্কি, ওলন্দাজ, ফরাসি, তৎসম ও তদ্ভব শব্দের উৎস: বাংলা শব্দকোষ ও বিগত বিসিএস-ব্যাংক প্রশ্নকোষ।',
   alternates: buildCanonicalAlternates('/bangla/shobdo'),
