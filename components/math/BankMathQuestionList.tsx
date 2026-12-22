@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import type { BankMathQuestion } from '../../lib/bank-math';
 import { toBnDigits } from '../../lib/bn-digits';
+import { ALLIGATION_DIAGRAMS } from '../../lib/bank-math';
+import SolutionText, { AlligationDiagram } from './SolutionText';
 
 function Options({
   options,
@@ -38,7 +40,7 @@ function Options({
   );
 }
 
-function QuestionCard({ q }: { q: BankMathQuestion }) {
+function QuestionCard({ q, topicSlug }: { q: BankMathQuestion; topicSlug?: string }) {
   const [revealed, setRevealed] = useState(false);
   const hasAnswer = Boolean(q.answer || q.solution);
   return (
@@ -89,16 +91,19 @@ function QuestionCard({ q }: { q: BankMathQuestion }) {
       {revealed && q.solution && (
         <div className="mt-3 rounded-xl bg-white p-3 sm:p-4">
           <p className="m-0 text-xs font-black text-slate-500">সমাধান</p>
-          <p className="m-0 mt-1 whitespace-pre-line text-sm leading-relaxed text-slate-700">
-            {q.solution}
-          </p>
+          <div className="mt-1">
+            <SolutionText text={q.solution} />
+            {topicSlug === 'alligation-or-mixture' && ALLIGATION_DIAGRAMS[q.n] && (
+              <AlligationDiagram data={ALLIGATION_DIAGRAMS[q.n]} />
+            )}
+          </div>
         </div>
       )}
     </article>
   );
 }
 
-export default function BankMathQuestionList({ questions }: { questions: BankMathQuestion[] }) {
+export default function BankMathQuestionList({ questions, topicSlug }: { questions: BankMathQuestion[]; topicSlug?: string }) {
   const [onlyExam, setOnlyExam] = useState(false);
   const shown = onlyExam ? questions.filter((q) => q.exam || q.variant) : questions;
   return (
@@ -114,7 +119,7 @@ export default function BankMathQuestionList({ questions }: { questions: BankMat
       </label>
       <div className="grid gap-4">
         {shown.map((q) => (
-          <QuestionCard key={q.n} q={q} />
+          <QuestionCard key={q.n} q={q} topicSlug={topicSlug} />
         ))}
       </div>
     </div>

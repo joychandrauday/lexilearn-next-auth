@@ -116,7 +116,7 @@ export default async function MathPreparationPage() {
       <JsonLd data={breadcrumbSchema} />
       <div className="mx-auto max-w-6xl px-4 pt-6">
         <a
-          href="/math/notes"
+          href="/bank/math/notes"
           className="block rounded-2xl border border-[#C5A880] bg-[#FFF8EC] p-4 no-underline transition hover:border-[#0F766E] sm:p-5"
         >
           <span className="text-base font-black text-slate-900 sm:text-lg">

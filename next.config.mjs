@@ -26,6 +26,9 @@ const nextConfig = {
       { source: '/vocabulary', destination: '/words', permanent: true },
       { source: '/writing', destination: '/focus-writing', permanent: true },
       { source: '/notes', destination: '/notebook', permanent: true },
+      // Notes IA: /<track>/<subject>/notes (bank math moved 22 Dec 2026).
+      { source: '/math/notes', destination: '/bank/math/notes', permanent: true },
+      { source: '/math/notes/:topic', destination: '/bank/math/notes/:topic', permanent: true },
       { source: '/privacy-policy', destination: '/privacy', permanent: true },
       { source: '/terms-of-service', destination: '/terms', permanent: true },
       { source: '/contact', destination: '/about', permanent: true },
