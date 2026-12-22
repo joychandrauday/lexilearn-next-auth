@@ -1,0 +1,1073 @@
+{
+ "slug": "ratio-and-proportion",
+ "titleEn": "Ratio and Proportion",
+ "titleBn": "অনুপাত ও সমানুপাত",
+ "desc": "অনুপাতে ভাগ, আয়-ব্যয়-সঞ্চয় ও মিশ্রণের অনুপাত",
+ "questions": [
+  {
+   "n": 1,
+   "question": "A man spends Tk 500 in buying 12 tables and chairs. The cost of one table is Tk 50 and that of one chair is Tk 40. What is the ratio of the numbers of the chairs and tables purchased?",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": "Let the number of tables purchased be x. Then, number of chairs purchased = (12 − x). ∴ 50x + 40 (12 − x) = 500 ⇔ 50x − 40x = 500 − 480 ⇔ 10x = 20 ⇔ x = 2. So, number of tables = 2 and number of chairs = 10. Hence, required ratio = 10 : 2 = 5 : 1."
+  },
+  {
+   "n": 2,
+   "question": "If 2x2 − 7xy + 3y2 = 0, then find the value of x : y.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": "2x2 − 7xy + 3y2 = 0 ⇔ 2x2 − 6xy − xy + 3y2 = 0 ⇔ 2x(x − 3y) − y(x − 3y) = 0 ⇔ (x − 3y)(2x − y) = 0 ⇔ x = 3y or 2x = y x x 1 ⇔ y = 3 or y = 2 . ∴ x : y = 3 : 1 or 1 : 2."
+  },
+  {
+   "n": 3,
+   "question": "If A, B, C, D are quantities of the same kind such that A : B = 3 : 4, B : C = 5 : 7 and C : D = 8 : 9, find",
+   "options": {
+    "a": "A : C",
+    "b": "B : D",
+    "c": "A : D",
+    "d": "A : B : C : D"
+   },
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 4,
+   "question": "If a : b = 9 : 3 ,b : c = 7 : 14 and d : c = 10 : 5 , then find a : b : c : d.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 5,
+   "question": "If (x + y) : (x − y) = 7 : 3, then find the ratio (x3 + y3 ) : (x3 − y3 ).",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 6,
+   "question": "When 20% of a number is added to another number the number increases by 50%. What is the respective ratio between the first and the second numbers?",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": {
+    "exam": "বাংলাদেশ ব্যাংক — Assistant Director (20.10.2023), প্রশ্ন 54",
+    "question": "When 30% of one number is subtracted from another number, the second number reduces to its four-fifths. What is the ratio of the first to the second number?",
+    "options": {
+     "ক": "3 :",
+     "খ": "2 :",
+     "গ": "2 :",
+     "ঘ": "4 :"
+    },
+    "answer": "খ) 2 : 3"
+   },
+   "solution": "Let the two numbers be x and y. 20 150 x 3 y x x 5 Then, y + 20% of x = 150% of y ⇒ y + 100 x = 100 y ⇒ y + 5 = 2 y ⇒ 2 = 5 ⇒ y = 2 ⇒ x : y = 5 : 2. Hence, required ratio = 5 : 2."
+  },
+  {
+   "n": 7,
+   "question": "In a class the ratio of female students to male students is 16 : 9. What percentage of the class is female? (M.B.A., 2006)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 8,
+   "question": "Divide Tk 6450 among A, B, C and D such that when A gets Tk 9, B gets Tk 8; when B gets Tk 6, C gets Tk 5 and when C gets Tk 4, D gets Tk 3.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 9,
+   "question": "A sum of Tk 1290 is divided between A, B and C such that A's share is 1 2 times that of B and B's 3 share is 1 4 times that of C. What is C's share?",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 10,
+   "question": "Divide Tk 1050 among A, B and C such that A receives as much as B and C together and B 5 3 receives as much as A and C together.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": {
+    "exam": "সাউথ বাংলা এগ্রিকালচার অ্যান্ড কমার্স ব্যাংক — Trainee Junior Officer (28.09.2024), প্রশ্ন 22; জনতা ব্যাংক — Assistant Executive Officer (AEO) (29.11.2019), প্রশ্ন 50",
+    "question": "2 BDT 385 has been divided among D, E, F in such a way that D receives th of what E and F together 9 receive. In this case D's share is:",
+    "options": {
+     "ক": "77",
+     "খ": "85",
+     "গ": "70",
+     "ঘ": "80 1 2"
+    },
+    "answer": "গ) 70"
+   },
+   "solution": null
+  },
+  {
+   "n": 11,
+   "question": "Three numbers are in the ratio : : . The difference between the greatest and the 2 3 4 smallest numbers is 36. Find the numbers.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": "1 2 3 Ratio of numbers = 2 : 3 : 4 = 6 : 8 : 9. Let the numbers be 6x, 8x and 9x. Then, 9x − 6x = 36 or 3x = 36 or x = 12. ∴ The numbers are (6 × 12), (8 × 12) and (9 × 12) i.e., 72, 96 and 108."
+  },
+  {
+   "n": 12,
+   "question": "The salary of A, B and C together amounts to Tk 33300. If they spend 80%, 85% and 75% of their respective incomes, their savings are as 7 : 6 : 9. Find the salary of B.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 13,
+   "question": "The ratio of milk and water in 64 litres of a mixture is 5 : 3. What amount of water is added to make the ratio 3 : 5? (P.C.S., 2006)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": {
+    "exam": "জনতা ব্যাংক — অফিসার (রুরাল ক্রেডিট)/আরসি) (28.06.2024), প্রশ্ন 69",
+    "question": "In a mixture of 45 liters, the ratio of milk and water is 4 : 1. How much water must be added to make the mixture ratio 3 : 2?",
+    "options": {
+     "ক": "14 liters",
+     "খ": "12 liters",
+     "গ": "10 liters",
+     "ঘ": "8 liters"
+    },
+    "answer": "গ) 10 liters"
+   },
+   "solution": null
+  },
+  {
+   "n": 14,
+   "question": "The dimensions of a rectangular room when increased by 4 metres, are in the ratio of 4 : 3 and when decreased by 4 metres, are in the ratio of 2 : 1. Find the dimensions of the room.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": "Let the length and breadth of the room be x metres and y metres respectively. x&4 4 Then, = ⇒ 3x + 12 = 4y + 16 y&4 3 ⇒ 3x − 4y = 4 ...(i) x(4 2 And, = ⇒ x − 4 = 2y − 8 y(4 1 ⇒ x − 2y = −4 ...(ii) Multiplying (ii) by 3 and subtracting from (i), we get : y = 8. Putting y = 8 in (i), we get : x = 12. Hence, the dimensions of the room are 12 m and 8 m."
+  },
+  {
+   "n": 15,
+   "question": "The ages of Chinmay and Maulik are in the ratio of 5 : 2 respectively. After 7 years, the ratio of their ages will be 4 : 3. What is the age of Chinmay? (M.A.T., 2007)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": "Let the present ages of Chinmay and Maulik be 5x and 2x years respectively. Chinmay's age 7 years hence = (5x + 7) years. Maulik's age 7 years hence = (2x + 7) years. 5x+7 4 ∴ 2x+7 = 3 ⇔ 3(5x + 7) = 4(2x + 7) ⇔ 15x + 21 = 8x + 28 ⇔ 7x = 7 ⇔ x = 1. Hence, Chinmay's age = 5 years."
+  },
+  {
+   "n": 16,
+   "question": "A bag contains one-rupee, 50-paise and 25-paise coins in the ratio 5 : 6 : 8. If the total amount of money in the bag is Tk 210, find the number of coins of each kind.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": {
+    "exam": "প্রবাসী কল্যাণ ব্যাংক — Executive Officer (18.10.2019), প্রশ্ন 51",
+    "question": "A bag contains 50p, 25p and 10p coins in the ratio 5:9:4, amounting to Tk. 206 Find the number of coins of each type respectively?",
+    "options": {
+     "ক": "360,160,200",
+     "খ": "160,360,200",
+     "গ": "200,160,300",
+     "ঘ": "200,360,160"
+    },
+    "answer": "ঘ) 200,360,160"
+   },
+   "solution": null
+  },
+  {
+   "n": 17,
+   "question": "The cost of manufacturing a car is made up of three items : cost of materials, labour and overheads. In a year, the cost of these items were in the ratio 4 : 3 : 2. Next year the cost of materials rose by 10%, cost of labour increased by 8% but the overheads reduced by 5%. Find the increase percent in the price of the car.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 18,
+   "question": "In a mixture of three varieties of tea, the ratio of their weights is 4 : 5 : 8. If 5 kg tea of the first variety, 10 kg tea of the second variety and some quantity of tea of the third variety are added to the mixture, the ratio of the weights of three varieties of tea becomes 5 : 7 : 9. Find the quantity of the third variety of tea in the final mixture. (P.C.S., 2006)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": "Let the weights of 1st, 2nd and 3rd varieties of tea in the original mixture be 4x, 5x and 8x kg respectively. 4x&5 5 Then, = ⇔ 7(4x + 5) = 5(5x + 10) 5x&10 7 ⇔ 28x + 35 = 25x + 50 ⇔ 3x = 15 ⇔ x = 5. So, the weights of 1st, 2nd and 3rd varieties in the original mixture are 20 kg, 25 kg and 40 kg respectively. Let y kg of third variety be added. 25&10 7 9×35 Then, = ⇔ 7(40 + y) = 9 × 35 ⇔ 40 + y = = 45 ⇔ y = 5. 40&y 9 7 Hence, quantity of third variety in the final mixture = (40 + 5) kg = 45 kg."
+  },
+  {
+   "n": 19,
+   "question": "A shopkeeper mixes two varieties of tea – one costing Tk 75 per kg and the other costing Tk 50 per kg in the ratio 3 : 2. If he sells the mixed variety at Tk 62.40 per kg, find his gain or loss percent. (S.S.C., 2008)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 20,
+   "question": "Initially two cups of same volume are filled with milk upto th and th of their volumes. 5 5 Water is then filled. Then two mixtures are mixed and poured into a jug. Find the ratio of water to milk in the mixture. (Campus Recruitment, 2008)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 21,
+   "question": "Three equal jugs are filled with a mixture of milk and water. The proportion of milk and water in each glass is in the ratio 1 : 2, 2 : 3 and 3 : 4. The contents of the three jugs are emptied into a single vessel. What is the proportion of milk and water in it? (M.A.T., 2006)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 22,
+   "question": "7 men, 5 women and 8 children were given an assignment of distributing 2000 books to students in a school over a period of three days. All of them distributed books on the first day. On the second day, 1 man, 3 women and 3 children remained absent and on the third day, 4 men and 5 children remained absent. If the ratio of the number of books distributed in a day by a man, a woman and a child was 5 : 4 : 2 respectively, a total of how many books were distributed on the second day?",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 23,
+   "question": "Two identical vessels A and B contain mixtures of milk and water in the ratios 4 : 5 and 5 : 1 respectively. In what ratio should quantities of mixtures be taken from A and B to form a mixture in which milk to water is in the ratio 5 : 4?",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": "4 5 Milk in A = units; Milk in B = units; 9 6 5 1 Water in A = units; Water in B = units. 9 6 Let A and B be taken in the ratio 1 : y. 4 5y &6 5 8&15y 5 Then, 95 y = ⇒ = &6 4 10&3y 4 9 ⇒ 4 (8 + 15y) = 5 (10 + 3y) ⇒ 32 + 60y = 50 + 15y 2 ⇒ 45y = 18 ⇒ y = 5 . 2 ∴ Required ratio = 1 : 5 = 5 : 2."
+  },
+  {
+   "n": 24,
+   "question": "A pot contains 81 litres of pure milk. of the milk is replaced by the same amount of water. 3 1 Again, of the mixture is replaced by that amount of water. Find the ratio of milk and water 3 in the new mixture.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 25,
+   "question": "x and y vary inversely with each other. When x is 12, y is 9. The pair which is not a possible pair of corresponding values of x and y is",
+   "options": {
+    "a": "9 and",
+    "b": "18 and",
+    "c": "24 and",
+    "d": "36 and"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": null,
+   "solution": "1 k x α y ⇒ x = y . When x = 12, y = 9, k = xy = 12 × 9 = 108. Clearly, xy ≠ 108 for x = 24, y = 18."
+  },
+  {
+   "n": 26,
+   "question": "The ratio of the students in schools A, B and C is 5 : 4 : 7. If the number of students in the schools are increased by 20%, 25% and 20% respectively, what would be the new ratio of the students in schools A, B and C? (Bank P.O., 2010)",
+   "options": {
+    "a": "5 : 5 :",
+    "b": "30 : 25 :",
+    "c": "30 : 20 :",
+    "d": "Cannot be determined",
+    "e": "None of these"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 27,
+   "question": "The expenses on rice, fish and oil of a family are in the ratio 12 : 17 : 3. The prices of these articles are increased by 20%, 30% and 50% respectively. The total expenses of family on these articles are increased by (S.S.C., 2007) 1 1 1",
+   "options": {
+    "a": "7 8 %",
+    "b": "14 8 %",
+    "c": "28 8 %",
+    "d": "56 8 %"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 28,
+   "question": "Ratio of earnings of A and B is 8 : 9 respectively. If the earnings of A increase by 50% and the earnings of B decrease by 25%, the new ratio of their earnings becomes 16 : 9 respectively. What are A's earnings? (Bank P.O., 2006)",
+   "options": {
+    "a": "Tk 22000",
+    "b": "Tk 28500",
+    "c": "Tk 37000",
+    "d": "Cannot be determined",
+    "e": "None of these"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 29,
+   "question": "The weights of two persons A and B are in the ratio of 3 : 5. A's weight increases by 20% and the total weight of A and B together becomes 80 kg, with an increase of 25%. By what percent did the weight of B increase? (M.A.T., 2008)",
+   "options": {
+    "a": "20%",
+    "b": "25%",
+    "c": "28%",
+    "d": "30%"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 30,
+   "question": "A wheel that has 6 cogs is meshed with a larger wheel of 14 cogs. When the smaller wheel has made 21 revolutions, the number of revolutions made by the larger wheel will be",
+   "options": {
+    "a": "4",
+    "b": "9",
+    "c": "12",
+    "d": "49"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": null,
+   "solution": "Let the number of revolutions made by the larger wheel be x. 6×21 Then, 6 : 14 : : x : 21 or 14x = 6 × 21 or x = 14 = 9."
+  },
+  {
+   "n": 31,
+   "question": "Seeta and Geeta have two glasses of equal volumes. Both have some milk in their glasses. Seeta says to Geeta. \"Give me half the milk in your glass so that my glass will be full of milk.\" Geeta says to Seeta, \"Instead you give me one-fourth of the milk in your glass so that my glass will be full of milk.\" Find the ratio of volumes of milk in their glasses. (S.S.C., 2006)",
+   "options": {
+    "a": "1 :",
+    "b": "4 :",
+    "c": "3 :",
+    "d": "2 :"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": null,
+   "solution": "Let Seeta and Geeta have x and y volumes of milk and let the volume of each glass be V. y x y x 3x y x 2 Then, x + 2 = V and y + 4 = V ⇒ x + 2 = y + 4 ⇒ 4 = 2 ⇒ y = 3. ∴ Required ratio = 2 : 3."
+  },
+  {
+   "n": 32,
+   "question": "An employer reduces the number of his employees in the ratio of 9 : 8 and increases their wages in the ratio 14 : 15. The difference in the amount of the total salary bill which was originally Tk 1890 after the above two changes will be",
+   "options": {
+    "a": "Tk",
+    "b": "Tk",
+    "c": "Tk",
+    "d": "Tk"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": null,
+   "solution": "Let the initial number of employees be 9x and their wages be Tk 14y. Then, reduced number of employees = 8x. And, increased wages = Tk 15y. Original wage bill = Tk (9x × 14y) = Tk (126xy). 1890 126xy = 1890 ⇒ xy = 126 = 15. New wage bill = Tk (8x × 15y) = Tk (120xy) = Tk (120 × 15) = Tk 1800. Required difference = Tk (1890 − 1800) = Tk 90."
+  },
+  {
+   "n": 33,
+   "question": "Last year, the ratio between the salaries of A and B was 3 : 4. But the ratios of their individual salaries between last year and this year were 4 : 5 and 2 : 3 respectively. If the sum of their present salaries is Tk 4160, then how much is the salary of A now?",
+   "options": {
+    "a": "Tk 1040",
+    "b": "Tk 1600",
+    "c": "Tk 2560",
+    "d": "Tk 3120"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 34,
+   "question": "A man ordered 4 pairs of black socks and some pairs of brown socks. The price of a black pair is double that of a brown pair. While preparing the bill, the clerk interchanged the number of black and brown pairs by mistake which increased the bill by 50%. The ratio of the number of black and brown pairs of socks in the original order was",
+   "options": {
+    "a": "1 :",
+    "b": "2 :",
+    "c": "1 :",
+    "d": "4 :"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": null,
+   "solution": "Suppose the man ordered x pairs of brown socks. Let the price of a brown pair be Tk y. Then, price of a black pair = Tk (2y). Original bill = Tk (4 × 2y + xy) = Tk (8y + xy). Changed bill = Tk (4y + x × 2y) = Tk (4y + 2xy). ∴ (4y + 2xy) = 150% of (8y + xy) 3 ⇔ 4y + 2xy = 2 (8y + xy) ⇔ 8y + 4xy = 24y + 3xy ⇔ xy = 16y ⇔ x = 16. ∴ Required ratio = 4 : 16 = 1 : 4."
+  },
+  {
+   "n": 35,
+   "question": "Two glasses of equal volume respectively are half and three-fourths filled with milk. They are then filled to brim by adding water. Their contents are then poured into another vessel. What will be the ratio of milk to water in this vessel?",
+   "options": {
+    "a": "1 :",
+    "b": "2 :",
+    "c": "3 :",
+    "d": "5 :"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": null,
+   "solution": "1 Milk in 1st glass = unit; 2 3 Milk in 2nd glass = unit. 4 1 Water in 1st glass = unit; 2 1 Water in 2nd glass = unit. 4 1 3 & 5 4 ∴ Required ratio = 21 4 1 = × = 5 : 3. & 4 3 2"
+  },
+  {
+   "n": 36,
+   "question": "A dealer buys dry fruit at the rate of Tk 100, Tk 80 and Tk 60 per kg. He bought them in the ratio 12 : 15 : 20 by weight. He in total gets 20% profit by selling the first two and at last he finds he has no gain no loss in selling the whole quantity which he had. What was the percentage loss he suffered for the third quantity?",
+   "options": {
+    "a": "20%",
+    "b": "30%",
+    "c": "40%",
+    "d": "50%"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 37,
+   "question": "A sum of Tk 427 is to be divided among A, B and C in such a way that 3 times A's share, 4 times B's share and 7 times C's share are all equal. Find the share of each.",
+   "options": {},
+   "answer": null,
+   "exam": "প্রবাসী কল্যাণ ব্যাংক — Executive Officer (General) (01.11.2019)",
+   "variant": {
+    "exam": "প্রবাসী কল্যাণ ব্যাংক — Executive Officer (General) (01.11.2019), প্রশ্ন 45",
+    "question": "Some money is divided amongst three workers A, B and C such that 5 times A's share is equal to 12 times B's share which is equal to 6 times C's share . The ratio between the shares of A,B and C is?",
+    "options": {
+     "ক": "5 : 10 :",
+     "খ": "10 : 12 :",
+     "গ": "12 : 5 :",
+     "ঘ": "5 : 12 :"
+    },
+    "answer": "গ) 12 : 5 : 10"
+   },
+   "solution": null
+  },
+  {
+   "n": 38,
+   "question": "Which of the following is the lowest ratio? (R.R.B., 2015)",
+   "options": {
+    "a": "7 :",
+    "b": "15 :",
+    "c": "17 :",
+    "d": "21 :"
+   },
+   "answer": "a",
+   "exam": "পূবালী ব্যাংক — Asst.Trainee Junior Officer (15.02.2019)",
+   "variant": null,
+   "solution": "7 15 7 : 15 = 15 = 0.466, 15 : 23 = 23 = 0.652, 17 21 17 : 25 = 25 = 0.68, 21 : 39 = 39 = 0.538. Clearly, 7 : 15 is the lowest."
+  },
+  {
+   "n": 39,
+   "question": "80% of a number is equal to the th of the other number. What is the ratio between the first 5 number and the second number respectively? [(UIICL) Assistant (Online) Exam, 2015]",
+   "options": {
+    "a": "3 :",
+    "b": "3 :",
+    "c": "5 :",
+    "d": "None of these"
+   },
+   "answer": "d",
+   "exam": "সমন্বিত 3 ব্যাংক — Assistant Engineer (IT) (31.10.2020)",
+   "variant": {
+    "exam": "সমন্বিত 5 ব্যাংক — Officer (cash) (29.03.2019), প্রশ্ন 38",
+    "question": "If 40% of a number is equal to two - third of another number, what is the ratio of first number to the second number?",
+    "options": {
+     "ক": "2 :",
+     "খ": "5 :",
+     "গ": "5 :",
+     "ঘ": "7 :"
+    },
+    "answer": "গ) 5 : 3"
+   },
+   "solution": "Let the first number be x and second number be y 4 According to the question, 80% of x = of y 5 80×x 4×y ⇒ 100 = 5 4x 4y ⇒ 5 = 5 ⇒x:y=1:1"
+  },
+  {
+   "n": 40,
+   "question": "The ratio of boys and girls in a club is 3 : 2. Which of the following could be the actual number of members?",
+   "options": {
+    "a": "16",
+    "b": "18",
+    "c": "24",
+    "d": "25"
+   },
+   "answer": "d",
+   "exam": "পূবালী ব্যাংক — Junior Officer (JO) (01.03.2019)",
+   "variant": null,
+   "solution": "The total number of members must be a multiple of the sum of the ratio terms. 3 + 2 = 5 and 25 is a multiple of 5."
+  },
+  {
+   "n": 41,
+   "question": "25% of A's income is equal to 35% of B's income. The ratio of the incomes of A and B is",
+   "options": {
+    "a": "5 :",
+    "b": "7 :",
+    "c": "13 :",
+    "d": "15 :"
+   },
+   "answer": "b",
+   "exam": "সোনালী ব্যাংক — Officer (30.03.2018)",
+   "variant": {
+    "exam": "সমন্বিত 7 ব্যাংক — অফিসার (ক্যাশ) (03.07.2026), প্রশ্ন 55",
+    "question": "45% of Rina's income equals 60% of Tina's income. What is the ratio of their incomes?",
+    "options": {
+     "ক": "4 :",
+     "খ": "5 :",
+     "গ": "6 :",
+     "ঘ": "7 :"
+    },
+    "answer": "ক) 4 : 3"
+   },
+   "solution": "25 35 A 7B 25% of A = 35% of B ⇒ 100 A = 100 B ⇒ 4 = 20 A 7 7 ⇒ = × 4 = ⇒ A : B = 7 : 5. B 20"
+  },
+  {
+   "n": 42,
+   "question": "When 30% of one number is subtracted from another number, the second number reduces to its four-fifths. What is the ratio of the first to the second number? (Bank P.O., 2010)",
+   "options": {
+    "a": "2 :",
+    "b": "3 :",
+    "c": "4 :",
+    "d": "Cannot be determined",
+    "e": "None of these"
+   },
+   "answer": "e",
+   "exam": "বাংলাদেশ ব্যাংক — Assistant Director (20.10.2023)",
+   "variant": {
+    "exam": "সোনালী ব্যাংক — Officer (Cash) (22.02.2019), প্রশ্ন 22",
+    "question": "If 25% of a number is subtracted from a second number, the second number reduces to the five- sixth. The ratio of the first number to the second number is",
+    "options": {
+     "ক": "1 :",
+     "খ": "3 :",
+     "গ": "2 :",
+     "ঘ": "None"
+    },
+    "answer": "গ) 2 : 3"
+   },
+   "solution": "Let the numbers be x and y. 4 4 30 y 3x Then, y − 30% of x = 5 y ⇒ y − 5 y = 100 x ⇒ 5 = 10 x 1 10 2 ⇒ y = 5 × 3 = 3 ⇒ x : y = 2 : 3."
+  },
+  {
+   "n": 43,
+   "question": "In a class the number of girls is 20% more than that of the boys. The strength of the class is 66. If 4 more girls are admitted to the class, the ratio of the number of boys to that of the girls is",
+   "options": {
+    "a": "1 :",
+    "b": "1 :",
+    "c": "3 :",
+    "d": "3 :"
+   },
+   "answer": "c",
+   "exam": "সমন্বিত 8 ব্যাংক — Senior Officer (10.05.2019)",
+   "variant": {
+    "exam": "সমন্বিত 6 ব্যাংক — অফিসার (ক্যাশ/টেলার) (31.01.2026), প্রশ্ন 66",
+    "question": "In a school there are 286 students where boys and girls are in the ratio 8:5. If 22 new girls are admitted, then new ratio of boys and girls:",
+    "options": {
+     "ক": "4 :",
+     "খ": "12 :",
+     "গ": "10 :",
+     "ঘ": "8 :"
+    },
+    "answer": "ক) 4 : 3"
+   },
+   "solution": null
+  },
+  {
+   "n": 44,
+   "question": "If the income of A is 10% more than that of B and the income of B is 20% less than that of C, then the incomes of A, B and C respectively are in the ratio",
+   "options": {
+    "a": "11 : 10 :",
+    "b": "22 : 20 :",
+    "c": "10 : 9 :",
+    "d": "22 : 18 :"
+   },
+   "answer": "b",
+   "exam": "বাংলাদেশ হাউস বিল্ডিং ফাইন্যান্স কর্পোরেশন — Officer (10.11.2017)",
+   "variant": {
+    "exam": "সমন্বিত 5 ব্যাংক — Officer Cash (29.03.2019), প্রশ্ন 44",
+    "question": "The income of ‘A’ is 20% higher than that of ‘B’. The income of ‘B’ is 25% less than of ‘C’. What percent less is A’s income from C’s income?",
+    "options": {
+     "ক": "7%",
+     "খ": "8%",
+     "গ": "9%",
+     "ঘ": "10% 3"
+    },
+    "answer": "ঘ) 10%"
+   },
+   "solution": null
+  },
+  {
+   "n": 45,
+   "question": "Given that 24 carat gold is pure gold ; 18 carat gold is gold and 20 carat gold is gold, the 4 6 ratio of the pure gold in 18 carat gold to the pure gold in 20 carat gold is",
+   "options": {
+    "a": "5 :",
+    "b": "8 :",
+    "c": "9 :",
+    "d": "15 :"
+   },
+   "answer": "c",
+   "exam": "সোনালী ব্যাংক — Officer (Cash) (22.02.2019)",
+   "variant": null,
+   "solution": "3 5 3 5 Required ratio = x : x= : = 9 : 10. 4 6 4"
+  },
+  {
+   "n": 46,
+   "question": "The sum of the squares of three numbers is 532 and the ratio of the first and the second as also of the second and the third is 3 : 2. The third number is (M.A.T., 2010)",
+   "options": {
+    "a": "8",
+    "b": "12",
+    "c": "18",
+    "d": "20"
+   },
+   "answer": "a",
+   "exam": "সমন্বিত 4 ব্যাংক — Officer General (24.05.2019)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 47,
+   "question": "Two numbers are in the ratio of 3 : 5. If 9 is subtracted from each, they are in the ratio of 12 : 23. What is the larger number? (J.M.E.T., 2010)",
+   "options": {
+    "a": "40",
+    "b": "45",
+    "c": "55",
+    "d": "60"
+   },
+   "answer": "c",
+   "exam": "পূবালী ব্যাংক — Senior Officer (30.09.2023); সমন্বিত 8 ব্যাংক — Senior Officer (10.05.2019)",
+   "variant": {
+    "exam": "সমন্বিত 10 ব্যাংক ও 1 আর্থিক প্রতিষ্ঠান — অফিসার (জেনারেল) (10ম গ্রেড) (16.05.2026), প্রশ্ন 60",
+    "question": "Two numbers are in the ratio 4 : 7. If 12 is added to each number, the ratio becomes 5 : 8. What is the larger number?",
+    "options": {
+     "ক": "64",
+     "খ": "36",
+     "গ": "48",
+     "ঘ": "56"
+    },
+    "answer": "ঘ) 56"
+   },
+   "solution": "Let the numbers be 3x and 5x. 3x(9 12 Then, = ⇒ 23 (3x − 9) = 12 (5x − 9) 5x(9 23 ⇒ 69x − 207 = 60x − 108 ⇒ 9x = 99 ⇒ x = 11. ∴ Larger number = 5 × 11 = 55."
+  },
+  {
+   "n": 48,
+   "question": "The ratio of milk to water in three containers of equal capacity is 3 : 2, 7 : 3 and 11 : 4 respectively. The contents of the three containers are mixed together. What is the ratio of milk to water after mixing? (M.A.T., 2010)",
+   "options": {
+    "a": "19 :",
+    "b": "7 :",
+    "c": "61 :",
+    "d": "41 :"
+   },
+   "answer": "c",
+   "exam": "প্রবাসী কল্যাণ ব্যাংক — AP (20.09.2019)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 49,
+   "question": "Tea worth Tk 126 per kg and Tk 135 per kg are mixed with a third variety in the ratio 1 : 1 : 2. If the mixture is worth Tk 153 per kg, then the price of the third variety per kg will be",
+   "options": {
+    "a": "Tk 169.50",
+    "b": "Tk",
+    "c": "Tk 175.50",
+    "d": "Tk"
+   },
+   "answer": "c",
+   "exam": "উত্তরা ব্যাংক — Probationary Officer (09.11.2024)",
+   "variant": null,
+   "solution": "Let the quantities of the three varieties taken be x kg, x kg and 2x kg respectively. Let the cost of the third variety be Tk y per kg. Then, 126x + 135x + 2xy = 153 (x + x + 2x) ⇔ 261x + 2xy = 612x ⇔ 2y = 612 − 261 = 351 ⇔ y = 175.50."
+  },
+  {
+   "n": 50,
+   "question": "A bag has coins of 50 paisa, 25 paisa and 10 paisa in the respective ratio of 5 : 8 : 3 whose total value is Tk 144. Find the number of 50 paisa coins. [ESIC—UDC Exam, 2016]",
+   "options": {
+    "a": "163",
+    "b": "175",
+    "c": "200",
+    "d": "150"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 5 ব্যাংক — Officer (cash) (29.03.2019), প্রশ্ন 37",
+    "question": "A bag contains an equal number of one rupee, 50 paisa and 25 paisa coins. If the total value of Tk. 35, how many coins of each type are there?",
+    "options": {
+     "ক": "360,160,200",
+     "খ": "160,360,200",
+     "গ": "200,160,300",
+     "ঘ": "200,360,160"
+    },
+    "answer": "ঘ) 200,360,160"
+   },
+   "solution": null
+  },
+  {
+   "n": 51,
+   "question": "If the ratio of the first to second number is 3: 4 and that of the second to the third number is 8: 5, and sum of three numbers is 190 then the third number is: RBI Assistant Prelims 26/03/2022 (Shift-2)",
+   "options": {
+    "a": "50",
+    "b": "40",
+    "c": "55",
+    "d": "65",
+    "e": "None of these"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": {
+    "exam": "জনতা ব্যাংক — AE (Teller) (20.12.2019), প্রশ্ন 54; রূপালী ব্যাংক — Senior Officer (15.11.2019), প্রশ্ন 45",
+    "question": "The sum of three numbers is 98. If the ratio of the first to the second is 2 : 3. And that of the second to the third is 5 : 8 , then the second number is -",
+    "options": {
+     "ক": "30",
+     "খ": "20",
+     "গ": "10",
+     "ঘ": "15"
+    },
+    "answer": "ক) 30"
+   },
+   "solution": "Let the three numbers be a, b and c respectively ⇒ a:b = 3:4 And b:c = 8:5 ∴ a:b:c = 6:8:5 5 ∴ c = 19 × 190 ="
+  },
+  {
+   "n": 52,
+   "question": "The sum of three numbers is 116. The second number and the third number are in the ratio of 9 : 16 while the first number and the third number are in the ratio of 1 : 4. Find the second number.",
+   "options": {
+    "a": "8",
+    "b": "16",
+    "c": "64",
+    "d": "Cannot be determined",
+    "e": "None of these"
+   },
+   "answer": "e",
+   "exam": null,
+   "variant": {
+    "exam": "জনতা ব্যাংক — AE (Teller) (20.12.2019), প্রশ্ন 54; রূপালী ব্যাংক — Senior Officer (15.11.2019), প্রশ্ন 45",
+    "question": "The sum of three numbers is 98. If the ratio of the first to the second is 2 : 3. And that of the second to the third is 5 : 8 , then the second number is -",
+    "options": {
+     "ক": "30",
+     "খ": "20",
+     "গ": "10",
+     "ঘ": "15"
+    },
+    "answer": "ক) 30"
+   },
+   "solution": null
+  },
+  {
+   "n": 53,
+   "question": "Two numbers are in the ratio 7 : 11. If 7 is added to each of the numbers, the ratio becomes 2 : 3. The smaller number is (S.S.C., 2010)",
+   "options": {
+    "a": "39",
+    "b": "49",
+    "c": "66",
+    "d": "77"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 7 ব্যাংক ও 1 আর্থিক প্রতিষ্ঠান — Senior officer (27.11.2021), প্রশ্ন 56",
+    "question": "The ratio of two numbers is 7:4. If 8 is added to both the numbers ratio becomes 13:8. What is the smaller number?",
+    "options": {
+     "ক": "9 and",
+     "খ": "11 and",
+     "গ": "7 and",
+     "ঘ": "13 and"
+    },
+    "answer": "ক) 9 and 21"
+   },
+   "solution": "Let the numbers be 7x and 11x respectively. 7x&7 2 Then, = ⇒ 21x + 21 = 22x + 14 ⇒ x = 7. 11x&7 3 ∴ Smaller number = 7 × 7 = 49."
+  },
+  {
+   "n": 54,
+   "question": "The average age of three boys is 25 years and their ages are in the proportion 3 : 5 : 7. The age of the youngest boy is",
+   "options": {
+    "a": "9 years",
+    "b": "15 years",
+    "c": "18 years",
+    "d": "21 years"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": {
+    "exam": "ব্যাংক এশিয়া — Teller (15.11.2025), প্রশ্ন 11",
+    "question": "The average age of the three boys is 16 years. If their ages are in the ratio 4 : 5 : 7, then the age of youngest boy is:",
+    "options": {
+     "ক": "8 years",
+     "খ": "12 years",
+     "গ": "9 years",
+     "ঘ": "16 years"
+    },
+    "answer": "খ) 12 years"
+   },
+   "solution": null
+  },
+  {
+   "n": 55,
+   "question": "There are 420 coins consisting of one-rupee coins, 50-paise coins and 25-paise coins. If the ratio of their values be 2 : 3 : 5, then the number of one-rupee coins is",
+   "options": {
+    "a": "20",
+    "b": "30",
+    "c": "90",
+    "d": "300"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": {
+    "exam": "ডাচ্-বাংলা ব্যাংক — Sales Manager (18.10.2024), প্রশ্ন 16",
+    "question": "A box has 210 coins of Tk 2 and Tk 1. The ratio of the values of the coins is 12 : 29. How many Tk 1 coins were there?",
+    "options": {
+     "ক": "36",
+     "খ": "72",
+     "গ": "174",
+     "ঘ": "92 ঙ) None of these"
+    },
+    "answer": "গ) 174"
+   },
+   "solution": "Let the values of one-rupee, 50-paise and 25-paise coins be Tk 2x, Tk 3x and Tk 5x respectively. Then, number of one-rupee coins = 2x; 3x number of 50-paise coins = = 6x; 0.5 5x number of 25-paise coins = = 20x. 0.25 ∴ 2x + 6x + 20x = 420 ⇔ 28x = 420 ⇔ x = 15. Hence, number of one-rupee coins = 2 × 15 = 30."
+  },
+  {
+   "n": 56,
+   "question": "Mr. Sharma's expenditure and savings are in the ratio of 3 : 2. His income increases by 10%. His expenditure also increases by 12%. How much percent does his savings increase? (M.A.T., 2010)",
+   "options": {
+    "a": "6%",
+    "b": "7%",
+    "c": "11%",
+    "d": "13%"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 6 ব্যাংক — Assistant Programmer (18.03.2021), প্রশ্ন 29",
+    "question": "A man spends 75% of his income, His income increases by 20% & his expenditure increases by 15%. His savings are then increased by -",
+    "options": {
+     "ক": "5%",
+     "খ": "10%",
+     "গ": "23%",
+     "ঘ": "35%"
+    },
+    "answer": "ঘ) 35%"
+   },
+   "solution": null
+  },
+  {
+   "n": 57,
+   "question": "Three containers A, B and C are having mixtures of milk and water in the ratio 1 : 5, 3 : 5 and 5 : 7 respectively. If the capacities of the containers are in the ratio 5 : 4 : 5, find the ratio of milk to water, if the mixtures of all the three containers are mixed together?",
+   "options": {
+    "a": "51 :",
+    "b": "52 :",
+    "c": "53 :",
+    "d": "54 :"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": {
+    "exam": "প্রবাসী কল্যাণ ব্যাংক — AP (20.09.2019), প্রশ্ন 39",
+    "question": "The ratio of milk to water in three containers of equal capacity is 3 : 2, 7 : 3 and 11 : 4, respectively. The three containers are mixed together. What is the ratio of milk to water after mixing?",
+    "options": {
+     "ক": "21 :",
+     "খ": "61 :",
+     "গ": "41 :",
+     "ঘ": "38 :"
+    },
+    "answer": "খ) 61 : 29"
+   },
+   "solution": null
+  },
+  {
+   "n": 58,
+   "question": "Gold is 19 times as heavy as water and copper is 9 times as heavy as water. In what ratio should these be mixed to get an alloy 15 times as heavy as water? (Campus Recruitment, 2010)",
+   "options": {
+    "a": "1 :",
+    "b": "1 :",
+    "c": "2 :",
+    "d": "3 :"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 8 ব্যাংক — অফিসার (জেনারেল) (31.01.2026), প্রশ্ন 62",
+    "question": "Silver is 17 times as heavy as water and copper is 7 times as heavy as water. In what ratio should these be mixed to get alloy 13 times as heavy as water?",
+    "options": {
+     "ক": "1 :",
+     "খ": "2 :",
+     "গ": "1 :",
+     "ঘ": "3 :"
+    },
+    "answer": "ঘ) 3 : 2"
+   },
+   "solution": "G = 19 W and C = 9 W. Let 1 gm of gold be mixed with x gm of copper to get (1 + x) gm of the alloy. (1 gm gold) + (x gm copper) = (x + 1) gm of alloy ⇔ 19 W + 9 Wx = (x + 1) × 15 W ⇔ 19 + 9x = 15 (x + 1) 2 ⇔ 6x = 4 ⇔ x = 3 . 2 ∴ Ratio of gold and copper = 1 : 3 = 3 : 2."
+  },
+  {
+   "n": 59,
+   "question": "The speeds of three cars are in the ratio 5 : 4 : 6. The ratio between the time taken by them to travel the same distance is",
+   "options": {
+    "a": "5 : 4 :",
+    "b": "6 : 4 :",
+    "c": "10 : 12 :",
+    "d": "12 : 15 :"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": {
+    "exam": "জনতা ব্যাংক — অফিসার (রুরাল ক্রেডিট)/আরসি) (28.06.2024), প্রশ্ন 57",
+    "question": "The speed of three cars is in the ratio of 2 : 3 : 4. The ratio of the times taken by these cars to travel the same distance is -",
+    "options": {
+     "ক": "2 : 3 :",
+     "খ": "4 : 3 :",
+     "গ": "4 : 3 :",
+     "ঘ": "6 : 4 :"
+    },
+    "answer": "ঘ) 6 : 4 : 3"
+   },
+   "solution": "1 1 1 Ratio of time taken = : : = 12 : 15 : 10. 5 4"
+  },
+  {
+   "n": 60,
+   "question": "Two numbers x and y are in the ratio 8 : 9 and their sum is 34. Then x is (NCHM JEE 2021)",
+   "options": {
+    "a": "10",
+    "b": "12",
+    "c": "14",
+    "d": "16"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": {
+    "exam": "ব্যাংক এশিয়া — Teller (15.11.2025), প্রশ্ন 8",
+    "question": "The ratio between 2 numbers is 3 : 4 and their sum is 420. The greater of the two number is:",
+    "options": {
+     "ক": "360",
+     "খ": "240",
+     "গ": "180",
+     "ঘ": "120"
+    },
+    "answer": "খ) 240"
+   },
+   "solution": "Total = 34 x:y=8:9 8 ∴ x = 17 × 34 ="
+  },
+  {
+   "n": 61,
+   "question": "Two numbers A and B are in the ratio 5 : 2. If 4 is added to each number then this ratio becomes 9 : 4. If 5 is subtracted from each of the original numbers, then the ratio of A and B will be [SSC CHSL (10+2) Tier-I Exam, 2019]",
+   "options": {
+    "a": "3 :",
+    "b": "8 :",
+    "c": "7 :",
+    "d": "4 :"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": {
+    "exam": "প্রবাসী কল্যাণ ব্যাংক — AP (20.09.2019), প্রশ্ন 38",
+    "question": "Two numbers are in ratio of 21 : 26. If 8 is added in each, the new numbers are in ratio of 5 : 6. Find the ratio of numbers, if 6 subtracted from each number?",
+    "options": {
+     "ক": "18 :",
+     "খ": "19 :",
+     "গ": "6 :",
+     "ঘ": "9 :"
+    },
+    "answer": "ক) 18 : 23"
+   },
+   "solution": "Let A = 5x B = 2x According to the question, 5x&4 9 = 2x&4 4 By cross multiplication we get, 4(5x + 4) = 9 (2x + 4) 20x + 16 = 18x + 36 20x − 18x = 36 − 16 2x = 20 x = 10 A = 5 × 10 = 50 B = 2 × 10 = 20 50(5 45 Required Ratio = = = 3:1 20(5"
+  },
+  {
+   "n": 62,
+   "question": "The ratio of two numbers is 3 : 5. If eight is added to the first, and seven to the second, then the ratio becomes 2 : 3. What will the ratio become if 6 is added to each? [SSC CAPFs SI, Delhi Police SI and CISF ASI Exam, 2019]",
+   "options": {
+    "a": "5 :",
+    "b": "5 :",
+    "c": "7 :",
+    "d": "9 :"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": {
+    "exam": "প্রবাসী কল্যাণ ব্যাংক — Executive Officer (18.10.2019), প্রশ্ন 49",
+    "question": "Two numbers are in the ratio 3:7. If 6 be added to each of them, then they are in the ratio 5:9. Find the numbers?",
+    "options": {
+     "ক": "9 and",
+     "খ": "11 and",
+     "গ": "7 and",
+     "ঘ": "13 and"
+    },
+    "answer": "ক) 9 and 21"
+   },
+   "solution": "Let First number = 3x ∴ Second number = 5x 3x&8 2 According to the question, = 5x&7 3 9x + 24 = 10x + 14 ⇒ x = 10 ∴ Numbers are 30 and 50 30&6 36 9 ∴ Required Ratio = = = 50&6 56"
+  },
+  {
+   "n": 63,
+   "question": "A box contains 5 rupee, 2 rupee and 1 rupee coins and their values are in the ratio of 15 : 4 : 2 respectively. If there are total 112 coins, how many 2 rupee coins are there in the box? [SSC CHSL (10+2) Tier-I CBE Exam, 2018]",
+   "options": {
+    "a": "32",
+    "b": "48",
+    "c": "64",
+    "d": "24"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": {
+    "exam": "ডাচ্-বাংলা ব্যাংক — Sales Manager (18.10.2024), প্রশ্ন 16",
+    "question": "A box has 210 coins of Tk 2 and Tk 1. The ratio of the values of the coins is 12 : 29. How many Tk 1 coins were there?",
+    "options": {
+     "ক": "36",
+     "খ": "72",
+     "গ": "174",
+     "ঘ": "92 ঙ) None of these"
+    },
+    "answer": "গ) 174"
+   },
+   "solution": "Total coins = 112 Ratio of values = 15 : 4 : 2 15 4 2 ∴ Ratio of Numbers = : : = 3:2:2 5 2 1 2 ∴ Tk 2 coins = × 112 = 32"
+  },
+  {
+   "n": 64,
+   "question": "In a bag, the ratio of the number of 2 rupee, 1 rupee and 50 paise coins is 3 : 4 : 5. If the total amount in the bag is Tk 250, then how many 1 rupee coins are there? [SSC MTS Exam, 2019]",
+   "options": {
+    "a": "70",
+    "b": "100",
+    "c": "60",
+    "d": "80"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": {
+    "exam": "প্রবাসী কল্যাণ ব্যাংক — Executive Officer (18.10.2019), প্রশ্ন 51",
+    "question": "A bag contains 50p, 25p and 10p coins in the ratio 5:9:4, amounting to Tk. 206 Find the number of coins of each type respectively?",
+    "options": {
+     "ক": "360,160,200",
+     "খ": "160,360,200",
+     "গ": "200,160,300",
+     "ঘ": "200,360,160"
+    },
+    "answer": "ঘ) 200,360,160"
+   },
+   "solution": "Total value = Tk 250 Ratio of Numbers = 3 : 4 : 5 1 ∴ Ratio of values = 3 × 2 : 4 × 1 : 5 × 2 5 = 6 : 4 : 2 = 12 : 8 : 5 8 Values of Tk 1 coins = × 250 = Tk 80 25 ∴ Number of Tk 1 coins ="
+  },
+  {
+   "n": 65,
+   "question": "The ratio of monthly incomes of Pawan and Sunil is 4 : 3 and the ratio of their monthly expenditures is 3 : 2. If Pawan and Sunil save Tk 4000 and Tk 6000 respectively per month, then what is the sum of their monthly incomes? [SSC MTS Exam, 2019]",
+   "options": {
+    "a": "Tk 60000",
+    "b": "Tk 70000",
+    "c": "Tk 50000",
+    "d": "Tk 36000"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 9 ব্যাংক ও 1 আর্থিক প্রতিষ্ঠান — অফিসার (জেনারেল) (10.03.2023), প্রশ্ন 57",
+    "question": "The monthly incomes of two persons are in the ratio 4 : 5 and their monthly expenditures are in the ratio of 7 : 9. If each saves BDT 50 per month, find their monthly income.",
+    "options": {
+     "ক": "400 and 2100",
+     "খ": "400 and",
+     "গ": "500 and",
+     "ঘ": "None of these"
+    },
+    "answer": "খ) 400 and 500"
+   },
+   "solution": "4x − 3y = 4000 3x − 2y = 6000 Solving for x and y, we get x = Tk 10000 Total of income = 4x + 3x = 7x = Tk 70000"
+  }
+ ]
+}

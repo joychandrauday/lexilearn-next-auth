@@ -1,0 +1,272 @@
+{
+ "slug": "height-and-distance",
+ "titleEn": "Height and Distance",
+ "titleBn": "উচ্চতা ও দূরত্ব",
+ "desc": "tan θ দিয়ে উচ্চতা, ছায়া ও দূরত্বের অঙ্ক",
+ "questions": [
+  {
+   "n": 1,
+   "question": "If the height of a pole is 2√3 metres and the length of its shadow is 2 metres, find the angle of elevation of the sun.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 7 ব্যাংক ও 1 আর্থিক প্রতিষ্ঠান — Senior officer (27.11.2021), প্রশ্ন 67; সমন্বিত 4 ব্যাংক ও 1 আর্থিক প্রতিষ্ঠান — Officer (20.07.2018), প্রশ্ন 40",
+    "question": "An electric pole casts a √3 m long shadow on the ground at an elevation 60°, the height of the pole is -",
+    "options": {
+     "ক": "60°",
+     "খ": "45°",
+     "গ": "30°",
+     "ঘ": "90°"
+    },
+    "answer": "ক) 60°"
+   },
+   "solution": "Let AB be the pole and AC be its shadow. Let angle of elevation, ∠ACB = θ. Then, AB = 2√3 m, AC = 2 m. AB 2#3 tan θ = AC = 2 = √3 ⇒ θ = 60°. So, the angle of elevation is 60°."
+  },
+  {
+   "n": 2,
+   "question": "A ladder leaning against a wall makes an angle of 60° with the ground. If the length of the ladder is 19 m, find the distance of the foot of the ladder from the wall.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 5 ব্যাংক — Officer Cash (06.11.2021), প্রশ্ন 68; সমন্বিত 8 ব্যাংক — Senior Officer (10.05.2019), প্রশ্ন 43",
+    "question": "The angle of elevation of a ladder leaning against a wall is 60° and the foot of the ladder is 4.6 m away from the wall. The length of the ladder is :",
+    "options": {
+     "ক": "2.3 m",
+     "খ": "4.6 m",
+     "গ": "7.8 m",
+     "ঘ": "9.2 m"
+    },
+    "answer": "ঘ) 9.2 m"
+   },
+   "solution": "Let AB be the wall and BC be the ladder. Then, ∠ ACB = 60° and BC = 19 m. Let AC = x metres AC x 1 19 = cos 60° ⇒ = ⇒x= = 9.5. BC 19 2 2 ∴ Distance of the foot of the ladder from the wall = 9.5 m."
+  },
+  {
+   "n": 3,
+   "question": "The angle of elevation of the top of a tower at a point on the ground is 30°. On walking 24 m towards the tower, the angle of elevation becomes 60°. Find the height of the tower.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": "Let AB be the tower and C and D be the points of observation. Then, AB = tan 60° = √3 AD AB h ⇒ AD = = . #3 #3 AB 1 = tan 30° = ⇒ AC = AB × √3 = h√3. AC √3 h CD = (AC − AD) = 5h√3 − 6. #3 h ∴ h√3 − = 24 #3 ⇒ h = 12√3 = (12 × 1.73) = 20.76. Hence, the height of the tower is 20.76 m."
+  },
+  {
+   "n": 4,
+   "question": "A man standing on the bank of a river observes that the angle subtended by a tree on the opposite bank is 60°. When he retires 36 m from the bank, he finds the angle to be 30°. Find the breadth of the river.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": "Let AB be the tree and AC be the river. Let C and D be the two positions of the man. Then, ∠ACB = 60°, ∠ADB = 30° and CD = 36 m. Let AB = h metres and AC = x metres. Then, AD = (36 + x) metres. AB 1 h 1 = tan 30° = ⇒ = AD √3 36&x √3 36+x ⇒h= ...(i) #3 AB h = tan 60° = √3 ⇒ = √3 AC x ⇒ h = √3 x ...(ii) From (i) and (ii), we get : 36&x = √3 x ⇒ x = 18 m. √3 So, the breadth of the river = 18 m."
+  },
+  {
+   "n": 5,
+   "question": "A man on the top of a tower, standing on the seashore, finds that a boat coming towards him takes 10 minutes for the angle of depression to change from 30° to 60°. Find the time taken by the boat to reach the shore from this position.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": "Let AB be the tower and C and D be the two positions of the boat. h h Let AB = h, CD = x and AD = y. = tan 60° = √3 ⇒ y = . y √3 h 1 = tan 30° = ⇒ x + y = √3 h. x&y √3 h 2h ∴ x = (x + y) − y = 5√3 h − 6= . #3 #3 2h Now, is covered in 10 min. √3 h ∴ will be covered in #3 #3 h 510 × × 6 = 5 min. 2h #3 Hence, required time = 5 minutes."
+  },
+  {
+   "n": 6,
+   "question": "There are two temples, one on each bank of a river, just opposite to each other. One temple is 54 m high. From the top of this temple, the angles of depression of the top and the foot of the other temple are 30° and 60° respectively. Find the width of the river and the height of the other temple.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": "Let AB and CD be the two temples and AC be the river. Then, AB = 54 m. Let AC = x metres and CD = h metres. ∠ACB = 60°, ∠EDB = 30°. AB = tan 60° = √3 AC AB 54 54 #3 ⇒ AC = = = 5 × 6 = 18√3 m. #3 #3 #3 #3 DE = AC = 18√3 m. BE 1 = tan 30° = DE √3 1 ⇒ BE = 518√3 × 6 = 18 m. #3 ∴ CD = AE = AB − BE = (54 − 18) m = 36 m. So, Width of the river = AC = 18√3 m = (18 × 1.73) m = 31.14 m. Height of the other temple = CD = 36 m."
+  },
+  {
+   "n": 7,
+   "question": "The angle of elevation of the sun, when the length of the shadow of a tree is √3 times the height of the tree, is (R.R.B., 2018)",
+   "options": {
+    "a": "30°",
+    "b": "45°",
+    "c": "60°",
+    "d": "90°"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": {
+    "exam": "বাংলাদেশ ব্যাংক — Asst. Director (General) (06.07.2018), প্রশ্ন 43; সোনালী ব্যাংক — Senior Officer (01.06.2018), প্রশ্ন 45; রূপালী ব্যাংক — Officer Cash (09.03.2018), প্রশ্ন 34",
+    "question": "If a pole 6 m high casts a shadow 2√3 m long on the ground, then the elevation of the sun is",
+    "options": {
+     "ক": "60°",
+     "খ": "45°",
+     "গ": "30°",
+     "ঘ": "90°"
+    },
+    "answer": "ক) 60°"
+   },
+   "solution": "Let AB be the tree and AC be its shadow. Let ∠ACB = θ. AC Then, = √3 AB ⇒ cot θ = √3 ⇒ θ = 30°."
+  },
+  {
+   "n": 8,
+   "question": "The angle of elevation of a ladder leaning against a wall is 60° and the foot of the ladder is 4.6 m away from the wall. The length of the ladder is:",
+   "options": {
+    "a": "2.3 m",
+    "b": "4.6 m",
+    "c": "7.8 m",
+    "d": "9.2 m"
+   },
+   "answer": "d",
+   "exam": "সমন্বিত 5 ব্যাংক — Officer Cash (06.11.2021); সমন্বিত 8 ব্যাংক — Senior Officer (10.05.2019)",
+   "variant": {
+    "exam": "সমন্বিত 8 ব্যাংক ও 1 আর্থিক প্রতিষ্ঠান — Senior Officer (General) (16.05.2025), প্রশ্ন 56",
+    "question": "If a ladder touches the roof of a wall and makes an angle of 30° with the 15 metre long wall, then the length of the ladder is-",
+    "options": {
+     "ক": "30 m",
+     "খ": "15 m",
+     "গ": "45 m",
+     "ঘ": "15√2 m"
+    },
+    "answer": "ঘ) 15√2 m"
+   },
+   "solution": "Let AB be the wall and BC be the ladder. Then, ∠ACB = 60° and AC = 4.6 m. AC 1 = cos 60° = BC 2 ⇒ BC = 2 × AC = (2 × 4.6) m = 9.2 m."
+  },
+  {
+   "n": 9,
+   "question": "Two ships are sailing in the sea on the two sides of a lighthouse. The angles of elevation of the top of the lighthouse as observed from the two ships are 30° and 45° respectively. If the lighthouse is 100 m high, the distance between the two ships is",
+   "options": {
+    "a": "173 m",
+    "b": "200 m",
+    "c": "273 m",
+    "d": "300 m"
+   },
+   "answer": "c",
+   "exam": "ঢাকা ব্যাংক — Trainee Officer (05.02.2021)",
+   "variant": null,
+   "solution": "Let AB be the lighthouse and C and D be the positions of the ships. Then, AB = 100 m, ∠ACB = 30° and ∠ADB = 45°. AB 1 = tan 30° = AC √3 ⇒ AC = AB × √3 = 100√3 m. AB = tan 45° = 1 AD ⇒ AD = AB = 100 m. ∴ CD = (AC + AD) = (100√3 + 100) m = 100(√3 + 1) m = (100 × 2.73) m = 273 m."
+  },
+  {
+   "n": 10,
+   "question": "A man standing at a point P is watching the top of a tower, which makes an angle of elevation of 30° with the man's eye. The man walks some distance towards the tower to watch its top and the angle of elevation becomes 60°. What is the distance between the base of the tower and the point P (Bank P.O., 2017)",
+   "options": {
+    "a": "4√3 units",
+    "b": "8 units",
+    "c": "12 units",
+    "d": "Data inadequate",
+    "e": "None of these"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": null,
+   "solution": "One of AB, AD and CD must have been given. So, the data is inadequate."
+  },
+  {
+   "n": 11,
+   "question": "The angle of elevation of the top of a tower from a certain point is 30°. If the observer moves 20 m towards the tower, the angle of elevation of the top of the tower increases by 15°. The height of the tower is (S.S.C., 2015)",
+   "options": {
+    "a": "17.3 m",
+    "b": "21.9 m",
+    "c": "27.3 m",
+    "d": "30 m"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": null,
+   "solution": "Let AB be the tower and C and D be the points of observation. Then, ∠ACB = 30°, ∠ADB = 45° and CD = 20 m. Let AB = h. Then, AB 1 = tan 30° = AC √3 ⇒ AC = AB × √3 = h√3. And, AB = tan 45° = 1 AD ⇒ AD = AB = h. CD = 20 ⇒ (AC − AD) = 20 ⇒ h√3 − h = 20. 20 (#3+1) ∴h= × (#3−1) (#3+1) = 10(√3 + 1) m = (10 × 2.73) m = 27.3 m."
+  },
+  {
+   "n": 12,
+   "question": "On the same side of a tower, two objects are located. Observed from the top of the tower, their angles of depression are 45° and 60°. If the height of the tower is 150 m, the distance between the objects is",
+   "options": {
+    "a": "63.5 m",
+    "b": "76.9 m",
+    "c": "86.7 m",
+    "d": "90 m"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": null,
+   "solution": "Let AB be the tower and C and D be the objects. Then, AB = 150 m, ∠ACB = 45° and ∠ADB = 60°. AB = tan 60° = √3 AD AB 150 ⇒ AD = = m. #3 #3 AB = tan 45° = 1 AC ⇒ AC = AB = 150 m. ∴ CD = (AC − AD) 150 150(#3−1) #3 = 5150 − 6 m=+ × ,m #3 #3 #3 = 50(3 − √3) m = (50 × 1.27) m = 63.5 m."
+  },
+  {
+   "n": 13,
+   "question": "A man on the top of a vertical observation tower observes a car moving at a uniform speed coming directly towards it. If it takes 12 minutes for the angle of depression to change from 30° to 45°, how soon after this will the car reach the observation tower? (R.R.B., 2018)",
+   "options": {
+    "a": "14 min. 35 sec.",
+    "b": "15 min. 49 sec.",
+    "c": "16 min. 23 sec.",
+    "d": "18 min. 5 sec."
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 14,
+   "question": "The top of a 15 metre high tower makes an angle of elevation of 60° with the bottom of an electric pole and angle of elevation of 30° with the top of the pole. What is the height of the electric pole? (R.R.B., 2019)",
+   "options": {
+    "a": "5 metres",
+    "b": "8 metres",
+    "c": "10 metres",
+    "d": "12 metres",
+    "e": "None of these"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": null,
+   "solution": "Let AB be the tower and CD be the electric pole. Then, ∠ACB = 60°, ∠EDB = 30° and AB = 15 m. Let CD = h. Then, BE = (AB − AE) = (AB − CD) = (15 − h). AB AB 15 = tan 60° = √3 ⇒ AC = = . AC √3 √3 BE 1 And, = tan 30° = DE √3 ⇒ DE = (BE × √3) = √3(15 − h). 15 AC = DE ⇒ = √3(15 − h) #3 ⇒ 3h = (45 − 15) ⇒ h = 10 m."
+  },
+  {
+   "n": 15,
+   "question": "The angle of depression of a point situated at a distance of 70m from the base of a tower is 60°. The height of the tower is 70√3",
+   "options": {
+    "a": "35√3 m",
+    "b": "70√3 m",
+    "c": "m",
+    "d": "70 m"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": null,
+   "solution": "Length of the tower AB = h meter ∠DAC = ∠ACB = 60° BC = 70 meter In ΔABC, AB tan 60° = BC h ⇒ √3 = 70 ⇒ h = 70√3 meter."
+  },
+  {
+   "n": 16,
+   "question": "TF is a tower with F on the ground. The angle of elevation of T from A is x° such that tan x° = 2 5 and AF = 200m. The angle of elevation of T from a nearer point B is y° with BF = 80m. The value of y° is [SSC—CHSL (10+2) Exam, 2015]",
+   "options": {
+    "a": "75°",
+    "b": "45°",
+    "c": "60°",
+    "d": "30°"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": null,
+   "solution": "2 Given tan x° = 5; AF = 200 meter 2 TF ∴ 5 = AF 2×200 ⇒ TF = 5 ⇒ TF = 80m We have, BF = 80 m TF ∴ tan y° = BF 80 ⇒ tan y° = 80 ⇒ tan y° = 1 = tan 45° ∴ y° = 45°"
+  },
+  {
+   "n": 17,
+   "question": "The angle of elevation of a cloud from a point 200 m above a lake is 30° and the angle of depression of its reflection in the lake is 60°. The height of the cloud is [CDS, 2016]",
+   "options": {
+    "a": "200 m",
+    "b": "300 m",
+    "c": "400 m",
+    "d": "600 m"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": null,
+   "solution": "Let AC = H m be the height of the cloud above the point of observation O. OA = a m 1 H tan 30° = =a #3 H+200+200 tan 60° = √3 = a H+400 ⇒ = √3 #3H ⇒ H + 400 = 3H ⇒ 2H = 400 m ⇒ H = 200 m Height of cloud above lake = (H + 200) m = (200 + 200) m = 400 m"
+  },
+  {
+   "n": 18,
+   "question": "If a 30 m ladder is placed against a 15 m wall such that it just reaches the top of the wall, then the elevation of the wall is equal to [DMRC—(CRA) Exam, 2016]",
+   "options": {
+    "a": "45°",
+    "b": "30°",
+    "c": "60°",
+    "d": "50°"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": null,
+   "solution": "AC = 30 meter AB = 15 meter ∠ ACB = θ AB 15 1 ∴ sin θ = AC = 30 = 2 ⇒ sin θ = sin 30° ⇒ θ = 30°"
+  }
+ ]
+}

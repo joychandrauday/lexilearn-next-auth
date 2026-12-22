@@ -1,0 +1,1122 @@
+{
+ "slug": "area",
+ "titleEn": "Area",
+ "titleBn": "ক্ষেত্রফল (Area)",
+ "desc": "আয়তক্ষেত্র, বর্গ, ত্রিভুজ, বৃত্তের ক্ষেত্রফল ও পরিসীমা",
+ "questions": [
+  {
+   "n": 1,
+   "question": "One side of a rectangular field is 15 m and one of its diagonals is 17 m. Find the area of the field.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": "Other side = -(17)2 − (15)2 = √289 − 225 = √64 = 8 m. ∴ Area = (15 × 8) m2 = 120 m2 ."
+  },
+  {
+   "n": 2,
+   "question": "A lawn is in the form of a rectangle having its sides in the ratio 2 : 3. The area of the lawn is 6 hectares. Find the length and breadth of the lawn.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 3,
+   "question": "Find the cost of carpeting a room 13 m long and 9 m broad with a carpet 75 cm wide at the rate of Tk 12.40 per metre. (M.B.A., 2011)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 4,
+   "question": "A rectangular carpet has an area of 120 sq. metres and a perimeter of 46 metres. Find the length of its diagonal. (L.I.C. A.A.O., 2007)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": "Let the length and breadth of the rectangle be l and b metres respectively. Then, 2(l + b) = 46 ⇒ l + b = 23 ⇒ b = (23 − l). And, lb = 120 ⇒ l(23 − l) = 120 ⇒ 23l − l2 = 120 ⇒ l2 − 23l + 120 = 0 ⇒ l2 − 15l − 8l + 120 = 0 ⇒ l(l − 15) − 8(l − 15) = 0 ⇒ (l − 15)(l − 8) = 0 ⇒ l = 15. So, l = 15 and b = 8. ∴ Length of diagonal = -l2 + b2 = -(15)2 + 82 m = √289 m = 17 m."
+  },
+  {
+   "n": 5,
+   "question": "The length of a rectangle is increased by 60%. By what percent would the breadth have to be decreased to maintain the same area? (M.B.A., 2006)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 6,
+   "question": "In measuring the sides of a rectangular plot, one side is taken 5% in excess and the other 6% in deficit. Find the error percent in area calculated, of the plot. (M.A.T., 2010)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 7,
+   "question": "Two perpendicular cross roads of equal width run through the middle of a rectangular field of length 80 m and breadth 60 m. If the area of the cross roads is 675 m2 , find the width of the roads.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": "Let ABCD and EFGH denote the cross roads, each of width x metres. Then, area of the cross-roads = area of rectangle ABCD + area of rectangle EFGH − area of square IJKL = (80x + 60x − x2 ) = 140x − x2 . ∴ 140x − x2 = 675 ⇒ x2 − 140x + 675 = 0 ⇒ x2 − 135x − 5x + 675 = 0 ⇒ x(x − 135) − 5(x − 135) = 0 ⇒ (x − 135)(x − 5) = 0 ⇒ x = 5. [∵ x ≠ 135] So, width of road = 5m."
+  },
+  {
+   "n": 8,
+   "question": "A rectangular grassy plot 110 m by 65 m has a gravel path 2.5 m wide all round it on the inside. Find the cost of gravelling the path at 80 paise per sq. metre.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 9,
+   "question": "The diagonal of a rectangular field is 15 m and its area is 108 sq. m. What will be the total expenditure in fencing the field at the rate of Tk 5 per metre?",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": "Let the length and breadth of the rectangle be l and b metres respectively. Then, -l2 + b2 = 15 and lb = 108 ⇒ l2 + b2 = 225 and lb = 108 ⇒ (l + b)2 = (l2 + b2 ) + 2lb = 225 + 216 = 441 ⇒ l + b = √441 = 21. ∴ Perimeter of the field = 2 (l + b) = (2 × 21) m = 42 m. Hence, cost of fencing = Tk (42 × 5) = Tk 210."
+  },
+  {
+   "n": 10,
+   "question": "The perimeters of two squares are 40 cm and 32 cm. Find the perimeter of a third square whose area is equal to the difference of the areas of the two squares.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 10 ব্যাংক — Senior Officer (10.11.2023), প্রশ্ন 67",
+    "question": "The perimeters of two squares are 40 cm and 30 cm. Find the perimeter of a third square whose area is equal to the difference of the areas of the two squares.",
+    "options": {
+     "ক": "18 cm",
+     "খ": "24 cm",
+     "গ": "32 cm",
+     "ঘ": "36 cm"
+    },
+    "answer": "প্রশ্নিট বািতল করা হেয়েছ"
+   },
+   "solution": null
+  },
+  {
+   "n": 11,
+   "question": "The diagonals of two squares are in the ratio of 2 : 5. Find the ratio of their areas. (Section Officers')",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 9 ব্যাংক ও 2 আর্থিক প্রতিষ্ঠান — সিনিয়র অফিসার (জেনারেল) [9ম গ্রেড] (15.05.2026), প্রশ্ন 48",
+    "question": "The ratio of the areas of two squares, one having its diagonal double that of the other, is:",
+    "options": {
+     "ক": "2 :",
+     "খ": "3 :",
+     "গ": "4 :",
+     "ঘ": "8 :"
+    },
+    "answer": "গ) 4 : 1"
+   },
+   "solution": "Let the diagonals of the squares be 2x and 5x respectively. 1 1 ∴ Ratio of their areas = 2 × (2x)2 : 2 × (5x)2 = 4x2 : 25x2 = 4 : 25."
+  },
+  {
+   "n": 12,
+   "question": "If each side of a square is increased by 25%, find the percentage change in its area.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 8 ব্যাংক — অফিসার (জেনারেল) (31.01.2026), প্রশ্ন 54",
+    "question": "If the side of a square is increased by 10%, by what percent will the area be increased?",
+    "options": {
+     "ক": "200%",
+     "খ": "125%",
+     "গ": "150%",
+     "ঘ": "50%"
+    },
+    "answer": "খ) 125%"
+   },
+   "solution": null
+  },
+  {
+   "n": 13,
+   "question": "If the diagonal of a square is decreased by 15%, find the percentage decrease in its area.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 14,
+   "question": "A square park is surrounded by a path of uniform width 2 metres all around it. The area of the path is 288 sq. metres. Find the perimeter of the park. (R.R.B., 2019)",
+   "options": {},
+   "answer": null,
+   "exam": "বাংলাদেশ ব্যাংক — Assistant Director (20.10.2023)",
+   "variant": null,
+   "solution": "Let the length of each side of the square park be x metres. Then, area of the path = [(x + 4)2 − x2 ] m2 = (16 + 8x) m2 . 16 + 8x = 288 ⇒ 8x = 272 ⇒ x = 34 m. ∴ Perimeter of the park = (4 × 34) m = 136 m."
+  },
+  {
+   "n": 15,
+   "question": "The dimensions of a room are 12.5 metres by 9 metres by 7 metres. There are 2 doors and 4 windows in the room; each door measures 2.5 metres by 1.2 metres and each window 1.5 metres by 1 metre. Find the cost of painting the walls at Tk 36.50 per square metre. (M.A.T., 2006)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": "Area of 4 walls = 2(l + b) × h = 2[(12.5 + 9) × 7] m2 = 301 m2 . Area of 2 doors and 4 windows = [2(2.5 × 1.2) + 4(1.5 × 1)] m2 = 12 m2 . Area to be painted = (301 − 12) m2 = 289 m2 . ∴ Cost of painting = Tk (289 × 36.50) = Tk 10548.50."
+  },
+  {
+   "n": 16,
+   "question": "A room is half as long again as it is broad. The cost of carpeting the room at Tk 5 per sq. m is Tk 270 and the cost of papering the four walls at Tk 10 per m2 is Tk 1720. If a door and 2 windows occupy 8 sq. m, find the dimensions of the room.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 17,
+   "question": "The cost of fencing an equilateral triangular park and a square park is the same. If the area of the triangular park is 16√3 m2 , find the length of the diagonal of the square park. (Hotel Management, 2010)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 18,
+   "question": "The altitude drawn to the base of an isosceles triangle is 8 cm and the perimeter is 32 cm. Find the area of the triangle.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 19,
+   "question": "Find the length of the altitude of an equilateral triangle of side 3√3 cm.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 7 ব্যাংক ও 1 আর্থিক প্রতিষ্ঠান — Senior officer (27.11.2021), প্রশ্ন 60; সমন্বিত 4 ব্যাংক ও 1 আর্থিক প্রতিষ্ঠান — Officer (20.07.2018), প্রশ্ন 43",
+    "question": "The height of a equilateral triangle with a side 2 cm is -",
+    "options": {
+     "ক": "2√3",
+     "খ": "4√3",
+     "গ": "16√3",
+     "ঘ": "32√3"
+    },
+    "answer": "ক) 2√3"
+   },
+   "solution": "#3 27#3 Area of the triangle = 4 × (3√3)2 = 4 . Let the height be h. 1 27√3 27√3 2 9 Then, × 3√3 × h = ⇔h= × = = 4.5 cm. 2 4 4 3√3"
+  },
+  {
+   "n": 20,
+   "question": "The base and altitude of a right angled triangle are 12 cm and 5 cm respectively. Find the perpendicular distance of its hypotenuse from the opposite vertex. (S.S.C., 2016)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 21,
+   "question": "If the height of a triangle is increased by 30% and its base is decreased by 20%, what will be the effect on its area?",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 10 ব্যাংক ও 1 আর্থিক প্রতিষ্ঠান — অফিসার (জেনারেল) (10ম গ্রেড) (16.05.2026), প্রশ্ন 53",
+    "question": "If the base of a triangle is increased by 25% and its height is decreased by 20%, what will be the effect on its area?",
+    "options": {
+     "ক": "12% Increase",
+     "খ": "12% decrease",
+     "গ": "112% increase",
+     "ঘ": "No change"
+    },
+    "answer": "ক) 12% Increase"
+   },
+   "solution": null
+  },
+  {
+   "n": 22,
+   "question": "The length of one side of a rhombus is 6.5 cm and its altitude is 10 cm. If the length of one of its diagonals is 26 cm, find the length of the other diagonal. (S.S.C., 2005)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": "Area of rhombus = (6.5 × 10) cm2 = 65 cm2 . Let the length of the other diagonal be x cm. 1 Then, × 26 × x = 65 or x = 5 cm. 2 Hence, length of the other diagonal = 5 cm. লক্ষ# করুন: প্রশ্নের তথ# বাস্তেব সম্ভব নয় — রমব্েসর উচ্চতা (10 cm) বাহুর (6.5 cm) েচেয় বড় হেত পাের না। েক্ষতৰ্ফেলর সূ েতৰ্ িহসাব করেল উত্তর 5 cm, বইেয়ও তাই।"
+  },
+  {
+   "n": 23,
+   "question": "The difference between two parallel sides of a trapezium is 4 cm. The perpendicular distance between them is 19 cm. If the area of the trapezium is 475 cm2 , find the lengths of the parallel sides. (R.R.B., 2002)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 24,
+   "question": "The area of a circular field is 13.86 hectares. Find the cost of fencing it at the rate of Tk 4.40 per metre. (A.A.O. Exam, 2010)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 25,
+   "question": "A circular wire of diameter 42 cm is bent in the form of a rectangle whose sides are in the ratio 6 : 5. Find the area of the rectangle. (S.S.C., 2007)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 26,
+   "question": "The diameter of the driving wheel of a bus is 140 cm. How many revolutions per minute must the wheel make in order to keep a speed of 66 kmph?",
+   "options": {},
+   "answer": null,
+   "exam": "সমন্বিত 8 ব্যাংক ও 1 আর্থিক প্রতিষ্ঠান — সিনিয়র অফিসার (জেনারেল) (20.01.2023)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 27,
+   "question": "Find the area of a rhombus one side of which measures 20 cm and one diagonal 24 cm.",
+   "options": {},
+   "answer": null,
+   "exam": "জনতা ব্যাংক — Senior Officer (Engineering-Textile) (07.11.2020)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 28,
+   "question": "The radius of a circle is so increased that its circumference is increased by 5%. Find the percentage increase in its area. (SNAP, 2010)",
+   "options": {},
+   "answer": null,
+   "exam": "জনতা ব্যাংক — Senior Officer (Engineering-Textile) (07.11.2020)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 29,
+   "question": "If diagonals of a rhombus are 12 cm and 16 cm, then what is the perimeter (in cm) of the rhombus? (SCC CPO 2017)",
+   "options": {
+    "a": "20",
+    "b": "40",
+    "c": "60",
+    "d": "80"
+   },
+   "answer": "b",
+   "exam": "সমন্বিত 6 ব্যাংক — অফিসার (ক্যাশ/টেলার) (31.01.2026)",
+   "variant": null,
+   "solution": "We have, OA = 6 cm OB = 8 cm Then, by Pythagoras theorem, AB = -OA2 + OB2 = -62 + 82 = √36 + 64 = √100 = 10 cm Perimeter of rhombus = 4 × side = 4 × 10 = 40 cm."
+  },
+  {
+   "n": 30,
+   "question": "If x is the length of a median of an equilateral triangle, then its area is 1 √3 2 √3",
+   "options": {
+    "a": "x2",
+    "b": "x2",
+    "c": "x",
+    "d": "x 2 2"
+   },
+   "answer": "d",
+   "exam": "সমন্বিত 3 ব্যাংক — Assistant Engineer (IT) (31.10.2020)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 31,
+   "question": "If the area of a square with side a is equal to the area of a triangle with base a, then the altitude of the triangle is a",
+   "options": {
+    "a": "",
+    "b": "a",
+    "c": "2a",
+    "d": "4a"
+   },
+   "answer": "c",
+   "exam": "ওয়ান ব্যাংক — Special Cadre Officer (03.01.2025); জনতা ব্যাংক — অফিসার (আরসি) (27.10.2023)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 32,
+   "question": "The length of a rectangular plot is 20 metres more than its breadth. If the cost of fencing the plot @ Tk 26.50 per metre is Tk 5300, what is the length of the plot in metres?",
+   "options": {
+    "a": "40",
+    "b": "50",
+    "c": "120",
+    "d": "Data inadequate",
+    "e": "None of these"
+   },
+   "answer": "e",
+   "exam": "সমন্বিত 8 ব্যাংক — Senior Officer (10.05.2019)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 33,
+   "question": "The ratio between the length and the breadth of a rectangular park is 3 : 2. If a man cycling along the boundary of the park at the speed of 12 km / hr completes one round in 8 minutes, then the area of the park (in sq. m) is",
+   "options": {
+    "a": "15360 sq. m",
+    "b": "153600 sq. m",
+    "c": "30720 sq. m",
+    "d": "307200 sq. m"
+   },
+   "answer": "b",
+   "exam": "সোনালী ব্যাংক — Officer (Cash) (22.02.2019)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 34,
+   "question": "The area of a rectangle is 460 square metres. If the length is 15% more than the breadth, what is the breadth of the rectangular field?",
+   "options": {
+    "a": "15 metres",
+    "b": "26 metres",
+    "c": "34.5 metres",
+    "d": "Cannot be determined",
+    "e": "None of these"
+   },
+   "answer": "e",
+   "exam": "সমন্বিত 4 ব্যাংক — Officer General (24.05.2019)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 35,
+   "question": "The area of a rectangular field is 52000 m2 . This rectangular area has been drawn on a map to the scale 1 cm to 100 m. The length is shown as 3.25 cm on the map. The breadth of the rectangular field is (M.B.A. 2016)",
+   "options": {
+    "a": "150 m",
+    "b": "160 m",
+    "c": "200.5 m",
+    "d": "300.5 m"
+   },
+   "answer": "b",
+   "exam": "বাংলাদেশ ব্যাংক — Assistant Director (20.10.2023)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 36,
+   "question": "The area of a square is three-fifths the area of a rectangle. The length of the rectangle is 25 cm and its breadth is 10 cm less than its length. What is the perimeter of the square? (Bank Recruitment, 2010)",
+   "options": {
+    "a": "44 cm",
+    "b": "60 cm",
+    "c": "80 cm",
+    "d": "Cannot be determined",
+    "e": "None of these"
+   },
+   "answer": "b",
+   "exam": "সমন্বিত 10 ব্যাংক — অফিসার জেনারেল (08.03.2024)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 37,
+   "question": "The length of a rectangle is 20% more than its breadth. What will be the ratio of the area of a rectangle to that of a square whose side is equal to the breadth of the rectangle?",
+   "options": {
+    "a": "2 :",
+    "b": "5 :",
+    "c": "6 :",
+    "d": "Data inadequate",
+    "e": "None of these"
+   },
+   "answer": "c",
+   "exam": "সমন্বিত 5 ব্যাংক — Officer Cash (29.03.2019)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 38,
+   "question": "An error of 2% in excess is made while measuring the side of a square. The percentage of error in the calculated area of the square is",
+   "options": {
+    "a": "2%",
+    "b": "2.02%",
+    "c": "4%",
+    "d": "4.04%"
+   },
+   "answer": "d",
+   "exam": "জনতা ব্যাংক — Assistant Executive Officer (AEO) (29.11.2019)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 39,
+   "question": "If the length of a certain rectangle is decreased by 4 cm and the width is increased by 3 cm, a square with the same area as the original rectangle would result. The perimeter of the original rectangle (in cm) is",
+   "options": {
+    "a": "44",
+    "b": "46",
+    "c": "48",
+    "d": "50"
+   },
+   "answer": "d",
+   "exam": "প্রিমিয়ার ব্যাংক — Management Trainee Officer (18.11.2023)",
+   "variant": null,
+   "solution": "Let the length and width of the rectangle be l cm and b cm respectively. Then, (l − 4)(b + 3) = lb ⇒ lb + 3l − 4b − 12 = lb ⇒ 3l − 4b = 12 ...(i) And, l − 4 = b + 3 ⇒ l − b = 7 ...(ii) Multiplying (ii) by 4 and subtracting (i) from it, we get : l = 16. Putting l = 16 in (ii), we get : b = 9. ∴ Perimeter of the original rectangle = 2(l + b) = [2(16 + 9)] cm = 50 cm."
+  },
+  {
+   "n": 40,
+   "question": "The length of a rectangle R is 10% more than the side of a square S. The width of the rectangle R is 10% less than the side of the square S. What is the ratio of the area of R to that of S?",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": {
+    "exam": "বাংলাদেশ ব্যাংক — Officer (General) (27.04.2018), প্রশ্ন 38",
+    "question": "If the length of rectangle A is one-half the length of rectangle B and the width of rectangle A is one- half the width of rectangle B, what is the ratio of the area of rectangle A to the area of rectangle B? 1 1 1",
+    "options": {
+     "ক": "",
+     "খ": "",
+     "গ": "",
+     "ঘ": "4 2 1 1 1"
+    },
+    "answer": "ক)"
+   },
+   "solution": null
+  },
+  {
+   "n": 41,
+   "question": "A wheel makes 1000 revolutions in covering a distance of 88 km. Find the radius of the wheel.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": {
+    "exam": "ওয়ান ব্যাংক — Special Cadre Officer (03.01.2025), প্রশ্ন 16",
+    "question": "The radius of a wheel is 7 cm. How many revolutions will it make in travelling 44 kilometers:",
+    "options": {
+     "ক": "50,000",
+     "খ": "1,00,000",
+     "গ": "10,00,000",
+     "ঘ": "10,000"
+    },
+    "answer": "খ) 1,00,000"
+   },
+   "solution": null
+  },
+  {
+   "n": 42,
+   "question": "In a circle of radius 28 cm, an arc subtends an angle of 72° at the centre. Find the length of the arc and the area of the sector so formed.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": {
+    "exam": "প্রবাসী কল্যাণ ব্যাংক — Officer (General) (12.11.2021), প্রশ্ন 67",
+    "question": "If the radius of a circle is 6 cm and a circular segment subtends an angle 30° at the center, then the length of the arc is -",
+    "options": {
+     "ক": "2πcm",
+     "খ": "6πcm",
+     "গ": "πcm",
+     "ঘ": "3πcm"
+    },
+    "answer": "গ) πcm"
+   },
+   "solution": null
+  },
+  {
+   "n": 43,
+   "question": "If the radius of a circle is increased by 20% then by how much will its area be increased? (M.B.A. 2011)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 7 ব্যাংক — অফিসার (ক্যাশ)/অফিসার (টেলার) (24.05.2024), প্রশ্ন 57",
+    "question": "If the radius of a circle is increased by 100%, by what % is the area of the circle increased?",
+    "options": {
+     "ক": "40%",
+     "খ": "70%",
+     "গ": "50%",
+     "ঘ": "69%"
+    },
+    "answer": "ঘ) 69%"
+   },
+   "solution": null
+  },
+  {
+   "n": 44,
+   "question": "The length and breadth of a rectangle is in ratio 4 : 7. If perimeter is 88 cm, find area of rectangle. (IBPS PO Pre 2019)",
+   "options": {
+    "a": "414 cm2",
+    "b": "336 cm2",
+    "c": "448 cm2",
+    "d": "524 cm2",
+    "e": "396 cm2"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": {
+    "exam": "এনআরবিসি ব্যাংক — Trainee Assistant Officer (26.10.2024), প্রশ্ন 29; বাংলাদেশ ব্যাংক — অফিসার (জেনারেল) (02.12.2022), প্রশ্ন 69",
+    "question": "3 The perimeter of rectangle is 200 meters. The breadth is part of the length. What is the length?",
+    "options": {
+     "ক": "24",
+     "খ": "64",
+     "গ": "96",
+     "ঘ": "192"
+    },
+    "answer": "ঘ) 192"
+   },
+   "solution": "Let the length and breadth of a rectangle be 4a and 7a respectively. We have, Perimeter of rectangle = 88 cm ⇒ 2 × (4a + 7a) = 88 ⇒ 2 × 11a = 88 ⇒ a = 4 cm ∴ l = 4a = 16 cm b = 7a = 28 cm Thus, Area = l × b = 16 × 28 = 448 cm2"
+  },
+  {
+   "n": 45,
+   "question": "The cost of carpeting a room 18 m long with a carpet 75 cm wide at Tk 4.50 per metre is Tk 810. The breadth of the room is",
+   "options": {
+    "a": "7 m",
+    "b": "7.5 m",
+    "c": "8 m",
+    "d": "8.5 m"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": {
+    "exam": "প্রিমিয়ার ব্যাংক — Trainee Junior Officer (cash) (21.10.2022), প্রশ্ন 40; পূবালী ব্যাংক — Junior Officer (JO) (01.03.2019), প্রশ্ন 8",
+    "question": "The total cost of flooring a room at Tk. 8.50 per square meter is Tk. 510. If the length of the room is 8 m, what is its breadth?",
+    "options": {
+     "ক": "7.5 m",
+     "খ": "8.5 m",
+     "গ": "10.5 m",
+     "ঘ": "12.5 m"
+    },
+    "answer": "ক) 7.5 m"
+   },
+   "solution": null
+  },
+  {
+   "n": 46,
+   "question": "If the area of a rectangle is √3 d2 , where 2d is the length of its diagonal, then its perimeter is equal to",
+   "options": {
+    "a": "4√3 d",
+    "b": "2√3 d",
+    "c": "4(√3 − 1) d",
+    "d": "2(√3 + 1) d"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": {
+    "exam": "বাংলাদেশ েডেভলপেমন্ট ব্যাংক (BDBL) — Senior Officer (24.11.2017), প্রশ্ন 34",
+    "question": "The diagonal of a rectangular is √41 cm and its area is 24 cm2 . What is the perimeter of the rectangle?",
+    "options": {
+     "ক": "16 cm",
+     "খ": "17 cm",
+     "গ": "20 cm",
+     "ঘ": "18 cm"
+    },
+    "answer": "প্রশ্নিট বািতল করা হেয়েছ"
+   },
+   "solution": "-l2 + b2 = 2d ⇒ l2 + b2 = 4d2 . Also, lb = √3 d2 . (l + b)2 = (l2 + b2 ) + 2lb = 4d2 + 2√3 d2 ⇒ (l + b) = ;(4 + 2√3)d2 = ;[(1)2 + (√3)2 + 2√3]d2 = ;(√3 + 1)2 d2 = (√3 + 1)d. ∴ Perimeter = 2(l + b) = 2<√3 + 1=d."
+  },
+  {
+   "n": 47,
+   "question": "The area of an equilateral triangle whose side is 8 cm is",
+   "options": {
+    "a": "32√3 cm2",
+    "b": "cm2",
+    "c": "16√3 cm2",
+    "d": "16 cm2"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": {
+    "exam": "প্রিমিয়ার ব্যাংক — Management Trainee Officer (18.11.2023), প্রশ্ন 40",
+    "question": "The length of the side of an equilateral triangle is 6 cm. What is its area in sq.cm?",
+    "options": {
+     "ক": "3√3",
+     "খ": "4√3",
+     "গ": "6√3",
+     "ঘ": "9√3"
+    },
+    "answer": "ঘ) 9√3"
+   },
+   "solution": "#3 Area of equilateral triangle = 5 4 × 8 × 86 cm2 = 16√3 cm2 ."
+  },
+  {
+   "n": 48,
+   "question": "One side of a right-angled triangle is twice the other, and the hypotenuse is 10 cm. The area of the triangle is",
+   "options": {
+    "a": "20 cm2",
+    "b": "33 3 cm2",
+    "c": "40 cm2",
+    "d": "50 cm2"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": {
+    "exam": "ইউনাইটেড কমার্শিয়াল ব্যাংক (UCB) — Probationary Officer (03.12.2022), প্রশ্ন 34",
+    "question": "If the hypotenuse of an isosceles right triangle is 4√2, what is the area of the triangle?",
+    "options": {
+     "ক": "4",
+     "খ": "8",
+     "গ": "16",
+     "ঘ": "32 ঙ) none"
+    },
+    "answer": "খ) 8"
+   },
+   "solution": null
+  },
+  {
+   "n": 49,
+   "question": "If the side of an equilateral triangle is decreased by 20%, its area is decreased by",
+   "options": {
+    "a": "36%",
+    "b": "40%",
+    "c": "60%",
+    "d": "64%"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": {
+    "exam": "সোনালী ও জনতা ব্যাংক — Officer (IT) (02.10.2020), প্রশ্ন 30",
+    "question": "If the radius of a circle is decreased by 20% then the area is decreased by:",
+    "options": {
+     "ক": "20%",
+     "খ": "30%",
+     "গ": "36%",
+     "ঘ": "40%"
+    },
+    "answer": "গ) 36%"
+   },
+   "solution": null
+  },
+  {
+   "n": 50,
+   "question": "The ratio of the radii of two circles is 1 : 3. Then the ratio of their areas is (B.Ed Entrance, 2010)",
+   "options": {
+    "a": "1 :",
+    "b": "1 :",
+    "c": "1 :",
+    "d": "None of these"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 9 ব্যাংক ও 2 আর্থিক প্রতিষ্ঠান — সিনিয়র অফিসার (জেনারেল) [9ম গ্রেড] (15.05.2026), প্রশ্ন 48",
+    "question": "The ratio of the areas of two squares, one having its diagonal double that of the other, is:",
+    "options": {
+     "ক": "2 :",
+     "খ": "3 :",
+     "গ": "4 :",
+     "ঘ": "8 :"
+    },
+    "answer": "গ) 4 : 1"
+   },
+   "solution": "Let the radii of the two circles be r and 3r respectively. πr2 πr2 Then, required ratio = 2 = = 1 : 9. π(3r) 9πr2"
+  },
+  {
+   "n": 51,
+   "question": "The diameter of a wheel is 1.26 m. How far will it travel in 500 revolutions?",
+   "options": {
+    "a": "1492 m",
+    "b": "1980 m",
+    "c": "2530 m",
+    "d": "2880 m"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": {
+    "exam": "ওয়ান ব্যাংক — Special Cadre Officer (03.01.2025), প্রশ্ন 16",
+    "question": "The radius of a wheel is 7 cm. How many revolutions will it make in travelling 44 kilometers:",
+    "options": {
+     "ক": "50,000",
+     "খ": "1,00,000",
+     "গ": "10,00,000",
+     "ঘ": "10,000"
+    },
+    "answer": "খ) 1,00,000"
+   },
+   "solution": null
+  },
+  {
+   "n": 52,
+   "question": "If in a circle of radius 21 cm, an arc subtends an angle of 56° at the centre, the length of the arc is",
+   "options": {
+    "a": "15.53 cm",
+    "b": "16.53 cm",
+    "c": "18.53 cm",
+    "d": "20.53 cm"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": {
+    "exam": "প্রবাসী কল্যাণ ব্যাংক — Officer (General) (12.11.2021), প্রশ্ন 67",
+    "question": "If the radius of a circle is 6 cm and a circular segment subtends an angle 30° at the center, then the length of the arc is -",
+    "options": {
+     "ক": "2πcm",
+     "খ": "6πcm",
+     "গ": "πcm",
+     "ঘ": "3πcm"
+    },
+    "answer": "গ) πcm"
+   },
+   "solution": null
+  },
+  {
+   "n": 53,
+   "question": "A triangle with sides 13 cm, 14 cm and 15 cm is inscribed in a circle. The radius of the circle is (M.B.A., 2017)",
+   "options": {
+    "a": "2 cm",
+    "b": "3 cm",
+    "c": "4 cm",
+    "d": "8.125 cm"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": {
+    "exam": "রূপালী ব্যাংক — Financial Analyst (20.11.2020), প্রশ্ন 24",
+    "question": "The base of an isosceles triangle is 6 cm and one of the equal sides is 12 cm. Find the radius of the circle through the vertices of the triangle? 7√13 7√5 8√15 5√5",
+    "options": {
+     "ক": "",
+     "খ": "",
+     "গ": "",
+     "ঘ": "3 6 5 3 8√15"
+    },
+    "answer": "গ)"
+   },
+   "solution": null
+  },
+  {
+   "n": 54,
+   "question": "If radius of a circle is 3cm, what is the area of the circle in sq. cm.? [Indian Railway Gr. 'D' Exam, 2014] 3π",
+   "options": {
+    "a": "6π",
+    "b": "9π",
+    "c": "",
+    "d": "9π2"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": {
+    "exam": "ফার্স্ট সিকিউরিটি ইসলামী ব্যাংক — Probationary Officer (23.09.2023), প্রশ্ন 22",
+    "question": "If the radius of a circle is 6 cm, what is the area of the circle?",
+    "options": {
+     "ক": "1.4142",
+     "খ": "6.2832",
+     "গ": "9.4298",
+     "ঘ": "3.1416"
+    },
+    "answer": "খ) 6.2832"
+   },
+   "solution": "Given: Radius of a circle = 3cm Area of circle = πr2 = π × 32 = 9π sq. cm."
+  },
+  {
+   "n": 55,
+   "question": "If the total surface area of a cube is 864 square cm, find the volume of the cube: [DMRC— Train Operator/Station Controller Exam, 2016]",
+   "options": {
+    "a": "1728 cm3",
+    "b": "1624 cm3",
+    "c": "144 cm3",
+    "d": "1684 cm3"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 9 ব্যাংক ও 2 আর্থিক প্রতিষ্ঠান — সিনিয়র অফিসার (05.12.2025), প্রশ্ন 66",
+    "question": "A cube has a total surface area of 150 square units. What is the volume of the cube?",
+    "options": {
+     "ক": "9 square meter",
+     "খ": "18 square meter",
+     "গ": "54 square meter",
+     "ঘ": "None of them"
+    },
+    "answer": "গ) 54 square meter"
+   },
+   "solution": "Each edges of cube = a cm ∴ Total surface area of cube = 6a2 ⇒ 6a2 = 864 864 ⇒ a2 = 6 = 144 ⇒ a = √144 = 12 cm ∴ Volume of cube = a3 cu.cm. = (12 × 12 × 12) cu.cm. = 1728 cu.cm."
+  },
+  {
+   "n": 56,
+   "question": "The area of a rhombus with side 13 cm and one diagonal 10 cm will be [CDS, 2016]",
+   "options": {
+    "a": "140 cm2",
+    "b": "130 cm2",
+    "c": "120 cm2",
+    "d": "110 cm2"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": {
+    "exam": "জনতা ব্যাংক — Senior Officer (Engineering-Textile) (07.11.2020), প্রশ্ন 30",
+    "question": "Find the area of rhombus one side of which measures 20 cm one diagonal 24 cm.",
+    "options": {
+     "ক": "281 cm2",
+     "খ": "320 cm2",
+     "গ": "384 cm2",
+     "ঘ": "404 cm2"
+    },
+    "answer": "গ) 384 cm2"
+   },
+   "solution": "Side of a rhombus = 13cm Diagonal of rhombus = 10cm In ΔAOB AO = -132 − 52 = √169 − 25 = √144 = 12 cm. ⇒ AC = 24 1 1 Area of rhombus = 2 × d1 × d2 = 2 × 24 × 10 = 120 sq. cm."
+  },
+  {
+   "n": 57,
+   "question": "If the length of a rectangle is increased by 10% and its breadth is decreased by 10%, the change in its area will be (S.S.C. 2017, 2010; P.C.S. 2019; Hotel Managment, 2010)",
+   "options": {
+    "a": "1% increase",
+    "b": "1% decrease",
+    "c": "10% increase",
+    "d": "No change"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": {
+    "exam": "প্রবাসী কল্যাণ ব্যাংক — Executive Officer (18.10.2019), প্রশ্ন 45",
+    "question": "The length of a rectangle is halved, while its breadth is tripled. What is the percentage change in area?",
+    "options": {
+     "ক": "50% increase",
+     "খ": "25% increase",
+     "গ": "50% decrease",
+     "ঘ": "75% increase"
+    },
+    "answer": "ক) 50% increase"
+   },
+   "solution": null
+  },
+  {
+   "n": 58,
+   "question": "If the length of a rectangle is increased by 50% and breadth is decreased by 25%, what is the percentage change in its area? (Campus Recruitment, 2010)",
+   "options": {
+    "a": "12.5% increase",
+    "b": "10% increase",
+    "c": "25% increase",
+    "d": "20% decrease"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 10 ব্যাংক ও 1 আর্থিক প্রতিষ্ঠান — অফিসার (জেনারেল) (10ম গ্রেড) (16.05.2026), প্রশ্ন 53",
+    "question": "If the base of a triangle is increased by 25% and its height is decreased by 20%, what will be the effect on its area?",
+    "options": {
+     "ক": "200%",
+     "খ": "125%",
+     "গ": "150%",
+     "ঘ": "50%"
+    },
+    "answer": "খ) 125%"
+   },
+   "solution": null
+  },
+  {
+   "n": 59,
+   "question": "If the length and breadth of a rectangular field are increased, the area increases by 50%. If the increase in length was 20%, by what percentage was the breadth increased? (Bank Recruitment, 2017)",
+   "options": {
+    "a": "20%",
+    "b": "25%",
+    "c": "30%",
+    "d": "Data inadequate",
+    "e": "None of these"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": {
+    "exam": "ইউনাইটেড কমার্শিয়াল ব্যাংক (UCB) — Probationary Officer (03.12.2022), প্রশ্ন 35",
+    "question": "The length of a rectangle is increased by 25%. By what percentage should the width be decreased so that the area of the rectangle remains unchanged?",
+    "options": {
+     "ক": "20",
+     "খ": "25",
+     "গ": "30",
+     "ঘ": "33.33 ঙ)"
+    },
+    "answer": "ক) 20"
+   },
+   "solution": null
+  },
+  {
+   "n": 60,
+   "question": "If the height of a triangle is decreased by 40% and its base is increased by 40%, what will be the effect on its area?",
+   "options": {
+    "a": "No change",
+    "b": "8% decrease",
+    "c": "16% increase",
+    "d": "16 % decrease"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 10 ব্যাংক ও 1 আর্থিক প্রতিষ্ঠান — অফিসার (জেনারেল) (10ম গ্রেড) (16.05.2026), প্রশ্ন 53",
+    "question": "If the base of a triangle is increased by 25% and its height is decreased by 20%, what will be the effect on its area?",
+    "options": {
+     "ক": "12% Increase",
+     "খ": "12% decrease",
+     "গ": "112% increase",
+     "ঘ": "No change"
+    },
+    "answer": "ক) 12% Increase"
+   },
+   "solution": null
+  },
+  {
+   "n": 61,
+   "question": "A triangle and a parallelogram are constructed on the same base such that their areas are equal. If the altitude of the parallelogram is 100 m, then the altitude of the triangle is",
+   "options": {
+    "a": "10√2 m",
+    "b": "100 m",
+    "c": "100√2 m",
+    "d": "200 m"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": {
+    "exam": "ওয়ান ব্যাংক — Special Cadre Officer (03.01.2025), প্রশ্ন 22; জনতা ব্যাংক — অফিসার (আরসি) (27.10.2023), প্রশ্ন 64",
+    "question": "If the area of a triangle with base x is equal to the area of a square with side x, then the altitude of the triangle is:",
+    "options": {
+     "ক": "2x",
+     "খ": "3x",
+     "গ": "4x",
+     "ঘ": "5x"
+    },
+    "answer": "ক) 2x"
+   },
+   "solution": "Let the altitude of the triangle be h1 and base of each be b. 1 Then, × b × h1 = b × h2 , where h2 = 100 m 2 ⇔ h1 = 2 h2 = (2 × 100) m = 200 m."
+  },
+  {
+   "n": 62,
+   "question": "The area of a rhombus is 150 cm2 . The length of one of its diagonals is 10 cm. The length of the other diagonal is",
+   "options": {
+    "a": "25 cm",
+    "b": "30 cm",
+    "c": "35 cm",
+    "d": "40 cm"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 7 ব্যাংক ও 1 আর্থিক প্রতিষ্ঠান — Senior officer (27.11.2021), প্রশ্ন 63",
+    "question": "The area of a rhombus is 96 cm2 and the length of one of the diagonals is 16 cm. The length of the other diagonal is -",
+    "options": {
+     "ক": "18",
+     "খ": "12",
+     "গ": "9",
+     "ঘ": "6"
+    },
+    "answer": "ক) 18"
+   },
+   "solution": "1 1 d1 × d2 = 150 ⇔ × 10 × d2 = 150 2 2 ⇔ d2 = 30 cm."
+  },
+  {
+   "n": 63,
+   "question": "A square circumscribes a circle and another square is inscribed in this circle with one vertex at the point of contact. The ratio of the areas of the circumscribed and the inscribed squares is",
+   "options": {
+    "a": "1 :",
+    "b": "2 :",
+    "c": "3 :",
+    "d": "4 :"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": {
+    "exam": "প্রবাসী কল্যাণ ব্যাংক — AP (20.09.2019), প্রশ্ন 23; সমন্বিত 5 ব্যাংক — Officer Cash (29.03.2019), প্রশ্ন 43; সমন্বিত 5 ব্যাংক — AME/HE/AE (IT) (30.11.2018), প্রশ্ন 22 সমন্বিত 3 ব্যাংক — Officer Cash (12.10.2018), প্রশ্ন 48",
+    "question": "A square is inscribed in a circle of diameter 2a and another square is circumscribing circle. The difference between the areas of outer and inner squares is-",
+    "options": {
+     "ক": "a2",
+     "খ": "2a2",
+     "গ": "3a2",
+     "ঘ": "4a2"
+    },
+    "answer": "খ) 2a2"
+   },
+   "solution": "Let the radius of the circle be r and the side of the circumscribed and inscribed squares be a1 and a2 respectively. Then, a1 = 2r. 2r Diagonal of inscribed square = 2r ⇒ √2a2 = 2r ⇒ a2 = = √2r. #2 a21 (2r)2 4 ∴ Required ratio = 2 = 2 = = 2 : 1. a2 (√2r)"
+  },
+  {
+   "n": 64,
+   "question": "Diameter of a cycle wheel is 14 cm. A cyclist takes 30 minutes to reach a destination at a speed of 11 km/h. How many revolutions will the wheel make during the journey? (SCC CPO 2017)",
+   "options": {
+    "a": "12500",
+    "b": "15000",
+    "c": "17750",
+    "d": "20000"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": {
+    "exam": "ওয়ান ব্যাংক — Special Cadre Officer (03.01.2025), প্রশ্ন 16",
+    "question": "The radius of a wheel is 7 cm. How many revolutions will it make in travelling 44 kilometers:",
+    "options": {
+     "ক": "200",
+     "খ": "250",
+     "গ": "300",
+     "ঘ": "350"
+    },
+    "answer": "খ) 250"
+   },
+   "solution": "Given that Diameter of a cycle wheel = 14 cm ∴ Radius = 7 cm = 0.07 m Total distance covered by cyclist in one revolution 22 = 2πr = 2 × 7 × 0.07 = 0.44 m Now, total distance covered by cyclist = speed × time 30 = 11 × 60 × 1000 = 5500 m 5500 ∴ Total number of revolutions = = 12500 0.44"
+  },
+  {
+   "n": 65,
+   "question": "The perimeter of an isosceles triangle is 32 cm and each of the equal sides is 5/6 times the base. What is the area (in cm2) of the triangle? (SSC CGL 2017)",
+   "options": {
+    "a": "39",
+    "b": "48",
+    "c": "57",
+    "d": "64"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 10 ব্যাংক ও 1 আর্থিক প্রতিষ্ঠান — অফিসার (জেনারেল) (10ম গ্রেড) (16.05.2026), প্রশ্ন 68",
+    "question": "Find the area of an isosceles triangle if its perimeter is equal to 28 cm and the ratio of the lateral side to the base is 2 : 3.",
+    "options": {
+     "ক": "16 cm",
+     "খ": "20 cm",
+     "গ": "18 cm",
+     "ঘ": "30 cm"
+    },
+    "answer": "গ) 18 cm"
+   },
+   "solution": "Let base of an isosceles triangle = x cm 5 Equal sides = x cm [Given] 6 According to the question, 5 5 x + 6 x + 6 x = 32 16x ⇒ 6 = 32 ⇒ x = 12 cm ∴ Base = 12 cm Equal sides = 10 cm Now, area of triangle = -s(s − a)(s − b)(s − c) We have, s = 16 cm a = 12 cm b = c = 10 cm ⇒ Area = -16(16 − 12)(16 − 10)(16 − 10) = √16 × 4 × 6 × 6 = 4 × 2 × 6 = 48 cm2"
+  },
+  {
+   "n": 66,
+   "question": "If the length of a rectangle is increased by 40%, and the breadth is decreased by 20%, then the area of the rectangle increases by x%. (SSC CGL 2017)",
+   "options": {
+    "a": "16",
+    "b": "20",
+    "c": "8",
+    "d": "12"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": {
+    "exam": "বাংলাদেশ ব্যাংক — Officer (General) (27.12.2019), প্রশ্ন 41; বাংলাদেশ ব্যাংক — Officer (General) (27.04.2018), প্রশ্ন 35; অগ্রণী ব্যাংক — Officer Cash (15.12.2017), প্রশ্ন 40",
+    "question": "If the length of a rectangle is increased by 20% and width is decreased by 20%, what is the change in area of the rectangle?",
+    "options": {
+     "ক": "unchanged",
+     "খ": "decreased by 4%",
+     "গ": "increases by 4%",
+     "ঘ": "increases by 5%"
+    },
+    "answer": "খ) decreased by 4%"
+   },
+   "solution": null
+  },
+  {
+   "n": 67,
+   "question": "A piece of wire when bent to form a circle will have a radius of 84 cm. If the wire is bent to form a square, the length of a side of the square is [DMRC—Custo. Relationship Assis. (CRA) Exam, 2016]",
+   "options": {
+    "a": "216 cm",
+    "b": "133 cm",
+    "c": "132 cm",
+    "d": "168 cm"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 7 ব্যাংক ও 1 আর্থিক প্রতিষ্ঠান — Senior officer (27.11.2021), প্রশ্ন 54",
+    "question": "When bent in the form of a circle a wire has a radius of 28 cm. If it is bent in the form of a square, what will be its area in cm2 ?",
+    "options": {
+     "ক": "7,744",
+     "খ": "7,759",
+     "গ": "1,456",
+     "ঘ": "None of these"
+    },
+    "answer": "ক) 7,744"
+   },
+   "solution": "Given radius of the circle = 84 cm Length of the piece of wire = Circumference of circle 22 = 2πr = 2 × × 84 = 528 cm. 7 Length of each side of square = a ∴ Perimeter of square = 4a = 528 cm 528 ∴ Side of square = = 132 cm"
+  }
+ ]
+}

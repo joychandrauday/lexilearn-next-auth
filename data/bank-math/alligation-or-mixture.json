@@ -1,0 +1,360 @@
+{
+ "slug": "alligation-or-mixture",
+ "titleEn": "Alligation or Mixture",
+ "titleBn": "মিশ্রণ (Alligation)",
+ "desc": "দুই দামের জিনিস মেশালে অনুপাত বের করার নিয়ম",
+ "questions": [
+  {
+   "n": 1,
+   "question": "In what ratio must rice at Tk 9.30 per kg be mixed with rice at Tk 10.80 per kg so that the mixture be worth Tk 10 per kg ?",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": "By the rule of alligation, we have : ∴ Required ratio = 80 : 70 = 8 : 7."
+  },
+  {
+   "n": 2,
+   "question": "How much water must be added to 60 litres of milk at 1 2 litres for Tk 20 so as to have a 2 mixture worth Tk 10 3 a litre ?",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 3,
+   "question": "In what ratio must water be mixed with milk to gain 20% by selling the mixture at cost price ?",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 4,
+   "question": "How many kgs. of wheat costing Tk 8 per kg must be mixed with 36 kg of rice costing Tk 5.40 per kg so that 20% gain may be obtained by selling the mixture at Tk 7.20 per kg ?",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 5,
+   "question": "The milk and water in two vessels A and B are in the ratio 4 : 3 and 2 : 3 respectively. In what ratio, the liquids in both the vessels be mixed to obtain a new mixture in vessel C containing half milk and half water ?",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": "Let the C.P. of milk be Tk 1 per litre. 4 2 Milk in 1 litre mixture of A = 7 litre; Milk in 1 litre mixture of B = 5 litre; 1 Milk in 1 litre mixture of C = litre. 2 4 2 ∴ C.P. of 1 litre mixture in A = Tk ; C.P. of 1 litre mixture in B = Tk . 7 5 1 Mean price = Tk . 2 By the rule of alligation, we have : 1 1 ∴ Required ratio = 10 : 14 = 7 : 5."
+  },
+  {
+   "n": 6,
+   "question": "In what ratio must a grocer mix two varieties of pulses costing Tk 15 and Tk 20 per kg respectively so as to get a mixture worth Tk 16.50 per kg ? (R.R.B., 2008)",
+   "options": {
+    "a": "3 :",
+    "b": "5 :",
+    "c": "7 :",
+    "d": "7 :"
+   },
+   "answer": "c",
+   "exam": "সমন্বিত 5 ব্যাংক — Officer (cash) (29.03.2019)",
+   "variant": null,
+   "solution": "By the rule of alligation : ∴ Required ratio = 3.50 : 1.50 = 35 : 15 = 7 : 3."
+  },
+  {
+   "n": 7,
+   "question": "In what ratio must tea at Tk 62 per kg be mixed with tea at Tk 72 per kg so that the mixture must be worth Tk 64.50 per kg ?",
+   "options": {
+    "a": "3 :",
+    "b": "3 :",
+    "c": "4 :",
+    "d": "5 :"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": null,
+   "solution": "By the rule of alligation : ∴ Required ratio = 750 : 250 = 3 : 1."
+  },
+  {
+   "n": 8,
+   "question": "In what ratio must a grocer mix two varieties of tea worth Tk 60 a kg and Tk 65 a kg so that by selling the mixture at Tk 68.20 a kg he may gain 10%?",
+   "options": {
+    "a": "3 :",
+    "b": "3 :",
+    "c": "3 :",
+    "d": "4 :"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 9,
+   "question": "How many kilograms of sugar costing Tk 9 per kg must be mixed with 27 kg of sugar costing Tk 7 per kg so that there may be a gain of 10% by selling the mixture at Tk 9.24 per kg?",
+   "options": {
+    "a": "36 kg",
+    "b": "42 kg",
+    "c": "54 kg",
+    "d": "63 kg"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": {
+    "exam": "বাংলাদেশ ব্যাংক — সহকারী পরিচালক (17.07.2026), প্রশ্ন 45",
+    "question": "What should be the ratio of sugar in a mixture costing BDT 50 per kg and BDT 55 per kg, such that there will be 10% profit if the mixture is sold for BDT 60 per kg?",
+    "options": {
+     "ক": "10 :",
+     "খ": "10 :",
+     "গ": "1 :",
+     "ঘ": "6 :"
+    },
+    "answer": "গ) 1 : 10"
+   },
+   "solution": null
+  },
+  {
+   "n": 10,
+   "question": "Two vessels A and B contain spirit and water mixed in the ratio 5 : 2 and 7 : 6 respectively. Find the ratio in which these mixtures be mixed to obtain a new mixture in vessel C containing spirit and water in the ratio 8 : 5 ?",
+   "options": {
+    "a": "4 :",
+    "b": "3 :",
+    "c": "5 :",
+    "d": "7 :"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": null,
+   "solution": "Let the C.P. of spirit be Tk 1 per litre. 5 Spirit in 1 litre mix. of A = 7 litre; 5 C.P. of 1 litre mix. in A = Tk . 7 7 Spirit in 1 litre mix. of B = 13 litre; 7 C.P. of 1 litre mix. in B = Tk 13 . 8 Spirit in 1 litre mix. of C = litre; 13 8 Mean price = Tk 13 . By the rule of alligation, we have: 1 9 ∴ Required ratio = 13 : 91 = 7 : 9."
+  },
+  {
+   "n": 11,
+   "question": "Two vessels A and B contain milk and water mixed in the ratio 8 : 5 and 5 : 2 respectively. The 3 ratio in which these two mixtures be mixed to get a new mixture containing 69 13 % milk, is",
+   "options": {
+    "a": "2 :",
+    "b": "3 :",
+    "c": "5 :",
+    "d": "5 :"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 12,
+   "question": "A milk vendor has 2 cans of milk. The first contains 25% water and the rest milk. The second contains 50% water. How much milk should he mix from each of the containers so as to get 12 litres of milk such that the ratio of water to milk is 3 : 5 ?",
+   "options": {
+    "a": "4 litres, 8 litres",
+    "b": "6 litres, 6 litres",
+    "c": "5 litres, 7 litres",
+    "d": "7 litres, 5 litres"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 13,
+   "question": "One quality of wheat at Tk 9.30 per kg is mixed with another quality at a certain rate in the ratio 8 : 7. If the mixture so formed be worth Tk 10 per kg, what is the rate per kg of the second quality of wheat ?",
+   "options": {
+    "a": "Tk 10.30",
+    "b": "Tk 10.60",
+    "c": "Tk 10.80",
+    "d": "Tk"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": null,
+   "solution": "Let the rate of the second quality be Tk x per kg. By the rule of alligation, we have : 100x−1000 8 ∴ 70 = 7 ⇒ 700x − 7000 = 560 ⇒ 700x = 7560 ⇒ x = Tk 10.80."
+  },
+  {
+   "n": 14,
+   "question": "A can contains a mixture of two liquids A and B in the ratio 7 : 5. When 9 litres of mixture are drawn off and the can is filled with B, the ratio of A and B becomes 7 : 9. How many litres of liquid A was contained by the can initially?",
+   "options": {
+    "a": "10",
+    "b": "20",
+    "c": "21",
+    "d": "25"
+   },
+   "answer": "c",
+   "exam": "উত্তরা ব্যাংক — Probationary Officer (09.11.2024)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 15,
+   "question": "35 kg of type A sandal powder, which costs Tk 614 per kg, was mixed with a certain amount of type B sandal powder, which costs Tk 695 per kg. Then the mixture was sold at the rate of Tk 767 per kg and 18% profit was earned. What was the amount (in kg) of type B sandal powder in the mixture? [IBPS—Bank Spl. Officer (IT) Exam, 2015]",
+   "options": {
+    "a": "24",
+    "b": "28",
+    "c": "32",
+    "d": "36"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": null,
+   "solution": "Sale price 767 Cost price of mixture = (100+gain%) × 100 = 118 × 100 = Tk 650 By using alligation method: Ratio = 5 : 4 ∴ Quantity of A type of sandal is 35 kg ∴ 5x = 35 kg ∴ x = 7 kg Thus B type sandal = 7 × 4 = 28 kg"
+  },
+  {
+   "n": 16,
+   "question": "How many litres of water should be added to a 30 litre mixture of milk and water containing milk and water in the ratio of 7 : 3 such that the resultant mixture has 40% water in it? [SSC— Junior Associates (Pre.) Exam, 2016]",
+   "options": {
+    "a": "5",
+    "b": "2",
+    "c": "3",
+    "d": "8"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": null,
+   "solution": "Total quantity of mixture = 30 litres 7 Quantity Milk in the mixture = 7+3 × 30 litre = 21 litres 3 and quantity water in the mixture = 7+3 × 30 litre = 9 litres Let water to be mixed 'a' litre 40 Then (30 + a) × 100 = 9 + a or 120 + 4a = 90 + 10a or 120 − 90 = 10a − 4a 30 = 6a ⇒a=5 Hence, 5 litres water mixed in the mixture চাকিরর পরীক্ষায় আসা অন.ান. প্রশ্ন"
+  },
+  {
+   "n": 17,
+   "question": "A dishonest milkman professes to sell his milk at cost price but he mixes it with water and thereby gains 25%. The percentage of water in the mixture is",
+   "options": {
+    "a": "4%",
+    "b": "6 4 %",
+    "c": "20%",
+    "d": "25%"
+   },
+   "answer": "c",
+   "exam": "জনতা ব্যাংক — Assistant Executive Officer (AEO) (29.11.2019)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 18,
+   "question": "Tea worth Tk 126 per kg and Tk 135 per kg are mixed with a third variety in the ratio 1 : 1 : 2. If the mixture is worth Tk 153 per kg, the price of the third variety per kg will be :",
+   "options": {
+    "a": "Tk 169.50",
+    "b": "Tk",
+    "c": "Tk 175.50",
+    "d": "Tk"
+   },
+   "answer": "c",
+   "exam": "উত্তরা ব্যাংক — Probationary Officer (09.11.2024)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 19,
+   "question": "A merchant has 1000 kg of sugar, part of which he sells at 8% profit and the rest at 18% profit. He gains 14% on the whole. The quantity sold at 18% profit is",
+   "options": {
+    "a": "400 kg",
+    "b": "560 kg",
+    "c": "600 kg",
+    "d": "640 kg"
+   },
+   "answer": "c",
+   "exam": "প্রিমিয়ার ব্যাংক — Management Trainee Officer (18.11.2023); সমন্বিত 9 ব্যাংক ও 1 আর্থিক প্রতিষ্ঠান — অফিসার (জেনারেল) (10.03.2023); বাংলাদেশ ব্যাংক — Assistant Director (General) (28.10.2022); বাংলাদেশ হাউস বিল্ডিং ফাইন্যান্স কর্পোরেশন — Officer (10.11.2017)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 20,
+   "question": "A vessel is filled with liquid, 3 parts of which are water and 5 parts syrup. How much of the mixture must be drawn off and replaced with water so that the mixture may be half water and half syrup ? 1 1 1",
+   "options": {
+    "a": "",
+    "b": "",
+    "c": "",
+    "d": "3 4 5"
+   },
+   "answer": "c",
+   "exam": "প্রবাসী কল্যাণ ব্যাংক — Executive Officer (18.10.2019)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 21,
+   "question": "A container contains 40 litres of milk. From this container 4 litres of milk was taken out and replaced by water. This process was repeated further two times. How much milk is now contained by the container ?",
+   "options": {
+    "a": "26.34 litres",
+    "b": "27.36 litres",
+    "c": "28 litres",
+    "d": "29.16 litres"
+   },
+   "answer": "d",
+   "exam": "রূপালী ব্যাংক — Senior Officer (15.11.2019)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 22,
+   "question": "In what ratio sugar at Tk 30 per kg should be mixed with sugar at Tk 45 per kg so that on selling the mixture at Tk 42 per kg there is a profit of 20%? (SSC CGL Tier–I CBE Exam, 2017)",
+   "options": {
+    "a": "2 :",
+    "b": "2 :",
+    "c": "5 :",
+    "d": "3 :"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": {
+    "exam": "বাংলাদেশ ব্যাংক — সহকারী পরিচালক (17.07.2026), প্রশ্ন 45",
+    "question": "What should be the ratio of sugar in a mixture costing BDT 50 per kg and BDT 55 per kg, such that there will be 10% profit if the mixture is sold for BDT 60 per kg?",
+    "options": {
+     "ক": "10 :",
+     "খ": "10 :",
+     "গ": "1 :",
+     "ঘ": "6 :"
+    },
+    "answer": "গ) 1 : 10"
+   },
+   "solution": "42 Costing of mixture = = Tk 35 per kg 1.2 =2:1"
+  },
+  {
+   "n": 23,
+   "question": "In a mixture of 156 litres, the ratio of milk and water is 7: 6. How much water should be added to make the ratio 14: 13? RBI Assistant Prelims 26/03/2022 (Shift–1)",
+   "options": {
+    "a": "5 liters",
+    "b": "16 litres",
+    "c": "60 litres",
+    "d": "6 litres",
+    "e": "4 litres"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": {
+    "exam": "জনতা ব্যাংক — অফিসার (রুরাল ক্রেডিট)/আরসি) (28.06.2024), প্রশ্ন 69",
+    "question": "In a mixture of 45 liters, the ratio of milk and water is 4 : 1. How much water must be added to make the mixture ratio 3 : 2?",
+    "options": {
+     "ক": "14 liters",
+     "খ": "12 liters",
+     "গ": "10 liters",
+     "ঘ": "8 liters"
+    },
+    "answer": "গ) 10 liters"
+   },
+   "solution": "Let the water to be added = a litres. Initially, 7 quantity of milk = 13 × 156 = 84 litres 6 quantity of water = 13 × 156 = 72 litres Now, according to the question, 84 14 = 72&a 13 ⇒ 6 × 13 = 72 + a ⇒a=6"
+  },
+  {
+   "n": 24,
+   "question": "The ratios of copper to zinc in alloys A and B are 3 : 4 and 5 : 9 respectively. A and B are taken in the ratio 2 : 3 and melted to form a new alloy C. What is the ratio of copper to zinc in C? (SSC CGL Tier–II CBE Exam, 2019)",
+   "options": {
+    "a": "8 :",
+    "b": "3 :",
+    "c": "9 :",
+    "d": "27 :"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 4 ব্যাংক — Officer General (24.05.2019), প্রশ্ন 55; সমন্বিত 5 ব্যাংক — Officer Cash (29.03.2019), প্রশ্ন 38",
+    "question": "1 1 If 2 kg of metal, of which is zinc and the rest is copper, be mixed with 3 kg of metal, of which is 3 4 zinc and the rest is copper, then what will be the ratio of zinc to copper in the mixture?",
+    "options": {
+     "ক": "17 :",
+     "খ": "13 :",
+     "গ": "19 :",
+     "ঘ": "15 :"
+    },
+    "answer": "ক) 17 : 43"
+   },
+   "solution": null
+  }
+ ]
+}

@@ -1,0 +1,1092 @@
+{
+ "slug": "time-and-work",
+ "titleEn": "Time and Work",
+ "titleBn": "সময় ও কাজ",
+ "desc": "একদিনের কাজ, যৌথ কাজ ও পাইপের হিসাব",
+ "questions": [
+  {
+   "n": 1,
+   "question": "If Roger can do a piece of work in 8 days and Antony can complete the same work in 5 days, in how many days will both of them together complete it? (L.I.C. 2018)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 2,
+   "question": "A and B together can complete a piece of work in 15 days and B alone in 20 days. In how many days can A alone complete the work? (S.S.C. 2010)",
+   "options": {},
+   "answer": null,
+   "exam": "সমন্বিত 5 ব্যাংক — Officer Cash (06.11.2021)",
+   "variant": {
+    "exam": "প্রিমিয়ার ব্যাংক — Trainee Junior Officer (General) (24.01.2020), প্রশ্ন 23; জনতা ব্যাংক — AE (Teller) (20.12.2019), প্রশ্ন 34",
+    "question": "A and B can together complete a piece of work in 4 days. If A alone can complete the same work in 12 days, in how many days can B alone complete that work?",
+    "options": {
+     "ক": "5 days",
+     "খ": "6 days",
+     "গ": "7 days",
+     "ঘ": "8 days"
+    },
+    "answer": "খ) 6 days"
+   },
+   "solution": null
+  },
+  {
+   "n": 3,
+   "question": "A alone can complete a piece of work of Tk 300 in 6 days; but by engaging an assistant, the work is completed in 4 days. Find the share to be received by the assistant. (Section Officer's)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 4,
+   "question": "A can do a work in 4 days, B in 5 days and C in 10 days. Find the time taken by A, B and C to do the work together. (P.C.S.)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 5,
+   "question": "A and B undertake to do a piece of work for Tk 600. A alone can do it in 6 days while B alone can do it in 8 days. With the help of C, they finish it in 3 days. Find the share of each.",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 6,
+   "question": "A can do a piece of work in 7 days of 9 hours each and B can do it in 6 days of 7 hours each. 2 How long will they take to do it, working together 8 5 hours a day?",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 8 ব্যাংক — Senior Officer (10.05.2019), প্রশ্ন 37",
+    "question": "While working 7 hour a day, A alone can complete a piece of work in 6 days and B alone in 8 days . In what time would they complete it together, 8 hour a day?",
+    "options": {
+     "ক": "5 days",
+     "খ": "3 days",
+     "গ": "4 days",
+     "ঘ": "3.6 days"
+    },
+    "answer": "খ) 3 days"
+   },
+   "solution": null
+  },
+  {
+   "n": 7,
+   "question": "Rahul takes twice as much time as Manick and thrice as much time as Sachin to complete a job. If working together, they can complete the job in 4 days, find the time taken by each of them separately to complete the work. (I.I.F.T., 2005)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": {
+    "exam": "পূবালী ব্যাংক — Senior Officer (30.09.2023), প্রশ্ন 100; প্রবাসী কল্যাণ ব্যাংক — Executive Officer (General) (01.11.2019), প্রশ্ন 34; বাংলাদেশ হাউস বিল্ডিং ফাইন$ান্স কর্পোরেশন — Officer (10.11.2017), প্রশ্ন 58 বাংলাদেশ ব্যাংক — Officer Cash (08.04.2016), প্রশ্ন 57",
+    "question": "A takes twice as much time as B or thrice as much time as C to finish a piece of work. Working together, they can finish the work in 2 days. B can do the work alone in:",
+    "options": {
+     "ক": "4 days",
+     "খ": "6 days",
+     "গ": "8 days",
+     "ঘ": "12 days"
+    },
+    "answer": "খ) 6 days"
+   },
+   "solution": null
+  },
+  {
+   "n": 8,
+   "question": "A and B can do a piece of work in 9 days; B and C can do it in 12 days; A and C can do it in 18 days. In how many days will A, B and C finish it, working together and separately? (S.S.C. 2017)",
+   "options": {},
+   "answer": null,
+   "exam": "অগ্রণী ব্যাংক — Senior Officer (09.06.2017)",
+   "variant": {
+    "exam": "সমন্বিত 5 ব্যাংক — Officer Cash (06.11.2021), প্রশ্ন 58; সমন্বিত 5 ব্যাংক — Officer (cash) (29.03.2019), প্রশ্ন 48",
+    "question": "If A and B together can complete a work in 18 days. A and C together in 12 days and B and C together in 9 days, then B alone can do the work in :",
+    "options": {
+     "ক": "18 days",
+     "খ": "24 days",
+     "গ": "30 days",
+     "ঘ": "40 days"
+    },
+    "answer": "খ) 24 days"
+   },
+   "solution": null
+  },
+  {
+   "n": 9,
+   "question": "A is twice as good a workman as B and together they finish a piece of work in 18 days. In how many days will A alone finish the work?",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": {
+    "exam": "জনতা ব্যাংক — অফিসার (রুরাল ক্রেডিট)/আরসি) (28.06.2024), প্রশ্ন 65",
+    "question": "A is twice as good a workman as B and together they finish a piece of work in 1 day. A alone can finish the work in -",
+    "options": {
+     "ক": "28 days",
+     "খ": "24 days",
+     "গ": "25 days",
+     "ঘ": "21 days"
+    },
+    "answer": "প্রশ্নিট বািতল করা হেয়েছ"
+   },
+   "solution": null
+  },
+  {
+   "n": 10,
+   "question": "A can do a certain job in 12 days. B is 60% more efficient than A. How many days does B alone take to do the same job?",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": "Ratio of times taken by A and B = 160 : 100 = 8 : 5. Suppose B alone takes x days to do the job. Then, 8 : 5 :: 12 : x ⇒ 8x = 5 × 12 1 ⇒x=7 days."
+  },
+  {
+   "n": 11,
+   "question": "A can do a piece of work in 80 days. He works at it for 10 days and then B alone finishes the remaining work in 42 days. In how much time will A and B, working together, finish the work?",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 12,
+   "question": "A can do a piece of work in 10 days and B in 20 days. They work together but 2 days before the completion of the work, A leaves. In how many days was the work completed? (S.S.C., 2008)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": {
+    "exam": "জনতা ব্যাংক — Assistant Executive Officer (04.08.2017), প্রশ্ন 38",
+    "question": "A can complete a project in 20 days and B can complete the same project in 30 days. A and B start working on the project together and A quits 10 days before the project is expected to be completed. How many days in total will the project take to complete?",
+    "options": {
+     "ক": "16 days",
+     "খ": "18 days",
+     "গ": "23 days",
+     "ঘ": "27 days"
+    },
+    "answer": "খ) 18 days"
+   },
+   "solution": null
+  },
+  {
+   "n": 13,
+   "question": "A can complete a work in 10 days, B in 12 days and C in 15 days. All of them began the work together, but A had to leave the work after 2 days of the start and B, 3 days before the completion of the work. How long did the work last? (S.S.C. 2015)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 14,
+   "question": "A and B can do a piece of work in 45 and 40 days respectively. They began the work together but A leaves after some days and B finished the remaining work in 23 days. After how many days did A leave? (M.B.A. 2019)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 15,
+   "question": "A and B working separately can do a piece of work in 9 and 12 days respectively. If they work for a day alternately, A beginning, in how many days, the work will be completed?",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 16,
+   "question": "A can do a piece of work in 120 days and B can do it in 150 days. They work together for 20 days. Then, B leaves and A alone continues the work. 12 days after that C joins A and the work is completed in 48 days more. In how many days can C do it, if he works alone?",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 17,
+   "question": "45 men can complete a work in 16 days. Six days after they started working, 30 more men joined them. How many days will they now take to complete the remaining work?",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 18,
+   "question": "9 children can complete a piece of work in 360 days. 18 men can complete the same piece of work in 72 days and 12 women can complete it in 162 days. In how many days can 4 men, 12 women and 10 children together complete the piece of work? (Bank. P.O. 2016)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 19,
+   "question": "2 men and 3 boys can do a piece of work in 10 days while 3 men and 2 boys can do the same work in 8 days. In how many days can 2 men and 1 boy do the work?",
+   "options": {},
+   "answer": null,
+   "exam": "প্রবাসী কল্যাণ ব্যাংক — Executive Officer (General) (01.11.2019)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 20,
+   "question": "A can finish a work in 18 days and B can do the same work in half the time taken by A. Then, working together, what part of the same work they can finish in a day? (S.S.C., 2002) 1 1 2",
+   "options": {
+    "a": "",
+    "b": "",
+    "c": "",
+    "d": "6 9 5"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 21,
+   "question": "A tyre has two punctures. The first puncture alone would have made the tyre flat in 9 minutes and the second alone would have done it in 6 minutes. If air leaks out at a constant rate, how long does it take both the punctures together to make it flat? 1 1 3",
+   "options": {
+    "a": "1 2 minutes",
+    "b": "3 2 minutes",
+    "c": "3 5 minutes",
+    "d": "4 4 minutes"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 22,
+   "question": "A can knit a pair of socks in 3 days. B can knit the same pair in 9 days. If they are knitting together, then in how many days will they knit two pairs of socks? (R.R.B., 2004)",
+   "options": {
+    "a": "3 days",
+    "b": "4 days",
+    "c": "4 2 days",
+    "d": "5 days"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 23,
+   "question": "A can do a piece of work in 8 days and B can do the same piece of work in 12 days. A and B together complete the same piece of work and get Tk 200 as the combined wages. B's share of the wages will be",
+   "options": {
+    "a": "Tk",
+    "b": "Tk",
+    "c": "Tk",
+    "d": "Tk"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 24,
+   "question": "A can lay railway track between two given stations in 16 days and B can do the same job in 12 days. With the help of C, they did the job in 4 days only. Then, C alone can do the job in : (S.S.C., 2003) 1 2",
+   "options": {
+    "a": "9 5 days",
+    "b": "9 5 days",
+    "c": "9 5 days",
+    "d": "10 days"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": {
+    "exam": "জনতা ব্যাংক — Officer (Cash) (31.10.2020), প্রশ্ন 45",
+    "question": "Mr. Ronaldo can finish a Task in 20 days and Mr. Messi can do in 30 days. With help of Mr. Salah, they did the job in 10 days only. Then how many days are necessary to complete the task by Mr. Salah?",
+    "options": {
+     "ক": "80 days",
+     "খ": "60 days",
+     "গ": "50 days",
+     "ঘ": "70 days"
+    },
+    "answer": "খ) 60 days"
+   },
+   "solution": null
+  },
+  {
+   "n": 25,
+   "question": "Rosa can eat 32 rosogollas in one hour. Her sister Lila needs three hours to eat the same number. How much time will they take to eat 32 rosogollas together? (R.R.B., 2015)",
+   "options": {
+    "a": "45 minutes",
+    "b": "75 minutes",
+    "c": "90 minutes",
+    "d": "None of these"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 26,
+   "question": "A and B can do a work in 8 days, B and C can do the same work in 12 days. A, B and C together can finish it in 6 days. A and C together will do it in (S.S.C., 2006)",
+   "options": {
+    "a": "4 days",
+    "b": "6 days",
+    "c": "8 days",
+    "d": "12 days"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 27,
+   "question": "A and B can do a piece of work in 5 days; B and C can do it in 7 days; A and C can do it in 4 days. Who among these will take the least time if put to do it alone?",
+   "options": {
+    "a": "A",
+    "b": "B",
+    "c": "C",
+    "d": "Data inadequate"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 28,
+   "question": "A and B can do a piece of work in 12 days, B and C in 8 days and C and A in 6 days. How long would B take to do the same work alone? (S.S.C., 2017)",
+   "options": {
+    "a": "24 days",
+    "b": "32 days",
+    "c": "40 days",
+    "d": "48 days"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 5 ব্যাংক — Officer Cash (06.11.2021), প্রশ্ন 58; সমন্বিত 5 ব্যাংক — Officer (cash) (29.03.2019), প্রশ্ন 48",
+    "question": "If A and B together can complete a work in 18 days. A and C together in 12 days and B and C together in 9 days, then B alone can do the work in :",
+    "options": {
+     "ক": "6",
+     "খ": "8",
+     "গ": "7",
+     "ঘ": "10"
+    },
+    "answer": "খ) 8"
+   },
+   "solution": "1 (A + B)'s 1 day's work = ; 12 1 (B + C)'s 1 day's work = ; 8 1 (A + C)'s 1 day's work = . 6 1 1 1 1 [(A + B)'s 1 day's work + (B + C)'s 1 day's work] – (A + C)'s 1 day's work = + − = . 12 8 6 24 1 ⇒ 2 (B's 1 day's work) = 24 1 ⇒ B's 1 day's work = . 48 Hence, B alone can do the work in 48 days."
+  },
+  {
+   "n": 29,
+   "question": "David and Michael together can finish a job in 4 days 19 hrs 12 min. If David works at two- thirds Michael's speed, how long does it take Michael alone to finish the same job?",
+   "options": {
+    "a": "8 days",
+    "b": "12 days",
+    "c": "15 days",
+    "d": "None of these"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 30,
+   "question": "A and B can do a job together in 7 days. A is 1 4 times as efficient as B. The same job can be done by A alone in : (S.S.C., 2003) 1 1",
+   "options": {
+    "a": "9 3 days",
+    "b": "11 days",
+    "c": "12 4 days",
+    "d": "16 3 days"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 31,
+   "question": "A, B and C can separately do a work in 12, 15 and 20 days respectively. They started to work together but C left after 2 days. The remaining work will be finished in (R.R.B., 2016)",
+   "options": {
+    "a": "4 days",
+    "b": "5 days",
+    "c": "6 days",
+    "d": "15 days"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 32,
+   "question": "A can complete a piece of work in 18 days, B in 20 days and C in 30 days. B and C together start the work and are forced to leave after 2 days. The time taken by A alone to complete the remaining work is (S.S.C., 2010)",
+   "options": {
+    "a": "10 days",
+    "b": "12 days",
+    "c": "15 days",
+    "d": "16 days"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 33,
+   "question": "A can complete a piece of work in 10 days, B in 15 days and C in 20 days. A and C worked together for 2 days and then A was replaced by B. In how many days, altogether, was the work completed? (C.P.O., 2017)",
+   "options": {
+    "a": "6",
+    "b": "8",
+    "c": "10",
+    "d": "12"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 34,
+   "question": "A, B and C together can complete a piece of work in 10 days. All the three started working at it together and after 4 days A left. Then B and C together completed the work in 10 more days. A alone could complete the work in :",
+   "options": {
+    "a": "15 days",
+    "b": "16 days",
+    "c": "25 days",
+    "d": "50 days"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 35,
+   "question": "A and B together can do a piece of work in 12 days, which B and C together can do in 16 days. After A has been working at it for 5 days and B for 7 days, C finishes it in 13 days. In how many days C alone will do the work?",
+   "options": {
+    "a": "16",
+    "b": "24",
+    "c": "36",
+    "d": "48"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 36,
+   "question": "A, B and C together earn Tk 300 per day, while A and C together earn Tk 188 and B and C together earn Tk 152. The daily earning of C is :",
+   "options": {
+    "a": "Tk",
+    "b": "Tk",
+    "c": "Tk",
+    "d": "Tk"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": null,
+   "solution": "B's daily earning = Tk (300 – 188) = Tk 112. A's daily earning = Tk (300 – 152) = Tk 148. C's daily earning = Tk [300 – (112 + 148)] = Tk 40."
+  },
+  {
+   "n": 37,
+   "question": "A can do a piece of work in 10 days; B in 15 days. They work for 5 days. The rest of the work was finished by C in 2 days. If they get Tk 1500 for the whole work, the daily wages of B and C are (M.A.T., 2005)",
+   "options": {
+    "a": "Tk",
+    "b": "Tk",
+    "c": "Tk",
+    "d": "Tk"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 38,
+   "question": "A, B and C can do a piece of work in 36, 54 and 72 days respectively. They started the work but A left 8 days before the completion of the work while B left 12 days before the completion. The number of days for which C worked is",
+   "options": {
+    "a": "4",
+    "b": "8",
+    "c": "12",
+    "d": "24"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": null,
+   "solution": "Let the work be completed in x days. Then, A worked for (x − 8) days, B for (x − 12) days and C for x days. x−8 x−12 x ∴ 36 + 54 + 72 = 1 ⇒ 6(x − 8) + 4(x − 12) + 3x = 216 ⇒ 13x = 312 ⇒ x = 24. Hence, C worked for 24 days."
+  },
+  {
+   "n": 39,
+   "question": "Seven men can complete a work in 12 days. They started the work and after 5 days, two men left. In how many days will the work be completed by the remaining men?",
+   "options": {
+    "a": "5",
+    "b": "6",
+    "c": "7",
+    "d": "8",
+    "e": "None of these"
+   },
+   "answer": "e",
+   "exam": null,
+   "variant": null,
+   "solution": "Total work = (7 × 12) = 84 man-days. Work done in 5 days = (7 × 5) = 35 man-days. Remaining work = (84 − 35) = 49 man-days, done by 5 men. 49 4 ∴ Time taken = 5 = 9 5 days, which is none of the given options."
+  },
+  {
+   "n": 40,
+   "question": "If 3 men or 9 boys can finish a piece of work in 21 days, in how many days can 5 men and 6 boys together do the same piece of work? (Bank Recruitment, 2010)",
+   "options": {
+    "a": "8 days",
+    "b": "12 days",
+    "c": "14 days",
+    "d": "Cannot be determined",
+    "e": "None of these"
+   },
+   "answer": "e",
+   "exam": null,
+   "variant": {
+    "exam": "ওয়ান ব্যাংক — Special Cadre Officer (03.01.2025), প্রশ্ন 24",
+    "question": "If 5 men can do a piece of work in 6 days and 10 women can do it in 5 days. In how many days can 3 men and 5 women do the same piece of work?",
+    "options": {
+     "ক": "5 days",
+     "খ": "6 days",
+     "গ": "7 days",
+     "ঘ": "8 days"
+    },
+    "answer": "ক) 5 days"
+   },
+   "solution": "1 1 1 man's 1 day's work = = ; 21×3 63 1 1 1 boy's 1 day's work = = . 21×9 189 5 6 5 2 7 1 (5 men + 6 boys)'s 1 day's work = 63 + 189 = 63 + 63 = 63 = 9 . Hence, 5 men and 6 boys together can do the work in 9 days."
+  },
+  {
+   "n": 41,
+   "question": "8 men can complete a piece of work in 20 days. 8 women can complete the same work in 32 days. In how many days will 5 men and 8 women together complete the same work? (Bank P.O., 2010)",
+   "options": {
+    "a": "10 days",
+    "b": "12 days",
+    "c": "14 days",
+    "d": "16 days",
+    "e": "None of these"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": {
+    "exam": "ওয়ান ব্যাংক — Special Cadre Officer (03.01.2025), প্রশ্ন 24",
+    "question": "If 5 men can do a piece of work in 6 days and 10 women can do it in 5 days. In how many days can 3 men and 5 women do the same piece of work?",
+    "options": {
+     "ক": "5 days",
+     "খ": "6 days",
+     "গ": "7 days",
+     "ঘ": "8 days"
+    },
+    "answer": "ক) 5 days"
+   },
+   "solution": null
+  },
+  {
+   "n": 42,
+   "question": "18 men can complete a piece of work in 63 days. 9 women take 189 days to complete the same piece of work. How many days will 4 men, 9 women and 12 children together take to complete the piece of work if 7 children alone can complete the piece of work in 486 days? (I.R.M.A., 2017)",
+   "options": {
+    "a": "54",
+    "b": "63",
+    "c": "76",
+    "d": "81",
+    "e": "None of these"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 43,
+   "question": "12 men can complete a piece of work in 4 days, while 15 women can complete the same work in 4 days. 6 men start working on the job and after working for 2 days, all of them stopped working. How many women should be put on the job to complete the remaining work, if it is to be completed in 3 days?",
+   "options": {
+    "a": "15",
+    "b": "18",
+    "c": "22",
+    "d": "Data inadequate",
+    "e": "None of these"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 44,
+   "question": "If 12 men and 16 boys can do a piece of work in 5 days; 13 men and 24 boys can do it in 4 days, then the ratio of the daily work done by a man to that of a boy is",
+   "options": {
+    "a": "2 :",
+    "b": "3 :",
+    "c": "3 :",
+    "d": "5 :"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": null,
+   "solution": "Let 1 man's 1 day's work = x and 1 boy's 1 day's work = y. 1 1 Then, 12x + 16y = 5 and 13x + 24y = 4. Solving these two equations, we get : 1 1 x = 100 and y = 200. 1 1 ∴ Required ratio = x : y = : = 2 : 1. 100 200 চাকিরর পরীক্ষায় আসা অন.ান. প্রশ্ন"
+  },
+  {
+   "n": 45,
+   "question": "A is 30% more efficient than B. How much time will they, working together, take to complete a job which A alone could have done in 23 days?",
+   "options": {
+    "a": "11 days",
+    "b": "13 days",
+    "c": "20 17 days",
+    "d": "None of these"
+   },
+   "answer": "b",
+   "exam": "পূবালী ব্যাংক — Probationary Officer (30.09.2023); সমন্বিত 4 ব্যাংক — Officer General (24.05.2019)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 46,
+   "question": "A can complete a certain work in 4 minutes, B in 5 minutes, C in 6 minutes, D in 10 minutes and E in 12 minutes. The average number of units of work completed by them per minute will be (P.C.S., 2019)",
+   "options": {
+    "a": "0.16",
+    "b": "0.40",
+    "c": "0.80",
+    "d": "None of these"
+   },
+   "answer": "a",
+   "exam": "পূবালী ব্যাংক — Asst.Trainee Junior Officer (15.02.2019)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 47,
+   "question": "4 men and 6 women can complete a work in 8 days, while 3 men and 7 women can complete it in 10 days. In how many days will 10 women complete it?",
+   "options": {
+    "a": "35",
+    "b": "40",
+    "c": "45",
+    "d": "50"
+   },
+   "answer": "b",
+   "exam": "বেসিক ব্যাংক — Assistant Manager (26.01.2018)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 48,
+   "question": "A is 50% as efficient as B. C does half of the work done by A and B together. If C alone does the work in 40 days, then A, B and C together can do the work in:",
+   "options": {
+    "a": "13 3 days",
+    "b": "15 days",
+    "c": "20 days",
+    "d": "30 days"
+   },
+   "answer": "a",
+   "exam": "সমন্বিত 5 ব্যাংক — Officer Cash (29.03.2019)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 49,
+   "question": "A can complete a project in 20 days and B can complete the same project in 30 days. If A and B start working on the project together and A quits 10 days before the project is completed, in how many days will the project be completed? [IBPS Grade B Exam 2017]",
+   "options": {
+    "a": "18 days",
+    "b": "27 days",
+    "c": "26.67 days",
+    "d": "16 days",
+    "e": "12 days"
+   },
+   "answer": "a",
+   "exam": "জনতা ব্যাংক — Assistant Executive Officer (04.08.2017)",
+   "variant": null,
+   "solution": "1 The work efficiency of A = 20 1 The work efficiency of B = 30 Let the project will be completed in x days. According to the question, x(10 x + =1 20 30 ⇒ 5x − 30 = 60 ⇒ x = 18 days ∴ The project will be completed in 18 days."
+  },
+  {
+   "n": 50,
+   "question": "If 6 men and 8 boys can do a piece of work in 10 days while 26 men and 48 boys can do the same in 2 days, the time taken by 15 men and 20 boys in doing the same type of work will be",
+   "options": {
+    "a": "4 days",
+    "b": "5 days",
+    "c": "6 days",
+    "d": "7 days"
+   },
+   "answer": "a",
+   "exam": "সমন্বিত 2 ব্যাংক — Officer - IT /ICT (04.01.2019)",
+   "variant": null,
+   "solution": null
+  },
+  {
+   "n": 51,
+   "question": "X can do a piece of work in 24 days. When he had worked for 4 days, y joined him. If complete work was finished in 16 days, y can alone finish that work in [SSC—CHSL (10+2) Exam, 2015]",
+   "options": {
+    "a": "18 days",
+    "b": "27 days",
+    "c": "36 days",
+    "d": "42 days"
+   },
+   "answer": "c",
+   "exam": "উত্তরা ব্যাংক — Probationary Officer (09.11.2024)",
+   "variant": null,
+   "solution": "1 X's 1 day's work = 24 16 X's 16 days' work = 24 Let y alone complete the work in x days. 12 Y's 12 days' work = x According to the question, Complete work done by X and Y = 1 X's 16 days work + Y's 12 days work = 1 16 12 ⇒ 24 + x = 1 2 12 ⇒3+ x =1 12 2 1 ⇒ x =1−3=3 ⇒ x = 12 × 3 = 36 days"
+  },
+  {
+   "n": 52,
+   "question": "10 persons begin to work together on a job but after some days 4 persons leave. As a result, the job which could have been completed in 40 days is completed in 50 days. How many days after the commencement of the work did the 4 persons leave? (S.S.C. 2024)",
+   "options": {},
+   "answer": null,
+   "exam": null,
+   "variant": {
+    "exam": "ডাচ্-বাংলা ব্যাংক — Trainee Officer (11.11.2023), প্রশ্ন 18",
+    "question": "Twenty workers can finish a piece of work in 30 days. After how many days should 5 workers leave the job so that the work is completed in 35 days?",
+    "options": {
+     "ক": "5",
+     "খ": "10",
+     "গ": "15",
+     "ঘ": "20 ঙ) None"
+    },
+    "answer": "গ) 15"
+   },
+   "solution": "10 persons can complete the work in 40 days. 1 1 ∴ 1 person's 1 day's work = = . 40×10 400 Suppose 4 persons left after x days. 1 1 1 3 Then, × 10 × x + × 6 × (50 − x) = 1 ⇒ x+ (50 − x) = 1 400 400 40 200 1 3 3 1 1 ⇒ 40 x + 4 − 200 x = 1 ⇒ 100 x = 4 ⇒ x = 25. Hence, 4 persons left 25 days after the commencement of the work."
+  },
+  {
+   "n": 53,
+   "question": "A is twice as good a workman as B. If they work together, they can complete a job in 18 days. If A alone does the job, in how many days he will complete the job? (Hotel Management, 2010)",
+   "options": {
+    "a": "27 days",
+    "b": "36 days",
+    "c": "40 days",
+    "d": "54 days"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": {
+    "exam": "জনতা ব্যাংক — অফিসার (রুরাল ক্রেডিট)/আরসি) (28.06.2024), প্রশ্ন 65",
+    "question": "A is twice as good a workman as B and together they finish a piece of work in 1 day. A alone can finish the work in -",
+    "options": {
+     "ক": "28 days",
+     "খ": "24 days",
+     "গ": "25 days",
+     "ঘ": "21 days"
+    },
+    "answer": "প্রশ্নিট বািতল করা হেয়েছ"
+   },
+   "solution": null
+  },
+  {
+   "n": 54,
+   "question": "If 2 men or 6 women or 4 boys can finish a work in 99 days, how many days will one man, one woman and one boy together take to finish the same work? (Bank Recruitment, 2010)",
+   "options": {
+    "a": "44 days",
+    "b": "54 days",
+    "c": "64 days",
+    "d": "104 days",
+    "e": "None of these"
+   },
+   "answer": "e",
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 8 ব্যাংক — Senior Officer (10.05.2019), প্রশ্ন 39",
+    "question": "If 2 men or 3 women or 4 boys can do a piece of work in 52 days, then the same piece of Work will be done by 1 man, 1 woman and 1 boy in",
+    "options": {
+     "ক": "48 days",
+     "খ": "36 days",
+     "গ": "45 days",
+     "ঘ": "50 days 1"
+    },
+    "answer": "ক) 48 days"
+   },
+   "solution": null
+  },
+  {
+   "n": 55,
+   "question": "A can complete of a work in 5 days and B, of the work in 10 days. In how many days both 3 5 A and B together can complete the work? (S.S.C., 2010; P.C.S., 2019) 1",
+   "options": {
+    "a": "7",
+    "b": "—",
+    "c": "9",
+    "d": "10"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 4 ব্যাংক — Officer General (24.05.2019), প্রশ্ন 39",
+    "question": "1 X can do a piece of work in 20 days and Y can do the th of the same work in 5 days. In how many 7 11 days together can they complete the th of the total work?",
+    "options": {
+     "ক": "15 days",
+     "খ": "20 days",
+     "গ": "10 days",
+     "ঘ": "12 days"
+    },
+    "answer": "গ) 10 days"
+   },
+   "solution": null
+  },
+  {
+   "n": 56,
+   "question": "12 men can do a piece of work in 24 days. How many days are needed to complete the work, if 8 men do this work? [Indian Railway Gr. 'D' Exam, 2014]",
+   "options": {
+    "a": "28",
+    "b": "36",
+    "c": "48",
+    "d": "52"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": {
+    "exam": "প্রিমিয়ার ব্যাংক — Trainee Junior Officer (cash) (19.03.2021), প্রশ্ন 29",
+    "question": "16 men can complete a work in 6 days. How many men are needed in complete the work in 8 days?",
+    "options": {
+     "ক": "12",
+     "খ": "18",
+     "গ": "22",
+     "ঘ": "24"
+    },
+    "answer": "ঘ) 24"
+   },
+   "solution": "12 men can do a piece of work in 24 days ⇒M 1 = 12 and D 1 = 24 8 men can do this work in D 2 days ⇒M 2=8 M 1D 1=M 2D 2 ⇒ 12 × 24 = 8 × D 2 12×24 ⇒ D2 = 8 = 36 days"
+  },
+  {
+   "n": 57,
+   "question": "A and B together can complete a work in 12 days, B and C together can complete the same work in 8 days and A and C together can complete it in 16 days. In total, how many days do A, B and C together take to complete the same work? (Bank P.O., 2019) 5",
+   "options": {
+    "a": "3",
+    "b": "3 13 5",
+    "c": "7",
+    "d": "7",
+    "e": "None of these"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 3 ব্যাংক — Officer Cash (12.10.2018), প্রশ্ন 59",
+    "question": "A and B together can complete a piece of work in 12 days, B and C can do it in 20 days and C and A can do it in 15 days. A, B and C together can complete it in-",
+    "options": {
+     "ক": "12 days",
+     "খ": "6 days",
+     "গ": "8 days",
+     "ঘ": "10 days"
+    },
+    "answer": "ঘ) 10 days"
+   },
+   "solution": null
+  },
+  {
+   "n": 58,
+   "question": "P can complete a work in 12 days working 8 hours a day. Q can complete the same work in 8 days working 10 hours a day. If both P and Q work together, working 8 hours a day, in how many days can they complete the work? 5",
+   "options": {
+    "a": "5",
+    "b": "5 11 5",
+    "c": "6",
+    "d": "6",
+    "e": "None of these"
+   },
+   "answer": "a",
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 8 ব্যাংক — Senior Officer (10.05.2019), প্রশ্ন 37",
+    "question": "While working 7 hour a day, A alone can complete a piece of work in 6 days and B alone in 8 days . In what time would they complete it together, 8 hour a day?",
+    "options": {
+     "ক": "5 days",
+     "খ": "3 days",
+     "গ": "4 days",
+     "ঘ": "3.6 days"
+    },
+    "answer": "খ) 3 days"
+   },
+   "solution": null
+  },
+  {
+   "n": 59,
+   "question": "A can build a wall in the same time in which B and C together can do it. If A and B together could do it in 25 days and C alone in 35 days, in what time could B alone do it? (N.M.A.T., 2018)",
+   "options": {
+    "a": "90 days",
+    "b": "100 days",
+    "c": "175 days",
+    "d": "None of these"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": {
+    "exam": "রূপালী ব্যাংক — Senior Officer (15.11.2019), প্রশ্ন 52; সোনালী ব্যাংক — Officer (Cash) (22.02.2019), প্রশ্ন 36",
+    "question": "X can complete a certain work in the same time in which Y and Z together can do it. If X and Y together can finish it in 10 days and Z alone in 15 days, then Y alone can do it in?",
+    "options": {
+     "ক": "60 days",
+     "খ": "25 days",
+     "গ": "18 days",
+     "ঘ": "20 days"
+    },
+    "answer": "ক) 60 days"
+   },
+   "solution": null
+  },
+  {
+   "n": 60,
+   "question": "Amit and Sumit can plough a field in 4 days. Sumit alone can plough the field in 6 days. In how many days will Amit alone plough the field? (R.R.B., 2016)",
+   "options": {
+    "a": "10 days",
+    "b": "12 days",
+    "c": "14 days",
+    "d": "15 days"
+   },
+   "answer": "b",
+   "exam": null,
+   "variant": {
+    "exam": "প্রিমিয়ার ব্যাংক — Trainee Junior Officer (General) (24.01.2020), প্রশ্ন 23; জনতা ব্যাংক — AE (Teller) (20.12.2019), প্রশ্ন 34",
+    "question": "A and B can together complete a piece of work in 4 days. If A alone can complete the same work in 12 days, in how many days can B alone complete that work?",
+    "options": {
+     "ক": "5 days",
+     "খ": "6 days",
+     "গ": "7 days",
+     "ঘ": "8 days"
+    },
+    "answer": "খ) 6 days"
+   },
+   "solution": null
+  },
+  {
+   "n": 61,
+   "question": "X, y and Z complete a work in 6 days. x or y alone can do the same work in 16 days. In how many days Z alone can finish the same work? (R.R.B., 2016)",
+   "options": {
+    "a": "12",
+    "b": "16",
+    "c": "24",
+    "d": "36"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": {
+    "exam": "সমন্বিত 4 ব্যাংক — Officer General (24.05.2019), প্রশ্ন 43",
+    "question": "A can complete a piece of work in 12 days, A, B and C can complete the work in 6 days. Efficiency of B is 0.5 times the efficiency of A. In how many days C can complete the work alone?",
+    "options": {
+     "ক": "24 days",
+     "খ": "10 days",
+     "গ": "16 days",
+     "ঘ": "12 days"
+    },
+    "answer": "ক) 24 days"
+   },
+   "solution": null
+  },
+  {
+   "n": 62,
+   "question": "A and B can complete a work in 18 days and 15 days respectively. They started doing the work together but after 3 days A had to leave and B alone completed the remaining work. The whole work was completed in 3 1 1",
+   "options": {
+    "a": "9 4 days",
+    "b": "10 4 days",
+    "c": "12 2 days",
+    "d": "12 4 days"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": {
+    "exam": "গ্লোবাল ইসলামী ব্যাংক — Probationary officer (20.02.2021), প্রশ্ন 32",
+    "question": "P and Q can complete a work in 15 days and 10 days respectively. They started the work together and then Q left after 2 days. P alone completed the remaining work. Total days to finish the work was?",
+    "options": {
+     "ক": "12 days",
+     "খ": "15 days",
+     "গ": "22 days",
+     "ঘ": "20 days"
+    },
+    "answer": "ক) 12 days"
+   },
+   "solution": null
+  },
+  {
+   "n": 63,
+   "question": "A and B together can do a piece of work in 30 days. A having worked for 16 days, B finishes the remaining work alone in 44 days. In how many days shall B finish the whole work alone?",
+   "options": {
+    "a": "30 days",
+    "b": "40 days",
+    "c": "60 days",
+    "d": "70 days"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": {
+    "exam": "বেসিক ব্যাংক — Assistant Manager (26.01.2018), প্রশ্ন 49",
+    "question": "A and B together can do a piece of work in 40 days. A having worked for 20 days, B finishes the remaining work alone in 60 days. In how many days shall B finish the whole work alone?",
+    "options": {
+     "ক": "60 days",
+     "খ": "70 days",
+     "গ": "80 days",
+     "ঘ": "90 days"
+    },
+    "answer": "গ) 80 days"
+   },
+   "solution": "Let A's 1 day's work = x and B's 1 day's work = y. 1 Then, x + y = and 16x + 44y = 1. 30 Solving these two equations, we get: 1 1 x = 60 and y = 60. 1 ∴ B's 1 day's work = . 60 Hence, B alone shall finish the whole work in 60 days."
+  },
+  {
+   "n": 64,
+   "question": "10 men can complete a piece of work in 15 days and 15 women can complete the same work in 12 days. If all the 10 men and 15 women work together, in how many days will the work get completed? (M.A.T., 2015) 1 2",
+   "options": {
+    "a": "6",
+    "b": "6",
+    "c": "6",
+    "d": "7"
+   },
+   "answer": "c",
+   "exam": null,
+   "variant": {
+    "exam": "ওয়ান ব্যাংক — Special Cadre Officer (03.01.2025), প্রশ্ন 24",
+    "question": "If 5 men can do a piece of work in 6 days and 10 women can do it in 5 days. In how many days can 3 men and 5 women do the same piece of work?",
+    "options": {
+     "ক": "5 days",
+     "খ": "6 days",
+     "গ": "7 days",
+     "ঘ": "8 days"
+    },
+    "answer": "ক) 5 days"
+   },
+   "solution": null
+  },
+  {
+   "n": 65,
+   "question": "12 men can do a work in 10 days while 10 women can do the same work in 18 days. In how many days 4 men and 6 women together can do the same work? [SBI Clerk Exam 2020] 120",
+   "options": {
+    "a": "days",
+    "b": "24 days",
+    "c": "days",
+    "d": "15 days",
+    "e": "18 days 7"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": {
+    "exam": "ওয়ান ব্যাংক — Special Cadre Officer (03.01.2025), প্রশ্ন 24",
+    "question": "If 5 men can do a piece of work in 6 days and 10 women can do it in 5 days. In how many days can 3 men and 5 women do the same piece of work?",
+    "options": {
+     "ক": "5 days",
+     "খ": "6 days",
+     "গ": "7 days",
+     "ঘ": "8 days"
+    },
+    "answer": "ক) 5 days"
+   },
+   "solution": "4 Efficiency of 4 men = 12×10 6 Efficiency of 6 women = 10×18 1 Required time = 4 6 = 15 days & 120"
+  },
+  {
+   "n": 66,
+   "question": "A, B and C can complete a piece of work in 24, 5 and 12 days respectively. Working together, they will complete the same work in [SSC—CHSL (10+2) Exam, 2015] 7 3",
+   "options": {
+    "a": "days",
+    "b": "3 7 days",
+    "c": "4 days",
+    "d": "3 13 days"
+   },
+   "answer": "d",
+   "exam": null,
+   "variant": {
+    "exam": "এনআরবিসি ব্যাংক — Trainee officer (13.05.2022), প্রশ্ন 31; সমন্বিত 5 ব্যাংক — Officer (Cashier) (11.03.2022), প্রশ্ন 34",
+    "question": "A, B and C can complete a piece of work in 14, 6 and 12 days respectively. Working together, they will complete the work in -. 19 28",
+    "options": {
+     "ক": "days",
+     "খ": "27 days",
+     "গ": "days",
+     "ঘ": "days 9 9 8 28"
+    },
+    "answer": "গ) days"
+   },
+   "solution": "1 A's 1 day's work = 24 1 B's 1 day's work = 5 1 C's 1 day's work = 12 1 1 1 ∴ (A + B + C)'s 1 day's work = 24 + 5 + 12 LCM of 24, 5 and 12 2 × 2 × 3 × 2 × 5 = 120 5+24+10 = 120 39 13 = 120 = 40 Time taken by A, B and C to complete the work, working together 40 1 = 13 = 3 13 days"
+  }
+ ]
+}

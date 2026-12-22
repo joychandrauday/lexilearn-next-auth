@@ -114,6 +114,20 @@ export default async function MathPreparationPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema} />
+      <div className="mx-auto max-w-6xl px-4 pt-6">
+        <a
+          href="/math/notes"
+          className="block rounded-2xl border border-[#C5A880] bg-[#FFF8EC] p-4 no-underline transition hover:border-[#0F766E] sm:p-5"
+        >
+          <span className="text-base font-black text-slate-900 sm:text-lg">
+            ব্যাংক গণিত নোট — টপিক ধরে প্রশ্ন ও উত্তর
+          </span>
+          <span className="mt-1 block text-sm leading-relaxed text-slate-600">
+            মিশ্রণ, ক্ষেত্রফল, অনুপাত, ট্রেন, সময় ও কাজসহ ৭টি টপিকে ৩৩৪টি প্রশ্ন — কোনটা কোন ব্যাংক
+            পরীক্ষায় এসেছে, সেটাসহ।
+          </span>
+        </a>
+      </div>
       <MathStudioClient
         initialQuestions={initialData.questions}
         initialTotal={initialData.total}
