@@ -13,12 +13,9 @@ import { useSession } from 'next-auth/react';
 import {
   MenuOutlined,
   FireOutlined,
-  ThunderboltOutlined,
   UserOutlined,
-  CalendarOutlined,
-  FileTextOutlined,
 } from '@ant-design/icons';
-import { BookOpen, ChevronDown, Compass, Trophy } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { siteConfig } from '../lib/config/site';
 import NavbarTicker from './NavbarTicker';
 import { isGroupActive, isHrefActive, MENU_GROUPS } from '../lib/nav/menu';
@@ -44,7 +41,6 @@ export default function Navbar() {
   const pathname = usePathname();
   const [visible, setVisible] = useState(false);
   const [streak, setStreak] = useState<number | null>(null);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [menusReady, setMenusReady] = useState(false);
   const [drawerReady, setDrawerReady] = useState(false);
   // Controlled open state: hover/focus intent recorded on the fallback
@@ -59,20 +55,6 @@ export default function Navbar() {
   }, [pathname]);
 
   const isLanding = pathname === '/';
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Landing hero is now light-themed: a transparent header would wash out
-  // its white text, so the header stays solid (white/95 blur) everywhere.
-  const isTransparent = false && isLanding && !isScrolled;
 
   const preloadMenus = useCallback(() => {
     if (menusReady) return;
@@ -140,25 +122,17 @@ export default function Navbar() {
   const isCircularsActive = isHrefActive(pathname, '/circulars');
 
   const dropdownBtnClass = (active: boolean) =>
-    `px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer border-none bg-transparent ${
+    `px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-1 cursor-pointer border-none bg-transparent ${
       active
-        ? isTransparent
-          ? 'bg-white/20 text-white font-black shadow-xs'
-          : 'bg-emerald-50 text-emerald-700 font-black shadow-xs'
-        : isTransparent
-        ? 'text-white/90 hover:text-white hover:bg-white/10'
-        : 'text-gray-600 hover:text-emerald-700 hover:bg-gray-50'
+        ? 'bg-emerald-50 text-[#0B5A54]'
+        : 'text-stone-700 hover:text-[#0B5A54] hover:bg-stone-100/70'
     }`;
 
   const navLinkClass = (active: boolean) =>
-    `px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+    `px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center no-underline ${
       active
-        ? isTransparent
-          ? 'bg-white/20 text-white font-black shadow-xs'
-          : 'bg-emerald-50 text-emerald-700 font-black shadow-xs'
-        : isTransparent
-        ? 'text-white/90 hover:text-white hover:bg-white/10'
-        : 'text-gray-600 hover:text-emerald-700 hover:bg-gray-50'
+        ? 'bg-emerald-50 text-[#0B5A54]'
+        : 'text-stone-700 hover:text-[#0B5A54] hover:bg-stone-100/70'
     }`;
 
   const intent = (id: string) => ({
@@ -195,19 +169,12 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Top Navbar */}
-      <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
-          isTransparent
-            ? 'bg-transparent border-transparent shadow-none'
-            : 'bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-xs'
-        }`}
-      >
-        {/* Top Transparent Exam News Ticker (hidden on the plain circulars page) */}
-        {!pathname?.startsWith('/circulars') && <NavbarTicker isTransparent={isTransparent} />}
+      {/* Slim non-sticky circular announcement bar */}
+      {!pathname?.startsWith('/circulars') && <NavbarTicker isTransparent={false} />}
 
-        {/* Desktop Navbar Row */}
-        <div className="relative flex max-w-7xl mx-auto px-4 h-14 items-center justify-between">
+      {/* Standard Sticky Navbar */}
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200/80">
+        <div className="relative flex max-w-7xl mx-auto px-4 sm:px-6 h-16 items-center justify-between gap-4">
           {/* Left: Mobile hamburger & Brand */}
           <div className="flex items-center gap-3">
             <button
@@ -216,15 +183,13 @@ export default function Navbar() {
               onClick={toggleDrawer}
               onMouseEnter={preloadDrawer}
               onTouchStart={preloadDrawer}
-              className={`md:hidden inline-flex items-center justify-center h-8 px-[15px] py-1 bg-transparent border border-solid border-transparent text-sm rounded-xl cursor-pointer select-none transition-all duration-200 ${
-                isTransparent ? 'text-white hover:bg-white/10' : 'text-gray-700 hover:bg-black/[0.06]'
-              }`}
+              className="md:hidden inline-flex items-center justify-center h-9 w-9 bg-transparent border border-stone-200 text-stone-700 hover:bg-stone-100 rounded-lg cursor-pointer select-none transition-colors"
             >
-              <MenuOutlined className="text-lg transition-colors" />
+              <MenuOutlined className="text-base" />
             </button>
 
-            <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-9 h-9 relative flex items-center justify-center rounded-xl overflow-hidden shadow-sm group-hover:scale-105 transition-transform bg-white/10 backdrop-blur-xs p-1">
+            <Link href="/" className="flex items-center gap-2.5 group no-underline">
+              <div className="w-9 h-9 relative flex items-center justify-center rounded-xl overflow-hidden bg-stone-50 border border-stone-200/80 p-1">
                 <Image
                   src="/iconflat.png"
                   alt="OwlPrep Logo"
@@ -235,35 +200,24 @@ export default function Navbar() {
                 />
               </div>
               <div className="flex flex-col">
-                <span
-                  className={`font-black text-lg tracking-tight leading-none transition-colors ${
-                    isTransparent
-                      ? 'text-white group-hover:text-emerald-300'
-                      : 'text-gray-900 group-hover:text-emerald-700'
-                  }`}
-                >
-                  Owl<span className="text-emerald-700">Prep</span>
+                <span className="font-black text-lg tracking-tight leading-none text-stone-900 group-hover:text-[#0B5A54] transition-colors">
+                  Owl<span className="text-[#0B5A54]">Prep</span>
                 </span>
-                <span
-                  className={`text-[10px] font-bold uppercase tracking-wider mt-0.5 transition-colors ${
-                    isTransparent ? 'text-emerald-200/80' : 'text-gray-600'
-                  }`}
-                >
+                <span className="text-[10px] font-semibold tracking-wide mt-0.5 text-stone-500">
                   by {siteConfig.parentBrand}
                 </span>
               </div>
             </Link>
           </div>
 
-          {/* Center: exactly five primary items */}
-          <div className="hidden md:flex items-center gap-1 lg:gap-2">
+          {/* Center: 5 clean primary items */}
+          <nav aria-label="প্রধান নেভিগেশন" className="hidden md:flex items-center gap-1">
             {menusReady ? (
               <PrepDropdown buttonClassName={dropdownBtnClass(isPrepActive)} open={openMenu === 'prep'} onOpenChange={(o) => setOpenMenu(o ? 'prep' : null)} />
             ) : (
               <button type="button" className={dropdownBtnClass(isPrepActive)} {...intent('prep')}>
-                <Compass className="w-3.5 h-3.5" strokeWidth={2.2} />
                 <span>প্রস্তুতি</span>
-                <ChevronDown className="w-3 h-3 opacity-65" strokeWidth={2.4} />
+                <ChevronDown className="w-3.5 h-3.5 opacity-60" strokeWidth={2.2} />
               </button>
             )}
 
@@ -271,9 +225,8 @@ export default function Navbar() {
               <ReadDropdown buttonClassName={dropdownBtnClass(isReadActive)} open={openMenu === 'read'} onOpenChange={(o) => setOpenMenu(o ? 'read' : null)} />
             ) : (
               <button type="button" className={dropdownBtnClass(isReadActive)} {...intent('read')}>
-                <BookOpen className="w-3.5 h-3.5" strokeWidth={2.2} />
                 <span>পড়া</span>
-                <ChevronDown className="w-3 h-3 opacity-65" strokeWidth={2.4} />
+                <ChevronDown className="w-3.5 h-3.5 opacity-60" strokeWidth={2.2} />
               </button>
             )}
 
@@ -281,32 +234,28 @@ export default function Navbar() {
               <PracticeDropdown buttonClassName={dropdownBtnClass(isPracticeActive)} open={openMenu === 'practice'} onOpenChange={(o) => setOpenMenu(o ? 'practice' : null)} />
             ) : (
               <button type="button" className={dropdownBtnClass(isPracticeActive)} {...intent('practice')}>
-                <Trophy className="w-3.5 h-3.5" strokeWidth={2.2} />
                 <span>অনুশীলন</span>
-                <ChevronDown className="w-3 h-3 opacity-65" strokeWidth={2.4} />
+                <ChevronDown className="w-3.5 h-3.5 opacity-60" strokeWidth={2.2} />
               </button>
             )}
 
             <Link href="/today" className={navLinkClass(isTodayActive)}>
-              <CalendarOutlined />
               <span>আজকের পড়া</span>
             </Link>
 
             <Link href="/circulars" className={navLinkClass(isCircularsActive)}>
-              <FileTextOutlined />
               <span>সার্কুলার</span>
             </Link>
-          </div>
+          </nav>
 
           {/* Right: CTA + streak + profile */}
-          <div className="flex items-center gap-2">
-            <Link href="/daily-10" className="hidden lg:inline-flex">
+          <div className="flex items-center gap-2.5">
+            <Link href="/daily-10" className="hidden lg:inline-flex no-underline">
               <button
                 type="button"
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#0B5A54] px-4 text-xs font-black text-[#FFF9EE] shadow-xs transition-colors hover:bg-[#0F766E]"
+                className="inline-flex h-9 items-center rounded-lg px-4 text-xs font-bold bg-[#0B5A54] text-white hover:bg-[#0F766E] transition-colors cursor-pointer border-0"
               >
-                <ThunderboltOutlined />
-                Daily 10 শুরু করুন
+                Daily 10
               </button>
             </Link>
 
@@ -315,14 +264,8 @@ export default function Navbar() {
 
             {/* Daily Streak Badge */}
             {streak !== null && streak > 0 && (
-              <div
-                className={`flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-black border shadow-xs ${
-                  isTransparent
-                    ? 'bg-white/10 text-amber-300 border-white/20'
-                    : 'bg-amber-50 text-amber-700 border-amber-200'
-                }`}
-              >
-                <FireOutlined className="text-amber-400 text-xs animate-pulse" />
+              <div className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold border bg-amber-50 text-amber-800 border-amber-200">
+                <FireOutlined className="text-amber-500 text-xs" />
                 <span>{streak} দিন</span>
               </div>
             )}
@@ -348,17 +291,12 @@ export default function Navbar() {
                 </div>
               )
             ) : (
-              <Link href="/login">
+              <Link href="/login" className="no-underline">
                 <button
                   type="button"
-                  className={`inline-flex items-center justify-center gap-2 px-[15px] py-1 h-9 border border-solid text-sm leading-[1.5714] cursor-pointer select-none transition-all duration-200 rounded-xl font-bold text-xs ${
-                    isTransparent
-                      ? 'bg-white/15 text-white hover:!bg-white/25 border-white/30 hover:!text-white'
-                      : 'bg-white border-gray-300 hover:!border-emerald-500 hover:!text-emerald-600 hover:bg-black/[0.02] text-gray-700'
-                  }`}
+                  className="inline-flex items-center justify-center px-4 h-9 border border-stone-300 bg-white hover:border-[#0B5A54] hover:text-[#0B5A54] text-stone-700 text-xs font-bold rounded-lg cursor-pointer select-none transition-colors"
                 >
-                  <UserOutlined />
-                  লগইন / রেজিস্ট্রেশন
+                  লগইন
                 </button>
               </Link>
             )}

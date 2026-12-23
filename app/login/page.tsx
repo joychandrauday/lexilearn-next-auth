@@ -11,6 +11,7 @@ import { registerUser } from '../../actions/auth.actions';
 import { toast } from 'sonner';
 import { trackGa4Event } from '../../lib/analytics/ga4';
 import { trackPixelEvent } from '../../lib/analytics/pixel';
+import { CANONICAL_EXAMS, getCanonicalExam, getStoredDesiredExamId } from '../../lib/config/exams';
 
 function LoginContent() {
   const { status } = useSession();
@@ -31,6 +32,13 @@ function LoginContent() {
   const [regEmail, setRegEmail] = useState(emailHint);
   const [regPassword, setRegPassword] = useState('');
   const [regTargetExam, setRegTargetExam] = useState('বিসিএস প্রিলিমিনারি (BCS)');
+
+  useEffect(() => {
+    const storedId = getStoredDesiredExamId();
+    if (storedId) {
+      setRegTargetExam(getCanonicalExam(storedId).labelBn);
+    }
+  }, []);
 
   useEffect(() => {
     if (status === 'authenticated') {
@@ -282,13 +290,10 @@ function LoginContent() {
                 value={regTargetExam}
                 onChange={setRegTargetExam}
                 className="w-full rounded-xl"
-                options={[
-                  { value: 'বিসিএস প্রিলিমিনারি (BCS)', label: 'বিসিএস প্রিলিমিনারি ও লিখিত (BCS)' },
-                  { value: 'বাংলাদেশ ব্যাংক এডি (BB AD)', label: 'বাংলাদেশ ব্যাংক সহকারী পরিচালক (BB AD)' },
-                  { value: 'কম্বাইন্ড ব্যাংক অফিসার', label: 'কম্বাইন্ড ৮ ব্যাংক অফিসার ও সিনিয়র অফিসার' },
-                  { value: 'বিজেএস ও জুডিশিয়ারি (BJS)', label: 'বিজেএস সহকারী জজ (BJS)' },
-                  { value: 'জিআরই ও আইইএলটিএস (GRE/IELTS)', label: 'GRE ও উচ্চশিক্ষা প্রস্তুতি' },
-                ]}
+                options={CANONICAL_EXAMS.map((exam) => ({
+                  value: exam.labelBn,
+                  label: exam.labelBn,
+                }))}
               />
             </div>
 

@@ -25,6 +25,7 @@ import { getCurrentStudent } from '../../actions/auth.actions';
 import { ExamSyllabusMatrix } from '@/components/dashboard/ExamSyllabusMatrix';
 import WeaknessCard from '../../components/WeaknessCard';
 import DashboardPrepareCard from '../../components/prepare/DashboardPrepareCard';
+import { getCanonicalExam, getStoredDesiredExamId, resolveExamByAnyLabel } from '../../lib/config/exams';
 
 export default function StudentDashboardPage() {
   const [loading, setLoading] = useState(true);
@@ -58,6 +59,10 @@ export default function StudentDashboardPage() {
     hfStats?.totalWords > 0
       ? Math.round((hfStats.masteredCount / hfStats.totalWords) * 100)
       : 0;
+
+  const activeExam = student?.targetExam
+    ? resolveExamByAnyLabel(student.targetExam)
+    : getCanonicalExam(getStoredDesiredExamId());
 
   return (
     <div className="min-h-screen bg-slate-50/70 py-8 px-4 font-sans text-slate-800">
@@ -99,8 +104,67 @@ export default function StudentDashboardPage() {
           </div>
         </div>
 
+        {/* Personalized Next-Step Action Bar for Desired Exam */}
+        <section className="bg-white border border-emerald-200/80 rounded-3xl p-5 sm:p-6 shadow-xs">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div className="flex flex-wrap items-center gap-2 mb-1">
+                <span className="text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                  আপনার লক্ষ্য: {activeExam.shortLabelBn}
+                </span>
+                <span className="text-xs font-semibold text-slate-500">
+                  {activeExam.marksInfoBn} · {activeExam.timeInfoBn}
+                </span>
+              </div>
+              <h2 className="text-lg sm:text-xl font-black text-slate-900 m-0">
+                {activeExam.labelBn} — আজকের করণীয়
+              </h2>
+              <p className="text-xs text-slate-500 m-0 mt-1">
+                লক্ষ্য পরিবর্তন করতে চাইলে{' '}
+                <Link href="/profile" className="font-bold text-emerald-700 hover:underline">
+                  প্রোফাইল থেকে পরীক্ষা বদলান
+                </Link>
+                ।
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              {activeExam.specialHref && (
+                <Link
+                  href={activeExam.specialHref}
+                  className="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-black no-underline transition-colors"
+                >
+                  {activeExam.specialLabelBn || 'স্পেশাল ট্র্যাক'} →
+                </Link>
+              )}
+              <Link
+                href={`/prepare/${activeExam.prepareSlug}`}
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold no-underline transition-colors ${
+                  activeExam.specialHref
+                    ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200'
+                    : 'bg-emerald-700 hover:bg-emerald-800 text-white font-black'
+                }`}
+              >
+                সিলেবাস ও বিগত প্রশ্ন
+              </Link>
+              <Link
+                href={activeExam.mockHref}
+                className="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold no-underline transition-colors"
+              >
+                ফুল মক টেস্ট
+              </Link>
+              <Link
+                href="/mistakes"
+                className="px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 text-xs sm:text-sm font-bold no-underline transition-colors"
+              >
+                ভুলের খাতা
+              </Link>
+            </div>
+          </div>
+        </section>
+
         {/* Dynamic Exam & Syllabus Matrix */}
-        <ExamSyllabusMatrix />
+        <ExamSyllabusMatrix initialExam={activeExam.matrixId} />
 
         {/* Weakness diagnosis + due revision (unified Attempt history) */}
         <WeaknessCard />

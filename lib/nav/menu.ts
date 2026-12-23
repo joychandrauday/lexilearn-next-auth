@@ -89,7 +89,7 @@ export const MENU_GROUPS: MenuGroup[] = [
         title: 'পরীক্ষা অনুযায়ী',
         links: [
           { key: 'bcs', label: 'বিসিএস', href: '/prepare/bcs', description: 'প্রিলি ও ক্যাডার গাইডলাইন', icon: 'award' },
-          { key: 'bank-bb-ad', label: 'ব্যাংক-বিবি এডি', href: '/prepare/bb-ad', description: 'বাংলাদেশ ব্যাংক স্পেশাল', icon: 'landmark', badge: 'হট' },
+          { key: 'bank-bb-ad', label: 'ব্যাংক-বিবি এডি', href: '/prepare/bb-ad', description: 'বাংলাদেশ ব্যাংক স্পেশাল', icon: 'landmark' },
           { key: 'combined-bank', label: 'কম্বাইন্ড ব্যাংক', href: '/prepare/combined-bank', description: 'সমন্বিত ব্যাংক নিয়োগ প্রস্তুতি', icon: 'building' },
           { key: 'ntrca', label: 'এনটিআরসিএ', href: '/prepare/ntrca', description: 'শিক্ষক নিবন্ধন সিলেবাস', icon: 'graduation' },
           { key: 'primary', label: 'প্রাইমারি', href: '/prepare/primary', description: 'সহকারী শিক্ষক নিয়োগ', icon: 'book-check' },
@@ -117,14 +117,13 @@ export const MENU_GROUPS: MenuGroup[] = [
       subtitle: 'মূল ধারণা বুঝে শব্দভাণ্ডার ও বাগধারা আয়ত্ত করুন',
       href: '/concept-lab',
       cta: 'পড়া শুরু করুন',
-      badge: 'স্মার্ট',
     },
     sections: [
       {
         title: 'পড়া ও ভোকাবুলারি',
         links: [
           { key: 'topic-notes', label: 'টপিক নোট', href: '/prepare', description: 'বিষয়ভিত্তিক শর্ট নোটস', icon: 'notebook' },
-          { key: 'concept-lab', label: 'কনসেপ্ট ল্যাব', href: '/concept-lab', description: 'ভিজ্যুয়াল কনসেপ্ট কার্ড', icon: 'lightbulb', badge: 'নতুন' },
+          { key: 'concept-lab', label: 'কনসেপ্ট ল্যাব', href: '/concept-lab', description: 'ভিজ্যুয়াল কনসেপ্ট কার্ড', icon: 'lightbulb' },
           { key: 'words', label: 'ভোকাবুলারি হাব', href: '/words', description: 'হাই-ইয়েল্ড ইংলিশ ওয়ার্ডস', icon: 'book-a' },
           { key: 'baghdhara', label: 'বাংলা বাগধারা', href: '/bangla/baghdhara', description: 'অর্থ ও প্রয়োগসহ তালিকা', icon: 'quote' },
           { key: 'english-idioms', label: 'English Idioms', href: '/english/idioms', description: 'ব্যাংক ও বিসিএস ইডিয়মস', icon: 'languages' },
@@ -191,7 +190,7 @@ export const DIRECT_LINKS: MenuLink[] = [
   { key: 'circulars', label: 'সার্কুলার', href: '/circulars' },
 ];
 
-export const CTA_LINK: MenuLink = { key: 'daily-10-cta', label: 'Daily 10 শুরু করুন', href: '/daily-10' };
+export const CTA_LINK: MenuLink = { key: 'daily-10-cta', label: 'Daily 10', href: '/daily-10' };
 
 export const PROFILE_LINKS: MenuLink[] = [
   { key: 'notebook', label: 'নোটবুক', href: '/notebook' },

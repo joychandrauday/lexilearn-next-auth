@@ -86,18 +86,20 @@ const STAGE_TABS: { id: StageId; label: string; icon: React.ReactNode }[] = [
   { id: 'viva', label: 'ভাইভা', icon: <Mic className="w-4 h-4" /> },
 ];
 
-export function ExamSyllabusMatrix() {
-  const [selectedExam, setSelectedExam] = useState<ExamId>('bank_ad');
+export function ExamSyllabusMatrix({ initialExam }: { initialExam?: ExamId }) {
+  const [selectedExam, setSelectedExam] = useState<ExamId>(initialExam || 'bank_ad');
   const [selectedStage, setSelectedStage] = useState<StageId>('preli');
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Persist selections in localStorage
+  // Persist selections in localStorage; fall back to profile's initialExam when unset
   useEffect(() => {
     try {
       const savedExam = localStorage.getItem('prepowl_active_exam') as ExamId | null;
       const savedStage = localStorage.getItem('prepowl_active_stage') as StageId | null;
       if (savedExam && EXAM_SYLLABUS_CONFIG[savedExam]) {
         setSelectedExam(savedExam);
+      } else if (initialExam && EXAM_SYLLABUS_CONFIG[initialExam]) {
+        setSelectedExam(initialExam);
       }
       if (savedStage && ['preli', 'written', 'viva'].includes(savedStage)) {
         setSelectedStage(savedStage);
@@ -105,7 +107,7 @@ export function ExamSyllabusMatrix() {
     } catch {
       // Ignore localStorage issues
     }
-  }, []);
+  }, [initialExam]);
 
   const handleSelectExam = (examId: ExamId) => {
     setSelectedExam(examId);

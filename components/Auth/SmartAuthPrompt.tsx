@@ -15,6 +15,7 @@ import { usePathname } from 'next/navigation';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { siteConfig, getStoredUserEmail, setStoredUserEmail } from '../../lib/config/site';
+import { getCanonicalExam, getStoredDesiredExamId } from '../../lib/config/exams';
 import { trackGa4Event } from '../../lib/analytics/ga4';
 import { trackPixelEvent } from '../../lib/analytics/pixel';
 
@@ -54,7 +55,7 @@ export default function SmartAuthPrompt() {
       if (allowTimedPrompt && !(dismissedUntil && Date.now() < Number(dismissedUntil))) {
         timer = setTimeout(() => {
           setOpen(true);
-        }, 12000);
+        }, 45000);
       }
 
       return () => {
@@ -82,15 +83,16 @@ export default function SmartAuthPrompt() {
     }
 
     setSubmitting(true);
+    const desiredExam = getCanonicalExam(getStoredDesiredExamId());
     try {
       const res = await axios.post('/api/user/lead', {
         email,
         source: 'smart_timed_prompt',
-        targetExam: 'bcs',
+        targetExam: desiredExam.id,
       });
 
       if (res.data.success) {
-        trackGa4Event('lead_submit', { source: 'smart_timed_prompt', target_exam: 'bcs' });
+        trackGa4Event('lead_submit', { source: 'smart_timed_prompt', target_exam: desiredExam.id });
         trackPixelEvent('Lead', { content_category: 'smart_timed_prompt' });
         if (typeof window !== 'undefined') {
           setStoredUserEmail(email.trim().toLowerCase());

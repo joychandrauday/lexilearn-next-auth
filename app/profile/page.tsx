@@ -29,6 +29,7 @@ import {
 } from '@ant-design/icons';
 import { useSession } from 'next-auth/react';
 import Link from 'next/link';
+import { CANONICAL_EXAMS } from '../../lib/config/exams';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { registerToastOptions } from '../../lib/lead-toast';
@@ -299,14 +300,10 @@ export default function ProfilePage() {
                     value={targetExam}
                     onChange={(val) => setTargetExam(val)}
                     className="w-full text-xs"
-                    options={[
-                      { label: 'বিসিএস প্রিলিমিনারি ও রিটেন (BCS)', value: 'বিসিএস প্রিলিমিনারি (BCS)' },
-                      { label: 'বাংলাদেশ ব্যাংক সহকারী পরিচালক (AD)', value: 'বাংলাদেশ ব্যাংক এডি (BB AD)' },
-                      { label: 'সমন্বিত ৮ ব্যাংক সিনিয়র অফিসার', value: 'সমন্বিত ব্যাংক (Combined Bank)' },
-                      { label: 'সরকারি প্রাথমিক বিদ্যালয় সহকারী শিক্ষক', value: 'প্রাইমারি শিক্ষক নিয়োগ' },
-                      { label: 'এনটিআরসিএ (NTRCA) শিক্ষক নিবন্ধন', value: 'শিক্ষক নিবন্ধন (NTRCA)' },
-                      { label: 'সকল সরকারি চাকরি (General Gov)', value: 'সাধারণ প্রস্তুতি' },
-                    ]}
+                    options={CANONICAL_EXAMS.map((exam) => ({
+                      label: exam.labelBn,
+                      value: exam.labelBn,
+                    }))}
                   />
                 </div>
 
