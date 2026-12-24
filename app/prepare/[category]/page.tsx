@@ -16,6 +16,7 @@ import QuestionBankItem from '../../../lib/models/QuestionBank';
 import Circular from '../../../lib/models/Circular';
 import TopicNote from '../../../lib/models/TopicNote';
 import Daily10Strip from '../../../components/Daily10/Daily10Strip';
+import WinnerNextSteps from '../../../components/seo/WinnerNextSteps';
 import { publishableFilter } from '../../../lib/prepare/queries';
 import { bankCategoryForPrepareSlug, getPrepareSubject, getTopicsForSubject } from '../../../lib/prepare/taxonomy';
 import { subjectKeyForCanonical } from '../../../lib/prepare/taxonomy';
@@ -387,6 +388,38 @@ export default async function CategoryPage({
       <p className="mt-6 text-xs text-slate-400">
         আজকের তারিখ (ঢাকা): {toBnDigits(todayDhaka())}। নম্বর বণ্টন বদলালে নতুন সংস্করণ যোগ করা হবে — পুরনো সংস্করণ মুছে ফেলা হয় না।
       </p>
+
+      <WinnerNextSteps
+        title={`${alias ? alias.titleBn : cat.labelBn} — পরবর্তী ধাপ`}
+        primaryCta={{
+          label: 'ফুল মক টেস্ট দিন',
+          href: `/prepare/${category}/mock${blueprint?.trackSlug ? `?track=${blueprint.trackSlug}` : ''}`,
+        }}
+        secondaryCta={{
+          label: 'চলমান সার্কুলার দেখুন',
+          href: `/circulars?category=${CIRCULAR_CATEGORY[category] || 'other'}`,
+        }}
+        relatedTopics={[
+          {
+            label: 'সার্কুলার ও শেষ তারিখ',
+            desc: 'চলমান নিয়োগ বিজ্ঞপ্তি ও আবেদনের শেষ তারিখ দেখুন।',
+            href: `/circulars?category=${CIRCULAR_CATEGORY[category] || 'other'}`,
+          },
+          {
+            label: 'সিলেবাস ও সংক্ষিপ্ত নোট',
+            desc: 'বিষয়ভিত্তিক গুরুত্বপূর্ণ টপিক ও নোট রিভিশন করুন।',
+            href: `/prepare/${rawCategory}#notes`,
+          },
+          {
+            label: category === 'bank' ? 'ফোকাস রাইটিং স্টুডিও' : 'বিগত বছরের প্রশ্নপত্র',
+            desc:
+              category === 'bank'
+                ? 'ব্যাংক লিখিত ও ফোকাস রাইটিংয়ের টপিক অনুশীলন করুন।'
+                : 'আসল পরীক্ষার প্রশ্নপত্র ধরে অনুশীলন করুন।',
+            href: category === 'bank' ? '/focus-writing' : '/papers',
+          },
+        ]}
+      />
 
       <section className="mt-8 bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
         <h2 className="m-0 text-base font-black text-slate-900">

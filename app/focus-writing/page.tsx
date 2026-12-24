@@ -25,6 +25,7 @@ import {
   getFocusTopics,
   getFocusWritingStats,
 } from '../../actions/focus-writing.actions';
+import WinnerNextSteps from '../../components/seo/WinnerNextSteps';
 
 export default function FocusWritingCatalogPage() {
   const [loading, setLoading] = useState(true);
@@ -465,6 +466,29 @@ export default function FocusWritingCatalogPage() {
             })}
           </div>
         )}
+
+        <WinnerNextSteps
+          title="লিখিত পরীক্ষার পরের ধাপ"
+          primaryCta={{ label: 'ব্যাংক লিখিত ব্লুপ্রিন্ট দেখুন', href: '/prepare/bank/written' }}
+          secondaryCta={{ label: 'বিসিএস লিখিত ব্লুপ্রিন্ট', href: '/prepare/bcs/written' }}
+          relatedTopics={[
+            {
+              label: 'ব্যাংক লিখিত ব্লুপ্রিন্ট',
+              desc: 'নম্বর বণ্টন, ফোকাস রাইটিং ও অনুবাদ কাঠামো দেখুন।',
+              href: '/prepare/bank/written',
+            },
+            {
+              label: 'বিসিএস লিখিত ব্লুপ্রিন্ট',
+              desc: 'বিসিএস লিখিত পরীক্ষার বিষয়ভিত্তিক নির্দেশিকা ও প্রস্তুতি।',
+              href: '/prepare/bcs/written',
+            },
+            {
+              label: 'BB AD প্রস্তুতি হাব',
+              desc: 'বাংলাদেশ ব্যাংক সহকারী পরিচালক সিলেবাস ও মক টেস্ট।',
+              href: '/prepare/bb-ad',
+            },
+          ]}
+        />
 
         {/* Catalog Footer Attribution */}
         <div className="mt-12 p-6 bg-white border border-slate-200 rounded-3xl text-center shadow-xs">

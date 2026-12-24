@@ -27,6 +27,7 @@ import {
 } from '@ant-design/icons';
 import { Button, Tag, Spin, Input, Select, Pagination } from 'antd';
 import { toBnDigits } from '../../lib/bn-digits';
+import WinnerNextSteps from '../../components/seo/WinnerNextSteps';
 
 const { Option } = Select;
 
@@ -634,6 +635,29 @@ export default function QuestionBankPage() {
             </div>
           </div>
         )}
+
+        <WinnerNextSteps
+          title="প্রশ্নব্যাংকের পরের ধাপ"
+          primaryCta={{ label: 'বিগত বছরের প্রশ্নপত্র দেখুন', href: '/papers' }}
+          secondaryCta={{ label: 'ফুল মক টেস্ট দিন', href: '/mock-test' }}
+          relatedTopics={[
+            {
+              label: 'বিগত বছরের প্রশ্নপত্র',
+              desc: 'সাল ও পরীক্ষা অনুযায়ী পূর্ণাঙ্গ প্রশ্নপত্র ধরে পরীক্ষা দিন।',
+              href: '/papers',
+            },
+            {
+              label: '৫০ প্রশ্নের মক টেস্ট',
+              desc: 'সময়সীমা ও নেগেটিভ মার্কিংসহ নিজেকে যাচাই করুন।',
+              href: '/mock-test',
+            },
+            {
+              label: 'আজকের Daily-10',
+              desc: 'প্রতিদিনের ১০টি প্রশ্নে দ্রুত রিভিশন করুন।',
+              href: '/daily-10',
+            },
+          ]}
+        />
       </div>
     </div>
   );
