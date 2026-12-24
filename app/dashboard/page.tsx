@@ -25,6 +25,7 @@ import { getCurrentStudent } from '../../actions/auth.actions';
 import { ExamSyllabusMatrix } from '@/components/dashboard/ExamSyllabusMatrix';
 import WeaknessCard from '../../components/WeaknessCard';
 import DashboardPrepareCard from '../../components/prepare/DashboardPrepareCard';
+import RetentionStrip from '../../components/Home/RetentionStrip';
 import { getCanonicalExam, getStoredDesiredExamId, resolveExamByAnyLabel } from '../../lib/config/exams';
 
 export default function StudentDashboardPage() {
@@ -103,6 +104,9 @@ export default function StudentDashboardPage() {
             </div>
           </div>
         </div>
+
+        {/* Today Checklist, Streak & Mistake Review */}
+        <RetentionStrip compact />
 
         {/* Personalized Next-Step Action Bar for Desired Exam */}
         <section className="bg-white border border-emerald-200/80 rounded-3xl p-5 sm:p-6 shadow-xs">

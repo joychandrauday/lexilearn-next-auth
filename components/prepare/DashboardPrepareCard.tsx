@@ -48,7 +48,7 @@ export default function DashboardPrepareCard() {
           <div className="text-[11px] font-bold text-slate-500">আজকের রিভিশন বাকি</div>
           <div className="text-lg font-black text-slate-900">{toBnDigits(data.dueCount || 0)}টা</div>
           {(data.dueCount || 0) > 0 && (
-            <Link href="/mistakes" className="text-[11px] font-bold text-[#0F766E] hover:underline">ভুলের খাতায় যাও</Link>
+            <Link href="/mistakes" className="text-[11px] font-bold text-[#0F766E] hover:underline">ভুলের খাতায় যান →</Link>
           )}
         </div>
         <div className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 sm:col-span-2">
@@ -62,18 +62,36 @@ export default function DashboardPrepareCard() {
               ))}
             </div>
           ) : (
-            <div className="text-xs text-slate-500 mt-1">এখনো কোনো টেস্ট দেওয়া হয়নি</div>
+            <div className="mt-1 flex items-center justify-between gap-2 text-xs text-slate-600">
+              <span>এখনো কোনো মক টেস্ট দেওয়া হয়নি</span>
+              <Link href="/prepare" className="font-bold text-[#0F766E] hover:underline shrink-0">মক টেস্ট দিন →</Link>
+            </div>
           )}
         </div>
       </div>
 
       {weakest.length > 0 ? (
-        <div className="flex flex-wrap gap-1.5">
-          {weakest.map((w) => (
-            <span key={w.topicKey} className="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">
-              {w.labelBn} · {w.accuracy !== null ? `${toBnDigits(w.accuracy)}% নির্ভুলতা` : 'তথ্য কম'} ({toBnDigits(w.attempts)}টা)
-            </span>
-          ))}
+        <div className="space-y-2">
+          <div className="flex flex-wrap gap-1.5">
+            {weakest.map((w) => (
+              <span key={w.topicKey} className="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">
+                {w.labelBn} · {w.accuracy !== null ? `${toBnDigits(w.accuracy)}% নির্ভুলতা` : 'তথ্য কম'} ({toBnDigits(w.attempts)}টি)
+              </span>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="font-bold text-slate-600">পরবর্তী ধাপ:</span>
+            <Link
+              href={`/question-bank?topic=${encodeURIComponent(weakest[0].topicKey)}`}
+              className="font-bold text-[#0F766E] hover:underline"
+            >
+              {weakest[0].labelBn} — ১০টি প্রশ্ন অনুশীলন করুন →
+            </Link>
+            <span className="text-slate-300">|</span>
+            <Link href="/prepare" className="font-bold text-slate-700 hover:text-[#0F766E] hover:underline">
+              সংক্ষিপ্ত নোট পড়ুন
+            </Link>
+          </div>
         </div>
       ) : (
         <p className="m-0 text-xs text-rose-500">

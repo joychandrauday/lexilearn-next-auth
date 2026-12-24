@@ -54,7 +54,7 @@ import Footer from '../components/Footer';
 import dynamic from 'next/dynamic';
 import HeroExamBanner from '../components/Home/HeroExamBanner';
 import LandingResourceHub from '../components/Home/LandingResourceHub';
-import LandingReturnLoop from '../components/Home/LandingReturnLoop';
+import DynamicExamTeaser from '../components/DynamicExamTeaser';
 
 const RetentionStrip = dynamic(() => import('../components/Home/RetentionStrip'), { ssr: false });
 import { CanonicalExamId, DEFAULT_CANONICAL_EXAM } from '../lib/config/exams';
@@ -221,20 +221,27 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-[#FAF8F3] font-sans text-[#1A2E2A] selection:bg-[#0B5A54] selection:text-[#FFF9EE] relative">
       {/* 1. HERO BANNER */}
-      <HeroExamBanner
-        onExamChange={(habitTab, examId) => {
-          setSelectedTargetExam(habitTab);
-          setSelectedExamId(examId);
-        }}
-      />
+      <HeroExamBanner />
+
+      {/* 2. TODAY CONCEPT */}
+      <section aria-label="আজকের কনসেপ্ট" className="bg-[#08443F] py-10 px-4 border-b border-[#C5A880]/40">
+        <div className="max-w-6xl mx-auto">
+          <DynamicExamTeaser />
+        </div>
+      </section>
+
+      {/* 3. CIRCULARS & DEADLINES */}
+      <CircularsStrip />
+
+      {/* 4. EXAM TRACKS, QUESTION BANK & NOTES */}
+      <div id="exam-tracks">
+        <LandingResourceHub selectedExamId={selectedExamId} />
+      </div>
 
       {/* Authenticated daily retention loop: streak, checklist, 1/3/7d mistake queue */}
       <RetentionStrip />
 
-      {/* Live job circulars strip */}
-      <CircularsStrip />
-
-      {/* 3. SAMPLE STUDY DESK */}
+      {/* 5. SAMPLE STUDY DESK */}
       <section className="relative py-12 md:py-16 bg-[#FAF8F3] border-b border-[#C5A880]/40">
         <div className="relative max-w-5xl mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-8">
@@ -686,15 +693,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 4. COMPLETE RESOURCE & FEATURE ECOSYSTEM */}
-      <LandingResourceHub selectedExamId={selectedExamId} />
-
-      {/* 5. DAILY RETURN LOOP & HABIT SYSTEM */}
-      <LandingReturnLoop
-        selectedTargetExam={selectedTargetExam}
-        onSelectExam={setSelectedTargetExam}
-      />
-
       {/* 6. FEEDBACK REQUEST */}
       <section className="border-b border-[#C5A880]/40 bg-[#FAF8F3] py-12 md:py-16">
         <div className="mx-auto grid max-w-6xl items-start gap-8 px-4 lg:grid-cols-[0.9fr_1.1fr]">
@@ -730,36 +728,6 @@ export default function LandingPage() {
             </p>
           </div>
           <FeedbackRequestForm />
-        </div>
-      </section>
-
-      {/* 8. CALL TO ACTION FINALE */}
-      <section className="py-10 md:py-14 max-w-5xl mx-auto px-4">
-        <div className="bg-[#FFF9EE] border border-[#C5A880]/70 text-[#1A2E2A] rounded-3xl p-8 sm:p-12 shadow-sm relative overflow-hidden text-center">
-          <div className="relative z-10 max-w-2xl mx-auto">
-            <h2 className="text-2xl sm:text-4xl font-black text-[#1A2E2A] mb-4 tracking-tight leading-tight">
-              আজকের ১০ দিয়ে শুরু করুন
-            </h2>
-            <p className="text-xs sm:text-base text-[#1A2E2A]/80 font-normal mb-8 leading-relaxed">
-              লগইন ছাড়াই প্রতিদিন ১০টি প্রশ্নের ফ্রি অনুশীলন করুন। অ্যাকাউন্ট খুললে স্কোর ও অগ্রগতি সংরক্ষিত থাকবে।
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href="/daily-10"
-                className="min-h-[48px] px-8 py-3 rounded-2xl bg-[#0B5A54] hover:bg-[#0F766E] text-[#FFF9EE] font-black text-sm sm:text-base inline-flex items-center gap-2 no-underline transition-colors shadow-sm"
-              >
-                <PlayCircleFilled className="text-[#FFF9EE]" aria-hidden="true" />
-                <span>আজকের ১০ শুরু করুন</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/prepare"
-                className="min-h-[48px] px-6 py-3 rounded-2xl bg-white hover:bg-[#FAF8F3] text-[#1A2E2A] font-bold text-sm sm:text-base border border-[#C5A880]/70 inline-flex items-center gap-2 no-underline transition-colors"
-              >
-                <span>সব পরীক্ষার প্রস্তুতি দেখুন</span>
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
 

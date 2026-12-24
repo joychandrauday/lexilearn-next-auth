@@ -14,6 +14,8 @@ import { getBlueprintForTrack, getCategoryStats } from '../../../lib/prepare/que
 import { connectDb } from '../../../lib/db';
 import QuestionBankItem from '../../../lib/models/QuestionBank';
 import Circular from '../../../lib/models/Circular';
+import TopicNote from '../../../lib/models/TopicNote';
+import Daily10Strip from '../../../components/Daily10/Daily10Strip';
 import { publishableFilter } from '../../../lib/prepare/queries';
 import { bankCategoryForPrepareSlug, getPrepareSubject, getTopicsForSubject } from '../../../lib/prepare/taxonomy';
 import { subjectKeyForCanonical } from '../../../lib/prepare/taxonomy';
@@ -137,6 +139,45 @@ export default async function CategoryPage({
 
   const sections = blueprint?.subjects || [];
 
+  // Real published notes for this category's topics
+  const allSubjectKeys = new Set(sections.flatMap((s) => sourceSubjectKeys(s)));
+  const topicToSubject = new Map<string, string>();
+  for (const s of sections) {
+    for (const sk of sourceSubjectKeys(s)) {
+      for (const t of getTopicsForSubject(sk)) {
+        if (!topicToSubject.has(t.key)) {
+          topicToSubject.set(t.key, s.subjectKey);
+        }
+      }
+    }
+  }
+  let categoryNotes: Array<{ topicKey: string; titleBn: string; subjectKey: string }> = [];
+  try {
+    await connectDb();
+    const noteDocs = await TopicNote.find({
+      status: 'published',
+      $or: [{ categorySlug: category }, { categorySlug: null }],
+    })
+      .select('topicKey titleBn categorySlug')
+      .limit(40)
+      .lean();
+    const seenTopic = new Set<string>();
+    for (const n of noteDocs as any[]) {
+      const sk = topicToSubject.get(n.topicKey);
+      if (!sk && n.categorySlug !== category) continue;
+      if (seenTopic.has(n.topicKey)) continue;
+      seenTopic.add(n.topicKey);
+      categoryNotes.push({
+        topicKey: n.topicKey,
+        titleBn: n.titleBn || n.topicKey,
+        subjectKey: sk || sections[0]?.subjectKey || Array.from(allSubjectKeys)[0] || 'english',
+      });
+    }
+    categoryNotes = categoryNotes.slice(0, 12);
+  } catch {
+    categoryNotes = [];
+  }
+
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 sm:py-10">
       <nav className="text-xs font-bold text-slate-400" aria-label="ব্রেডক্রাম্ব">
@@ -150,10 +191,12 @@ export default async function CategoryPage({
           {alias ? alias.titleBn : cat.labelBn} প্রস্তুতি
         </h1>
         <p className="m-0 mt-2 text-sm text-slate-600 leading-relaxed">
-          বিগত বছরের {toBnDigits(stats.pyCount)}টা যাচাই করা প্রশ্ন ({toBnDigits(stats.totalPapers)}টা পেপার) থেকে
+          বিগত বছরের {toBnDigits(stats.pyCount)}টি প্রশ্ন ({toBnDigits(stats.totalPapers)}টি পেপার) থেকে
           সাজানো এই প্রস্তুতি: কোন টপিক থেকে কত প্রশ্ন আসে, তারপর নোট, টেস্ট আর ফুল মক।
         </p>
       </header>
+
+      <Daily10Strip className="mt-5" />
 
       {circulars.length > 0 && (
         <section className="mt-5 bg-[#C5A880]/15 border border-[#C5A880]/50 rounded-2xl px-4 py-3">
@@ -211,7 +254,7 @@ export default async function CategoryPage({
               href={`/prepare/${category}/mock?track=${blueprint.trackSlug}`}
               className="rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-bold px-4 py-2.5"
             >
-              ফুল মক টেস্ট দাও
+              ফুল মক টেস্ট দিন
             </Link>
           </div>
 
@@ -278,14 +321,14 @@ export default async function CategoryPage({
                   href={`/prepare/${category}/${s.subjectKey}?track=${blueprint?.trackSlug}`}
                   className="text-xs font-bold px-3 py-2 rounded-xl bg-[#0F766E]/10 text-[#0F766E] border border-[#0F766E]/25 hover:bg-[#0F766E]/20"
                 >
-                  টপিকগুলো দেখো
+                  টপিকগুলো দেখুন
                 </Link>
                 {blueprint && (
                   <Link
                     href={`/tests/${subjectSlug(blueprint.trackSlug, s.subjectKey, 1)}`}
                     className="text-xs font-bold px-3 py-2 rounded-xl border border-slate-300 text-slate-700 hover:border-[#0F766E]"
                   >
-                    বিষয় সেট ১ দাও
+                    বিষয় সেট ১ দিন
                   </Link>
                 )}
               </div>
@@ -293,6 +336,34 @@ export default async function CategoryPage({
           );
         })}
       </section>
+
+      {categoryNotes.length > 0 && (
+        <section id="notes" className="mt-6 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 className="m-0 text-base font-black text-slate-900">
+              বিষয়ভিত্তিক সংক্ষিপ্ত নোট ({toBnDigits(categoryNotes.length)}টি)
+            </h2>
+            <Link
+              href={`/prepare/${category}/mock${blueprint?.trackSlug ? `?track=${blueprint.trackSlug}` : ''}`}
+              className="text-xs font-bold text-[#0F766E] hover:underline"
+            >
+              সব শেষে মক টেস্ট দিন →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {categoryNotes.map((n) => (
+              <Link
+                key={n.topicKey}
+                href={`/prepare/${category}/${n.subjectKey}?topic=${encodeURIComponent(n.topicKey)}`}
+                className="rounded-xl border border-slate-200 bg-slate-50/70 hover:border-[#0F766E] hover:bg-emerald-50/30 px-3.5 py-2.5 text-xs font-bold text-slate-800 no-underline transition-colors flex items-center justify-between gap-2"
+              >
+                <span className="truncate">{n.titleBn}</span>
+                <span className="text-[#0F766E] shrink-0">→</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {(category === 'bank' || category === 'bcs') && (
         <section className="mt-6 bg-white border border-[#C5A880]/60 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
@@ -308,7 +379,7 @@ export default async function CategoryPage({
             href={`/prepare/${category}/written`}
             className="rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-sm font-bold px-4 py-2.5"
           >
-            লিখিত ট্র্যাকে যাও
+            লিখিত ট্র্যাকে যান
           </Link>
         </section>
       )}

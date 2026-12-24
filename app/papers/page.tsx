@@ -9,6 +9,7 @@ import { toBnDigits } from '../../lib/bn-digits';
 import JsonLd from '../../components/seo/JsonLd';
 import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo/schema';
 import { buildCanonicalAlternates, buildOgMetadata } from '../../lib/seo/metadata';
+import PapersCatalogClient, { PaperCatalogItem } from '../../components/papers/PapersCatalogClient';
 import Footer from '../../components/Footer';
 
 export const revalidate = 3600;
@@ -38,19 +39,20 @@ const getPapersList = unstable_cache(
         }),
       },
       {
+        $sort: { year: -1, _id: 1 },
+      },
+      {
         $group: {
           _id: { exam: '$exam', year: '$year', category: '$category' },
           count: { $sum: 1 },
+          preview: { $first: '$question' },
         },
       },
       { $match: { count: { $gte: 1 } } },
       { $sort: { '_id.year': -1, count: -1 } },
     ]);
 
-    const dedup = new Map<
-      string,
-      { slug: string; exam: string; year: number | null; category: string | null; count: number }
-    >();
+    const dedup = new Map<string, PaperCatalogItem>();
     for (const r of rows as any[]) {
       const exam = String(r._id?.exam || '').trim();
       const year = typeof r._id?.year === 'number' ? r._id.year : null;
@@ -60,13 +62,26 @@ const getPapersList = unstable_cache(
       const existing = dedup.get(slug);
       if (existing) {
         existing.count += r.count;
+        if (!existing.preview && r.preview) existing.preview = String(r.preview);
       } else {
-        dedup.set(slug, { slug, exam, year, category, count: r.count });
+        dedup.set(slug, {
+          slug,
+          exam,
+          year,
+          category,
+          count: r.count,
+          preview: r.preview ? String(r.preview) : undefined,
+        });
       }
     }
-    return Array.from(dedup.values());
+    return Array.from(dedup.values()).sort((a, b) => {
+      const ya = a.year ?? 0;
+      const yb = b.year ?? 0;
+      if (yb !== ya) return yb - ya;
+      return b.count - a.count;
+    });
   },
-  ['papers-index-v1'],
+  ['papers-index-v2'],
   { revalidate: 3600 }
 );
 
@@ -103,31 +118,16 @@ export default async function PapersIndexPage() {
             বিগত বছরের প্রশ্নপত্র (Previous Year Question Papers)
           </h1>
           <p className="text-sm text-[#1A2E2A]/75 m-0 max-w-2xl leading-relaxed">
-            বিসিএস, ব্যাংক, প্রাইমারি ও সরকারি চাকরির মূল পরীক্ষার প্রশ্নপত্র ও ব্যাখ্যা — প্রতিটি প্রশ্ন দুইটি সূত্রের সাথে মিলিয়ে যাচাই করা (cross-checked)।
+            বিসিএস, ব্যাংক, প্রাইমারি ও সরকারি চাকরির আসল পরীক্ষার প্রশ্নপত্র ও বিস্তারিত সমাধান — পরীক্ষা বা সাল অনুযায়ী বেছে নিয়ে অনুশীলন করুন।
           </p>
         </header>
 
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {papers.map((p) => (
-            <Link
-              key={p.slug}
-              href={`/papers/${encodeURIComponent(p.slug)}`}
-              className="block bg-[#FFF9EE] rounded-2xl border border-[#C5A880]/60 p-4 no-underline hover:border-[#0B5A54] transition"
-            >
-              <h2 className="text-sm sm:text-base font-black text-[#1A2E2A] m-0 leading-snug">
-                {formatPaperTitleBn(p.exam, p.year)}
-              </h2>
-              <p className="text-xs font-bold text-[#0B5A54] m-0 mt-2">
-                {toBnDigits(p.count)}টি যাচাই করা প্রশ্ন →
-              </p>
-            </Link>
-          ))}
-        </section>
+        <PapersCatalogClient papers={papers} />
 
         <div className="pt-4 border-t border-[#C5A880]/40 flex flex-wrap gap-3 text-xs font-bold">
           <Link href="/question-bank" className="text-[#0B5A54] hover:underline">বিষয়ভিত্তিক প্রশ্নব্যাংক →</Link>
           <Link href="/prepare" className="text-[#0B5A54] hover:underline">সব পরীক্ষার সিলেবাস →</Link>
-          <Link href="/methodology" className="text-[#0B5A54] hover:underline">প্রশ্ন যাচাই পদ্ধতি →</Link>
+          <Link href="/daily-10" className="text-[#0B5A54] hover:underline">আজকের Daily-10 →</Link>
         </div>
       </main>
       <Footer />
