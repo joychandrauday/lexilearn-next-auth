@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectDb } from '../../../lib/db';
 import TrackEvent from '../../../lib/models/TrackEvent';
 import { checkRateLimit } from '../../../lib/rate-limit';
+import { getRequestUserEmail } from '../../../lib/request-user';
 
 export const runtime = 'nodejs';
 
@@ -43,12 +44,15 @@ export async function POST(req: NextRequest) {
     const isNew = !sessionId;
     if (isNew) sessionId = crypto.randomUUID();
 
+    const userEmail = (await getRequestUserEmail(req)) || '';
+
     await connectDb();
     await TrackEvent.create({
       name,
       path,
       referrer,
       sessionId,
+      userEmail,
       meta: cleanParams(body.params),
     });
 

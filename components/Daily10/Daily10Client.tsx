@@ -334,13 +334,52 @@ https://growwithowl.com/daily-10
 
             {!result.saved ? (
               <p className="text-[11px] text-amber-900 bg-amber-50 border border-amber-100 rounded-xl px-3 py-2 mt-3 mb-0">
-                গেস্ট হিসেবে দিচ্ছো — লগইন করলে স্কোর আর স্ট্রিক সেভ থাকবে।{' '}
+                গেস্ট হিসেবে দিচ্ছেন — লগইন করলে আপনার স্কোর আর স্ট্রিক সেভ থাকবে।{' '}
                 <Link href="/login" className="font-black text-emerald-800 underline">
-                  রেজিস্ট্রেশন করো
+                  রেজিস্ট্রেশন করুন
                 </Link>
               </p>
             ) : null}
           </div>
+
+          {/* Weak-topic next step after test */}
+          {(() => {
+            const wrongItems = review.filter((r) => !r.isCorrect);
+            if (wrongItems.length === 0) return null;
+            const topicCounts = new Map<string, number>();
+            for (const w of wrongItems) {
+              const t = String(w.topic || w.subject || 'সাধারণ প্রস্তুতি');
+              topicCounts.set(t, (topicCounts.get(t) || 0) + 1);
+            }
+            const weakest = Array.from(topicCounts.entries()).sort((a, b) => b[1] - a[1])[0];
+            if (!weakest) return null;
+            return (
+              <div className="bg-amber-50/70 rounded-2xl border border-amber-200 p-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs font-black text-amber-950 m-0">
+                    পরবর্তী করণীয়: {weakest[0]}
+                  </p>
+                  <p className="text-[11px] text-amber-900 m-0 mt-0.5">
+                    এই সেটে ভুল হওয়া {toBnDigits(wrongItems.length)}টি প্রশ্ন আপনার ভুলের খাতায় যুক্ত হয়েছে।
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  <Link
+                    href="/mistakes"
+                    className="rounded-xl bg-[#0B5A54] px-3 py-1.5 text-xs font-bold text-white no-underline hover:bg-[#0F766E]"
+                  >
+                    ভুলের খাতা রিভিশন →
+                  </Link>
+                  <Link
+                    href="/concept-lab"
+                    className="rounded-xl border border-[#0B5A54] bg-white px-3 py-1.5 text-xs font-bold text-[#0B5A54] no-underline"
+                  >
+                    কনসেপ্ট ল্যাব
+                  </Link>
+                </div>
+              </div>
+            );
+          })()}
 
           {/* leaderboard opt-in */}
           {result.saved ? (

@@ -16,6 +16,7 @@ import {
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { toBnDigits } from '../../lib/bn-digits';
+import { trackGa4Event } from '../../lib/analytics/ga4';
 
 interface IMistakeItem {
   _id: string;
@@ -92,6 +93,7 @@ export default function MistakeVaultPage() {
     try {
       const res = await axios.patch('/api/user/mistakes', { id, rating });
       if (res.data.success) {
+        trackGa4Event('mistake_review', { rating });
         const due = res.data.data?.sm2?.dueDate;
         toast.success(
           due

@@ -1,10 +1,15 @@
 export type Ga4EventName =
+  | 'login'
   | 'daily10_start'
   | 'daily10_complete'
+  | 'concept_view'
   | 'concept_answer'
+  | 'mistake_review'
   | 'circular_view'
   | 'lead_submit'
   | 'signup'
+  | 'onboarding_complete'
+  | 'streak_freeze_used'
   | 'mock_start'
   | 'mock_complete';
 

@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectDb } from '../../../../lib/db';
 import MistakeVault from '../../../../lib/models/MistakeVault';
+import TrackEvent from '../../../../lib/models/TrackEvent';
 import { nextSm2 } from '../../../../lib/mistake-sm2';
+import { recordUserActivityStreakAndXp } from '../../../../lib/userStreakXp';
 import type { SM2Rating } from '../../../../lib/sm2';
 
 const RATINGS: SM2Rating[] = ['again', 'hard', 'good', 'easy'];
@@ -130,6 +132,21 @@ export async function PATCH(req: NextRequest) {
       item.isResolved = Boolean(isResolved);
     }
     await item.save();
+
+    if (rating && RATINGS.includes(rating) && item.userEmail) {
+      await Promise.all([
+        TrackEvent.create({
+          name: 'mistake_review',
+          path: '/mistakes',
+          userEmail: item.userEmail.toLowerCase().trim(),
+          meta: { rating, itemType: item.itemType },
+        }).catch(() => {}),
+        recordUserActivityStreakAndXp({
+          userEmail: item.userEmail,
+          xpEarned: 5,
+        }).catch(() => {}),
+      ]);
+    }
 
     return NextResponse.json({ success: true, data: item });
   } catch (error: any) {

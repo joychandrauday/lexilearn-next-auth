@@ -44,6 +44,33 @@ export interface IUserProfile extends Document {
   };
   unsubscribedAt?: Date | null;
   emailBounced?: boolean;
+  onboardingCompletedAt?: Date | null;
+  diagnosticResult?: {
+    examId: string;
+    score: number;
+    total: number;
+    weakTopics: Array<{ topicKey: string; labelBn: string; accuracy: number }>;
+    completedAt: Date;
+  } | null;
+  reminderPreferences?: {
+    enabled: boolean;
+    timeDhaka: string;
+    channels: {
+      email: boolean;
+      telegram: boolean;
+      inApp: boolean;
+    };
+    telegramChatId?: string;
+    telegramLinkToken?: string;
+    lastStreakReminderDate?: string;
+    lastWeeklyDigestDate?: string;
+    lastWinbackDay3At?: Date | null;
+    lastWinbackDay7At?: Date | null;
+  };
+  streakFreezeWeek?: string;
+  streakFreezeUsedAt?: Date | null;
+  followedCircularIds?: string[];
+  leaderboardOptIn?: boolean;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -191,6 +218,27 @@ const userProfileSchema = new Schema<IUserProfile>(
     },
     unsubscribedAt: { type: Date, default: null },
     emailBounced: { type: Boolean, default: false },
+    onboardingCompletedAt: { type: Date, default: null },
+    diagnosticResult: { type: Schema.Types.Mixed, default: null },
+    reminderPreferences: {
+      enabled: { type: Boolean, default: false },
+      timeDhaka: { type: String, default: '20:00' },
+      channels: {
+        email: { type: Boolean, default: false },
+        telegram: { type: Boolean, default: false },
+        inApp: { type: Boolean, default: false },
+      },
+      telegramChatId: { type: String, default: '' },
+      telegramLinkToken: { type: String, default: '' },
+      lastStreakReminderDate: { type: String, default: '' },
+      lastWeeklyDigestDate: { type: String, default: '' },
+      lastWinbackDay3At: { type: Date, default: null },
+      lastWinbackDay7At: { type: Date, default: null },
+    },
+    streakFreezeWeek: { type: String, default: '' },
+    streakFreezeUsedAt: { type: Date, default: null },
+    followedCircularIds: { type: [String], default: [] },
+    leaderboardOptIn: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

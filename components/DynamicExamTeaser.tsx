@@ -354,19 +354,30 @@ export default function DynamicExamTeaser() {
             </h3>
 
             {/* Formula + Worked Number Example Strip */}
-            <div className="bg-white border border-[#C5A880]/60 rounded-xl px-4 py-2.5 mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-              <div className="min-w-0">
-                <MathKatexRenderer
-                  content={`$$${currentConcept.latex}$$`}
-                  variant="quiet"
-                  className="w-full"
-                />
-              </div>
-              <div className="text-xs text-[#1A2E2A]/80 sm:text-right shrink-0 border-t sm:border-t-0 sm:border-l border-[#C5A880]/40 pt-1.5 sm:pt-0 sm:pl-3 max-w-sm">
-                <span className="font-bold text-[#0B5A54]">উদাহরণ: </span>
-                <span>{currentConcept.example.solution}</span>
-              </div>
-            </div>
+            {(() => {
+              const hideSolutionUntilAnswered =
+                Boolean(currentConcept.hookQuestion) &&
+                answersById[currentConcept.id] === undefined;
+              return (
+                <div className="bg-white border border-[#C5A880]/60 rounded-xl px-4 py-2.5 mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                  <div className="min-w-0">
+                    <MathKatexRenderer
+                      content={`$$${currentConcept.latex}$$`}
+                      variant="quiet"
+                      className="w-full"
+                    />
+                  </div>
+                  <div className="text-xs text-[#1A2E2A]/80 sm:text-right shrink-0 border-t sm:border-t-0 sm:border-l border-[#C5A880]/40 pt-1.5 sm:pt-0 sm:pl-3 max-w-sm">
+                    <span className="font-bold text-[#0B5A54]">উদাহরণ: </span>
+                    <span>
+                      {hideSolutionUntilAnswered
+                        ? 'নিচের প্রশ্নটি সমাধান করলে উদাহরণের সমাধান দেখা যাবে'
+                        : currentConcept.example.solution}
+                    </span>
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* Interactive 10-second Try-It */}
             {(() => {

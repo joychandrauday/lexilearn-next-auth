@@ -52,7 +52,30 @@ export default function AdminAnalyticsPage() {
 
       {!loading && !error && data && (
         <>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            <div className="rounded-2xl border border-slate-200 bg-white p-4">
+              <span className="text-[11px] font-bold text-slate-400">আজকের DAU (লগইন)</span>
+              <div className="text-2xl font-black text-[#0F766E]">{data.kpis?.dauLoggedIn ?? 0}</div>
+              <span className="text-[10px] text-slate-400">সেশন: {data.kpis?.dauSessions ?? 0}</span>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-4">
+              <span className="text-[11px] font-bold text-slate-400">রিটার্নিং D1</span>
+              <div className="text-2xl font-black text-slate-900">
+                {data.kpis?.d1?.rate === null || data.kpis?.d1?.rate === undefined ? '—' : `${data.kpis.d1.rate}%`}
+              </div>
+              <span className="text-[10px] text-slate-400">
+                {data.kpis?.d1?.returned ?? 0}/{data.kpis?.d1?.cohort ?? 0} জন
+              </span>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-4">
+              <span className="text-[11px] font-bold text-slate-400">রিটার্নিং D7</span>
+              <div className="text-2xl font-black text-slate-900">
+                {data.kpis?.d7?.rate === null || data.kpis?.d7?.rate === undefined ? '—' : `${data.kpis.d7.rate}%`}
+              </div>
+              <span className="text-[10px] text-slate-400">
+                {data.kpis?.d7?.returned ?? 0}/{data.kpis?.d7?.cohort ?? 0} জন
+              </span>
+            </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-4">
               <span className="text-[11px] font-bold text-slate-400">৩০ দিনের ইভেন্ট</span>
               <div className="text-2xl font-black text-slate-900">{data.totals?.last30Days ?? 0}</div>

@@ -1,12 +1,14 @@
 import { connectDb } from './db';
 import UserProfile from './models/UserProfile';
 import UserProgress from './models/UserProgress';
+import Notification from './models/Notification';
+import { addDays, dhakaWeekKey, todayDhaka, yesterdayDhaka } from './date-dhaka';
 
 export interface RecordActivityOptions {
   userEmail: string;
   xpEarned: number;
   focusMinutes?: number;
-  dateStr?: string; // YYYY-MM-DD
+  dateStr?: string; // YYYY-MM-DD (Asia/Dhaka)
 }
 
 export interface ActivitySyncResult {
@@ -16,12 +18,20 @@ export interface ActivitySyncResult {
   level: number;
   totalFocusMinutes: number;
   xpEarned: number;
+  freezeUsed?: boolean;
+  milestoneUnlocked?: number | null;
 }
 
+const STREAK_MILESTONES: Array<{ days: number; badge: string }> = [
+  { days: 3, badge: '৩ দিনের ধারা' },
+  { days: 7, badge: '৭ দিনের ধারা' },
+  { days: 14, badge: '১৪ দিনের ধারা' },
+];
+
 /**
- * Centrally calculates consecutive-day streak and awards XP/focus minutes,
- * keeping both UserProgress (Navbar/Levels) and UserProfile (Dashboard/Points)
- * in 100% atomic synchronization.
+ * Centrally calculates consecutive-day streak (Asia/Dhaka) with 1/week
+ * automatic streak freeze and 3/7/14 milestones, keeping UserProgress and
+ * UserProfile synchronized.
  */
 export async function recordUserActivityStreakAndXp({
   userEmail,
@@ -32,14 +42,18 @@ export async function recordUserActivityStreakAndXp({
   await connectDb();
 
   const cleanEmail = userEmail.toLowerCase().trim();
-  const today = dateStr || new Date().toISOString().split('T')[0];
+  const today = dateStr || todayDhaka();
+  const yesterday = dateStr ? addDays(today, -1) : yesterdayDhaka();
+  const twoDaysAgo = addDays(today, -2);
+  const currentWeek = dhakaWeekKey(new Date(`${today}T12:00:00+06:00`));
 
-  const d = new Date(today);
-  d.setDate(d.getDate() - 1);
-  const yesterday = d.toISOString().split('T')[0];
+  let [progress, profile] = await Promise.all([
+    UserProgress.findOne({ userEmail: cleanEmail }),
+    UserProfile.findOne({ email: cleanEmail }),
+  ]);
 
-  // Fetch or create UserProgress
-  let progress = await UserProgress.findOne({ userEmail: cleanEmail });
+  let freezeUsed = false;
+
   if (!progress) {
     progress = new UserProgress({
       userEmail: cleanEmail,
@@ -52,17 +66,24 @@ export async function recordUserActivityStreakAndXp({
       level: Math.floor(xpEarned / 100) + 1,
     });
   } else {
-    // Check streak continuity using calendar date comparisons
     if (progress.lastActiveDate === yesterday) {
-      // Studied yesterday -> streak increases by 1
       progress.streak = (progress.streak || 0) + 1;
     } else if (progress.lastActiveDate === today) {
-      // Already recorded activity today -> maintain current streak
       if (!progress.streak || progress.streak < 1) {
         progress.streak = 1;
       }
+    } else if (
+      progress.lastActiveDate === twoDaysAgo &&
+      (progress.streak || 0) >= 1 &&
+      profile &&
+      profile.streakFreezeWeek !== currentWeek
+    ) {
+      // Missed exactly 1 day -> consume 1/week streak freeze
+      freezeUsed = true;
+      progress.streak = (progress.streak || 0) + 1;
+      profile.streakFreezeWeek = currentWeek;
+      profile.streakFreezeUsedAt = new Date();
     } else {
-      // Missed at least one day or first time -> reset to 1
       progress.streak = 1;
     }
 
@@ -78,17 +99,26 @@ export async function recordUserActivityStreakAndXp({
 
   await progress.save();
 
-  // Fetch or update UserProfile
-  let profile = await UserProfile.findOne({ email: cleanEmail });
+  let milestoneUnlocked: number | null = null;
+  const newBadges: string[] = [];
   if (profile) {
+    const existingBadges = new Set(profile.badges || []);
+    for (const m of STREAK_MILESTONES) {
+      if (progress.streak >= m.days && !existingBadges.has(m.badge)) {
+        newBadges.push(m.badge);
+        milestoneUnlocked = m.days;
+      }
+    }
+
     profile.streakCount = progress.streak;
     profile.contributionPoints = (profile.contributionPoints || 0) + xpEarned;
     if (focusMinutes > 0) {
       profile.totalFocusMinutes = (profile.totalFocusMinutes || 0) + focusMinutes;
     }
     profile.lastActiveAt = new Date();
-    if (!profile.badges?.includes('ডিপ ফোকাস লার্নার')) {
-      profile.badges = [...(profile.badges || []), 'ডিপ ফোকাস লার্নার'];
+    if (!existingBadges.has('ডিপ ফোকাস লার্নার')) newBadges.push('ডিপ ফোকাস লার্নার');
+    if (newBadges.length > 0) {
+      profile.badges = [...(profile.badges || []), ...newBadges];
     }
     await profile.save();
   } else {
@@ -103,6 +133,26 @@ export async function recordUserActivityStreakAndXp({
     });
   }
 
+  if (freezeUsed) {
+    void Notification.create({
+      recipientEmail: cleanEmail,
+      type: 'streak_freeze',
+      title: 'সাপ্তাহিক স্ট্রিক ফ্রীজ ব্যবহৃত হয়েছে',
+      body: `গতকাল বিরতি থাকলেও আপনার ${progress.streak} দিনের ধারা সুরক্ষিত রাখা হয়েছে।`,
+      link: '/profile',
+    }).catch(() => {});
+  }
+
+  if (milestoneUnlocked) {
+    void Notification.create({
+      recipientEmail: cleanEmail,
+      type: 'streak_milestone',
+      title: `অভিনন্দন! ${milestoneUnlocked} দিনের স্ট্রিক মাইলফলক`,
+      body: `আপনি টানা ${milestoneUnlocked} দিন অনুশীলন করে নতুন ব্যাজ অর্জন করেছেন।`,
+      link: '/profile',
+    }).catch(() => {});
+  }
+
   return {
     streak: progress.streak,
     longestStreak: progress.longestStreak,
@@ -110,6 +160,8 @@ export async function recordUserActivityStreakAndXp({
     level: progress.level,
     totalFocusMinutes: profile.totalFocusMinutes || 0,
     xpEarned,
+    freezeUsed,
+    milestoneUnlocked,
   };
 }
 

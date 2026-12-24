@@ -33,6 +33,7 @@ import { CANONICAL_EXAMS } from '../../lib/config/exams';
 import axios from 'axios';
 import { toast } from 'sonner';
 import { registerToastOptions } from '../../lib/lead-toast';
+import RetentionStrip from '../../components/Home/RetentionStrip';
 
 export default function ProfilePage() {
   const { data: session, status } = useSession();
@@ -194,6 +195,7 @@ export default function ProfilePage() {
         </div>
       ) : (
         <div className="space-y-6">
+          <RetentionStrip compact />
           {/* Top Profile Hero Card */}
           <div className="bg-cream text-ink p-6 md:p-8 rounded-3xl border border-line relative overflow-hidden">
             <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">

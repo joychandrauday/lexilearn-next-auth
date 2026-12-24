@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import MathKatexRenderer from '../math/MathKatexRenderer';
 import { toBnDigits } from '../../lib/bn-digits';
+import { trackGa4Event } from '../../lib/analytics/ga4';
 import {
   ExamTrickDTO,
   ExamTrickSubject,
@@ -193,6 +194,7 @@ export default function ConceptLibrary({
   const selectConcept = (id: string, scrollIntoSpotlight = false) => {
     userSelectedRef.current = true;
     setSelectedId(id);
+    trackGa4Event('concept_view', { concept_id: id });
     if (typeof window !== 'undefined' && window.location.pathname.startsWith('/concept-lab/')) {
       window.history.replaceState(null, '', `/concept-lab/${encodeURIComponent(id)}`);
     }

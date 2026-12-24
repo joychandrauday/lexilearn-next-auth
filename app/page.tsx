@@ -51,9 +51,12 @@ import {
 } from '@ant-design/icons';
 import axios from 'axios';
 import Footer from '../components/Footer';
+import dynamic from 'next/dynamic';
 import HeroExamBanner from '../components/Home/HeroExamBanner';
 import LandingResourceHub from '../components/Home/LandingResourceHub';
 import LandingReturnLoop from '../components/Home/LandingReturnLoop';
+
+const RetentionStrip = dynamic(() => import('../components/Home/RetentionStrip'), { ssr: false });
 import { CanonicalExamId, DEFAULT_CANONICAL_EXAM } from '../lib/config/exams';
 import { siteConfig } from '../lib/config/site';
 import { toBnDigits } from '../lib/bn-digits';
@@ -224,6 +227,9 @@ export default function LandingPage() {
           setSelectedExamId(examId);
         }}
       />
+
+      {/* Authenticated daily retention loop: streak, checklist, 1/3/7d mistake queue */}
+      <RetentionStrip />
 
       {/* Live job circulars strip */}
       <CircularsStrip />

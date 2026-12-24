@@ -7,7 +7,7 @@ import SubscriberLead from "./models/SubscriberLead";
 import AdminSetting from "./models/AdminSetting";
 import { verifyPassword } from "./password";
 import { sendWelcomeEmail } from "./welcome";
-import { notifyNewRegistration } from "./telegram";
+import { notifyNewRegistration, notifyUserLogin } from "./telegram";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   // One secret everywhere: NextAuth v5 prefers AUTH_SECRET, while older code
@@ -59,10 +59,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
           const isValid = verifyPassword(credentials.password as string, user.passwordHash);
           if (!isValid) return null;
-
-          // Update lastActiveAt
-          user.lastActiveAt = new Date();
-          await user.save();
 
           return {
             id: user._id.toString(),
@@ -137,7 +133,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           const fullName = user.name || profile?.name || cleanEmail.split("@")[0];
           const avatar = user.image || profile?.picture || "";
 
-          const existed = await UserProfile.exists({ email: cleanEmail });
+          const existingProfile: any = await UserProfile.findOne({ email: cleanEmail })
+            .select('lastActiveAt targetExam role')
+            .lean();
+          const existed = Boolean(existingProfile);
 
           await UserProfile.findOneAndUpdate(
             { email: cleanEmail },
@@ -176,6 +175,14 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
               email: cleanEmail,
               name: fullName,
               source: account?.provider ? `${account.provider} সাইন-আপ` : 'লগইন সাইন-আপ',
+            }).catch(() => {});
+          } else {
+            void notifyUserLogin({
+              email: cleanEmail,
+              name: fullName,
+              targetExam: existingProfile?.targetExam,
+              previousActiveAt: existingProfile?.lastActiveAt,
+              provider: account?.provider || 'credentials',
             }).catch(() => {});
           }
         } catch (e) {

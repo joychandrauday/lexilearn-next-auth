@@ -73,6 +73,7 @@ function LoginContent() {
       if (res?.error) {
         toast.error('ভুল ইমেইল বা পাসওয়ার্ড। আবার চেষ্টা করুন।');
       } else {
+        trackGa4Event('login', { method: 'credentials' });
         toast.success('লগইন সফল হয়েছে!');
         router.push(callbackUrl);
       }
@@ -110,11 +111,11 @@ function LoginContent() {
           redirect: false,
           email: regEmail,
           password: regPassword,
-          callbackUrl,
+          callbackUrl: '/onboarding',
         });
 
         if (loginRes?.ok) {
-          router.push(callbackUrl);
+          router.push('/onboarding');
         } else {
           setTab('login');
           setLoginEmail(regEmail);

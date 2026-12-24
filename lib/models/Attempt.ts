@@ -3,6 +3,7 @@ import mongoose, { Schema, Document, Model } from 'mongoose';
 export type AttemptSource =
   | 'today'
   | 'daily10'
+  | 'diagnostic'
   | 'quiz'
   | 'mock'
   | 'pack'

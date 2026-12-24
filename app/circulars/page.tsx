@@ -20,6 +20,7 @@ import {
   daysLeftFrom,
 } from '../../lib/circulars';
 import { toBnDigits } from '../../lib/bn-digits';
+import CircularFollowButton from '../../components/CircularFollowButton';
 import JsonLd from '../../components/seo/JsonLd';
 import { buildBreadcrumbSchema, buildFaqSchema } from '../../lib/seo/schema';
 import { buildCanonicalAlternates, buildOgMetadata } from '../../lib/seo/metadata';
@@ -72,6 +73,7 @@ function CircularCard({ c }: { c: any }) {
           {CIRCULAR_STATUS_LABEL_BN[c.status] || c.status}
         </span>
         {daysChip(c.daysLeft)}
+        <CircularFollowButton circularId={id} />
       </div>
 
       <h3 className="m-0 mt-2 text-base font-black leading-snug text-[#1A2E2A] sm:text-lg">
