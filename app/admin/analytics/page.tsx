@@ -1,6 +1,12 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  buildFacebookUtmLink,
+  FacebookMedium,
+  FacebookPostType,
+  POST_TYPE_TARGETS,
+} from '../../../lib/analytics/utm';
 
 const bnDate = (v: string) =>
   new Intl.DateTimeFormat('bn-BD', { timeZone: 'Asia/Dhaka', dateStyle: 'short', timeStyle: 'short' }).format(new Date(v));
@@ -9,6 +15,24 @@ export default function AdminAnalyticsPage() {
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [utmPostType, setUtmPostType] = useState<FacebookPostType>('daily10');
+  const [utmMedium, setUtmMedium] = useState<FacebookMedium>('page');
+  const [utmDate, setUtmDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [utmTopic, setUtmTopic] = useState(POST_TYPE_TARGETS.daily10.defaultTopic);
+  const [utmPath, setUtmPath] = useState(POST_TYPE_TARGETS.daily10.defaultPath);
+  const [copiedUtm, setCopiedUtm] = useState(false);
+
+  const generatedUtmUrl = useMemo(
+    () =>
+      buildFacebookUtmLink({
+        postType: utmPostType,
+        medium: utmMedium,
+        date: utmDate,
+        topicSlug: utmTopic,
+        customPath: utmPath,
+      }),
+    [utmPostType, utmMedium, utmDate, utmTopic, utmPath]
+  );
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -133,6 +157,91 @@ export default function AdminAnalyticsPage() {
               </ul>
             </section>
           </div>
+
+          <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="m-0 text-sm font-black text-slate-900">Facebook ডিপ-লিংক UTM জেনারেটর</h2>
+                <p className="m-0 text-[11px] text-slate-500">
+                  পোস্টের ধরন অনুযায়ী সঠিক ডিপ-লিংক তৈরি করুন (জেনেরিক হোম/পেপার লিংক এড়িয়ে চলুন)।
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard.writeText(generatedUtmUrl);
+                  setCopiedUtm(true);
+                  setTimeout(() => setCopiedUtm(false), 2000);
+                }}
+                className="rounded-xl bg-[#0F766E] px-3.5 py-2 text-xs font-bold text-white cursor-pointer"
+              >
+                {copiedUtm ? 'কপি হয়েছে ✓' : 'UTM লিংক কপি করুন'}
+              </button>
+            </div>
+            <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+              <label className="space-y-1">
+                <span className="font-bold text-slate-600 block">পোস্টের ধরন</span>
+                <select
+                  value={utmPostType}
+                  onChange={(e) => {
+                    const next = e.target.value as FacebookPostType;
+                    setUtmPostType(next);
+                    setUtmPath(POST_TYPE_TARGETS[next].defaultPath);
+                    setUtmTopic(POST_TYPE_TARGETS[next].defaultTopic);
+                  }}
+                  className="w-full rounded-lg border border-slate-200 px-2.5 py-2 font-bold text-slate-800 bg-slate-50"
+                >
+                  {(Object.keys(POST_TYPE_TARGETS) as FacebookPostType[]).map((k) => (
+                    <option key={k} value={k}>
+                      {POST_TYPE_TARGETS[k].labelBn}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="space-y-1">
+                <span className="font-bold text-slate-600 block">মাধ্যম (utm_medium)</span>
+                <select
+                  value={utmMedium}
+                  onChange={(e) => setUtmMedium(e.target.value as FacebookMedium)}
+                  className="w-full rounded-lg border border-slate-200 px-2.5 py-2 font-bold text-slate-800 bg-slate-50"
+                >
+                  <option value="page">page</option>
+                  <option value="group">group</option>
+                  <option value="reel">reel</option>
+                </select>
+              </label>
+              <label className="space-y-1">
+                <span className="font-bold text-slate-600 block">তারিখ</span>
+                <input
+                  type="date"
+                  value={utmDate}
+                  onChange={(e) => setUtmDate(e.target.value)}
+                  className="w-full rounded-lg border border-slate-200 px-2.5 py-2 text-slate-800 bg-slate-50"
+                />
+              </label>
+              <label className="space-y-1">
+                <span className="font-bold text-slate-600 block">টপিক স্লাগ (utm_content)</span>
+                <input
+                  type="text"
+                  value={utmTopic}
+                  onChange={(e) => setUtmTopic(e.target.value)}
+                  className="w-full rounded-lg border border-slate-200 px-2.5 py-2 text-slate-800 bg-slate-50"
+                />
+              </label>
+            </div>
+            <label className="block space-y-1 text-xs">
+              <span className="font-bold text-slate-600 block">ডিপ-লিংক পাথ</span>
+              <input
+                type="text"
+                value={utmPath}
+                onChange={(e) => setUtmPath(e.target.value)}
+                className="w-full rounded-lg border border-slate-200 px-2.5 py-2 font-mono text-slate-800 bg-slate-50"
+              />
+            </label>
+            <div className="rounded-xl bg-slate-50 border border-slate-200 p-2.5 font-mono text-[11px] text-slate-700 break-all">
+              {generatedUtmUrl}
+            </div>
+          </section>
 
           <section className="rounded-2xl border border-slate-200 bg-white p-5">
             <h2 className="m-0 text-sm font-black text-slate-900">সাম্প্রতিক ইভেন্ট</h2>
