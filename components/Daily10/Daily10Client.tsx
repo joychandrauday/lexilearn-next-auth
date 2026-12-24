@@ -22,7 +22,15 @@ import { trackGa4Event } from '../../lib/analytics/ga4';
 import { getStoredDesiredExamId } from '../../lib/config/exams';
 
 const LOCAL_KEY = (date: string) => `owl-daily10-${date}`;
+const PROGRESS_KEY = (date: string) => `owl-daily10-progress-${date}`;
 const OPTION_LETTERS = ['ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ'];
+
+interface CheckFeedback {
+  isCorrect: boolean;
+  correctIndex: number;
+  correctAnswer: string;
+  explanation: string;
+}
 
 function mmss(seconds: number): string {
   const m = Math.floor(seconds / 60);
@@ -35,6 +43,8 @@ export default function Daily10Client() {
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<any>(null);
   const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [checkResults, setCheckResults] = useState<Record<string, CheckFeedback>>({});
+  const [checkingId, setCheckingId] = useState<string | null>(null);
   const [current, setCurrent] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   const [result, setResult] = useState<any>(null);
@@ -43,6 +53,11 @@ export default function Daily10Client() {
   const [displayName, setDisplayName] = useState('');
   const [savingName, setSavingName] = useState(false);
   const [stalled, setStalled] = useState(false);
+  const [resumedBanner, setResumedBanner] = useState(false);
+  const [reminderSaved, setReminderSaved] = useState(false);
+  const [reminderTime, setReminderTime] = useState('20:00');
+  const [reminderChannel, setReminderChannel] = useState<'email' | 'inApp'>('email');
+  const [savingReminder, setSavingReminder] = useState(false);
   const mergedRef = useRef(false);
 
   const load = useCallback(async () => {
@@ -50,6 +65,7 @@ export default function Daily10Client() {
     try {
       const res = await axios.get('/api/daily-10');
       setData(res.data);
+      setReminderSaved(Boolean(res.data.reminderEnabled));
       if (res.data.hasAttempt) {
         setResult({
           ...res.data.attempt,
@@ -59,7 +75,56 @@ export default function Daily10Client() {
           saved: true,
         });
         setDisplayName(res.data.attempt?.displayName || '');
+        try {
+          localStorage.removeItem(PROGRESS_KEY(res.data.date));
+        } catch {
+          /* ignore */
+        }
       } else if (res.data?.questions?.length > 0) {
+        // Restore saved progress (DB draft for logged-in, localStorage for guest/both)
+        let restoredAnswers: Record<string, number> | null = null;
+        let restoredCurrent = 0;
+        let restoredElapsed = 0;
+        let restoredChecks: Record<string, CheckFeedback> = {};
+
+        try {
+          const raw = localStorage.getItem(PROGRESS_KEY(res.data.date));
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && !parsed.completed && parsed.answers && typeof parsed.answers === 'object') {
+              restoredAnswers = parsed.answers;
+              restoredCurrent = Number(parsed.current) || 0;
+              restoredElapsed = Number(parsed.timeSeconds) || 0;
+              if (parsed.checkResults && typeof parsed.checkResults === 'object') {
+                restoredChecks = parsed.checkResults;
+              }
+            }
+          }
+        } catch {
+          /* ignore */
+        }
+
+        const dbDraft = res.data.draftProgress;
+        if (dbDraft && dbDraft.answers && typeof dbDraft.answers === 'object') {
+          const dbCount = Object.keys(dbDraft.answers).length;
+          const localCount = restoredAnswers ? Object.keys(restoredAnswers).length : 0;
+          if (dbCount >= localCount && dbCount > 0) {
+            restoredAnswers = dbDraft.answers;
+            restoredCurrent = Number(dbDraft.current) || 0;
+            restoredElapsed = Number(dbDraft.timeSeconds) || 0;
+          }
+        }
+
+        if (restoredAnswers && Object.keys(restoredAnswers).length > 0) {
+          setAnswers(restoredAnswers);
+          setCurrent(Math.min(res.data.questions.length - 1, Math.max(0, restoredCurrent)));
+          setElapsed(restoredElapsed);
+          if (Object.keys(restoredChecks).length > 0) {
+            setCheckResults(restoredChecks);
+          }
+          setResumedBanner(true);
+        }
+
         const startKey = `owl_d10_start_${res.data.date}`;
         let started = false;
         try {
@@ -152,6 +217,96 @@ export default function Daily10Client() {
   const answeredCount = Object.keys(answers).length;
   const question = questions[current];
 
+  const persistProgress = useCallback(
+    (
+      nextAnswers: Record<string, number>,
+      nextCurrent: number,
+      nextChecks?: Record<string, CheckFeedback>
+    ) => {
+      if (!data?.date) return;
+      const count = Object.keys(nextAnswers).length;
+      try {
+        localStorage.setItem(
+          PROGRESS_KEY(data.date),
+          JSON.stringify({
+            date: data.date,
+            answers: nextAnswers,
+            current: nextCurrent,
+            timeSeconds: elapsed,
+            checkResults: nextChecks ?? checkResults,
+            answeredCount: count,
+            total,
+            completed: false,
+          })
+        );
+      } catch {
+        /* ignore */
+      }
+      if (session?.user) {
+        void axios
+          .post('/api/daily-10/attempt', {
+            action: 'save_progress',
+            date: data.date,
+            answers: nextAnswers,
+            current: nextCurrent,
+            timeSeconds: elapsed,
+          })
+          .catch(() => {});
+      }
+    },
+    [data?.date, elapsed, checkResults, total, session?.user]
+  );
+
+  // Abandon guard when user has started answering
+  useEffect(() => {
+    if (answeredCount === 0 || result) return;
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = '';
+    };
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => window.removeEventListener('beforeunload', onBeforeUnload);
+  }, [answeredCount, result]);
+
+  const handleSelectOption = async (sourceId: string, optionIdx: number) => {
+    if (answers[sourceId] !== undefined || !data?.date) return;
+    const nextAnswers = { ...answers, [sourceId]: optionIdx };
+    setAnswers(nextAnswers);
+    persistProgress(nextAnswers, current);
+
+    setCheckingId(sourceId);
+    try {
+      const res = await axios.post('/api/daily-10/check', {
+        date: data.date,
+        sourceId,
+        selectedIndex: optionIdx,
+      });
+      if (res.data?.success) {
+        const fb: CheckFeedback = {
+          isCorrect: Boolean(res.data.isCorrect),
+          correctIndex: Number(res.data.correctIndex),
+          correctAnswer: String(res.data.correctAnswer || ''),
+          explanation: String(res.data.explanation || ''),
+        };
+        const nextChecks = { ...checkResults, [sourceId]: fb };
+        setCheckResults(nextChecks);
+        persistProgress(nextAnswers, current, nextChecks);
+      }
+    } catch {
+      /* instant check is non-blocking */
+    } finally {
+      setCheckingId(null);
+    }
+  };
+
+  const goToQuestion = (nextIdx: number) => {
+    const clamped = Math.max(0, Math.min(total - 1, nextIdx));
+    setCurrent(clamped);
+    if (Object.keys(answers).length > 0) {
+      persistProgress(answers, clamped);
+    }
+  };
+
   const submit = async () => {
     if (submitting) return;
     setSubmitting(true);
@@ -166,6 +321,11 @@ export default function Daily10Client() {
       };
       const res = await axios.post('/api/daily-10/attempt', payload);
       setResult(res.data);
+      try {
+        localStorage.removeItem(PROGRESS_KEY(data.date));
+      } catch {
+        /* ignore */
+      }
       const doneKey = `owl_d10_done_${data.date}`;
       let alreadyTrackedDone = false;
       try {
@@ -231,11 +391,40 @@ export default function Daily10Client() {
 স্কোর: ${toBnDigits(result?.score ?? 0)}/${toBnDigits(result?.total ?? 10)}
 সময়: ${mmss(result?.timeSeconds ?? 0)}
 ━━━━━━━━━━━━━━
-তুমিও আজকের ১০ দাও:
+আপনিও আজকের ১০ দিন:
 https://growwithowl.com/daily-10
 #OwlPrep #BCS #ব্যাংক_জব`;
     navigator.clipboard.writeText(text);
-    toast.success('কপি হয়েছে! ফেসবুকে পেস্ট করো');
+    toast.success('কপি হয়েছে! ফেসবুকে পেস্ট করুন');
+  };
+
+  const saveReminderOptIn = async () => {
+    if (savingReminder) return;
+    setSavingReminder(true);
+    try {
+      const res = await axios.post('/api/onboarding', {
+        action: 'save_reminders',
+        enabled: true,
+        timeDhaka: reminderTime,
+        channels: {
+          email: reminderChannel === 'email',
+          inApp: reminderChannel === 'inApp',
+          telegram: false,
+        },
+      });
+      if (res.data?.success) {
+        setReminderSaved(true);
+        trackGa4Event('reminder_optin', {
+          source: 'daily10_complete',
+          time_dhaka: reminderTime,
+        });
+        toast.success('দৈনিক রিমাইন্ডার চালু হয়েছে!');
+      }
+    } catch {
+      toast.error('রিমাইন্ডার সেভ করা যায়নি');
+    } finally {
+      setSavingReminder(false);
+    }
   };
 
   // ---------------------------------------------------------------- loading
@@ -393,23 +582,69 @@ https://growwithowl.com/daily-10
                     এই সেটে ভুল হওয়া {toBnDigits(wrongItems.length)}টি প্রশ্ন আপনার ভুলের খাতায় যুক্ত হয়েছে।
                   </p>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <Link
-                    href="/mistakes"
+                    href="/prepare"
                     className="rounded-xl bg-[#0B5A54] px-3 py-1.5 text-xs font-bold text-white no-underline hover:bg-[#0F766E]"
                   >
-                    ভুলের খাতা রিভিশন →
+                    সংক্ষিপ্ত নোট পড়ুন →
                   </Link>
                   <Link
-                    href="/concept-lab"
+                    href="/mock-test"
                     className="rounded-xl border border-[#0B5A54] bg-white px-3 py-1.5 text-xs font-bold text-[#0B5A54] no-underline"
                   >
-                    কনসেপ্ট ল্যাব
+                    মক টেস্ট দিন
+                  </Link>
+                  <Link
+                    href="/mistakes"
+                    className="rounded-xl border border-amber-300 bg-white px-3 py-1.5 text-xs font-bold text-amber-900 no-underline"
+                  >
+                    ভুলের খাতা
                   </Link>
                 </div>
               </div>
             );
           })()}
+
+          {/* Inline reminder opt-in if not set */}
+          {result.saved && !reminderSaved ? (
+            <div className="bg-white rounded-2xl border border-[#C5A880]/60 p-4 space-y-2.5">
+              <p className="text-xs font-black text-gray-900 m-0">
+                প্রতিদিন একই সময়ে Daily-10 রিমাইন্ডার চান?
+              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  value={reminderTime}
+                  onChange={(e) => setReminderTime(e.target.value)}
+                  aria-label="রিমাইন্ডার সময়"
+                  className="min-h-[36px] rounded-lg border border-gray-200 px-2.5 text-xs font-bold text-gray-800 bg-gray-50"
+                >
+                  <option value="08:00">সকাল ৮:০০</option>
+                  <option value="18:00">সন্ধ্যা ৬:০০</option>
+                  <option value="20:00">রাত ৮:০০</option>
+                  <option value="22:00">রাত ১০:০০</option>
+                </select>
+                <select
+                  value={reminderChannel}
+                  onChange={(e) => setReminderChannel(e.target.value as 'email' | 'inApp')}
+                  aria-label="রিমাইন্ডার মাধ্যম"
+                  className="min-h-[36px] rounded-lg border border-gray-200 px-2.5 text-xs font-bold text-gray-800 bg-gray-50"
+                >
+                  <option value="email">ইমেইল</option>
+                  <option value="inApp">ইন-অ্যাপ</option>
+                </select>
+                <Button
+                  size="small"
+                  type="primary"
+                  loading={savingReminder}
+                  onClick={saveReminderOptIn}
+                  className="bg-[#0B5A54] hover:!bg-[#0F766E] rounded-lg font-bold border-none"
+                >
+                  রিমাইন্ডার চালু করুন
+                </Button>
+              </div>
+            </div>
+          ) : null}
 
           {/* leaderboard opt-in */}
           {result.saved ? (
@@ -553,18 +788,25 @@ https://growwithowl.com/daily-10
             </div>
           </div>
 
-          {/* progress */}
-          <div className="flex items-center gap-2">
-            <div className="flex-1 h-2 bg-[#C5A880]/30 rounded-full overflow-hidden">
+          {/* Always-visible high-contrast progress bar */}
+          <div className="sticky top-0 z-20 rounded-xl bg-white/95 border border-[#C5A880]/50 px-3 py-2 shadow-2xs">
+            <div className="flex items-center justify-between text-xs font-black text-[#0B5A54] mb-1">
+              <span>অগ্রগতি: {toBnDigits(answeredCount)}/{toBnDigits(total)}</span>
+              <span>বাকি {toBnDigits(Math.max(0, total - answeredCount))}টি প্রশ্ন</span>
+            </div>
+            <div className="h-2.5 bg-[#C5A880]/30 rounded-full overflow-hidden">
               <div
                 className="h-full bg-[#0B5A54] rounded-full transition-all"
                 style={{ width: `${total ? (answeredCount / total) * 100 : 0}%` }}
               />
             </div>
-            <span className="text-[10px] font-black text-emerald-200">
-              {toBnDigits(answeredCount)}/{toBnDigits(total)}
-            </span>
           </div>
+
+          {resumedBanner && (
+            <p className="text-[11px] font-bold text-[#0B5A54] bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5 m-0">
+              আগের জায়গা থেকে চালিয়ে যাওয়া হচ্ছে ({toBnDigits(answeredCount)}/{toBnDigits(total)} সম্পন্ন)।
+            </p>
+          )}
         </div>
       </section>
 
@@ -592,34 +834,70 @@ https://growwithowl.com/daily-10
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {(question.options || []).map((opt: string, i: number) => {
-              const active = answers[question.sourceId] === i;
+              const selected = answers[question.sourceId];
+              const fb = checkResults[question.sourceId];
+              const isMine = selected === i;
+              const isCorrectOpt = fb && fb.correctIndex === i;
+              const isWrongMine = fb && isMine && !fb.isCorrect;
+
+              const style = isCorrectOpt
+                ? 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold'
+                : isWrongMine
+                  ? 'border-rose-400 bg-rose-50 text-rose-950 font-bold'
+                  : isMine
+                    ? 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold'
+                    : 'border-gray-200 bg-gray-50 hover:bg-gray-100 text-gray-800';
+
               return (
                 <button
                   key={i}
-                  onClick={() =>
-                    setAnswers((prev) => ({ ...prev, [question.sourceId]: i }))
-                  }
-                  className={`p-3 rounded-xl text-left text-xs sm:text-sm transition-all flex items-center gap-2 border ${
-                    active
-                      ? 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold'
-                      : 'border-gray-200 bg-gray-50 hover:bg-gray-100 text-gray-800'
-                  }`}
+                  type="button"
+                  disabled={selected !== undefined}
+                  onClick={() => handleSelectOption(question.sourceId, i)}
+                  className={`p-3 rounded-xl text-left text-xs sm:text-sm transition-all flex items-center gap-2 border cursor-pointer disabled:cursor-default ${style}`}
                 >
                   <span className="w-5 h-5 rounded-full border border-current text-[10px] font-black flex items-center justify-center shrink-0">
                     {OPTION_LETTERS[i] || toBnDigits(i + 1)}
                   </span>
-                  <span>{opt}</span>
+                  <span className="flex-1">{opt}</span>
+                  {isCorrectOpt && <CheckCircleFilled className="text-emerald-600 shrink-0" />}
+                  {isWrongMine && <CloseCircleFilled className="text-rose-600 shrink-0" />}
                 </button>
               );
             })}
           </div>
+
+          {/* Instant explanation feedback */}
+          {checkingId === question.sourceId && (
+            <p className="text-xs text-slate-500 m-0 pt-1">উত্তর ও ব্যাখ্যা লোড হচ্ছে…</p>
+          )}
+          {checkResults[question.sourceId] && (
+            <div
+              className={`rounded-xl border p-3 text-xs space-y-1 ${
+                checkResults[question.sourceId].isCorrect
+                  ? 'bg-emerald-50/70 border-emerald-200 text-emerald-950'
+                  : 'bg-rose-50/70 border-rose-200 text-rose-950'
+              }`}
+            >
+              <p className="font-black m-0">
+                {checkResults[question.sourceId].isCorrect ? 'সঠিক উত্তর!' : 'ভুল উত্তর'} — সঠিক:{' '}
+                {checkResults[question.sourceId].correctAnswer}
+              </p>
+              {checkResults[question.sourceId].explanation ? (
+                <p className="m-0 text-slate-700 leading-relaxed">
+                  <span className="font-bold">ব্যাখ্যা: </span>
+                  {checkResults[question.sourceId].explanation}
+                </p>
+              ) : null}
+            </div>
+          )}
         </article>
 
         <div className="flex items-center justify-between gap-3">
           <Button
             disabled={current === 0}
             icon={<ArrowLeftOutlined />}
-            onClick={() => setCurrent((c) => Math.max(0, c - 1))}
+            onClick={() => goToQuestion(current - 1)}
             className="rounded-xl font-bold"
           >
             আগের
@@ -633,12 +911,12 @@ https://growwithowl.com/daily-10
               icon={<TrophyOutlined />}
               className="bg-emerald-700 hover:!bg-emerald-600 rounded-xl font-black border-none"
             >
-              ফলাফল দেখো
+              ফলাফল দেখুন
             </Button>
           ) : (
             <Button
               type="primary"
-              onClick={() => setCurrent((c) => Math.min(total - 1, c + 1))}
+              onClick={() => goToQuestion(current + 1)}
               className="bg-emerald-700 hover:!bg-emerald-600 rounded-xl font-black border-none"
             >
               পরের প্রশ্ন <ArrowRightOutlined />
@@ -653,7 +931,7 @@ https://growwithowl.com/daily-10
             return (
               <button
                 key={q.sourceId}
-                onClick={() => setCurrent(i)}
+                onClick={() => goToQuestion(i)}
                 aria-label={`প্রশ্ন ${i + 1}`}
                 className={`w-7 h-7 rounded-lg text-[10px] font-black border transition-all ${
                   i === current

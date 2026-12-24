@@ -123,10 +123,13 @@ export async function getChallengeQuestions(dateStr: string) {
   }).lean();
 
   const byId = new Map((docs as any[]).map((d) => [d.sourceId, d]));
-  return ids
+  const diffRank = (d: any) => (d?.difficulty === 'easy' ? 0 : d?.difficulty === 'medium' ? 1 : d?.difficulty === 'hard' ? 2 : 1);
+  const ordered = ids
     .map((id) => byId.get(id))
     .filter(Boolean)
-    .map((q) => toPracticeQuestion(withQuestionLabels(q as any)));
+    .sort((a: any, b: any) => diffRank(a) - diffRank(b));
+
+  return ordered.map((q) => toPracticeQuestion(withQuestionLabels(q as any)));
 }
 
 export function isToday(dateStr: string): boolean {

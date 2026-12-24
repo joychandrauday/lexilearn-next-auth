@@ -26,6 +26,8 @@ export async function GET(req: NextRequest) {
     let attempt: any = null;
     let review: any = null;
     let streak: number | null = null;
+    let draftProgress: any = null;
+    let reminderEnabled = false;
 
     if (email) {
       const [profile, existing] = await Promise.all([
@@ -33,6 +35,10 @@ export async function GET(req: NextRequest) {
         ChallengeAttempt.findOne({ userEmail: email, date }).lean(),
       ]);
       streak = (profile as any)?.daily10Streak || 0;
+      reminderEnabled = Boolean((profile as any)?.reminderPreferences?.enabled);
+      if (!existing && (profile as any)?.daily10Draft?.date === date) {
+        draftProgress = (profile as any).daily10Draft;
+      }
       if (existing) {
         attempt = {
           score: (existing as any).score,
@@ -56,6 +62,8 @@ export async function GET(req: NextRequest) {
       attempt,
       review,
       streak,
+      draftProgress,
+      reminderEnabled,
     });
   } catch (error: any) {
     console.error('GET /api/daily-10 error:', error);

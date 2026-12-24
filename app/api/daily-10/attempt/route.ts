@@ -33,6 +33,25 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'Invalid date' }, { status: 400 });
     }
 
+    // --- save in-progress draft for resume ---
+    if (body.action === 'save_progress') {
+      if (!email) {
+        return NextResponse.json({ success: true, saved: false });
+      }
+      const answersMap = body.answers && typeof body.answers === 'object' ? body.answers : {};
+      const current = Math.max(0, Math.min(20, parseInt(String(body.current || 0), 10) || 0));
+      const timeSeconds = Math.max(0, Math.min(86400, parseInt(String(body.timeSeconds || 0), 10) || 0));
+      await UserProfile.updateOne(
+        { email },
+        {
+          $set: {
+            daily10Draft: { date, answers: answersMap, current, timeSeconds, updatedAt: new Date() },
+          },
+        }
+      );
+      return NextResponse.json({ success: true, saved: true });
+    }
+
     // --- leaderboard opt-in ---
     if (body.action === 'opt-in') {
       if (!email) {
@@ -142,7 +161,7 @@ export async function POST(req: NextRequest) {
     const nextStreak = last === addDays(date, -1) ? current + 1 : last === date ? current : 1;
     await UserProfile.findOneAndUpdate(
       { email },
-      { $set: { daily10Streak: nextStreak, lastDaily10Date: date } },
+      { $set: { daily10Streak: nextStreak, lastDaily10Date: date, daily10Draft: null } },
       { upsert: true }
     );
 
