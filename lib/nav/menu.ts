@@ -190,7 +190,7 @@ export const DIRECT_LINKS: MenuLink[] = [
   { key: 'circulars', label: 'সার্কুলার', href: '/circulars' },
 ];
 
-export const CTA_LINK: MenuLink = { key: 'daily-10-cta', label: 'Daily 10', href: '/daily-10' };
+export const CTA_LINK: MenuLink = { key: 'daily-10-cta', label: 'Daily 10 শুরু করুন', href: '/daily-10' };
 
 export const PROFILE_LINKS: MenuLink[] = [
   { key: 'notebook', label: 'নোটবুক', href: '/notebook' },
