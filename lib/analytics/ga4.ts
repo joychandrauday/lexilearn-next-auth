@@ -10,6 +10,9 @@ export type Ga4EventName =
   | 'signup'
   | 'onboarding_complete'
   | 'streak_freeze_used'
+  | 'streak_extend'
+  | 'reminder_optin'
+  | 'mistake_review_complete'
   | 'mock_start'
   | 'mock_complete';
 

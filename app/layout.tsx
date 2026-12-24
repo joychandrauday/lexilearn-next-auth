@@ -1,11 +1,13 @@
 import '../styles/globals.css';
-import type { ReactNode } from 'react';
+import { Suspense, type ReactNode } from 'react';
 import Providers from '../components/Provider';
 import Navbar from '../components/Navbar';
 import BottomNav from '../components/BottomNav';
 import DeferredAIChatBot from '../components/DeferredAIChatBot';
 import DeferredSmartAuthPrompt from '../components/DeferredSmartAuthPrompt';
 import DeferredIslands from '../components/DeferredIslands';
+import Ga4PageViewTracker from '../components/analytics/Ga4PageViewTracker';
+import AuthAnalyticsTracker from '../components/analytics/AuthAnalyticsTracker';
 import { Hind_Siliguri } from 'next/font/google';
 import DeferredToaster from '../components/DeferredToaster';
 import type { Metadata } from 'next';
@@ -191,7 +193,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               strategy="afterInteractive"
             />
             <Script id="ga4-init" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', '${gaMeasurementId}', { send_page_view: true });`}
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', '${gaMeasurementId}', { send_page_view: false });`}
             </Script>
           </>
         ) : null}
@@ -212,6 +214,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </>
         ) : null}
         <Providers>
+          <Suspense fallback={null}>
+            <Ga4PageViewTracker />
+          </Suspense>
+          <AuthAnalyticsTracker />
           <Navbar />
           <main className="flex-1 pb-20 md:pb-6">{children}</main>
           <DeferredAIChatBot />

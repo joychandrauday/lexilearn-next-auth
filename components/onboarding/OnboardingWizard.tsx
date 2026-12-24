@@ -127,6 +127,12 @@ export default function OnboardingWizard() {
       });
       const json = await res.json();
       if (json?.success) {
+        if (optIn) {
+          trackGa4Event('reminder_optin', {
+            source: 'onboarding',
+            time_dhaka: timeDhaka,
+          });
+        }
         trackGa4Event('onboarding_complete', {
           exam: selectedExamId,
           reminder_opt_in: optIn,

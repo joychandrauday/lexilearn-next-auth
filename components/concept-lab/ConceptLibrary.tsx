@@ -104,6 +104,7 @@ export default function ConceptLibrary({
   const touchStartXRef = useRef<number | null>(null);
   const gridTopRef = useRef<HTMLDivElement | null>(null);
   const spotlightTopRef = useRef<HTMLElement | null>(null);
+  const lastTrackedConceptIdRef = useRef<string>('');
 
   useEffect(() => {
     if (userSelectedRef.current) return;
@@ -183,6 +184,13 @@ export default function ConceptLibrary({
 
   const isDailySelected = Boolean(featuredConcept && featuredConcept.id === dailyFeaturedId);
 
+  useEffect(() => {
+    const id = featuredConcept?.id;
+    if (!id || lastTrackedConceptIdRef.current === id) return;
+    lastTrackedConceptIdRef.current = id;
+    trackGa4Event('concept_view', { concept_id: id, source: 'concept_lab' });
+  }, [featuredConcept?.id]);
+
   const gridConcepts = useMemo(() => {
     if (!featuredConcept) return [];
     return filteredConcepts.filter((t) => t.id !== featuredConcept.id);
@@ -194,7 +202,6 @@ export default function ConceptLibrary({
   const selectConcept = (id: string, scrollIntoSpotlight = false) => {
     userSelectedRef.current = true;
     setSelectedId(id);
-    trackGa4Event('concept_view', { concept_id: id });
     if (typeof window !== 'undefined' && window.location.pathname.startsWith('/concept-lab/')) {
       window.history.replaceState(null, '', `/concept-lab/${encodeURIComponent(id)}`);
     }

@@ -19,6 +19,7 @@ import {
 import { dhakaDateLabelFromStr, todayDhaka } from '../../lib/date-dhaka';
 import { toBnDigits } from '../../lib/bn-digits';
 import { trackGa4Event } from '../../lib/analytics/ga4';
+import { getStoredDesiredExamId } from '../../lib/config/exams';
 
 const LOCAL_KEY = (date: string) => `owl-daily10-${date}`;
 const OPTION_LETTERS = ['ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ'];
@@ -59,7 +60,17 @@ export default function Daily10Client() {
         });
         setDisplayName(res.data.attempt?.displayName || '');
       } else if (res.data?.questions?.length > 0) {
-        trackGa4Event('daily10_start', { date: res.data.date, total: res.data.questions.length });
+        const startKey = `owl_d10_start_${res.data.date}`;
+        let started = false;
+        try {
+          started = Boolean(sessionStorage.getItem(startKey));
+          sessionStorage.setItem(startKey, '1');
+        } catch {
+          /* ignore */
+        }
+        if (!started) {
+          trackGa4Event('daily10_start', { date: res.data.date, total: res.data.questions.length });
+        }
       }
     } catch {
       toast.error('আজকের সেট লোড করা যায়নি');
@@ -155,11 +166,30 @@ export default function Daily10Client() {
       };
       const res = await axios.post('/api/daily-10/attempt', payload);
       setResult(res.data);
-      trackGa4Event('daily10_complete', {
-        date: data.date,
-        score: res.data?.score ?? 0,
-        time_seconds: elapsed,
-      });
+      const doneKey = `owl_d10_done_${data.date}`;
+      let alreadyTrackedDone = false;
+      try {
+        alreadyTrackedDone = Boolean(sessionStorage.getItem(doneKey));
+        sessionStorage.setItem(doneKey, '1');
+      } catch {
+        /* ignore */
+      }
+      if (!alreadyTrackedDone) {
+        const desiredExam = getStoredDesiredExamId();
+        trackGa4Event('daily10_complete', {
+          date: data.date,
+          score: res.data?.score ?? 0,
+          total: res.data?.total ?? total,
+          ...(desiredExam ? { exam: desiredExam } : {}),
+          time_seconds: elapsed,
+        });
+        if (res.data?.saved && !res.data?.alreadyAttempted && typeof res.data?.streak === 'number' && res.data.streak > 0) {
+          trackGa4Event('streak_extend', {
+            streak: res.data.streak,
+            source: 'daily10',
+          });
+        }
+      }
       if (!res.data.saved) {
         try {
           localStorage.setItem(

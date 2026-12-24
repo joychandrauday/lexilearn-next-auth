@@ -81,6 +81,9 @@ export default function MistakeVaultPage() {
       });
 
       if (res.data.success) {
+        if (!currentState) {
+          trackGa4Event('mistake_review_complete', { action: 'resolved' });
+        }
         toast.success(!currentState ? 'অভিনন্দন! ভুলটি শুধরে নেওয়া হয়েছে 🎉' : 'পুনরায় ভুল ব্যাংকে যোগ করা হয়েছে');
         fetchMistakes();
       }
@@ -94,6 +97,9 @@ export default function MistakeVaultPage() {
       const res = await axios.patch('/api/user/mistakes', { id, rating });
       if (res.data.success) {
         trackGa4Event('mistake_review', { rating });
+        if (dueCount <= 1) {
+          trackGa4Event('mistake_review_complete', { action: 'due_queue_cleared' });
+        }
         const due = res.data.data?.sm2?.dueDate;
         toast.success(
           due

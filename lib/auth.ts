@@ -82,12 +82,21 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         token.id = user.id || token.sub;
         let role = String(user.role || '').toUpperCase();
         const email = String(user.email || profile?.email || '').toLowerCase().trim();
-        // OAuth sign-ins don't carry the DB role on the provider user object.
-        if (!role && email) {
+        // OAuth sign-ins don't carry the DB role on the provider user object,
+        // and we also determine whether this is a first-time signup vs returning login.
+        const isOAuth = Boolean(account && account.provider && account.provider !== 'credentials');
+        if ((!role || isOAuth) && email) {
           try {
             await connectDb();
             const dbUser: any = await UserProfile.findOne({ email }).select('role').lean();
-            role = String(dbUser?.role || '').toUpperCase();
+            if (!role) {
+              role = String(dbUser?.role || '').toUpperCase();
+            }
+            if (isOAuth) {
+              token.pendingAuthEvent = dbUser ? 'login' : 'signup';
+              token.authMethod = account.provider;
+              token.authEventId = crypto.randomUUID();
+            }
           } catch {
             /* keep default */
           }
@@ -119,6 +128,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         session.user.name = token.name;
         session.user.email = token.email;
         session.user.image = token.picture;
+      }
+      if (token?.pendingAuthEvent && token?.authEventId) {
+        (session as any).authEvent = token.pendingAuthEvent;
+        (session as any).authMethod = token.authMethod || 'google';
+        (session as any).authEventId = token.authEventId;
       }
       return session;
     },

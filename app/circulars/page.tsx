@@ -21,6 +21,7 @@ import {
 } from '../../lib/circulars';
 import { toBnDigits } from '../../lib/bn-digits';
 import CircularFollowButton from '../../components/CircularFollowButton';
+import CircularViewTracker from '../../components/seo/CircularViewTracker';
 import JsonLd from '../../components/seo/JsonLd';
 import { buildBreadcrumbSchema, buildFaqSchema } from '../../lib/seo/schema';
 import { buildCanonicalAlternates, buildOgMetadata } from '../../lib/seo/metadata';
@@ -224,6 +225,7 @@ export default async function CircularsPage({
 
   return (
     <div className="min-h-screen bg-[#FAF8F3] pb-20">
+      <CircularViewTracker circularId="list" category={category} title="সার্কুলার ও শেষ তারিখ" />
       <JsonLd data={[breadcrumb, buildFaqSchema(faqs)]} />
 
       <header className="border-b border-[#C5A880]/40 bg-[#FFF9EE]">

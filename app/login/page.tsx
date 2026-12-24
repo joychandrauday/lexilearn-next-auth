@@ -103,8 +103,18 @@ function LoginContent() {
       if (!res.success) {
         toast.error(res.error || 'রেজিস্ট্রেশন হয়নি — আবার চেষ্টা করো');
       } else {
-        trackGa4Event('signup', { method: 'credentials', target_exam: regTargetExam });
-        trackPixelEvent('CompleteRegistration', { method: 'credentials' });
+        const regDedupeKey = `owl_signup_${regEmail.trim().toLowerCase()}`;
+        let alreadyTracked = false;
+        try {
+          alreadyTracked = Boolean(sessionStorage.getItem(regDedupeKey));
+          sessionStorage.setItem(regDedupeKey, '1');
+        } catch {
+          /* ignore */
+        }
+        if (!alreadyTracked) {
+          trackGa4Event('signup', { method: 'credentials', target_exam: regTargetExam });
+          trackPixelEvent('CompleteRegistration', { method: 'credentials' });
+        }
         toast.success('রেজিস্ট্রেশন হয়ে গেছে! লগইন করা হচ্ছে…');
         // Auto login with credentials
         const loginRes = await signIn('credentials', {
@@ -163,8 +173,6 @@ function LoginContent() {
           block
           icon={<GoogleOutlined className="text-red-500 text-lg" />}
           onClick={() => {
-            trackGa4Event('signup', { method: 'google' });
-            trackPixelEvent('CompleteRegistration', { method: 'google' });
             signIn('google', { callbackUrl });
           }}
           className="h-12 rounded-xl font-bold text-gray-700 shadow-sm border-gray-300 hover:border-emerald-500 mb-5 flex items-center justify-center gap-2"

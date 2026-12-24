@@ -62,6 +62,7 @@ export default function DynamicExamTeaser() {
   const autoSavedRef = useRef<boolean>(false);
 
   const touchStartXRef = useRef<number | null>(null);
+  const viewedConceptsRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     let isMounted = true;
@@ -121,6 +122,13 @@ export default function DynamicExamTeaser() {
   const totalSlides = sliderConcepts.length + 1;
   const isCtaSlide = slideIndex >= sliderConcepts.length;
   const currentConcept = !isCtaSlide ? sliderConcepts[slideIndex] : null;
+
+  useEffect(() => {
+    const id = currentConcept?.id;
+    if (!id || viewedConceptsRef.current.has(id)) return;
+    viewedConceptsRef.current.add(id);
+    trackGa4Event('concept_view', { concept_id: id, source: 'home_slider' });
+  }, [currentConcept?.id]);
 
   const goToSlide = (next: number) => {
     const clamped = ((next % totalSlides) + totalSlides) % totalSlides;
