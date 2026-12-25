@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import { CheckCircle2, Circle, Flame, RotateCcw, Shield, Trophy } from 'lucide-react';
 import { toBnDigits } from '@/lib/bn-digits';
+import { trackGa4Event } from '@/lib/analytics/ga4';
 
 interface RetentionSummary {
   guest?: boolean;
@@ -24,6 +25,7 @@ interface RetentionSummary {
 export default function RetentionStrip({ compact = false }: { compact?: boolean }) {
   const { status } = useSession();
   const [data, setData] = useState<RetentionSummary | null>(null);
+  const dueTrackedRef = useRef(false);
 
   useEffect(() => {
     if (status !== 'authenticated') return;
@@ -33,13 +35,20 @@ export default function RetentionStrip({ compact = false }: { compact?: boolean 
       .then((json) => {
         if (alive && json?.success && !json.guest) {
           setData(json);
+          if (!dueTrackedRef.current && json.dueMistakeCount > 0) {
+            dueTrackedRef.current = true;
+            trackGa4Event('mistake_due_view', {
+              due_count: json.dueMistakeCount,
+              source: compact ? 'dashboard_strip' : 'home_strip',
+            });
+          }
         }
       })
       .catch(() => {});
     return () => {
       alive = false;
     };
-  }, [status]);
+  }, [status, compact]);
 
   if (status !== 'authenticated' || !data) return null;
 
@@ -112,7 +121,7 @@ export default function RetentionStrip({ compact = false }: { compact?: boolean 
               {[
                 { key: 'daily10', label: 'আজকের ১০টি MCQ সমাধান করুন', href: '/daily-10', done: data.checklist.daily10 },
                 { key: 'concept', label: '১টি কনসেপ্ট অনুশীলন করুন', href: '/concept-lab', done: data.checklist.concept },
-                { key: 'mistake', label: 'ভুলের খাতা রিভিশন দিন', href: '/mistakes', done: data.checklist.mistakeReview },
+                { key: 'mistake', label: 'ভুলের খাতা রিভিশন দিন', href: '/mistakes/review', done: data.checklist.mistakeReview },
               ].map((item) => (
                 <li key={item.key}>
                   <Link
@@ -140,17 +149,17 @@ export default function RetentionStrip({ compact = false }: { compact?: boolean 
             </ul>
           </div>
 
-          {/* Card 3: Mistake Spaced Queue 1/3/7d */}
+          {/* Card 3: Mistake Due Revision Queue */}
           <div className="rounded-2xl border border-[#C5A880]/50 bg-white p-5 shadow-xs flex flex-col justify-between">
             <div>
               <span className="inline-flex items-center gap-1.5 text-xs font-black text-[#0B5A54] bg-[#FAF8F3] border border-[#C5A880]/50 px-2.5 py-1 rounded-full">
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                ১ / ৩ / ৭ দিনের রিভিশন কিউ
+                নিয়মিত ভুল রিভিশন
               </span>
               <h3 className="mt-3 mb-1 text-xl font-black text-[#1A2E2A]">
                 {data.dueMistakeCount > 0
-                  ? `আজ ${toBnDigits(data.dueMistakeCount)}টি রিভিশন বাকি`
-                  : 'আজ কোনো রিভিশন বাকি নেই'}
+                  ? `আজ ${toBnDigits(data.dueMistakeCount)}টা ভুলের revision due`
+                  : 'আজ কোনো ভুলের revision due নেই'}
               </h3>
               <p className="m-0 text-xs text-slate-600 leading-relaxed">
                 {data.dueMistakeCount > 0
@@ -161,10 +170,10 @@ export default function RetentionStrip({ compact = false }: { compact?: boolean 
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <Link
-                href="/mistakes"
+                href={data.dueMistakeCount > 0 ? '/mistakes/review' : '/mistakes'}
                 className="inline-flex items-center justify-center rounded-xl bg-[#0B5A54] px-4 py-2 text-xs font-black text-white no-underline hover:bg-[#0F766E]"
               >
-                {data.dueMistakeCount > 0 ? 'রিভিশন শুরু করুন →' : 'ভুলের খাতা দেখুন →'}
+                {data.dueMistakeCount > 0 ? 'রিভিশন সেশন শুরু করুন →' : 'ভুলের খাতা দেখুন →'}
               </Link>
               {!data.onboardingCompleted && (
                 <Link

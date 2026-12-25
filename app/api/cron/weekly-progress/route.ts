@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { connectDb } from '@/lib/db';
 import UserProfile from '@/lib/models/UserProfile';
 import Attempt from '@/lib/models/Attempt';
+import MistakeVault from '@/lib/models/MistakeVault';
 import { addDays, dhakaWeekKey, todayDhaka } from '@/lib/date-dhaka';
 import { createUnsubscribeToken, getAppBaseUrl, sendSingleEmail } from '@/lib/email/mailer';
 import { toBnDigits } from '@/lib/bn-digits';
@@ -40,14 +41,26 @@ export async function GET(req: NextRequest) {
       .limit(200)
       .lean();
 
+    const now = new Date();
     let sent = 0;
     for (const u of users as any[]) {
-      const attempts = await Attempt.find({
-        userEmail: u.email,
-        attemptedAt: { $gte: since7d },
-      })
-        .select('isCorrect topic')
-        .lean();
+      const [attempts, dueCount] = await Promise.all([
+        Attempt.find({
+          userEmail: u.email,
+          answeredAt: { $gte: since7d },
+        })
+          .select('isCorrect topic')
+          .lean(),
+        MistakeVault.countDocuments({
+          userEmail: u.email,
+          isResolved: false,
+          $or: [
+            { 'sm2.dueDate': { $lte: now } },
+            { sm2: { $exists: false } },
+            { 'sm2.dueDate': null },
+          ],
+        }),
+      ]);
 
       const total = attempts.length;
       const correct = (attempts as any[]).filter((a) => a.isCorrect).length;
@@ -69,6 +82,7 @@ export async function GET(req: NextRequest) {
               <li>মোট সমাধানকৃত প্রশ্ন: <b>${toBnDigits(total)}টি</b></li>
               <li>সঠিকতার হার: <b>${toBnDigits(accuracy)}%</b></li>
               <li>বর্তমান দৈনিক ধারা: <b>${toBnDigits(u.streakCount || 0)} দিন</b></li>
+              ${dueCount > 0 ? `<li>ভুলের রিভিশন বাকি: <b>${toBnDigits(dueCount)}টি</b> (<a href="${baseUrl}/mistakes/review">এখনই রিভিশন দিন</a>)</li>` : ''}
             </ul>
             <p style="margin:20px 0;">
               <a href="${baseUrl}/daily-10" style="background:#0f766e;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold;">আজকের ১০টি প্রশ্ন সমাধান করুন →</a>

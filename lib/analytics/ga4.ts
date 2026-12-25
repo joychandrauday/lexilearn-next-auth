@@ -19,7 +19,8 @@ export type Ga4EventName =
   | 'live_start'
   | 'live_complete'
   | 'plan_view'
-  | 'plan_task_complete';
+  | 'plan_task_complete'
+  | 'mistake_due_view';
 
 declare global {
   interface Window {

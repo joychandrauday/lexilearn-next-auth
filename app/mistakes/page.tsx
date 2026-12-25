@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
+import Link from 'next/link';
 import axios from 'axios';
 import { useSession } from 'next-auth/react';
 import { Button, Tag, Spin, Tooltip, Empty } from 'antd';
@@ -41,6 +42,7 @@ export default function MistakeVaultPage() {
   const [activeTab, setActiveTab] = useState<'unresolved' | 'resolved'>('unresolved');
   const [dueCount, setDueCount] = useState(0);
   const [tabCounts, setTabCounts] = useState({ unresolved: 0, resolved: 0 });
+  const dueTrackedRef = useRef(false);
 
   const fetchMistakes = useCallback(async () => {
     if (!session?.user?.email) {
@@ -57,7 +59,12 @@ export default function MistakeVaultPage() {
         },
       });
       setMistakes(res.data.mistakes || []);
-      setDueCount(res.data.dueCount || 0);
+      const nextDue = res.data.dueCount || 0;
+      setDueCount(nextDue);
+      if (!dueTrackedRef.current && nextDue > 0) {
+        dueTrackedRef.current = true;
+        trackGa4Event('mistake_due_view', { due_count: nextDue, source: 'mistakes_vault' });
+      }
       setTabCounts({
         unresolved: res.data.unresolvedCount || 0,
         resolved: res.data.resolvedCount || 0,
@@ -138,14 +145,22 @@ export default function MistakeVaultPage() {
           </p>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-line text-center min-w-[130px]">
+        <div className="bg-white p-4 rounded-2xl border border-line text-center min-w-[160px] space-y-2">
           <span className="text-xs text-muted font-bold block">আজ রিভিউ বাকি</span>
-          <span className="text-3xl font-black text-primary">
+          <span className="text-3xl font-black text-primary block">
             {activeTab === 'unresolved' ? toBnDigits(dueCount) : '—'}
           </span>
           <span className="text-[10px] text-muted block">
             মোট অমীমাংসিত: {activeTab === 'unresolved' ? toBnDigits(mistakes.length) : '—'}
           </span>
+          {dueCount > 0 && (
+            <Link
+              href="/mistakes/review"
+              className="inline-block w-full rounded-xl bg-primary px-3 py-2 text-xs font-black text-white no-underline hover:bg-primary-dark"
+            >
+              রিভিশন সেশন শুরু করুন →
+            </Link>
+          )}
         </div>
       </div>
 
