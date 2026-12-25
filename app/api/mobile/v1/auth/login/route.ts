@@ -3,6 +3,7 @@ import { connectDb } from '@/lib/db';
 import UserProfile from '@/lib/models/UserProfile';
 import { verifyPassword } from '@/lib/password';
 import { signMobileToken } from '@/lib/jwt';
+import { notifyAuthEvent } from '@/lib/telegram';
 
 export async function POST(req: Request) {
   try {
@@ -36,8 +37,20 @@ export async function POST(req: Request) {
     }
 
     // Update lastActiveAt
+    const previousActiveAt = user.lastActiveAt;
     user.lastActiveAt = new Date();
     await user.save();
+
+    const displayName = user.name || cleanEmail.split('@')[0];
+    notifyAuthEvent({
+      isNew: false,
+      email: user.email,
+      name: displayName,
+      source: 'মোবাইল লগইন',
+      provider: 'mobile-credentials',
+      targetExam: user.targetExam,
+      previousActiveAt,
+    });
 
     const accessToken = await signMobileToken({
       id: user._id.toString(),

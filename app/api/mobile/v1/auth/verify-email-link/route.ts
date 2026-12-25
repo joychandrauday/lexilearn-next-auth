@@ -3,6 +3,7 @@ import { connectDb } from '@/lib/db';
 import UserProfile from '@/lib/models/UserProfile';
 import SubscriberLead from '@/lib/models/SubscriberLead';
 import { signMobileToken } from '@/lib/jwt';
+import { notifyAuthEvent } from '@/lib/telegram';
 
 const FIREBASE_API_KEY = process.env.NEXT_PUBLIC_FIREBASE_API_KEY || 'AIzaSyAKKaW3zrk_5cyKjFXhMUCkm-ZjNTo5rZY';
 
@@ -44,10 +45,17 @@ export async function POST(req: Request) {
     await connectDb();
     const fullName = cleanEmail.split('@')[0];
 
+    const existingProfile: any = await UserProfile.findOne({ email: cleanEmail })
+      .select('lastActiveAt targetExam')
+      .lean();
+
     // Upsert UserProfile
     const userProfile = await UserProfile.findOneAndUpdate(
       { email: cleanEmail },
       {
+        $set: {
+          lastActiveAt: new Date(),
+        },
         $setOnInsert: {
           name: fullName,
           targetExam: 'বিসিএস প্রিলিমিনারি (BCS)',
@@ -58,6 +66,16 @@ export async function POST(req: Request) {
       },
       { upsert: true, new: true }
     );
+
+    notifyAuthEvent({
+      isNew: !existingProfile,
+      email: cleanEmail,
+      name: userProfile.name || fullName,
+      source: 'মোবাইল ইমেইল-লিংক সাইন-আপ',
+      provider: 'mobile-email-link',
+      targetExam: existingProfile?.targetExam || userProfile.targetExam,
+      previousActiveAt: existingProfile?.lastActiveAt,
+    });
 
     // Track lead
     await SubscriberLead.findOneAndUpdate(

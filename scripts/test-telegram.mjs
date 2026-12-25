@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { notifyNewRegistration, sendTelegramMessage } from '../lib/telegram.ts';
+import { notifyAuthEvent, notifyNewRegistration, sendTelegramMessage } from '../lib/telegram.ts';
 
 const saved = {
   token: process.env.TELEGRAM_BOT_TOKEN,
@@ -48,6 +48,32 @@ assert.equal(requests[0].body.chat_id, '12345');
 assert.ok(requests[0].body.text.includes('student@example.com'));
 assert.ok(requests[0].body.text.includes('&lt;Test&gt;'), 'name must be HTML-escaped');
 assert.ok(!requests[0].body.text.includes('test-token-not-real'));
+
+const loginAlert = await notifyAuthEvent({
+  isNew: false,
+  email: 'returning@example.com',
+  name: 'Rafi',
+  source: 'test',
+  provider: 'mobile-credentials',
+  targetExam: 'BCS',
+});
+assert.equal(loginAlert.ok, true);
+assert.equal(requests.length, 2);
+assert.ok(requests[1].body.text.includes('ইউজার লগইন'));
+assert.ok(requests[1].body.text.includes('returning@example.com'));
+assert.ok(requests[1].body.text.includes('mobile-credentials'));
+
+const signupAlert = await notifyAuthEvent({
+  isNew: true,
+  email: 'firsttime@example.com',
+  name: 'Nila',
+  source: 'মোবাইল Google সাইন-আপ',
+  provider: 'mobile-google',
+});
+assert.equal(signupAlert.ok, true);
+assert.equal(requests.length, 3);
+assert.ok(requests[2].body.text.includes('নতুন ইউজার রেজিস্ট্রেশন'));
+assert.ok(requests[2].body.text.includes('firsttime@example.com'));
 
 failNext = true;
 const failed = await sendTelegramMessage('boom');

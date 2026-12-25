@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { connectDb } from '../../../../lib/db';
 import AdminSetting from '../../../../lib/models/AdminSetting';
+import { notifyAuthEvent } from '../../../../lib/telegram';
 
 // Admin credentials come ONLY from env vars (see .env.example and
 // docs/admin-setup.md). There is no hardcoded default email or password:
@@ -50,6 +51,14 @@ export async function POST(req: NextRequest) {
         { status: 401 }
       );
     }
+
+    notifyAuthEvent({
+      isNew: false,
+      email: AUTHORIZED_ADMIN_EMAIL,
+      name: 'Joy Chandra Uday',
+      source: 'অ্যাডমিন API লগইন',
+      provider: 'admin-api',
+    });
 
     return NextResponse.json({
       success: true,

@@ -48,6 +48,7 @@ export async function sendTelegramToChat(
         parse_mode: 'HTML',
         disable_web_page_preview: true,
       }),
+      signal: AbortSignal.timeout(8000),
     });
     const json: any = await res.json().catch(() => null);
     if (!res.ok || !json?.ok) {
@@ -135,6 +136,47 @@ export async function notifyUserLogin(input: {
   ].filter(Boolean);
 
   return sendTelegramMessage(lines.join('\n'));
+}
+
+/**
+ * Fire-and-forget Telegram alert for any login/sign-in flow.
+ * Sends registration alert on first-ever account creation, login alert otherwise.
+ * Logs non-skipped delivery failures (token redacted) instead of failing silently.
+ */
+export function notifyAuthEvent(input: {
+  isNew: boolean;
+  email: string;
+  name?: string;
+  source: string;
+  provider: string;
+  targetExam?: string;
+  previousActiveAt?: Date | string | null;
+}) {
+  const promise = input.isNew
+    ? notifyNewRegistration({
+        email: input.email,
+        name: input.name,
+        source: input.source,
+      })
+    : notifyUserLogin({
+        email: input.email,
+        name: input.name,
+        targetExam: input.targetExam,
+        previousActiveAt: input.previousActiveAt,
+        provider: input.provider,
+      });
+
+  void promise
+    .then((res) => {
+      if (!res.ok && !res.skipped) {
+        console.warn(`[telegram:${input.provider}] alert failed:`, res.error || res.status || 'unknown');
+      }
+    })
+    .catch((err) => {
+      console.warn(`[telegram:${input.provider}] alert error:`, redact(err));
+    });
+
+  return promise;
 }
 
 /** Daily admin digest: logins, completions, inactive 3d & 7d lists (no password/IP). */

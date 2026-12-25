@@ -7,7 +7,7 @@ import SubscriberLead from "./models/SubscriberLead";
 import AdminSetting from "./models/AdminSetting";
 import { verifyPassword } from "./password";
 import { sendWelcomeEmail } from "./welcome";
-import { notifyNewRegistration, notifyUserLogin } from "./telegram";
+import { notifyAuthEvent } from "./telegram";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   // One secret everywhere: NextAuth v5 prefers AUTH_SECRET, while older code
@@ -185,20 +185,16 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
           if (!existed) {
             void sendWelcomeEmail({ email: cleanEmail, name: fullName }).catch(() => {});
-            void notifyNewRegistration({
-              email: cleanEmail,
-              name: fullName,
-              source: account?.provider ? `${account.provider} সাইন-আপ` : 'লগইন সাইন-আপ',
-            }).catch(() => {});
-          } else {
-            void notifyUserLogin({
-              email: cleanEmail,
-              name: fullName,
-              targetExam: existingProfile?.targetExam,
-              previousActiveAt: existingProfile?.lastActiveAt,
-              provider: account?.provider || 'credentials',
-            }).catch(() => {});
           }
+          notifyAuthEvent({
+            isNew: !existed,
+            email: cleanEmail,
+            name: fullName,
+            source: account?.provider ? `${account.provider} সাইন-আপ` : 'লগইন সাইন-আপ',
+            provider: account?.provider || 'credentials',
+            targetExam: existingProfile?.targetExam,
+            previousActiveAt: existingProfile?.lastActiveAt,
+          });
         } catch (e) {
           console.error("Error auto-syncing UserProfile on login:", e);
         }

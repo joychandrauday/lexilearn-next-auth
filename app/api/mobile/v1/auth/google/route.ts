@@ -3,6 +3,7 @@ import { connectDb } from '@/lib/db';
 import UserProfile from '@/lib/models/UserProfile';
 import SubscriberLead from '@/lib/models/SubscriberLead';
 import { signMobileToken } from '@/lib/jwt';
+import { notifyAuthEvent } from '@/lib/telegram';
 
 export async function POST(req: Request) {
   try {
@@ -31,6 +32,10 @@ export async function POST(req: Request) {
     const fullName = name || cleanEmail.split('@')[0];
     const avatar = picture || '';
 
+    const existingProfile: any = await UserProfile.findOne({ email: cleanEmail })
+      .select('lastActiveAt targetExam')
+      .lean();
+
     // Upsert UserProfile
     const userProfile = await UserProfile.findOneAndUpdate(
       { email: cleanEmail },
@@ -38,6 +43,7 @@ export async function POST(req: Request) {
         $set: {
           name: fullName,
           image: avatar,
+          lastActiveAt: new Date(),
         },
         $setOnInsert: {
           targetExam: 'বিসিএস প্রিলিমিনারি (BCS)',
@@ -48,6 +54,16 @@ export async function POST(req: Request) {
       },
       { upsert: true, new: true }
     );
+
+    notifyAuthEvent({
+      isNew: !existingProfile,
+      email: cleanEmail,
+      name: fullName,
+      source: 'মোবাইল Google সাইন-আপ',
+      provider: 'mobile-google',
+      targetExam: existingProfile?.targetExam || userProfile.targetExam,
+      previousActiveAt: existingProfile?.lastActiveAt,
+    });
 
     // Track lead
     await SubscriberLead.findOneAndUpdate(
