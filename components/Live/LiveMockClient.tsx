@@ -23,6 +23,7 @@ import { dhakaDateLabelFromStr } from '@/lib/date-dhaka';
 import { trackGa4Event } from '@/lib/analytics/ga4';
 
 const ShareCardButton = dynamic(() => import('../ShareCardButton'), { ssr: false });
+const WeakTopicCards = dynamic(() => import('../Plan/WeakTopicCards'), { ssr: false });
 
 interface LiveMockMeta {
   id: string;
@@ -877,6 +878,15 @@ export default function LiveMockClient() {
           </div>
 
           {/* Full Explanation Review */}
+          <WeakTopicCards
+            sessionItems={result.review.map((r) => ({
+              topic: r.topicLabelBn || '',
+              isCorrect: r.isCorrect,
+            }))}
+            exam={featured.examTrack}
+            titleBn="এই পরীক্ষা থেকে আপনার দুর্বল টপিকের পরিকল্পনা"
+          />
+
           <div className="rounded-3xl border border-line bg-white p-5 sm:p-8 shadow-xs space-y-4">
             <h3 className="text-lg font-black text-ink m-0">উত্তর ও ব্যাখ্যাসহ পর্যালোচনা</h3>
             <div className="space-y-4">

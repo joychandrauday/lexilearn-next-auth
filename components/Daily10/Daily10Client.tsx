@@ -20,6 +20,7 @@ import { dhakaDateLabelFromStr, todayDhaka } from '../../lib/date-dhaka';
 import { toBnDigits } from '../../lib/bn-digits';
 import { trackGa4Event } from '../../lib/analytics/ga4';
 import { getStoredDesiredExamId } from '../../lib/config/exams';
+import WeakTopicCards from '../Plan/WeakTopicCards';
 
 const LOCAL_KEY = (date: string) => `owl-daily10-${date}`;
 const PROGRESS_KEY = (date: string) => `owl-daily10-progress-${date}`;
@@ -605,6 +606,16 @@ https://growwithowl.com/daily-10
               </div>
             );
           })()}
+
+          <WeakTopicCards
+            sessionItems={review.map((r: any) => ({
+              topicCanonical: r.topicCanonical || r.topicLabelBn || '',
+              subjectCanonical: r.subjectCanonical || '',
+              isCorrect: Boolean(r.isCorrect),
+            }))}
+            exam={getStoredDesiredExamId() || 'bcs'}
+            titleBn="আজকের ১০ থেকে আপনার দুর্বল টপিকের পরিকল্পনা"
+          />
 
           {/* Inline reminder opt-in if not set */}
           {result.saved && !reminderSaved ? (

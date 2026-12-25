@@ -9,6 +9,7 @@ import { track } from '@vercel/analytics';
 import { trackGa4Event } from '../../lib/analytics/ga4';
 import ShareCardButton from '../ShareCardButton';
 import LeaderboardPanel from './LeaderboardPanel';
+import WeakTopicCards from '../Plan/WeakTopicCards';
 
 interface PlayerQuestion {
   sourceId: string;
@@ -413,21 +414,15 @@ export default function TestPlayer({ setId }: { setId: string }) {
         {set.level === 'mock' && <LeaderboardPanel setSlug={set.slug} />}
 
         {weakLinks.length > 0 && (
-          <section className="bg-white border border-[#C5A880]/60 rounded-2xl p-5">
-            <h2 className="m-0 text-base font-black text-slate-900">এই টপিকগুলোতে বেশি ভুল হয়েছে</h2>
-            <p className="m-0 mt-1 text-xs text-slate-500">নোট পড়ে আবার টেস্ট দাও — দুর্বল টপিক থেকেই সবচেয়ে বেশি নম্বর ওঠে।</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {weakLinks.map((w) => (
-                <Link
-                  key={w.topicKey}
-                  href={`/prepare/${set.categorySlug}/${w.subjectKey}/${w.topicKey}`}
-                  className="text-xs font-bold px-3 py-1.5 rounded-xl bg-[#0F766E]/10 text-[#0F766E] border border-[#0F766E]/25 hover:bg-[#0F766E]/20"
-                >
-                  {w.labelBn} ({toBnDigits(w.wrong)}টা ভুল) →
-                </Link>
-              ))}
-            </div>
-          </section>
+          <WeakTopicCards
+            sessionItems={(result.review as ReviewItem[]).map((r) => ({
+              topicKey: r.topicKey,
+              subjectKey: r.subjectKey,
+              isCorrect: r.isCorrect,
+            }))}
+            exam={set.categorySlug}
+            titleBn="এই মক/টেস্ট থেকে দুর্বল টপিকের পরিকল্পনা"
+          />
         )}
 
         <section className="space-y-4">

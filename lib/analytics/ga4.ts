@@ -17,7 +17,9 @@ export type Ga4EventName =
   | 'mock_complete'
   | 'live_join'
   | 'live_start'
-  | 'live_complete';
+  | 'live_complete'
+  | 'plan_view'
+  | 'plan_task_complete';
 
 declare global {
   interface Window {

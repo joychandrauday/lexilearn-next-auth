@@ -175,6 +175,8 @@ export async function buildReview(
         correctAnswer: q.correctAnswer,
         isCorrect: Boolean(a?.isCorrect),
         examTags: q.examTags || [],
+        subjectCanonical: q.subjectCanonical || '',
+        topicCanonical: q.topicCanonical || q.topic || '',
         topicLabelBn: q.topicLabelBn || getTopicLabelBn(q.topicCanonical || q.topic),
       };
     })

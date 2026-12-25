@@ -11,6 +11,7 @@ import { toBnDigits } from '../../../lib/bn-digits';
 import JsonLd from '../../../components/seo/JsonLd';
 import { buildBreadcrumbSchema, buildFaqSchema, buildItemListSchema } from '../../../lib/seo/schema';
 import Footer from '../../../components/Footer';
+import PaperPracticeSection from '../../../components/papers/PaperPracticeSection';
 
 export const revalidate = 3600;
 
@@ -158,6 +159,21 @@ export default async function PaperDetailPage({
             </Link>
           </div>
         </header>
+
+        <PaperPracticeSection
+          questions={paper.questions.map((q) => ({
+            sourceId: String(q.sourceId || ''),
+            question: String(q.question || ''),
+            options: Array.isArray(q.options) ? q.options : [],
+            correctAnswer: String(q.correctAnswer || ''),
+            explanation: q.explanation,
+            explanationBn: q.explanationBn,
+            subjectCanonical: q.subjectCanonical,
+            topicCanonical: q.topicCanonical,
+          }))}
+          examSlug={prepareSlug}
+          title={title}
+        />
 
         <section className="space-y-4">
           <h2 className="text-lg font-black text-[#1A2E2A] m-0">
