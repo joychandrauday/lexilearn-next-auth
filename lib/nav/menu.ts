@@ -104,6 +104,7 @@ export const MENU_GROUPS: MenuGroup[] = [
           { key: 'bcs-written', label: 'বিসিএস লিখিত', href: '/prepare/bcs/written', description: 'রচনা, অনুবাদ ও বিশ্লেষণ', icon: 'pen-tool' },
           { key: 'bank-written', label: 'ব্যাংক লিখিত', href: '/prepare/bank/written', description: 'ম্যাথ ও ফোকাস রাইটিং', icon: 'file-edit' },
           { key: 'focus-writing', label: 'ব্যাংক ফোকাস রাইটিং', href: '/focus-writing', description: 'ডেটা ও মডেল প্রবন্ধ', icon: 'notebook' },
+          { key: 'weekly-written', label: 'সাপ্তাহিক লিখিত অনুশীলন', href: '/focus-writing/weekly', description: 'টাইমার, মডেল উত্তর ও রুব্রিক', icon: 'pen-tool' },
         ],
       },
     ],

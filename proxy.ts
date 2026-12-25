@@ -11,6 +11,7 @@ const KEY_AUTH_ADMIN_ROUTES = new Set([
   '/api/admin/daily-10',
   '/api/admin/live-mocks',
   '/api/admin/editorial-quiz',
+  '/api/admin/weekly-written',
   '/api/admin/question-bank',
   '/api/admin/notes',
   '/api/admin/exam-tricks',
@@ -76,7 +77,11 @@ function isPrivatePath(pathname: string): boolean {
     return true;
   }
   // Focus-writing studio drafts are per-user; catalog + stat-vault stay public.
-  if (pathname.startsWith('/focus-writing/') && pathname !== '/focus-writing/stat-vault') {
+  if (
+    pathname.startsWith('/focus-writing/') &&
+    pathname !== '/focus-writing/stat-vault' &&
+    pathname !== '/focus-writing/weekly'
+  ) {
     return true;
   }
   return false;

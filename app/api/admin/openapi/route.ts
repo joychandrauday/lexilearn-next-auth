@@ -76,6 +76,11 @@ export async function GET(req: NextRequest) {
         post: { summary: 'Publish 5Q editorial numbers quiz (unlocks next morning 06:00 +06)' },
         patch: { summary: 'Update quiz status or unlockAt' },
       },
+      '/api/admin/weekly-written': {
+        get: { summary: 'Get weekly focus-writing prompt by weekKey or paginated list' },
+        post: { summary: 'Publish weekly focus-writing prompt with model answer & rubric' },
+        patch: { summary: 'Update weekly written prompt status or content' },
+      },
       '/api/admin/question-bank': {
         get: { summary: 'Published counts by subject/track + optional paginated list' },
         post: { summary: 'Batch import validated questions (dedup by sourceId/hash)' },

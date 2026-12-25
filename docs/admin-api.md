@@ -86,6 +86,11 @@ Checks DB ping latency, last write timestamps per collection, and news cron stat
 - `POST` upsert 5-question quiz from editorial numbers (`date`, `questions.length === 5`, `unlockAt` defaults to next morning `06:00 Asia/Dhaka`). Syncs Page post data to `post-log`.
 - `PATCH` `{ date, status?, unlockAt? }`.
 
+### 6d. Weekly Written Practice — `/api/admin/weekly-written` (`read` / `daily-write`)
+- `GET ?weekKey=YYYY-MM-DD` or paginated list.
+- `POST` publish weekly focus-writing prompt (`weekKey?`, `title`, `promptBn`, `durationMinutes`, `modelAnswer`, `rubricItems?`, `status`).
+- `PATCH` update weekly prompt status or content.
+
 ### 7. Question Bank — `/api/admin/question-bank` (`read` / `content-write`)
 - `GET` returns single-source-of-truth counts (`totalPublished`, `bySubject`, `byTrack`). Add `?list=1&page=1&limit=25` for paginated items.
 - `POST` batch import (`items[]`, max 200). Deduplicated by `sourceId` or sha256 content hash. PY items (`isPractice: false`) require `exam`, `year`, `sourceName`, `sourceUrl`.

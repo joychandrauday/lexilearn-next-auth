@@ -39,6 +39,7 @@ const COLUMNS: Array<{ title: string; links: Array<{ href: string; label: string
     links: [
       { href: '/today', label: 'আজকের দিন' },
       { href: '/focus-writing', label: 'ফোকাস রাইটিং' },
+      { href: '/focus-writing/weekly', label: 'সাপ্তাহিক লিখিত অনুশীলন' },
       { href: '/translation', label: 'অনুবাদ স্টুডিও' },
       { href: '/pomodoro', label: 'পোমোডোরো' },
       { href: '/battle', label: '১ vs ১ ব্যাটল' },
