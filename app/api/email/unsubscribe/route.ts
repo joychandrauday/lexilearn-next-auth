@@ -35,6 +35,8 @@ export async function GET(req: NextRequest) {
   const email = (url.searchParams.get('email') || '').trim().toLowerCase();
   const token = (url.searchParams.get('token') || '').trim();
 
+  const kind = (url.searchParams.get('kind') || '').trim();
+
   if (!email || !token || !verifyUnsubscribeToken(email, token)) {
     return htmlPage(
       'অবৈধ লিংক',
@@ -45,19 +47,27 @@ export async function GET(req: NextRequest) {
 
   try {
     await connectDb();
-    await UserProfile.findOneAndUpdate(
-      { email },
-      {
-        $set: {
-          unsubscribedAt: new Date(),
-          'emailPreferences.marketing': false,
-        },
-      }
-    );
+    const setPatch: Record<string, unknown> =
+      kind === 'circulars'
+        ? {
+            circularAlertsOptIn: false,
+            'circularAlertChannels.email': false,
+          }
+        : {
+            unsubscribedAt: new Date(),
+            circularAlertsOptIn: false,
+            'circularAlertChannels.email': false,
+            'emailPreferences.marketing': false,
+            'emailPreferences.studyReminders': false,
+          };
+
+    await UserProfile.findOneAndUpdate({ email }, { $set: setPatch });
 
     return htmlPage(
       'সফলভাবে আনসাবস্ক্রাইব হয়েছে',
-      `${email} ঠিকানায় আর মার্কেটিং বা নিউজলেটার ইমেইল পাঠানো হবে না। তবে জরুরি অ্যাকাউন্ট সংক্রান্ত ইমেইল চালু থাকবে।`,
+      kind === 'circulars'
+        ? `${email} ঠিকানায় আর সার্কুলার অ্যালার্ট ইমেইল পাঠানো হবে না।`
+        : `${email} ঠিকানায় আর মার্কেটিং বা রিমাইন্ডার ইমেইল পাঠানো হবে না। তবে জরুরি অ্যাকাউন্ট সংক্রান্ত ইমেইল চালু থাকবে।`,
       true
     );
   } catch (err) {

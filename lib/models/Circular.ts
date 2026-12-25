@@ -1,7 +1,7 @@
 import mongoose, { Schema, Document, Model } from 'mongoose';
 
 export type CircularCategory = 'bcs' | 'bank' | 'primary' | 'ntrca' | 'other';
-export type CircularStatus = 'open' | 'closed' | 'result' | 'exam';
+export type CircularStatus = 'open' | 'closed' | 'result' | 'exam' | 'admit';
 
 /**
  * Recruitment circular / deadline tracker.
@@ -58,7 +58,7 @@ const CircularSchema = new Schema<ICircular>(
     lastCheckedAt: { type: Date, required: true },
     status: {
       type: String,
-      enum: ['open', 'closed', 'result', 'exam'],
+      enum: ['open', 'closed', 'result', 'exam', 'admit'],
       default: 'open',
       index: true,
     },

@@ -20,6 +20,7 @@ import {
 } from '@/lib/admin/api-guard';
 import { pingIndexNow } from '@/lib/seo/indexnow';
 import { closeExpiredCirculars } from '@/lib/circulars';
+import { notifyCircularStatusUpdate, type CircularAlertEventKind } from '@/lib/circular-alerts';
 
 export const runtime = 'nodejs';
 
@@ -41,7 +42,7 @@ const CircularUpsertSchema = z
       .refine((s) => !Number.isNaN(Date.parse(s)), 'Invalid examDate')
       .nullable()
       .optional(),
-    status: z.enum(['open', 'closed', 'result', 'exam']).optional(),
+    status: z.enum(['open', 'closed', 'result', 'exam', 'admit']).optional(),
     noteBn: z.string().trim().optional(),
   })
   .strict()
@@ -60,7 +61,7 @@ const CircularPatchSchema = z
     id: z.string().trim().optional(),
     org: z.string().trim().optional(),
     noticeNo: z.string().trim().optional(),
-    status: z.enum(['open', 'closed', 'result', 'exam']).optional(),
+    status: z.enum(['open', 'closed', 'result', 'exam', 'admit']).optional(),
     deadline: z.string().refine((s) => !Number.isNaN(Date.parse(s)), 'Invalid deadline').nullable().optional(),
     applyEnd: z.string().refine((s) => !Number.isNaN(Date.parse(s)), 'Invalid applyEnd').nullable().optional(),
     examDate: z.string().refine((s) => !Number.isNaN(Date.parse(s)), 'Invalid examDate').nullable().optional(),
@@ -285,6 +286,27 @@ export async function PATCH(req: NextRequest) {
   if (d.noteBn !== undefined) patch.noteBn = d.noteBn;
 
   const updated = await Circular.findOneAndUpdate(query, { $set: patch }, { new: true }).lean();
+
+  let alertsNotified = 0;
+  if (updated) {
+    let eventKind: CircularAlertEventKind | null = null;
+    if (d.status && d.status !== existing.status) {
+      if (d.status === 'result') eventKind = 'result';
+      else if (d.status === 'admit') eventKind = 'admit';
+      else if (d.status === 'exam') eventKind = 'exam';
+    } else if (d.examDate !== undefined) {
+      eventKind = 'exam';
+    } else if (d.deadline !== undefined || d.applyEnd !== undefined) {
+      eventKind = 'deadline';
+    }
+    if (eventKind) {
+      const alertRes = await notifyCircularStatusUpdate(updated, eventKind).catch(() => ({
+        notified: 0,
+      }));
+      alertsNotified = alertRes.notified;
+    }
+  }
+
   await recordAuditLog({
     ctx: auth.ctx,
     method: 'PATCH',
@@ -294,10 +316,11 @@ export async function PATCH(req: NextRequest) {
     statusCode: 200,
     ok: true,
     recordId: String(updated?._id || ''),
+    responseSnapshot: { alertsNotified },
     startedAt,
   });
 
-  return apiOk(updated);
+  return apiOk({ ...(updated as any), alertsNotified });
 }
 
 export async function DELETE(req: NextRequest) {

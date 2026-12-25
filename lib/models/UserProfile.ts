@@ -72,6 +72,11 @@ export interface IUserProfile extends Document {
   streakFreezeUsedAt?: Date | null;
   followedCircularIds?: string[];
   circularAlertsOptIn?: boolean;
+  circularAlertChannels?: {
+    email?: boolean;
+    inApp?: boolean;
+    telegram?: boolean;
+  };
   leaderboardOptIn?: boolean;
   cohortOptIn?: boolean;
   cohortTrack?: string;
@@ -247,6 +252,11 @@ const userProfileSchema = new Schema<IUserProfile>(
     streakFreezeUsedAt: { type: Date, default: null },
     followedCircularIds: { type: [String], default: [] },
     circularAlertsOptIn: { type: Boolean, default: true },
+    circularAlertChannels: {
+      email: { type: Boolean, default: false },
+      inApp: { type: Boolean, default: true },
+      telegram: { type: Boolean, default: false },
+    },
     leaderboardOptIn: { type: Boolean, default: false },
     cohortOptIn: { type: Boolean, default: false, index: true },
     cohortTrack: { type: String, default: '', index: true },

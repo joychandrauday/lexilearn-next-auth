@@ -24,6 +24,7 @@ export const CIRCULAR_STATUS_LABEL_BN: Record<string, string> = {
   closed: 'শেষ',
   result: 'ফল প্রকাশ',
   exam: 'পরীক্ষা',
+  admit: 'প্রবেশপত্র',
 };
 
 /**
