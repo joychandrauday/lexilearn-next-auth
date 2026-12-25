@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { unstable_cache } from 'next/cache';
 import { notFound } from 'next/navigation';
 import {
   getCategory,
@@ -78,6 +79,52 @@ const CIRCULAR_CATEGORY: Record<string, string> = {
   govt: 'other',
 };
 
+const getCachedCategoryExtras = unstable_cache(
+  async (category: string) => {
+    await connectDb();
+    const bankCat = bankCategoryForPrepareSlug(category);
+    const [agg, circulars, noteDocs] = await Promise.all([
+      QuestionBankItem.aggregate([
+        { $match: publishableFilter(bankCat ? { category: bankCat } : {}) },
+        { $group: { _id: '$subjectCanonical', n: { $sum: 1 } } },
+      ]).catch(() => []),
+      Circular.find({
+        category: CIRCULAR_CATEGORY[category] || 'other',
+        status: 'open',
+        sourceUrl: { $exists: true, $ne: '' },
+      })
+        .sort({ deadline: 1 })
+        .limit(3)
+        .lean()
+        .catch(() => []),
+      TopicNote.find({
+        status: 'published',
+        $or: [{ categorySlug: category }, { categorySlug: null }],
+      })
+        .select('topicKey titleBn categorySlug')
+        .limit(40)
+        .lean()
+        .catch(() => []),
+    ]);
+
+    return {
+      agg: (agg as any[]).map((a) => ({ _id: a._id, n: a.n })),
+      circulars: (circulars as any[]).map((c) => ({
+        ...c,
+        _id: String(c._id),
+        deadline: c.deadline ? new Date(c.deadline).toISOString() : null,
+      })),
+      noteDocs: (noteDocs as any[]).map((n) => ({
+        topicKey: n.topicKey,
+        titleBn: n.titleBn,
+        categorySlug: n.categorySlug,
+      })),
+    };
+  },
+  ['prepare-category-extras-v1'],
+  { revalidate: 300 }
+);
+
 export default async function CategoryPage({
   params,
   searchParams,
@@ -98,45 +145,23 @@ export default async function CategoryPage({
       ? trackParam
       : alias?.defaultTrack || getDefaultTrackSlug(category) || tracks[0]?.slug;
 
-  const [{ blueprint }, stats] = await Promise.all([
+  const [{ blueprint }, stats, extras] = await Promise.all([
     selectedTrackSlug
       ? getBlueprintForTrack(selectedTrackSlug).catch(() => ({ blueprint: null, fromDb: false }))
       : Promise.resolve({ blueprint: null }),
     getCategoryStats(category).catch(() => ({ pyCount: 0, totalPapers: 0, subjectKeys: [], mockSetCount: 0 })),
+    getCachedCategoryExtras(category).catch(() => ({ agg: [], circulars: [], noteDocs: [] })),
   ]);
 
   // PY counts per canonical subject (one aggregate).
   const pyBySubject = new Map<string, number>();
-  try {
-    await connectDb();
-    const bankCat = bankCategoryForPrepareSlug(category);
-    const agg = await QuestionBankItem.aggregate([
-      { $match: publishableFilter(bankCat ? { category: bankCat } : {}) },
-      { $group: { _id: '$subjectCanonical', n: { $sum: 1 } } },
-    ]);
-    for (const a of agg as any[]) {
-      const sk = subjectKeyForCanonical(a._id);
-      if (sk) pyBySubject.set(sk, (pyBySubject.get(sk) || 0) + a.n);
-    }
-  } catch {
-    /* honest zero state below */
+  for (const a of extras.agg as any[]) {
+    const sk = subjectKeyForCanonical(a._id);
+    if (sk) pyBySubject.set(sk, (pyBySubject.get(sk) || 0) + a.n);
   }
 
   // Circular / deadline strip (verified, source-linked records only).
-  let circulars: any[] = [];
-  try {
-    await connectDb();
-    circulars = await Circular.find({
-      category: CIRCULAR_CATEGORY[category] || 'other',
-      status: 'open',
-      sourceUrl: { $exists: true, $ne: '' },
-    })
-      .sort({ deadline: 1 })
-      .limit(3)
-      .lean();
-  } catch {
-    circulars = [];
-  }
+  const circulars: any[] = extras.circulars;
 
   const sections = blueprint?.subjects || [];
 
@@ -153,31 +178,19 @@ export default async function CategoryPage({
     }
   }
   let categoryNotes: Array<{ topicKey: string; titleBn: string; subjectKey: string }> = [];
-  try {
-    await connectDb();
-    const noteDocs = await TopicNote.find({
-      status: 'published',
-      $or: [{ categorySlug: category }, { categorySlug: null }],
-    })
-      .select('topicKey titleBn categorySlug')
-      .limit(40)
-      .lean();
-    const seenTopic = new Set<string>();
-    for (const n of noteDocs as any[]) {
-      const sk = topicToSubject.get(n.topicKey);
-      if (!sk && n.categorySlug !== category) continue;
-      if (seenTopic.has(n.topicKey)) continue;
-      seenTopic.add(n.topicKey);
-      categoryNotes.push({
-        topicKey: n.topicKey,
-        titleBn: n.titleBn || n.topicKey,
-        subjectKey: sk || sections[0]?.subjectKey || Array.from(allSubjectKeys)[0] || 'english',
-      });
-    }
-    categoryNotes = categoryNotes.slice(0, 12);
-  } catch {
-    categoryNotes = [];
+  const seenTopic = new Set<string>();
+  for (const n of extras.noteDocs as any[]) {
+    const sk = topicToSubject.get(n.topicKey);
+    if (!sk && n.categorySlug !== category) continue;
+    if (seenTopic.has(n.topicKey)) continue;
+    seenTopic.add(n.topicKey);
+    categoryNotes.push({
+      topicKey: n.topicKey,
+      titleBn: n.titleBn || n.topicKey,
+      subjectKey: sk || sections[0]?.subjectKey || Array.from(allSubjectKeys)[0] || 'english',
+    });
   }
+  categoryNotes = categoryNotes.slice(0, 12);
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 sm:py-10">

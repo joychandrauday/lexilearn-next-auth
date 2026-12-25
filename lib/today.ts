@@ -10,6 +10,7 @@
  * The result is materialised once per day in TodayEdition so every visitor
  * gets the same set all day even if the bank changes mid-day.
  */
+import { unstable_cache } from 'next/cache';
 import { connectDb } from './db';
 import DateEvent from './models/DateEvent';
 import TodayEdition from './models/TodayEdition';
@@ -219,37 +220,65 @@ async function hydrate(dateStr: string): Promise<TodayPayload> {
   return payload;
 }
 
-/** Get (or materialise) the edition for a Dhaka date. Future dates are read-only. */
-export async function getTodayEdition(dateStr: string): Promise<TodayPayload> {
-  await connectDb();
-  if (!isValidDateStr(dateStr)) throw new Error('Invalid date');
+const MIN_TODAY_EDITION_DATE = '2024-01-01';
 
-  const isFuture = dateStr > todayDhaka();
-  if (!isFuture) {
-    const existing = await TodayEdition.findOne({ date: dateStr }).lean();
-    if (!existing) {
-      const { questionIds, topUpIds } = await computeQuestionIds(dateStr);
-      const events = await DateEvent.find({ monthDay: monthDayOf(dateStr), verified: true })
-        .sort({ priority: -1 })
-        .lean();
-      try {
-        await TodayEdition.findOneAndUpdate(
-          { date: dateStr },
-          {
-            $setOnInsert: {
-              eventIds: events.map((e: any) => e._id),
-              questionIds,
-              topUpIds,
-              generatedAt: new Date(),
+const getCachedTodayEdition = unstable_cache(
+  async (dateStr: string): Promise<TodayPayload> => {
+    await connectDb();
+    const today = todayDhaka();
+    const isFuture = dateStr > today;
+    if (!isFuture) {
+      const existing = await TodayEdition.findOne({ date: dateStr }).lean();
+      if (!existing) {
+        const [{ questionIds, topUpIds }, events] = await Promise.all([
+          computeQuestionIds(dateStr),
+          DateEvent.find({ monthDay: monthDayOf(dateStr), verified: true })
+            .sort({ priority: -1 })
+            .lean(),
+        ]);
+        try {
+          await TodayEdition.findOneAndUpdate(
+            { date: dateStr },
+            {
+              $setOnInsert: {
+                eventIds: events.map((e: any) => e._id),
+                questionIds,
+                topUpIds,
+                generatedAt: new Date(),
+              },
             },
-          },
-          { upsert: true }
-        );
-      } catch {
-        // concurrent request already materialised it - fine
+            { upsert: true }
+          );
+        } catch {
+          // concurrent request already materialised it - fine
+        }
       }
     }
+
+    return hydrate(dateStr);
+  },
+  ['today-edition-v1'],
+  { revalidate: 1800 }
+);
+
+/** Get (or materialise) the edition for a Dhaka date. Future/out-of-range dates are read-only. */
+export async function getTodayEdition(dateStr: string): Promise<TodayPayload> {
+  if (!isValidDateStr(dateStr)) throw new Error('Invalid date');
+
+  // Guard against crawler/bot abuse hitting historical dates like 1874-01-01
+  // and materialising tens of thousands of junk TodayEdition documents.
+  const maxAllowed = addDays(todayDhaka(), 365);
+  if (dateStr < MIN_TODAY_EDITION_DATE || dateStr > maxAllowed) {
+    return {
+      date: dateStr,
+      isFuture: dateStr > todayDhaka(),
+      events: [],
+      questions: [],
+      topUpIds: [],
+      totalQuestions: 0,
+      nextEvents: [],
+    };
   }
 
-  return hydrate(dateStr);
+  return getCachedTodayEdition(dateStr);
 }

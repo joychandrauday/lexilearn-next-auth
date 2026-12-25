@@ -334,14 +334,18 @@ export async function getHF333Stats() {
     const userId = session.user.email.toLowerCase().trim();
     const deckSlug = 'barron-333';
 
-    const totalWords = await getTotalBarronWordsCount();
-    const masteredCount = await UserWordProgress.countDocuments({ userId, deckSlug });
-    const activeSession = await LearningSession.findOne({
-      userId,
-      deckSlug,
-      status: 'IN_PROGRESS',
-    });
-    const user = await UserProfile.findOne({ email: userId });
+    const [totalWords, masteredCount, activeSession, user] = await Promise.all([
+      getTotalBarronWordsCount(),
+      UserWordProgress.countDocuments({ userId, deckSlug }),
+      LearningSession.findOne({
+        userId,
+        deckSlug,
+        status: 'IN_PROGRESS',
+      })
+        .select('batchSize flippedIds wordIds')
+        .lean(),
+      UserProfile.findOne({ email: userId }).select('streakCount').lean(),
+    ]);
 
     return {
       totalWords,

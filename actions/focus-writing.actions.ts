@@ -382,7 +382,13 @@ export async function getFocusWritingStats() {
     await connectDb();
     const userId = session?.user?.email?.toLowerCase().trim();
 
-    const totalTopics = await FocusTopic.countDocuments();
+    const [totalTopics, attempts] = await Promise.all([
+      FocusTopic.countDocuments(),
+      userId
+        ? FocusAttempt.find({ userId, status: 'COMPLETED' }).select('score').lean()
+        : Promise.resolve([]),
+    ]);
+
     if (!userId) {
       return {
         totalTopics,
@@ -392,7 +398,6 @@ export async function getFocusWritingStats() {
       };
     }
 
-    const attempts = await FocusAttempt.find({ userId, status: 'COMPLETED' }).lean();
     const completedCount = attempts.length;
     const avgScore = completedCount > 0
       ? Math.round(attempts.reduce((sum, a) => sum + (a.score || 0), 0) / completedCount)

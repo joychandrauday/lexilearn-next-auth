@@ -24,17 +24,23 @@ export async function GET(req: NextRequest) {
     }
 
     await connectDb();
+    const minimal = req.nextUrl.searchParams.get('minimal') === '1';
     const today = getTodayString();
     const yesterday = getYesterdayString();
 
-    let progress = await UserProgress.findOne({ userEmail: email });
+    const [existingProgress, userProfile] = await Promise.all([
+      UserProgress.findOne({ userEmail: email }),
+      UserProfile.findOne({ email }).select('streakCount').lean(),
+    ]);
+
+    let progress = existingProgress;
 
     if (!progress) {
-      const wordsCount = await Word.countDocuments({ userEmail: email });
+      const wordsCount = minimal ? 0 : await Word.countDocuments({ userEmail: email });
       progress = await UserProgress.create({
         userEmail: email,
-        streak: 0,
-        longestStreak: 0,
+        streak: (userProfile as any)?.streakCount || 0,
+        longestStreak: (userProfile as any)?.streakCount || 0,
         lastActiveDate: today,
         todayDate: today,
         todayReviewsCount: 0,
@@ -42,25 +48,38 @@ export async function GET(req: NextRequest) {
         xp: 0,
       });
     } else {
+      let dirty = false;
+
       // Check if day changed
       if (progress.todayDate !== today) {
         progress.todayDate = today;
         progress.todayReviewsCount = 0;
+        dirty = true;
       }
 
       // Check streak continuity
       if (progress.lastActiveDate && progress.lastActiveDate !== today && progress.lastActiveDate !== yesterday) {
-        // Missed one or more days -> streak resets
-        progress.streak = 1;
+        if (progress.streak !== 1) {
+          progress.streak = 1;
+          dirty = true;
+        }
       }
 
       // Harmonize with UserProfile if available
-      const userProfile = await UserProfile.findOne({ email }).lean();
-      if (userProfile && (userProfile.streakCount || 0) > progress.streak) {
-        progress.streak = userProfile.streakCount!;
+      if (userProfile && ((userProfile as any).streakCount || 0) > progress.streak) {
+        progress.streak = (userProfile as any).streakCount!;
+        dirty = true;
       }
 
-      await progress.save();
+      if (dirty) {
+        await progress.save();
+      }
+    }
+
+    if (minimal) {
+      return NextResponse.json({
+        progress: { streak: progress.streak },
+      });
     }
 
     // Get count of due words for today

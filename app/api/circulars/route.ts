@@ -1,11 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { connectDb } from '../../../lib/db';
-import Circular from '../../../lib/models/Circular';
 import {
   CIRCULAR_CATEGORY_LABEL_BN,
   CIRCULAR_STATUS_LABEL_BN,
-  closeExpiredCirculars,
-  daysLeftFrom,
+  getPublicCirculars,
 } from '../../../lib/circulars';
 
 /**
@@ -16,30 +13,12 @@ import {
  */
 export async function GET(req: NextRequest) {
   try {
-    await connectDb();
-    await closeExpiredCirculars();
-
     const { searchParams } = new URL(req.url);
     const category = searchParams.get('category') || 'all';
     const includeClosed = searchParams.get('all') === '1';
     const limit = Math.min(100, Math.max(1, parseInt(searchParams.get('limit') || '50', 10)));
 
-    const filter: any = includeClosed ? {} : { status: { $in: ['open', 'exam'] } };
-    if (category !== 'all') filter.category = category;
-
-    const docs = await Circular.find(filter).lean();
-    const circulars = (docs as any[])
-      .map((d) => ({
-        ...d,
-        daysLeft: daysLeftFrom(d.deadline),
-        examDaysLeft: daysLeftFrom(d.examDate),
-      }))
-      .sort((a, b) => {
-        const da = a.deadline ? new Date(a.deadline).getTime() : Infinity;
-        const dbb = b.deadline ? new Date(b.deadline).getTime() : Infinity;
-        return da - dbb;
-      })
-      .slice(0, limit);
+    const circulars = await getPublicCirculars({ category, includeClosed, limit });
 
     return NextResponse.json(
       {

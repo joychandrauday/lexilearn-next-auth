@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import LoadingSkeleton, { PageSkeleton } from '../../components/LoadingSkeleton';
 import Link from 'next/link';
 import { Card, Progress, Button, Tag } from 'antd';
 import {
@@ -52,18 +51,14 @@ export default function StudentDashboardPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) {
-    return <PageSkeleton label="ড্যাশবোর্ড লোড হচ্ছে..." />;
-  }
+  const activeExam = student?.targetExam
+    ? resolveExamByAnyLabel(student.targetExam)
+    : getCanonicalExam(getStoredDesiredExamId());
 
   const hfPercent =
     hfStats?.totalWords > 0
       ? Math.round((hfStats.masteredCount / hfStats.totalWords) * 100)
       : 0;
-
-  const activeExam = student?.targetExam
-    ? resolveExamByAnyLabel(student.targetExam)
-    : getCanonicalExam(getStoredDesiredExamId());
 
   return (
     <div className="min-h-screen bg-slate-50/70 py-8 px-4 font-sans text-slate-800">

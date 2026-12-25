@@ -10,14 +10,11 @@ import {
   LinkOutlined,
   SafetyCertificateOutlined,
 } from '@ant-design/icons';
-import { connectDb } from '../../lib/db';
-import Circular from '../../lib/models/Circular';
 import {
   CIRCULAR_CATEGORY_LABEL_BN,
   CIRCULAR_STATUS_LABEL_BN,
   bnDate,
-  closeExpiredCirculars,
-  daysLeftFrom,
+  getPublicCirculars,
 } from '../../lib/circulars';
 import { toBnDigits } from '../../lib/bn-digits';
 import CircularFollowButton from '../../components/CircularFollowButton';
@@ -174,26 +171,13 @@ export default async function CircularsPage({
   searchParams: Promise<{ category?: string }>;
 }) {
   const { category = 'all' } = await searchParams;
-  await connectDb();
-  await closeExpiredCirculars();
-
-  const allOpenDocs = (await Circular.find({ status: { $in: ['open', 'exam'] } }).lean()) as any[];
+  const allOpenDocs = await getPublicCirculars({ category: 'all', limit: 100 });
   const categoryCounts: Record<string, number> = { all: allOpenDocs.length };
   for (const d of allOpenDocs) {
     if (d.category) categoryCounts[d.category] = (categoryCounts[d.category] || 0) + 1;
   }
 
-  const filter: any = { status: { $in: ['open', 'exam'] } };
-  if (category !== 'all') filter.category = category;
-
-  const docs = (await Circular.find(filter).lean()) as any[];
-  const circulars = docs
-    .map((d) => ({ ...d, daysLeft: daysLeftFrom(d.deadline), examDaysLeft: daysLeftFrom(d.examDate) }))
-    .sort((a, b) => {
-      const da = a.deadline ? new Date(a.deadline).getTime() : Infinity;
-      const dbb = b.deadline ? new Date(b.deadline).getTime() : Infinity;
-      return da - dbb;
-    });
+  const circulars = category === 'all' ? allOpenDocs : allOpenDocs.filter((c) => c.category === category);
 
   const openList = circulars.filter((c) => c.status === 'open');
   const examList = circulars.filter((c) => c.status === 'exam');

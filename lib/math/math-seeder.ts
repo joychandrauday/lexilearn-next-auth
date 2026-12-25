@@ -7,6 +7,7 @@ export const INITIAL_MATH_PROBLEMS = PROBLEMS;
 export const INITIAL_FORMULA_VAULTS = FORMULA_VAULTS;
 
 let mathSanitizedThisBoot = false;
+let mathSeedChecked = false;
 
 function sanitizeCurrencyText(value: unknown): string {
   return String(value || '').replace(/\$([0-9০-৯][0-9০-৯,.]*)/g, '৳$1');
@@ -55,8 +56,12 @@ export async function sanitizeCorruptedMathRecords(): Promise<string[]> {
 }
 
 export async function seedMathIfEmpty() {
+  if (mathSeedChecked) return;
   await connectDb();
-  const count = await MathProblem.countDocuments();
+  const [count, formulaCount] = await Promise.all([
+    MathProblem.countDocuments(),
+    MathFormulaVault.countDocuments(),
+  ]);
   if (count === 0) {
     console.log('[MathSeeder] Seeding initial math problems...');
     await MathProblem.insertMany(INITIAL_MATH_PROBLEMS);
@@ -65,10 +70,10 @@ export async function seedMathIfEmpty() {
     await sanitizeCorruptedMathRecords();
   }
 
-  const formulaCount = await MathFormulaVault.countDocuments();
   if (formulaCount === 0) {
     console.log('[MathSeeder] Seeding math formula vaults...');
     await MathFormulaVault.insertMany(INITIAL_FORMULA_VAULTS);
     console.log(`[MathSeeder] Seeded ${INITIAL_FORMULA_VAULTS.length} formula vaults.`);
   }
+  mathSeedChecked = true;
 }

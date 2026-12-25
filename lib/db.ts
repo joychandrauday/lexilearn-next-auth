@@ -23,10 +23,12 @@ export async function connectDb() {
   if (!global.mongoosePromise) {
     global.mongoosePromise = mongoose
       .connect(MONGODB_URI, {
-        serverSelectionTimeoutMS: 5000,
-        connectTimeoutMS: 5000,
-        socketTimeoutMS: 15000,
-        maxPoolSize: 10,
+        serverSelectionTimeoutMS: 12000,
+        connectTimeoutMS: 12000,
+        socketTimeoutMS: 20000,
+        maxPoolSize: 15,
+        family: 4,
+        compressors: ['zlib'],
       })
       .then((conn) => {
         global.mongooseCache = conn;

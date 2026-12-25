@@ -1,14 +1,45 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { unstable_cache } from 'next/cache';
 import { connectDb } from '../../../lib/db';
 import { auth } from '../../../lib/auth';
 import FeedPost, { IFeedPost } from '../../../lib/models/FeedPost';
 import { seedInitialFeedIfEmpty } from '../../../lib/feed-seeder';
 
-export async function GET(req: NextRequest) {
-  try {
+const getCachedPublicFeedCandidates = unstable_cache(
+  async (category: string, tag: string | null) => {
     await connectDb();
     await seedInitialFeedIfEmpty();
 
+    const query: Record<string, any> = {};
+    if (category !== 'all' && category !== 'for_you') {
+      if (category === 'community') {
+        query.type = 'user_progress';
+      } else if (category === 'vocab') {
+        query.type = { $in: ['vocab_card', 'daily_editorial'] };
+      } else if (category === 'grammar') {
+        query.tags = { $in: ['grammar', 'preposition', 'rules'] };
+      } else if (category === 'bcs' || category === 'bank' || category === 'primary') {
+        query.category = category;
+      }
+    }
+    if (tag) {
+      query.tags = tag.toLowerCase();
+    }
+    query.$or = [{ status: 'approved' }, { status: { $exists: false } }];
+
+    const docs = await FeedPost.find(query)
+      .sort({ isPinned: -1, createdAt: -1 })
+      .limit(150)
+      .lean();
+
+    return (docs as any[]).map((d) => ({ ...d, _id: String(d._id) }));
+  },
+  ['feed-public-candidates-v1'],
+  { revalidate: 60, tags: ['feed-posts'] }
+);
+
+export async function GET(req: NextRequest) {
+  try {
     const { searchParams } = new URL(req.url);
     const category = searchParams.get('category') || 'all';
     const tag = searchParams.get('tag');
@@ -22,53 +53,30 @@ export async function GET(req: NextRequest) {
       ? userInterestsRaw.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean)
       : [];
 
-    const query: Record<string, any> = {};
+    // Use cached approved feed pool (~5ms instead of ~1.5s Atlas round-trip).
+    // If a logged-in user has custom pending posts, merge only their own non-approved posts.
+    const candidates = await getCachedPublicFeedCandidates(category, tag);
+    let pool = candidates;
 
-    if (category !== 'all' && category !== 'for_you') {
-      if (category === 'community') {
-        query.type = 'user_progress';
-      } else if (category === 'vocab') {
-        query.type = { $in: ['vocab_card', 'daily_editorial'] };
-      } else if (category === 'grammar') {
-        query.tags = { $in: ['grammar', 'preposition', 'rules'] };
-      } else if (category === 'bcs' || category === 'bank' || category === 'primary') {
-        query.category = category;
+    if (userEmail && !userEmail.startsWith('learner@')) {
+      await connectDb();
+      const ownExtra = await FeedPost.find({
+        'author.email': userEmail.toLowerCase(),
+        status: { $in: ['pending', 'rejected'] },
+      })
+        .sort({ createdAt: -1 })
+        .limit(20)
+        .lean();
+      if (ownExtra.length > 0) {
+        pool = [...(ownExtra as any[]).map((d) => ({ ...d, _id: String(d._id) })), ...candidates];
       }
     }
 
-    if (tag) {
-      query.tags = tag.toLowerCase();
-    }
-
-    // Contribution moderation check: Only show approved posts publicly.
-    // Allow users to see their own submitted pending/rejected posts.
-    if (userEmail) {
-      query.$or = [
-        { status: 'approved' },
-        { status: { $exists: false } },
-        { 'author.email': userEmail.toLowerCase() },
-      ];
-    } else {
-      query.$or = [{ status: 'approved' }, { status: { $exists: false } }];
-    }
-
-    // Phase 1: fetch only the fields needed for ranking. Heavy fields such as
-    // content/vocabData/mcqData are deliberately excluded so we don't transfer
-    // the whole feed (hundreds of KB) just to rank it.
-    const rankFields =
-      'isPinned tags category createdAt likes bookmarks viewsCount type';
-    const candidates = await FeedPost.find(query)
-      .select(rankFields)
-      .sort({ isPinned: -1, createdAt: -1 })
-      .limit(150)
-      .lean();
-
     // Rank posts by interest score + preference shuffle jitter
-    const scoredPosts = candidates.map((post: any) => {
+    const scoredPosts = pool.map((post: any) => {
       let score = 0;
       if (post.isPinned) score += 5000;
 
-      // Tag matching with user interests
       if (userInterests.length > 0 && Array.isArray(post.tags)) {
         const matches = post.tags.filter((t: string) =>
           userInterests.includes(t.toLowerCase())
@@ -76,39 +84,23 @@ export async function GET(req: NextRequest) {
         score += matches * 30;
       }
 
-      // Category matching
       if (userInterests.includes(post.category?.toLowerCase())) {
         score += 35;
       }
 
-      // Dynamic preference-weighted shuffle jitter:
-      // High-interest cards stay prioritized, but within the interest band their order varies on every refresh!
       const preferenceJitter = (Math.random() - 0.5) * 45;
       score += preferenceJitter;
 
-      // Recency factor (hours since created)
       const hoursAgo = (Date.now() - new Date(post.createdAt).getTime()) / (1000 * 60 * 60);
       if (hoursAgo < 24) score += 20;
       else if (hoursAgo < 72) score += 10;
 
-      // Engagement factor
       score += (post.likes || 0) * 1.5 + (post.bookmarks || 0) * 2 + (post.viewsCount || 0) * 0.05;
 
-      return { id: String(post._id), score };
+      return { post, score };
     });
 
     scoredPosts.sort((a, b) => b.score - a.score);
-
-    const total = scoredPosts.length;
-    const pageEntries = scoredPosts.slice(skip, skip + limit);
-    const pageIds = pageEntries.map((entry) => entry.id);
-    const scoreById = new Map(pageEntries.map((entry) => [entry.id, entry.score]));
-
-    // Phase 2: fetch full documents only for the current page.
-    const pagePosts = pageIds.length
-      ? await FeedPost.find({ _id: { $in: pageIds } }).lean()
-      : [];
-    const postById = new Map(pagePosts.map((post: any) => [String(post._id), post]));
 
     const hasRenderableBody = (post: any): boolean => {
       if (post.type === 'exam_mcq') {
@@ -135,27 +127,33 @@ export async function GET(req: NextRequest) {
       return !!(post.content?.trim());
     };
 
-    const paginated = pageIds
-      .map((id) => {
-        const post: any = postById.get(id);
-        if (!post || !hasRenderableBody(post)) return null;
+    const total = scoredPosts.length;
+    const paginated = scoredPosts
+      .slice(skip, skip + limit)
+      .map(({ post, score }) => {
+        if (!hasRenderableBody(post)) return null;
         return {
           ...post,
-          _score: scoreById.get(id),
+          _score: score,
           isLiked: userEmail ? post.likedBy?.includes(userEmail) : false,
           isBookmarked: userEmail ? post.bookmarkedBy?.includes(userEmail) : false,
         };
       })
       .filter(Boolean);
 
-    return NextResponse.json({
-      success: true,
-      page,
-      limit,
-      total,
-      hasMore: skip + limit < total,
-      posts: paginated,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        page,
+        limit,
+        total,
+        hasMore: skip + limit < total,
+        posts: paginated,
+      },
+      userEmail
+        ? undefined
+        : { headers: { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=180' } }
+    );
   } catch (error: any) {
     console.error('GET /api/feed error:', error);
     return NextResponse.json({ error: error.message || 'Server error' }, { status: 500 });

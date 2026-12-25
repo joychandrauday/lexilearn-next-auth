@@ -239,16 +239,13 @@ export async function getTranslationStats() {
     await connectDb();
     const userId = session.user.email.toLowerCase().trim();
 
-    const totalChallenges = await TranslationChallenge.countDocuments();
-    const completedAttempts = await TranslationAttempt.find({
-      userId,
-      status: 'COMPLETED',
-    }).select('score selfRating');
-
-    const draftAttempts = await TranslationAttempt.countDocuments({
-      userId,
-      status: 'DRAFT',
-    });
+    const [totalChallenges, completedAttempts, draftAttempts] = await Promise.all([
+      TranslationChallenge.countDocuments(),
+      TranslationAttempt.find({ userId, status: 'COMPLETED' })
+        .select('score selfRating')
+        .lean(),
+      TranslationAttempt.countDocuments({ userId, status: 'DRAFT' }),
+    ]);
 
     const completedCount = completedAttempts.length;
     const avgScore =

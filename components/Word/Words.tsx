@@ -130,10 +130,12 @@ const Words: React.FC = () => {
     router.replace(`/words${query ? `?${query}` : ''}`, { scroll: false });
   }, [searchText, intensityFilter, examFilter, activeTab, currentPage]);
 
+  const userEmail = session?.user?.email || '';
+
   // Initial & Reactive Fetch
   useEffect(() => {
     fetchWords();
-  }, [session, activeTab, sortBy]);
+  }, [userEmail, activeTab, sortBy]);
 
   const fetchWords = async () => {
     setLoading(true);

@@ -19,9 +19,11 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'Invalid date' }, { status: 400 });
     }
 
-    const challenge = await getOrCreateDailyChallenge(date);
-    const questions = await getChallengeQuestions(date);
-    const email = await getRequestUserEmail(req);
+    const [challenge, questions, email] = await Promise.all([
+      getOrCreateDailyChallenge(date),
+      getChallengeQuestions(date),
+      getRequestUserEmail(req),
+    ]);
 
     let attempt: any = null;
     let review: any = null;
@@ -53,18 +55,23 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    return NextResponse.json({
-      success: true,
-      date,
-      theme: (challenge as any)?.theme || '',
-      questions,
-      hasAttempt: Boolean(attempt),
-      attempt,
-      review,
-      streak,
-      draftProgress,
-      reminderEnabled,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        date,
+        theme: (challenge as any)?.theme || '',
+        questions,
+        hasAttempt: Boolean(attempt),
+        attempt,
+        review,
+        streak,
+        draftProgress,
+        reminderEnabled,
+      },
+      email
+        ? undefined
+        : { headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' } }
+    );
   } catch (error: any) {
     console.error('GET /api/daily-10 error:', error);
     return NextResponse.json(

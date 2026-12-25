@@ -33,7 +33,7 @@ import {
   Timer,
   Zap,
 } from 'lucide-react';
-import { CanonicalExamId, getCanonicalExam } from '../../lib/config/exams';
+import { CanonicalExamId, DEFAULT_CANONICAL_EXAM, getCanonicalExam } from '../../lib/config/exams';
 import { recordLastActivity } from '../../lib/utils/activity-tracker';
 
 type HubCategory = 'all' | 'exams' | 'practice' | 'language' | 'retention';
@@ -324,10 +324,12 @@ const CATEGORY_TABS: Array<{ id: HubCategory; label: string }> = [
 ];
 
 interface LandingResourceHubProps {
-  selectedExamId: CanonicalExamId;
+  selectedExamId?: CanonicalExamId;
 }
 
-export default function LandingResourceHub({ selectedExamId }: LandingResourceHubProps) {
+export default function LandingResourceHub({
+  selectedExamId = DEFAULT_CANONICAL_EXAM.id,
+}: LandingResourceHubProps) {
   const [activeTab, setActiveTab] = useState<HubCategory>('all');
   const activeExam = getCanonicalExam(selectedExamId);
 

@@ -227,7 +227,10 @@ export const CURATED_HIGH_YIELD_BULLETS: ScrapedBulletItem[] = [
 // -------------------------------------------------------------
 // Seed or Ensure Curated Bullets in Database
 // -------------------------------------------------------------
+let rapidBulletsSeedChecked = false;
+
 export async function seedRapidBulletsIfEmpty(): Promise<number> {
+  if (rapidBulletsSeedChecked) return 1;
   await connectDb();
   const count = await RapidBullet.countDocuments();
   if (count === 0) {
@@ -238,8 +241,10 @@ export async function seedRapidBulletsIfEmpty(): Promise<number> {
       dateAdded: today,
     }));
     await RapidBullet.insertMany(docs);
+    rapidBulletsSeedChecked = true;
     return docs.length;
   }
+  rapidBulletsSeedChecked = true;
   return count;
 }
 

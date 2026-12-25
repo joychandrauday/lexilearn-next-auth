@@ -43,15 +43,36 @@ function getExamSourceLabel(concept: ExamTrickDTO): string {
   return 'প্র্যাকটিস';
 }
 
-export default function DynamicExamTeaser() {
+interface DynamicExamTeaserInitialData {
+  concepts?: ExamTrickDTO[];
+  featuredId?: string;
+  date?: string;
+  totalCount?: number;
+  activeSubjectCount?: number;
+}
+
+export default function DynamicExamTeaser({
+  initialData,
+}: {
+  initialData?: DynamicExamTeaserInitialData;
+} = {}) {
   const router = useRouter();
   const { status: sessionStatus } = useSession();
 
-  const [concepts, setConcepts] = useState<ExamTrickDTO[]>(AUDITED_EXAM_TRICKS);
-  const [featuredId, setFeaturedId] = useState<string>(INITIAL_FEATURED_ID);
-  const [todayDate, setTodayDate] = useState<string>(INITIAL_DATE);
-  const [totalCount, setTotalCount] = useState<number>(AUDITED_EXAM_TRICKS.length);
-  const [activeSubjectCount, setActiveSubjectCount] = useState<number>(5);
+  const hasInitial = Boolean(initialData?.concepts && initialData.concepts.length > 0);
+  const [concepts, setConcepts] = useState<ExamTrickDTO[]>(
+    hasInitial ? (initialData!.concepts as ExamTrickDTO[]) : AUDITED_EXAM_TRICKS
+  );
+  const [featuredId, setFeaturedId] = useState<string>(
+    initialData?.featuredId || INITIAL_FEATURED_ID
+  );
+  const [todayDate, setTodayDate] = useState<string>(initialData?.date || INITIAL_DATE);
+  const [totalCount, setTotalCount] = useState<number>(
+    initialData?.totalCount ?? AUDITED_EXAM_TRICKS.length
+  );
+  const [activeSubjectCount, setActiveSubjectCount] = useState<number>(
+    initialData?.activeSubjectCount ?? 5
+  );
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const [slideIndex, setSlideIndex] = useState<number>(0);
@@ -65,6 +86,7 @@ export default function DynamicExamTeaser() {
   const viewedConceptsRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
+    if (hasInitial) return;
     let isMounted = true;
     setIsLoading(true);
     fetch('/api/exam-tricks')
@@ -110,7 +132,7 @@ export default function DynamicExamTeaser() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [hasInitial]);
 
   // Build ordered slider concepts: today's concept first, then 1 from each remaining subject (5 subjects total)
   const sliderConcepts = useMemo(

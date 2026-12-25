@@ -1,10 +1,98 @@
 import { NextResponse } from 'next/server';
+import { revalidateTag, unstable_cache } from 'next/cache';
 import { connectDb } from '../../../lib/db';
 import { auth } from '../../../lib/auth';
 import Word, { IWord } from '../../../lib/models/Word';
 import mongoose from 'mongoose';
 import { fetchDict, fetchSynAnt, translateBN } from '../../../services/fetchWord';
 import { enrichWordWithAI } from '../../../lib/ai';
+
+const WORD_LIST_PROJECTION = {
+  viewedBy: 0,
+  masteredBy: 0,
+  pendingExamTags: 0,
+  questionBankIds: 0,
+};
+
+const getCachedWordMetaCounts = unstable_cache(
+  async () => {
+    await connectDb();
+    const [repeatedCount, verifiedCount, barronCount] = await Promise.all([
+      Word.countDocuments({ frequencyCount: { $gte: 2 } }),
+      Word.countDocuments({ verificationStatus: 'verified' }),
+      Word.countDocuments({ decks: 'barron-333' }),
+    ]);
+    return { repeatedCount, verifiedCount, barronCount };
+  },
+  ['words-global-meta-counts-v1'],
+  { revalidate: 300, tags: ['words-list'] }
+);
+
+const getCachedPublicWords = unstable_cache(
+  async (params: {
+    search: string;
+    intensity: string;
+    exam: string;
+    deck: string;
+    filter: string;
+    sort: string;
+    limit: number;
+    page: number;
+  }) => {
+    await connectDb();
+    const { search, intensity, exam, deck, filter, sort, limit, page } = params;
+    const skip = (page - 1) * limit;
+
+    const andConditions: any[] = [
+      { $or: [{ status: 'approved' }, { status: { $exists: false } }] },
+    ];
+
+    if (search) {
+      andConditions.push({
+        $or: [
+          { word: { $regex: search, $options: 'i' } },
+          { bangla: { $regex: search, $options: 'i' } },
+          { meaning: { $regex: search, $options: 'i' } },
+          { synonyms: { $in: [new RegExp(search, 'i')] } },
+          { examTags: { $in: [new RegExp(search, 'i')] } },
+        ],
+      });
+    }
+    if (intensity && intensity !== 'all') andConditions.push({ intensity });
+    if (exam && exam !== 'all') {
+      andConditions.push({
+        $or: [{ exam }, { examTags: { $regex: exam, $options: 'i' } }],
+      });
+    }
+    if (deck && deck !== 'all') andConditions.push({ decks: deck });
+    if (filter === 'most-repeated') {
+      andConditions.push({ $or: [{ isMostRepeated: true }, { frequencyCount: { $gte: 2 } }] });
+    } else if (filter === 'verified') {
+      andConditions.push({ verificationStatus: 'verified' });
+    } else if (filter === 'barron-333') {
+      andConditions.push({ decks: 'barron-333' });
+    }
+
+    const query = { $and: andConditions };
+    let sortObj: any = { frequencyCount: -1, verificationScore: -1, createdAt: -1 };
+    if (sort === 'alphabetical') sortObj = { word: 1 };
+    else if (sort === 'verification') sortObj = { verificationScore: -1, upvotes: -1 };
+    else if (sort === 'recent') sortObj = { createdAt: -1 };
+    else if (sort === 'views') sortObj = { viewCount: -1, uniqueViewsCount: -1, frequencyCount: -1 };
+
+    const [words, totalCount] = await Promise.all([
+      Word.find(query, WORD_LIST_PROJECTION).sort(sortObj).skip(skip).limit(limit).lean<IWord[]>(),
+      Word.countDocuments(query),
+    ]);
+
+    return {
+      words: (words as any[]).map((w) => ({ ...w, _id: String(w._id) })),
+      totalCount,
+    };
+  },
+  ['words-public-list-v1'],
+  { revalidate: 60, tags: ['words-list'] }
+);
 
 export async function GET(req: Request) {
   try {
@@ -104,27 +192,54 @@ export async function GET(req: Request) {
       sortObj = { viewCount: -1, uniqueViewsCount: -1, frequencyCount: -1 };
     }
 
-    const [words, totalCount, repeatedCount, verifiedCount, barronCount] = await Promise.all([
-      Word.find(query).sort(sortObj).skip(skip).limit(limit).lean<IWord[]>(),
-      Word.countDocuments(query),
-      Word.countDocuments({ frequencyCount: { $gte: 2 } }),
-      Word.countDocuments({ verificationStatus: 'verified' }),
-      Word.countDocuments({ decks: 'barron-333' }),
-    ]);
+    // Fast cached path when not filtering to a user's private saved deck.
+    let words: any[];
+    let totalCount: number;
+    const metaCounts = await getCachedWordMetaCounts();
 
-    return NextResponse.json({
-      success: true,
-      data: words,
-      meta: {
-        total: totalCount,
-        page,
+    if (!savedOnly) {
+      const cached = await getCachedPublicWords({
+        search: search || '',
+        intensity: intensity || 'all',
+        exam: exam || 'all',
+        deck: deck || 'all',
+        filter: filter || 'all',
+        sort,
         limit,
-        totalPages: Math.ceil(totalCount / limit),
-        repeatedCount,
-        verifiedCount,
-        barronCount,
+        page,
+      });
+      words = cached.words;
+      totalCount = cached.totalCount;
+    } else {
+      const [docs, count] = await Promise.all([
+        Word.find(query, WORD_LIST_PROJECTION).sort(sortObj).skip(skip).limit(limit).lean<IWord[]>(),
+        Word.countDocuments(query),
+      ]);
+      words = docs as any[];
+      totalCount = count;
+    }
+
+    const headers: Record<string, string> = {};
+    if (!email && !savedOnly) {
+      headers['Cache-Control'] = 'public, s-maxage=120, stale-while-revalidate=300';
+    }
+
+    return NextResponse.json(
+      {
+        success: true,
+        data: words,
+        meta: {
+          total: totalCount,
+          page,
+          limit,
+          totalPages: Math.ceil(totalCount / limit),
+          repeatedCount: metaCounts.repeatedCount,
+          verifiedCount: metaCounts.verifiedCount,
+          barronCount: metaCounts.barronCount,
+        },
       },
-    });
+      { headers }
+    );
   } catch (error: any) {
     console.error('GET /api/words error:', error);
     return NextResponse.json(
@@ -260,6 +375,7 @@ export async function POST(req: Request) {
     });
 
     await newWord.save();
+    revalidateTag('words-list', { expire: 0 });
 
     const returnMessage = `"${lower}" সফলভাবে যুক্ত ও ভেরিফাই করা হয়েছে!`;
 

@@ -101,13 +101,14 @@ export default function Navbar() {
   };
 
   // Fetch streak if user is logged in
+  const userEmail = session?.user?.email || '';
   useEffect(() => {
     const fetchStreak = () => {
-      if (session?.user?.email) {
-        fetch(`/api/user/progress?user=${encodeURIComponent(session.user.email)}`)
+      if (userEmail) {
+        fetch('/api/user/progress?minimal=1')
           .then((res) => res.json())
           .then((data) => {
-            if (data?.progress?.streak) {
+            if (typeof data?.progress?.streak === 'number') {
               setStreak(data.progress.streak);
             }
           })
@@ -119,7 +120,7 @@ export default function Navbar() {
 
     window.addEventListener('study-progress-updated', fetchStreak);
     return () => window.removeEventListener('study-progress-updated', fetchStreak);
-  }, [session]);
+  }, [userEmail]);
 
   // Completely hide Navbar on Pomodoro focus mode, Bank AD 60-Day suite and
   // the admin panel (which has its own shell).

@@ -6,7 +6,6 @@ import axios from 'axios';
 import { useSession } from 'next-auth/react';
 import { toast } from 'sonner';
 import { registerToastOptions } from '../../lib/lead-toast';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   FireOutlined,
   BookOutlined,
@@ -61,6 +60,14 @@ export default function QuestionBankPage() {
   const [selectedRepeat, setSelectedRepeat] = useState('all');
   const [selectedExam, setSelectedExam] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setDebouncedSearch(searchQuery);
+    }, 300);
+    return () => clearTimeout(t);
+  }, [searchQuery]);
 
   // Interactive state
   const [userAnswers, setUserAnswers] = useState<Record<string, string>>({});
@@ -78,7 +85,7 @@ export default function QuestionBankPage() {
           topic: selectedTopic,
           repeatLevel: selectedRepeat,
           exam: selectedExam,
-          search: searchQuery,
+          search: debouncedSearch,
           page,
           limit: 12,
         },
@@ -98,7 +105,7 @@ export default function QuestionBankPage() {
     } finally {
       setLoading(false);
     }
-  }, [selectedSubject, selectedTopic, selectedRepeat, selectedExam, searchQuery, page]);
+  }, [selectedSubject, selectedTopic, selectedRepeat, selectedExam, debouncedSearch, page]);
 
   useEffect(() => {
     fetchQuestions();
@@ -421,11 +428,8 @@ export default function QuestionBankPage() {
               const isSavedMV = savedMistakes[q._id];
 
               return (
-                <motion.div
+                <div
                   key={q._id}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.04 }}
                   className="bg-white rounded-2xl border border-slate-200 hover:border-indigo-300 p-5 sm:p-6 shadow-xs transition-all space-y-3.5"
                 >
                   {/* Question Header & Repeat Index Badge */}
@@ -528,9 +532,7 @@ export default function QuestionBankPage() {
 
                   {/* Explanation Box */}
                   {isAnswered && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
+                    <div
                       className={`p-4 rounded-xl border text-xs sm:text-sm space-y-2 ${
                         isCorrect
                           ? 'bg-emerald-50/70 border-emerald-200 text-emerald-950'
@@ -576,7 +578,7 @@ export default function QuestionBankPage() {
                           <strong>স্মৃতিসূত্র:</strong> {q.mnemonic}
                         </div>
                       )}
-                    </motion.div>
+                    </div>
                   )}
 
                   {/* Past Exam Tags */}
@@ -593,7 +595,7 @@ export default function QuestionBankPage() {
                       ))}
                     </div>
                   )}
-                </motion.div>
+                </div>
               );
             })}
 

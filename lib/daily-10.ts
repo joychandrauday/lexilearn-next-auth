@@ -6,6 +6,7 @@
  *   · 1 repeat-radar question
  * Questions used in the previous 14 days are excluded.
  */
+import { unstable_cache } from 'next/cache';
 import { connectDb } from './db';
 import DailyChallenge from './models/DailyChallenge';
 import QuestionBankItem from './models/QuestionBank';
@@ -56,7 +57,7 @@ async function pickForSlot(
     ...filter,
   })
     .select('sourceId')
-    .limit(3000)
+    .limit(300)
     .lean();
 
   const sorted = seededSort(
@@ -68,69 +69,79 @@ async function pickForSlot(
 }
 
 /** Get (or materialise) the shared challenge for a Dhaka date. */
-export async function getOrCreateDailyChallenge(dateStr: string) {
-  await connectDb();
+export const getOrCreateDailyChallenge = unstable_cache(
+  async (dateStr: string) => {
+    await connectDb();
 
-  const existing = await DailyChallenge.findOne({ date: dateStr }).lean();
-  if (existing) return existing;
+    const existing = await DailyChallenge.findOne({ date: dateStr }).lean();
+    if (existing) return existing;
 
-  const used = await recentChallengeIds(dateStr);
-  const picked: string[] = [];
+    const used = await recentChallengeIds(dateStr);
+    const picked: string[] = [];
 
-  for (const slot of SLOTS) {
-    if (picked.length >= 10) break;
-    const id = await pickForSlot(slot.filter, dateStr, used);
-    if (id) {
-      picked.push(id);
-      used.add(id);
+    for (const slot of SLOTS) {
+      if (picked.length >= 10) break;
+      const id = await pickForSlot(slot.filter, dateStr, used);
+      if (id) {
+        picked.push(id);
+        used.add(id);
+      }
     }
-  }
 
-  // Shortfall (e.g. an empty subject): fill from the whole published pool.
-  if (picked.length < 10) {
-    const id = await pickForSlot({}, dateStr, used);
-    if (id) picked.push(id);
-  }
+    // Shortfall (e.g. an empty subject): fill from the whole published pool.
+    if (picked.length < 10) {
+      const id = await pickForSlot({}, dateStr, used);
+      if (id) picked.push(id);
+    }
 
-  try {
-    return await DailyChallenge.findOneAndUpdate(
-      { date: dateStr },
-      {
-        $setOnInsert: {
-          questionIds: picked,
-          theme: DAILY_10_THEME,
-          generatedAt: new Date(),
+    try {
+      return await DailyChallenge.findOneAndUpdate(
+        { date: dateStr },
+        {
+          $setOnInsert: {
+            questionIds: picked,
+            theme: DAILY_10_THEME,
+            generatedAt: new Date(),
+          },
         },
-      },
-      { upsert: true, new: true }
-    ).lean();
-  } catch {
-    // concurrent request won the race - use its document
-    return await DailyChallenge.findOne({ date: dateStr }).lean();
-  }
-}
+        { upsert: true, new: true }
+      ).lean();
+    } catch {
+      // concurrent request won the race - use its document
+      return await DailyChallenge.findOne({ date: dateStr }).lean();
+    }
+  },
+  ['daily-10-challenge-v1'],
+  { revalidate: 1800 }
+);
 
 /** Practice-safe questions for the shared set (no answers in the payload). */
-export async function getChallengeQuestions(dateStr: string) {
-  const challenge = await getOrCreateDailyChallenge(dateStr);
-  const ids: string[] = (challenge as any)?.questionIds || [];
-  if (ids.length === 0) return [];
+export const getChallengeQuestions = unstable_cache(
+  async (dateStr: string) => {
+    await connectDb();
+    const challenge = await getOrCreateDailyChallenge(dateStr);
+    const ids: string[] = (challenge as any)?.questionIds || [];
+    if (ids.length === 0) return [];
 
-  const docs = await QuestionBankItem.find({
-    sourceId: { $in: ids },
-    isPublished: true,
-    stale: { $ne: true },
-  }).lean();
+    const docs = await QuestionBankItem.find({
+      sourceId: { $in: ids },
+      isPublished: true,
+      stale: { $ne: true },
+    }).lean();
 
-  const byId = new Map((docs as any[]).map((d) => [d.sourceId, d]));
-  const diffRank = (d: any) => (d?.difficulty === 'easy' ? 0 : d?.difficulty === 'medium' ? 1 : d?.difficulty === 'hard' ? 2 : 1);
-  const ordered = ids
-    .map((id) => byId.get(id))
-    .filter(Boolean)
-    .sort((a: any, b: any) => diffRank(a) - diffRank(b));
+    const byId = new Map((docs as any[]).map((d) => [d.sourceId, d]));
+    const diffRank = (d: any) =>
+      d?.difficulty === 'easy' ? 0 : d?.difficulty === 'medium' ? 1 : d?.difficulty === 'hard' ? 2 : 1;
+    const ordered = ids
+      .map((id) => byId.get(id))
+      .filter(Boolean)
+      .sort((a: any, b: any) => diffRank(a) - diffRank(b));
 
-  return ordered.map((q) => toPracticeQuestion(withQuestionLabels(q as any)));
-}
+    return ordered.map((q) => toPracticeQuestion(withQuestionLabels(q as any)));
+  },
+  ['daily-10-questions-v1'],
+  { revalidate: 1800 }
+);
 
 export function isToday(dateStr: string): boolean {
   return dateStr === todayDhaka();

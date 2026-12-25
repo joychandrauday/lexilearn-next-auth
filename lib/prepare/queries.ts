@@ -6,6 +6,7 @@
  * New practice questions may join pools only when editorially published
  * (reviewStatus='published') — they never carry an exam tag.
  */
+import { unstable_cache } from 'next/cache';
 import { connectDb } from '../db';
 import QuestionBankItem from '../models/QuestionBank';
 import CategoryTopic from '../models/CategoryTopic';
@@ -41,13 +42,17 @@ export function publishableFilter(extra: Record<string, any> = {}): Record<strin
 }
 
 /** One canonical publishable count used by banner, question bank and prepare. */
-export async function getPublishableCount(categorySlug?: string): Promise<number> {
-  await connectDb();
-  const filter: Record<string, any> = { ...publishableFilter() };
-  const bankCat = categorySlug ? bankCategoryForPrepareSlug(categorySlug) : null;
-  if (bankCat) filter.$and.push({ category: bankCat });
-  return QuestionBankItem.countDocuments(filter);
-}
+export const getPublishableCount = unstable_cache(
+  async (categorySlug?: string): Promise<number> => {
+    await connectDb();
+    const filter: Record<string, any> = { ...publishableFilter() };
+    const bankCat = categorySlug ? bankCategoryForPrepareSlug(categorySlug) : null;
+    if (bankCat) filter.$and.push({ category: bankCat });
+    return QuestionBankItem.countDocuments(filter);
+  },
+  ['prepare-publishable-count-v1'],
+  { revalidate: 300 }
+);
 
 export interface CategoryStats {
   pyCount: number;
@@ -57,178 +62,215 @@ export interface CategoryStats {
 }
 
 /** Distinct papers = distinct (exam, year) pairs in the publishable pool. */
-export async function getCategoryStats(categorySlug: string): Promise<CategoryStats> {
-  await connectDb();
-  const bankCat = bankCategoryForPrepareSlug(categorySlug);
-  const base = publishableFilter(bankCat ? { category: bankCat } : {});
-  const [pyCount, papersAgg, subjects, mockSetCount] = await Promise.all([
-    QuestionBankItem.countDocuments(base),
-    QuestionBankItem.aggregate([
-      { $match: base },
-      { $group: { _id: { exam: '$exam', year: '$year' } } },
-      { $count: 'n' },
-    ]),
-    QuestionBankItem.distinct('subjectCanonical', base),
-    TestSet.countDocuments({ categorySlug, level: 'mock' }),
-  ]);
-  return {
-    pyCount,
-    totalPapers: papersAgg[0]?.n || 0,
-    subjectKeys: [...new Set((subjects as string[]).map((s) => subjectKeyForCanonical(s)).filter(Boolean))] as string[],
-    mockSetCount,
-  };
-}
+export const getCategoryStats = unstable_cache(
+  async (categorySlug: string): Promise<CategoryStats> => {
+    await connectDb();
+    const bankCat = bankCategoryForPrepareSlug(categorySlug);
+    const base = publishableFilter(bankCat ? { category: bankCat } : {});
+    const [pyCount, papersAgg, subjects, mockSetCount] = await Promise.all([
+      QuestionBankItem.countDocuments(base),
+      QuestionBankItem.aggregate([
+        { $match: base },
+        { $group: { _id: { exam: '$exam', year: '$year' } } },
+        { $count: 'n' },
+      ]),
+      QuestionBankItem.distinct('subjectCanonical', base),
+      TestSet.countDocuments({ categorySlug, level: 'mock' }),
+    ]);
+    return {
+      pyCount,
+      totalPapers: papersAgg[0]?.n || 0,
+      subjectKeys: [...new Set((subjects as string[]).map((s) => subjectKeyForCanonical(s)).filter(Boolean))] as string[],
+      mockSetCount,
+    };
+  },
+  ['prepare-category-stats-v1'],
+  { revalidate: 300 }
+);
 
 /** Blueprint for a track: DB current version wins; seed data is the fallback. */
-export async function getBlueprintForTrack(
-  trackSlug: string
-): Promise<{ blueprint: BlueprintSeed | null; fromDb: boolean }> {
-  try {
-    await connectDb();
-    const doc: any = await Blueprint.findOne({ trackSlug, isCurrent: true })
-      .sort({ version: -1 })
-      .lean();
-    if (doc) {
-      return {
-        fromDb: true,
-        blueprint: {
-          kind: doc.kind || 'mcq',
-          trackSlug: doc.trackSlug,
-          categorySlug: doc.categorySlug,
-          version: doc.version,
-          effectiveFrom: doc.effectiveFrom ? new Date(doc.effectiveFrom).toISOString().slice(0, 10) : '',
-          totalMarks: doc.totalMarks,
-          totalQuestions: doc.totalQuestions,
-          durationMinutes: doc.durationMinutes,
-          negativeMark: doc.negativeMark,
-          passMark: doc.passMark ?? undefined,
-          subjects: (doc.subjects || []).map((s: any) => ({
-            subjectKey: s.subjectKey,
-            labelBn: s.labelBn,
-            marks: s.marks,
-            questionCount: s.questionCount,
-            topicSubjectKeys: s.topicSubjectKeys?.length ? s.topicSubjectKeys : undefined,
-          })),
-          sourceName: doc.sourceName,
-          sourceUrl: doc.sourceUrl,
-          sourceNoteBn: doc.sourceNoteBn || '',
-          lastCheckedAt: doc.lastCheckedAt ? new Date(doc.lastCheckedAt).toISOString().slice(0, 10) : '',
-          isCurrent: true,
-        },
-      };
+export const getBlueprintForTrack = unstable_cache(
+  async (trackSlug: string): Promise<{ blueprint: BlueprintSeed | null; fromDb: boolean }> => {
+    try {
+      await connectDb();
+      const doc: any = await Blueprint.findOne({ trackSlug, isCurrent: true })
+        .sort({ version: -1 })
+        .lean();
+      if (doc) {
+        return {
+          fromDb: true,
+          blueprint: {
+            kind: doc.kind || 'mcq',
+            trackSlug: doc.trackSlug,
+            categorySlug: doc.categorySlug,
+            version: doc.version,
+            effectiveFrom: doc.effectiveFrom ? new Date(doc.effectiveFrom).toISOString().slice(0, 10) : '',
+            totalMarks: doc.totalMarks,
+            totalQuestions: doc.totalQuestions,
+            durationMinutes: doc.durationMinutes,
+            negativeMark: doc.negativeMark,
+            passMark: doc.passMark ?? undefined,
+            subjects: (doc.subjects || []).map((s: any) => ({
+              subjectKey: s.subjectKey,
+              labelBn: s.labelBn,
+              marks: s.marks,
+              questionCount: s.questionCount,
+              topicSubjectKeys: s.topicSubjectKeys?.length ? s.topicSubjectKeys : undefined,
+            })),
+            sourceName: doc.sourceName,
+            sourceUrl: doc.sourceUrl,
+            sourceNoteBn: doc.sourceNoteBn || '',
+            lastCheckedAt: doc.lastCheckedAt ? new Date(doc.lastCheckedAt).toISOString().slice(0, 10) : '',
+            isCurrent: true,
+          },
+        };
+      }
+    } catch {
+      // fall through to seed data
     }
-  } catch {
-    // fall through to seed data
-  }
-  return { blueprint: getSeedBlueprint(trackSlug), fromDb: false };
-}
+    return { blueprint: getSeedBlueprint(trackSlug), fromDb: false };
+  },
+  ['prepare-blueprint-v1'],
+  { revalidate: 300 }
+);
 
-export async function getCategoryTopics(
-  categorySlug: string,
-  subjectKey?: string
-): Promise<CategoryTopicComputed[]> {
-  await connectDb();
-  const dbFilter: Record<string, any> = { categorySlug };
-  if (subjectKey) dbFilter.subjectKey = subjectKey;
-  const stored = await CategoryTopic.find(dbFilter)
-    .sort({ frequencyScore: -1 })
-    .lean()
-    .catch(() => []);
-  if (stored && stored.length > 0) {
-    return stored.map((s: any) => ({
-      categorySlug: s.categorySlug,
-      subjectKey: s.subjectKey,
-      topicKey: s.topicKey,
-      questionCount: s.questionCount,
-      papersContaining: s.papersContaining,
-      totalPapers: s.totalPapers,
-      avgPerPaper: s.avgPerPaper,
-      repeatCount: s.repeatCount,
-      frequencyScore: s.frequencyScore,
-      priority: s.priority,
-    }));
-  }
+export const getCategoryTopics = unstable_cache(
+  async (categorySlug: string, subjectKey?: string): Promise<CategoryTopicComputed[]> => {
+    await connectDb();
+    const dbFilter: Record<string, any> = { categorySlug };
+    if (subjectKey) dbFilter.subjectKey = subjectKey;
+    const stored = await CategoryTopic.find(dbFilter)
+      .sort({ frequencyScore: -1 })
+      .lean()
+      .catch(() => []);
+    if (stored && stored.length > 0) {
+      return stored.map((s: any) => ({
+        categorySlug: s.categorySlug,
+        subjectKey: s.subjectKey,
+        topicKey: s.topicKey,
+        questionCount: s.questionCount,
+        papersContaining: s.papersContaining,
+        totalPapers: s.totalPapers,
+        avgPerPaper: s.avgPerPaper,
+        repeatCount: s.repeatCount,
+        frequencyScore: s.frequencyScore,
+        priority: s.priority,
+      }));
+    }
 
-  // Live fallback (frequency table not computed yet): same pure formula.
-  const bankCat = bankCategoryForPrepareSlug(categorySlug);
-  const docs = await QuestionBankItem.find(
-    publishableFilter(bankCat ? { category: bankCat } : {}),
-    { sourceId: 1, exam: 1, year: 1, repeatGroupId: 1, subjectCanonical: 1, topicCanonical: 1 }
-  ).lean();
-  const rows = (docs as any[])
-    .map((d) => {
-      const topicKey = topicKeyForBankRow(d.subjectCanonical, d.topicCanonical);
-      const sk = subjectKeyForCanonical(d.subjectCanonical);
-      if (!topicKey || !sk) return null;
-      return {
-        categorySlug,
-        subjectKey: sk,
-        topicKey,
-        exam: d.exam || '',
-        year: d.year ?? null,
-        repeatGroupId: d.repeatGroupId || null,
-      };
-    })
-    .filter(Boolean) as any[];
-  const all = computeCategoryTopics(rows);
-  return subjectKey ? all.filter((c) => c.subjectKey === subjectKey) : all;
-}
+    // Live fallback (frequency table not computed yet): same pure formula.
+    const bankCat = bankCategoryForPrepareSlug(categorySlug);
+    const docs = await QuestionBankItem.find(
+      publishableFilter(bankCat ? { category: bankCat } : {}),
+      { sourceId: 1, exam: 1, year: 1, repeatGroupId: 1, subjectCanonical: 1, topicCanonical: 1 }
+    ).lean();
+    const rows = (docs as any[])
+      .map((d) => {
+        const topicKey = topicKeyForBankRow(d.subjectCanonical, d.topicCanonical);
+        const sk = subjectKeyForCanonical(d.subjectCanonical);
+        if (!topicKey || !sk) return null;
+        return {
+          categorySlug,
+          subjectKey: sk,
+          topicKey,
+          exam: d.exam || '',
+          year: d.year ?? null,
+          repeatGroupId: d.repeatGroupId || null,
+        };
+      })
+      .filter(Boolean) as any[];
+    const all = computeCategoryTopics(rows);
+    return subjectKey ? all.filter((c) => c.subjectKey === subjectKey) : all;
+  },
+  ['prepare-category-topics-v1'],
+  { revalidate: 300 }
+);
 
 /** Topic note for display: published (category variant first), else draft links only. */
-export async function getTopicNoteForDisplay(
-  topicKey: string,
-  categorySlug: string
-): Promise<{
-  note: any | null;
-  published: boolean;
-  resources: Array<{ labelBn: string; url: string }>;
-}> {
-  await connectDb();
-  const published =
-    (await TopicNote.findOne({ topicKey, categorySlug, status: 'published' }).lean()) ||
-    (await TopicNote.findOne({ topicKey, categorySlug: null, status: 'published' }).lean());
-  if (published) {
-    return { note: published, published: true, resources: published.linkedResources || [] };
-  }
-  const draft =
-    (await TopicNote.findOne({ topicKey, categorySlug }).lean()) ||
-    (await TopicNote.findOne({ topicKey, categorySlug: null }).lean());
-  return { note: draft, published: false, resources: draft?.linkedResources || [] };
-}
+export const getTopicNoteForDisplay = unstable_cache(
+  async (
+    topicKey: string,
+    categorySlug: string
+  ): Promise<{
+    note: any | null;
+    published: boolean;
+    resources: Array<{ labelBn: string; url: string }>;
+  }> => {
+    await connectDb();
+    const [catPub, globalPub] = await Promise.all([
+      TopicNote.findOne({ topicKey, categorySlug, status: 'published' }).lean(),
+      TopicNote.findOne({ topicKey, categorySlug: null, status: 'published' }).lean(),
+    ]);
+    const published = catPub || globalPub;
+    if (published) {
+      return {
+        note: { ...published, _id: String((published as any)._id) },
+        published: true,
+        resources: (published as any).linkedResources || [],
+      };
+    }
+    const [catDraft, globalDraft] = await Promise.all([
+      TopicNote.findOne({ topicKey, categorySlug }).lean(),
+      TopicNote.findOne({ topicKey, categorySlug: null }).lean(),
+    ]);
+    const draft = catDraft || globalDraft;
+    return {
+      note: draft ? { ...draft, _id: String((draft as any)._id) } : null,
+      published: false,
+      resources: (draft as any)?.linkedResources || [],
+    };
+  },
+  ['prepare-topic-note-v1'],
+  { revalidate: 300 }
+);
 
-export async function getTopicPyQuestions(
-  categorySlug: string,
-  subjectKey: string,
-  topicKey: string,
-  limit = 30
-): Promise<{ total: number; rawTotal: number; questions: any[] }> {
-  await connectDb();
-  const topic = getPrepareTopic(topicKey);
-  if (!topic) return { total: 0, rawTotal: 0, questions: [] };
-  const bankCat = bankCategoryForPrepareSlug(categorySlug);
-  const subject = (await import('./taxonomy')).getPrepareSubject(subjectKey);
-  const filter = publishableFilter({
-    ...(bankCat ? { category: bankCat } : {}),
-    subjectCanonical: subject?.canonical,
-    topicCanonical: topic.canonical,
-  });
-  // Collapse near-duplicate variants: one card per repeat group (the
-  // representative is the highest-repeat occurrence, deterministically
-  // tie-broken by sourceId). `total` = unique questions, `rawTotal` = rows.
-  const dedupeStages: any[] = [
-    { $sort: { repeatCount: -1, sourceId: 1 } },
-    { $addFields: { _gk: { $ifNull: ['$repeatGroupId', '$sourceId'] } } },
-    { $group: { _id: '$_gk', doc: { $first: '$$ROOT' } } },
-    { $replaceRoot: { newRoot: '$doc' } },
-    { $sort: { repeatCount: -1, sourceId: 1 } },
-  ];
-  const [rawTotal, totalAgg, questions] = await Promise.all([
-    QuestionBankItem.countDocuments(filter),
-    QuestionBankItem.aggregate([{ $match: filter }, ...dedupeStages, { $count: 'n' }]),
-    QuestionBankItem.aggregate([{ $match: filter }, ...dedupeStages, { $limit: limit }]),
-  ]);
-  return { total: totalAgg[0]?.n || 0, rawTotal, questions };
-}
+export const getTopicPyQuestions = unstable_cache(
+  async (
+    categorySlug: string,
+    subjectKey: string,
+    topicKey: string,
+    limit = 30
+  ): Promise<{ total: number; rawTotal: number; questions: any[] }> => {
+    await connectDb();
+    const topic = getPrepareTopic(topicKey);
+    if (!topic) return { total: 0, rawTotal: 0, questions: [] };
+    const bankCat = bankCategoryForPrepareSlug(categorySlug);
+    const subject = (await import('./taxonomy')).getPrepareSubject(subjectKey);
+    const filter = publishableFilter({
+      ...(bankCat ? { category: bankCat } : {}),
+      subjectCanonical: subject?.canonical,
+      topicCanonical: topic.canonical,
+    });
+    const dedupeStages: any[] = [
+      { $sort: { repeatCount: -1, sourceId: 1 } },
+      { $addFields: { _gk: { $ifNull: ['$repeatGroupId', '$sourceId'] } } },
+      { $group: { _id: '$_gk', doc: { $first: '$$ROOT' } } },
+      { $replaceRoot: { newRoot: '$doc' } },
+      { $sort: { repeatCount: -1, sourceId: 1 } },
+    ];
+    const [rawTotal, agg] = await Promise.all([
+      QuestionBankItem.countDocuments(filter),
+      QuestionBankItem.aggregate([
+        { $match: filter },
+        ...dedupeStages,
+        {
+          $facet: {
+            meta: [{ $count: 'n' }],
+            items: [{ $limit: limit }],
+          },
+        },
+      ]),
+    ]);
+    const total = agg[0]?.meta?.[0]?.n || 0;
+    const questions = (agg[0]?.items || []).map((q: any) => ({
+      ...q,
+      _id: String(q._id),
+    }));
+    return { total, rawTotal, questions };
+  },
+  ['prepare-topic-py-v1'],
+  { revalidate: 300 }
+);
 
 export interface TopicMastery {
   topicKey: string;

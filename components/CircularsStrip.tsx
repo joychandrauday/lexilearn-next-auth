@@ -8,11 +8,13 @@ import { toBnDigits } from '../lib/bn-digits';
  * Homepage deadline strip. Renders only when verified circulars exist -
  * never invents a deadline to fill the space.
  */
-export default function CircularsStrip() {
-  const [items, setItems] = useState<any[]>([]);
-  const [loaded, setLoaded] = useState(false);
+export default function CircularsStrip({ initialItems }: { initialItems?: any[] }) {
+  const hasInitial = Array.isArray(initialItems);
+  const [items, setItems] = useState<any[]>(hasInitial ? initialItems : []);
+  const [loaded, setLoaded] = useState(hasInitial);
 
   useEffect(() => {
+    if (hasInitial) return;
     fetch('/api/circulars?limit=3')
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
@@ -20,7 +22,7 @@ export default function CircularsStrip() {
       })
       .catch(() => {})
       .finally(() => setLoaded(true));
-  }, []);
+  }, [hasInitial]);
 
   if (loaded && items.length === 0) return null;
 

@@ -9,7 +9,7 @@ import { ConfigProvider } from 'antd';
 // fire-and-forget sync effect and must not block hydration.
 export default function Providers({ children }: { children: ReactNode }) {
   return (
-    <SessionProvider>
+    <SessionProvider refetchOnWindowFocus={false}>
       <ConfigProvider
         theme={{
           token: {

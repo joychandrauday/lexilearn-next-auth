@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { unstable_cache } from 'next/cache';
 import { connectDb } from '../../../lib/db';
 import QuestionBankItem from '../../../lib/models/QuestionBank';
 import UserProfile from '../../../lib/models/UserProfile';
@@ -40,108 +41,10 @@ function withLabels(question: any) {
   return withQuestionLabels(question);
 }
 
-export async function GET(req: NextRequest) {
-  try {
+const getCachedGlobalSummary = unstable_cache(
+  async () => {
     await connectDb();
-
-    const { searchParams } = new URL(req.url);
-    const subject = searchParams.get('subject') || 'all';
-    const subjectCanonical = searchParams.get('subjectCanonical') || 'all';
-    const topic = searchParams.get('topic') || 'all';
-    const repeatLevel = searchParams.get('repeatLevel') || 'all';
-    const repeatOnly = ['1', 'true'].includes(searchParams.get('repeatOnly') || '');
-    const category = searchParams.get('category') || 'all';
-    const exam = searchParams.get('exam') || 'all';
-    const year = searchParams.get('year') || '';
-    const mode = searchParams.get('mode') || 'study';
-    const sort = searchParams.get('sort') || 'repeat';
-    const search = (searchParams.get('search') || '').trim();
-    const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
-    const limit = Math.min(50, Math.max(1, parseInt(searchParams.get('limit') || '15', 10)));
-    const skip = (page - 1) * limit;
-
-    // Public queries only ever see items allowed by the canonical
-    // publishableFilter (published+cross-checked PY or published practice),
-    // never cancelled/stale rows. Every count below derives from this rule.
-    const filters: any[] = [
-      { cancelled: { $ne: true }, stale: { $ne: true } },
-      {
-        $or: [
-          { isPublished: true, verified: 'cross-checked' },
-          { isPractice: true, reviewStatus: 'published' },
-        ],
-      },
-    ];
-
-    if (subject !== 'all') filters.push({ subject });
-    if (subjectCanonical !== 'all') filters.push({ subjectCanonical });
-    if (topic !== 'all') filters.push({ topic });
-    if (repeatLevel !== 'all') filters.push({ repeatLevel });
-    if (repeatOnly) filters.push({ repeatCount: { $gte: 2 } });
-
-    if (category !== 'all' && CATEGORIES.includes(category)) {
-      filters.push({ category });
-    }
-
-    if (exam !== 'all') {
-      const alias = EXAM_ALIASES[exam];
-      if (alias) filters.push({ category: alias });
-      else filters.push({ exam });
-    }
-
-    if (year && Number.isInteger(Number(year))) filters.push({ year: Number(year) });
-
-    if (search) {
-      const rx = new RegExp(escapeRegex(search), 'i');
-      filters.push({
-        $or: [
-          { question: rx },
-          { topic: rx },
-          { topicLabelBn: rx },
-          { exam: rx },
-          { examTags: rx },
-        ],
-      });
-    }
-
-    const query: any = { $and: filters };
-
-    const sortSpec: any =
-      sort === 'source'
-        ? { sourceId: 1 }
-        : { repeatCount: -1, sourceId: 1 };
-
-    // Repeat-sorted browsing shows one card per repeat group (variants of the
-    // same question collapse into their representative); paper/source mode
-    // keeps every occurrence.
-    const dedupe = sort !== 'source';
-    const dedupeStages: any[] = dedupe
-      ? [
-          { $addFields: { _groupKey: { $ifNull: ['$repeatGroupId', '$sourceId'] } } },
-          { $group: { _id: '$_groupKey', doc: { $first: '$$ROOT' } } },
-          { $replaceRoot: { newRoot: '$doc' } },
-          { $sort: sortSpec },
-        ]
-      : [];
-    const [total, rawQuestions, stats, sourceRows] = await Promise.all([
-      dedupe
-        ? QuestionBankItem.aggregate([
-            { $match: query },
-            ...dedupeStages,
-            { $count: 'n' },
-          ]).then((r: any[]) => r[0]?.n || 0)
-        : QuestionBankItem.countDocuments(query),
-      dedupe
-        ? QuestionBankItem.aggregate([
-            { $match: query },
-            { $sort: sortSpec },
-            ...dedupeStages,
-            { $skip: skip },
-            { $limit: limit },
-          ])
-        : QuestionBankItem.find(query).sort(sortSpec).skip(skip).limit(limit).lean(),
-      // Summary counts the same deduped representatives the list paginates,
-      // so total / pages / headline counters always agree.
+    const [stats, sourceRows] = await Promise.all([
       QuestionBankItem.aggregate([
         { $match: publishableFilter() },
         { $sort: { repeatCount: -1, sourceId: 1 } },
@@ -169,42 +72,207 @@ export async function GET(req: NextRequest) {
             _id: null,
             totalItems: { $sum: 1 },
             superHigh: { $sum: { $cond: [{ $gte: ['$_dc', 5] }, 1, 0] } },
-            frequent: { $sum: { $cond: [{ $and: [{ $gte: ['$_dc', 3] }, { $lt: ['$_dc', 5] }] }, 1, 0] } },
+            frequent: {
+              $sum: { $cond: [{ $and: [{ $gte: ['$_dc', 3] }, { $lt: ['$_dc', 5] }] }, 1, 0] },
+            },
           },
         },
       ]),
-      // Rows before dedupe — the counting-rule sentence on /question-bank
-      // explains sourceRows -> totalItems (unique) -> pages, in one place.
       QuestionBankItem.countDocuments(publishableFilter()),
     ]);
+    return { ...(stats[0] || { totalItems: 0, superHigh: 0, frequent: 0 }), sourceRows };
+  },
+  ['question-bank-global-summary-v1'],
+  { revalidate: 600 }
+);
 
-    const questions = rawQuestions.map((q) => {
+const getCachedTopicKeys = unstable_cache(
+  async (subject: string, subjectCanonical: string) => {
+    await connectDb();
+    const topicQuery: any = { isPublished: true };
+    if (subject !== 'all') topicQuery.subject = subject;
+    if (subjectCanonical !== 'all') topicQuery.subjectCanonical = subjectCanonical;
+    return QuestionBankItem.distinct('topic', topicQuery) as Promise<string[]>;
+  },
+  ['question-bank-topic-keys-v1'],
+  { revalidate: 600 }
+);
+
+const getCachedQuestionBankList = unstable_cache(
+  async (params: {
+    subject: string;
+    subjectCanonical: string;
+    topic: string;
+    repeatLevel: string;
+    repeatOnly: boolean;
+    category: string;
+    exam: string;
+    year: string;
+    sort: string;
+    search: string;
+    page: number;
+    limit: number;
+  }) => {
+    await connectDb();
+    const {
+      subject,
+      subjectCanonical,
+      topic,
+      repeatLevel,
+      repeatOnly,
+      category,
+      exam,
+      year,
+      sort,
+      search,
+      page,
+      limit,
+    } = params;
+    const skip = (page - 1) * limit;
+
+    const filters: any[] = [
+      { cancelled: { $ne: true }, stale: { $ne: true } },
+      {
+        $or: [
+          { isPublished: true, verified: 'cross-checked' },
+          { isPractice: true, reviewStatus: 'published' },
+        ],
+      },
+    ];
+
+    if (subject !== 'all') filters.push({ subject });
+    if (subjectCanonical !== 'all') filters.push({ subjectCanonical });
+    if (topic !== 'all') filters.push({ topic });
+    if (repeatLevel !== 'all') filters.push({ repeatLevel });
+    if (repeatOnly) filters.push({ repeatCount: { $gte: 2 } });
+    if (category !== 'all' && CATEGORIES.includes(category)) filters.push({ category });
+    if (exam !== 'all') {
+      const alias = EXAM_ALIASES[exam];
+      if (alias) filters.push({ category: alias });
+      else filters.push({ exam });
+    }
+    if (year && Number.isInteger(Number(year))) filters.push({ year: Number(year) });
+    if (search) {
+      const rx = new RegExp(escapeRegex(search), 'i');
+      filters.push({
+        $or: [
+          { question: rx },
+          { topic: rx },
+          { topicLabelBn: rx },
+          { exam: rx },
+          { examTags: rx },
+        ],
+      });
+    }
+
+    const query: any = { $and: filters };
+    const sortSpec: any =
+      sort === 'source' ? { sourceId: 1 } : { repeatCount: -1, sourceId: 1 };
+    const dedupe = sort !== 'source';
+
+    if (dedupe) {
+      const res: any[] = await QuestionBankItem.aggregate([
+        { $match: query },
+        { $sort: sortSpec },
+        { $addFields: { _groupKey: { $ifNull: ['$repeatGroupId', '$sourceId'] } } },
+        { $group: { _id: '$_groupKey', doc: { $first: '$$ROOT' } } },
+        { $replaceRoot: { newRoot: '$doc' } },
+        { $sort: sortSpec },
+        {
+          $facet: {
+            meta: [{ $count: 'n' }],
+            items: [{ $skip: skip }, { $limit: limit }],
+          },
+        },
+      ]);
+      return {
+        total: res[0]?.meta?.[0]?.n || 0,
+        rawQuestions: (res[0]?.items || []).map((q: any) => ({ ...q, _id: String(q._id) })),
+      };
+    }
+
+    const [total, rawQuestions] = await Promise.all([
+      QuestionBankItem.countDocuments(query),
+      QuestionBankItem.find(query).sort(sortSpec).skip(skip).limit(limit).lean(),
+    ]);
+    return {
+      total,
+      rawQuestions: (rawQuestions as any[]).map((q) => ({ ...q, _id: String(q._id) })),
+    };
+  },
+  ['question-bank-list-v1'],
+  { revalidate: 120, tags: ['question-bank'] }
+);
+
+export async function GET(req: NextRequest) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const subject = searchParams.get('subject') || 'all';
+    const subjectCanonical = searchParams.get('subjectCanonical') || 'all';
+    const topic = searchParams.get('topic') || 'all';
+    const repeatLevel = searchParams.get('repeatLevel') || 'all';
+    const repeatOnly = ['1', 'true'].includes(searchParams.get('repeatOnly') || '');
+    const category = searchParams.get('category') || 'all';
+    const exam = searchParams.get('exam') || 'all';
+    const year = searchParams.get('year') || '';
+    const mode = searchParams.get('mode') || 'study';
+    const sort = searchParams.get('sort') || 'repeat';
+    const search = (searchParams.get('search') || '').trim();
+    const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
+    const limit = Math.min(50, Math.max(1, parseInt(searchParams.get('limit') || '15', 10)));
+    const skip = (page - 1) * limit;
+
+    const [{ total, rawQuestions }, summaryBase, topicKeys] = await Promise.all([
+      getCachedQuestionBankList({
+        subject,
+        subjectCanonical,
+        topic,
+        repeatLevel,
+        repeatOnly,
+        category,
+        exam,
+        year,
+        sort,
+        search,
+        page,
+        limit,
+      }),
+      getCachedGlobalSummary(),
+      getCachedTopicKeys(subject, subjectCanonical),
+    ]);
+
+    const questions = rawQuestions.map((q: any) => {
       const labelled = withLabels(q);
       return mode === 'practice' ? toPractice(labelled) : labelled;
     });
 
-    // Distinct topics for the current subject, plus Bangla labels.
-    const topicQuery: any = { isPublished: true };
-    if (subject !== 'all') topicQuery.subject = subject;
-    if (subjectCanonical !== 'all') topicQuery.subjectCanonical = subjectCanonical;
-    const topicKeys: string[] = await QuestionBankItem.distinct('topic', topicQuery);
     const topicLabels: Record<string, string> = {};
     for (const key of topicKeys) topicLabels[key] = getTopicLabelBn(key);
 
-    const summary = { ...(stats[0] || { totalItems: total, superHigh: 0, frequent: 0 }), sourceRows };
+    const summary = {
+      ...summaryBase,
+      totalItems: summaryBase.totalItems || total,
+    };
 
-    return NextResponse.json({
-      success: true,
-      page,
-      limit,
-      total,
-      hasMore: skip + limit < total,
-      mode,
-      questions,
-      topics: topicKeys,
-      topicLabels,
-      summary,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        page,
+        limit,
+        total,
+        hasMore: skip + limit < total,
+        mode,
+        questions,
+        topics: topicKeys,
+        topicLabels,
+        summary,
+      },
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=300',
+        },
+      }
+    );
   } catch (error: any) {
     console.error('GET /api/question-bank error:', error);
     return NextResponse.json(

@@ -1,3 +1,5 @@
+import { unstable_cache } from 'next/cache';
+import { connectDb } from './db';
 import Circular from './models/Circular';
 import { todayDhaka } from './date-dhaka';
 
@@ -64,16 +66,94 @@ export function bnDate(date: Date | string | null | undefined): string {
   }).format(d);
 }
 
+let lastExpiredCheckAt = 0;
+const EXPIRED_CHECK_INTERVAL_MS = 15 * 60 * 1000;
+
 /**
  * Move past-deadline open circulars to `closed`.
- * Called lazily on read - no cron needed for correctness.
+ * Throttled so read paths never trigger an updateMany write on every request.
  */
-export async function closeExpiredCirculars(): Promise<number> {
+export async function closeExpiredCirculars(force = false): Promise<number> {
+  const now = Date.now();
+  if (!force && now - lastExpiredCheckAt < EXPIRED_CHECK_INTERVAL_MS) {
+    return 0;
+  }
+  lastExpiredCheckAt = now;
   const res = await Circular.updateMany(
     { status: 'open', deadline: { $ne: null, $lt: new Date() } },
     { $set: { status: 'closed' } }
   );
   return res.modifiedCount || 0;
+}
+
+const getCachedOpenCirculars = unstable_cache(
+  async () => {
+    await connectDb();
+    await closeExpiredCirculars();
+    const docs = await Circular.find({ status: { $in: ['open', 'exam'] } }).lean();
+    return (docs as any[]).map((d) => ({
+      ...d,
+      _id: String(d._id),
+      deadline: d.deadline ? new Date(d.deadline).toISOString() : null,
+      examDate: d.examDate ? new Date(d.examDate).toISOString() : null,
+      lastCheckedAt: d.lastCheckedAt ? new Date(d.lastCheckedAt).toISOString() : null,
+      applyStart: d.applyStart ? new Date(d.applyStart).toISOString() : null,
+      applyEnd: d.applyEnd ? new Date(d.applyEnd).toISOString() : null,
+      createdAt: d.createdAt ? new Date(d.createdAt).toISOString() : null,
+      updatedAt: d.updatedAt ? new Date(d.updatedAt).toISOString() : null,
+    }));
+  },
+  ['public-open-circulars-v1'],
+  { revalidate: 300 }
+);
+
+/** Cached public circular query (filters expired open items cleanly in memory). */
+export async function getPublicCirculars(options?: {
+  category?: string;
+  includeClosed?: boolean;
+  limit?: number;
+}) {
+  const category = options?.category || 'all';
+  const includeClosed = Boolean(options?.includeClosed);
+  const limit = options?.limit ?? 50;
+
+  let docs: any[];
+  if (!includeClosed) {
+    const cached = await getCachedOpenCirculars();
+    const today = todayDhaka();
+    docs = cached.filter((d) => {
+      if (d.status === 'open' && d.deadline) {
+        const dl = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Dhaka',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+        }).format(new Date(d.deadline));
+        if (dl < today) return false;
+      }
+      if (category !== 'all' && d.category !== category) return false;
+      return true;
+    });
+  } else {
+    await connectDb();
+    const filter: any = {};
+    if (category !== 'all') filter.category = category;
+    docs = (await Circular.find(filter).lean()) as any[];
+  }
+
+  return docs
+    .map((d) => ({
+      ...d,
+      _id: String(d._id),
+      daysLeft: daysLeftFrom(d.deadline),
+      examDaysLeft: daysLeftFrom(d.examDate),
+    }))
+    .sort((a, b) => {
+      const da = a.deadline ? new Date(a.deadline).getTime() : Infinity;
+      const dbb = b.deadline ? new Date(b.deadline).getTime() : Infinity;
+      return da - dbb;
+    })
+    .slice(0, limit);
 }
 
 /**
