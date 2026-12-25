@@ -35,6 +35,7 @@ import { toast } from 'sonner';
 import { registerToastOptions } from '../../lib/lead-toast';
 import RetentionStrip from '../../components/Home/RetentionStrip';
 import PersonalPlanCard from '../../components/Plan/PersonalPlanCard';
+import WeeklyCohortCard from '../../components/dashboard/WeeklyCohortCard';
 
 export default function ProfilePage() {
   const { data: session, status } = useSession();
@@ -198,6 +199,7 @@ export default function ProfilePage() {
         <div className="space-y-6">
           <RetentionStrip compact />
           <PersonalPlanCard />
+          <WeeklyCohortCard />
           {/* Top Profile Hero Card */}
           <div className="bg-cream text-ink p-6 md:p-8 rounded-3xl border border-line relative overflow-hidden">
             <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">

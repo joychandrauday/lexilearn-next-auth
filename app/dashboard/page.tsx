@@ -27,6 +27,7 @@ import DashboardPrepareCard from '../../components/prepare/DashboardPrepareCard'
 import RetentionStrip from '../../components/Home/RetentionStrip';
 import PersonalPlanCard from '../../components/Plan/PersonalPlanCard';
 import ExamCountdownCard from '../../components/dashboard/ExamCountdownCard';
+import WeeklyCohortCard from '../../components/dashboard/WeeklyCohortCard';
 import { getCanonicalExam, getStoredDesiredExamId, resolveExamByAnyLabel } from '../../lib/config/exams';
 
 export default function StudentDashboardPage() {
@@ -110,6 +111,9 @@ export default function StudentDashboardPage() {
 
         {/* Followed Circular Exam Countdown & Daily Topic Quota */}
         <ExamCountdownCard />
+
+        {/* Weekly Track Cohort Private Rank & Percentile (Saturday reset, >=10 participants) */}
+        <WeeklyCohortCard />
 
         {/* Personalized Next-Step Action Bar for Desired Exam */}
         <section className="bg-white border border-emerald-200/80 rounded-3xl p-5 sm:p-6 shadow-xs">

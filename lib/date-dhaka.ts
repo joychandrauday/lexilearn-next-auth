@@ -69,3 +69,23 @@ export function dhakaWeekKey(date: Date = new Date()): string {
   const weekNo = Math.ceil((((d.getTime() - yearStart.getTime()) / 86400000) + 1) / 7);
   return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
 }
+
+/**
+ * Weekly cohort window in Asia/Dhaka resetting every Saturday 00:00 +06.
+ * Saturday (6) -> 0 days back; Sunday (0) -> 1 day back; ...; Friday (5) -> 6 days back.
+ */
+export function dhakaSaturdayWeekRange(date: Date = new Date()) {
+  const dateStr = todayDhaka(date);
+  const d = new Date(`${dateStr}T00:00:00Z`);
+  const day = d.getUTCDay(); // 0=Sun .. 6=Sat
+  const daysSinceSaturday = (day + 1) % 7;
+  const weekStart = addDays(dateStr, -daysSinceSaturday);
+  const weekEnd = addDays(weekStart, 6);
+  const weekStartAt = new Date(`${weekStart}T00:00:00+06:00`);
+  return {
+    weekStart,
+    weekEnd,
+    weekStartAt,
+    weekKey: weekStart,
+  };
+}

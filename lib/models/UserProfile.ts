@@ -73,6 +73,8 @@ export interface IUserProfile extends Document {
   followedCircularIds?: string[];
   circularAlertsOptIn?: boolean;
   leaderboardOptIn?: boolean;
+  cohortOptIn?: boolean;
+  cohortTrack?: string;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -246,6 +248,8 @@ const userProfileSchema = new Schema<IUserProfile>(
     followedCircularIds: { type: [String], default: [] },
     circularAlertsOptIn: { type: Boolean, default: true },
     leaderboardOptIn: { type: Boolean, default: false },
+    cohortOptIn: { type: Boolean, default: false, index: true },
+    cohortTrack: { type: String, default: '', index: true },
   },
   { timestamps: true }
 );
