@@ -1,11 +1,13 @@
 import { Suspense } from "react";
 import LoadingSkeleton from "../../components/LoadingSkeleton";
 import Words from "../../components/Word/Words";
+import DailyVocabFlashcards from "../../components/Word/DailyVocabFlashcards";
 import WinnerNextSteps from "../../components/seo/WinnerNextSteps";
 
 export default function Page() {
     return (
         <>
+            <DailyVocabFlashcards />
             <Suspense
                 fallback={
                     <div className="mx-auto max-w-4xl px-4 py-10">
