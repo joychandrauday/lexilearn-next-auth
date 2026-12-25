@@ -71,6 +71,7 @@ export interface IUserProfile extends Document {
   streakFreezeWeek?: string;
   streakFreezeUsedAt?: Date | null;
   followedCircularIds?: string[];
+  circularAlertsOptIn?: boolean;
   leaderboardOptIn?: boolean;
   createdAt?: Date;
   updatedAt?: Date;
@@ -243,6 +244,7 @@ const userProfileSchema = new Schema<IUserProfile>(
     streakFreezeWeek: { type: String, default: '' },
     streakFreezeUsedAt: { type: Date, default: null },
     followedCircularIds: { type: [String], default: [] },
+    circularAlertsOptIn: { type: Boolean, default: true },
     leaderboardOptIn: { type: Boolean, default: false },
   },
   { timestamps: true }

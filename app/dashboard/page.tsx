@@ -26,6 +26,7 @@ import WeaknessCard from '../../components/WeaknessCard';
 import DashboardPrepareCard from '../../components/prepare/DashboardPrepareCard';
 import RetentionStrip from '../../components/Home/RetentionStrip';
 import PersonalPlanCard from '../../components/Plan/PersonalPlanCard';
+import ExamCountdownCard from '../../components/dashboard/ExamCountdownCard';
 import { getCanonicalExam, getStoredDesiredExamId, resolveExamByAnyLabel } from '../../lib/config/exams';
 
 export default function StudentDashboardPage() {
@@ -106,6 +107,9 @@ export default function StudentDashboardPage() {
 
         {/* Today's 3-task Personal Plan & Tomorrow Plan */}
         <PersonalPlanCard />
+
+        {/* Followed Circular Exam Countdown & Daily Topic Quota */}
+        <ExamCountdownCard />
 
         {/* Personalized Next-Step Action Bar for Desired Exam */}
         <section className="bg-white border border-emerald-200/80 rounded-3xl p-5 sm:p-6 shadow-xs">

@@ -23,6 +23,7 @@ import JsonLd from '../../../components/seo/JsonLd';
 import { buildBreadcrumbSchema, buildFaqSchema } from '../../../lib/seo/schema';
 import CircularViewTracker from '../../../components/seo/CircularViewTracker';
 import CircularNote from '../../../components/circulars/CircularNote';
+import CircularFollowButton from '../../../components/CircularFollowButton';
 import Footer from '../../../components/Footer';
 
 export const revalidate = 300;
@@ -140,6 +141,7 @@ export default async function CircularDetailPage({
                   <span className="rounded-full border border-[#C5A880]/60 bg-white px-2.5 py-0.5 text-[#1A2E2A]">{catLabel}</span>
                   <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-emerald-800">{statusLabel}</span>
                   <DaysChip days={daysLeft} />
+                  <CircularFollowButton circularId={id} />
                 </div>
                 <h1 className="m-0 mt-2 text-xl font-black leading-snug text-[#1A2E2A] sm:text-2xl">
                   {doc.titleBn}
