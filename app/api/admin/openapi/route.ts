@@ -65,6 +65,12 @@ export async function GET(req: NextRequest) {
         post: { summary: 'Upsert 10-question Daily-10 set' },
         patch: { summary: 'Publish/unpublish Daily-10 set' },
       },
+      '/api/admin/live-mocks': {
+        get: { summary: 'List scheduled 20Q live mocks or fetch announcement + stats' },
+        post: { summary: 'Schedule/publish 20Q live mock (Asia/Dhaka) and sync post-log announcement' },
+        patch: { summary: 'Update live mock schedule/status' },
+        delete: { summary: 'Cancel live mock (or hard=1 with admin scope)' },
+      },
       '/api/admin/question-bank': {
         get: { summary: 'Published counts by subject/track + optional paginated list' },
         post: { summary: 'Batch import validated questions (dedup by sourceId/hash)' },

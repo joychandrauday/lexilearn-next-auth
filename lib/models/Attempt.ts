@@ -6,6 +6,8 @@ export type AttemptSource =
   | 'diagnostic'
   | 'quiz'
   | 'mock'
+  | 'live'
+  | 'mistake-review'
   | 'pack'
   | 'question-bank'
   | 'capsule'
@@ -31,7 +33,20 @@ const AttemptSchema = new Schema<IAttempt>(
     userEmail: { type: String, required: true, index: true, lowercase: true, trim: true },
     source: {
       type: String,
-      enum: ['today', 'daily10', 'quiz', 'mock', 'pack', 'question-bank', 'capsule', 'battle', 'prepare-test'],
+      enum: [
+        'today',
+        'daily10',
+        'diagnostic',
+        'quiz',
+        'mock',
+        'live',
+        'mistake-review',
+        'pack',
+        'question-bank',
+        'capsule',
+        'battle',
+        'prepare-test',
+      ],
       required: true,
     },
     questionSourceId: { type: String, default: '', index: true },

@@ -161,6 +161,7 @@ export const MENU_GROUPS: MenuGroup[] = [
       {
         title: 'প্রশ্ন ও টেস্ট',
         links: [
+          { key: 'live-mock', label: 'আজকের পরীক্ষা', href: '/live', description: 'নির্ধারিত সময়ে ২০ প্রশ্নের লাইভ মক', icon: 'timer', badge: 'লাইভ' },
           { key: 'question-bank', label: 'প্রশ্নব্যাংক', href: '/question-bank', description: 'ব্যাখ্যাসহ হাজারো প্রশ্ন', icon: 'database' },
           { key: 'papers', label: 'বিগত বছরের প্রশ্নপত্র', href: '/papers', description: 'সালভিত্তিক আসল প্রশ্ন', icon: 'scroll-text' },
           { key: 'quiz', label: 'মডেল টেস্ট', href: '/quiz', description: 'টপিকভিত্তিক কুইজ প্র্যাকটিস', icon: 'clipboard-check' },

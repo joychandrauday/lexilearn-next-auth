@@ -75,6 +75,12 @@ Checks DB ping latency, last write timestamps per collection, and news cron stat
 - `POST` upsert 10-question set (`questions.length === 10`). Each question requires 4 options, `correctAnswer`, `explanation`, and `label: "py" | "practice"` (`"py"` requires `source`, `exam`, `year`).
 - `PATCH` `{ date, status: "draft" | "published" | "deleted" }`.
 
+### 6b. Live Scheduled Mocks — `/api/admin/live-mocks` (`read` / `daily-write` / `admin`)
+- `GET ?id=&slug=&status=&page=1&limit=20` returns live mocks with participant counts and FB Page/Group announcement copy.
+- `POST` schedule/publish a 20-question live mock (`title`, `examTrack`, `scheduledDate` YYYY-MM-DD Asia/Dhaka, `scheduledTime` HH:mm Asia/Dhaka, `durationMinutes`, `negativeMark`, `questionIds` or `autoPick: true`, `status: "draft"|"published"`). Syncs announcement data to `/api/admin/daily-data` (`type: "post-log"`).
+- `PATCH` update schedule, title, or status (`draft` | `published` | `cancelled`).
+- `DELETE ?id=|slug=[&hard=1]` cancels (`hard=1` requires `admin`).
+
 ### 7. Question Bank — `/api/admin/question-bank` (`read` / `content-write`)
 - `GET` returns single-source-of-truth counts (`totalPublished`, `bySubject`, `byTrack`). Add `?list=1&page=1&limit=25` for paginated items.
 - `POST` batch import (`items[]`, max 200). Deduplicated by `sourceId` or sha256 content hash. PY items (`isPractice: false`) require `exam`, `year`, `sourceName`, `sourceUrl`.

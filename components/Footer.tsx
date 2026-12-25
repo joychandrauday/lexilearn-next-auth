@@ -21,6 +21,7 @@ const COLUMNS: Array<{ title: string; links: Array<{ href: string; label: string
   {
     title: 'অনুশীলন ও টপিক',
     links: [
+      { href: '/live', label: 'আজকের পরীক্ষা (লাইভ)' },
       { href: '/daily-10', label: 'আজকের ১০' },
       { href: '/papers', label: 'বিগত বছরের প্রশ্নপত্র' },
       { href: '/question-bank', label: 'প্রশ্নব্যাংক' },

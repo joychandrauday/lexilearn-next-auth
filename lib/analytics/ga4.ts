@@ -14,7 +14,10 @@ export type Ga4EventName =
   | 'reminder_optin'
   | 'mistake_review_complete'
   | 'mock_start'
-  | 'mock_complete';
+  | 'mock_complete'
+  | 'live_join'
+  | 'live_start'
+  | 'live_complete';
 
 declare global {
   interface Window {

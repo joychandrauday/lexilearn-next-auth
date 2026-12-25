@@ -9,6 +9,7 @@ const KEY_AUTH_ADMIN_ROUTES = new Set([
   '/api/admin/news',
   '/api/admin/feed',
   '/api/admin/daily-10',
+  '/api/admin/live-mocks',
   '/api/admin/question-bank',
   '/api/admin/notes',
   '/api/admin/exam-tricks',
