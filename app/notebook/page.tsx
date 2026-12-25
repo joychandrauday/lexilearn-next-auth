@@ -40,6 +40,7 @@ import { toast } from 'sonner';
 import QuickSaveModal from '../../components/Notebook/QuickSaveModal';
 import MarkdownViewer from '../../components/AIChat/MarkdownViewer';
 import { siteConfig, getStoredUserEmail } from '../../lib/config/site';
+import { askOwlAI, publishOwlContext } from '../../lib/ai/page-context';
 
 interface NotebookItem {
   _id: string;
@@ -235,6 +236,14 @@ export default function NotebookPage() {
     }
   };
 
+  useEffect(() => {
+    publishOwlContext({
+      route: '/notebook',
+      surface: 'notebook',
+    });
+    return () => publishOwlContext(null);
+  }, []);
+
   // Ask AI about this topic
   const handleAskAI = (item: NotebookItem) => {
     const prompt =
@@ -244,10 +253,20 @@ export default function NotebookPage() {
         ? `এই ব্যাকরণ নিয়মটি বিস্তারিত ব্যাখ্যা করুন: "${item.title}". সঙ্গে বিগত বছরের ৩টি প্রশ্ন উদাহরণ দিন।`
         : `এই বিষয়ে বিসিএস প্রিলিমিনারি প্রস্তুতির জন্য শর্টকাট ও জরুরি তথ্য বুঝিয়ে দিন: "${item.title}". বিবরণ: ${item.content}`;
 
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent(siteConfig.bot.eventTrigger, { detail: { prompt } }));
-      window.dispatchEvent(new CustomEvent(siteConfig.bot.legacyEventTrigger, { detail: { prompt } }));
-    }
+    askOwlAI({
+      prompt,
+      context: {
+        route: '/notebook',
+        surface: 'notebook',
+        subjectKey: item.subject,
+        entity: {
+          type: 'note',
+          id: item._id,
+          title: item.title,
+          explanation: item.content,
+        },
+      },
+    });
   };
 
   // Copy note as Markdown

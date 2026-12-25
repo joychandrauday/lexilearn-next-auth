@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { toBnDigits } from '../../lib/bn-digits';
+import { askOwlAI } from '../../lib/ai/page-context';
 
 export interface HubQuestion {
   sourceId: string;
@@ -154,6 +155,31 @@ export default function PyQuestionList({ questions }: { questions: HubQuestion[]
                 {result.explanationBn && (
                   <p className="m-0 mt-1.5 text-slate-700 leading-relaxed text-[13px]">{result.explanationBn}</p>
                 )}
+                <button
+                  type="button"
+                  onClick={() =>
+                    askOwlAI({
+                      prompt: `এই বিগত প্রশ্নটির সঠিক উত্তর এবং অন্যান্য অপশনগুলো কেন ভুল/ফাঁদ তা সহজভাবে বুঝিয়ে দিন:\n\nপ্রশ্ন: ${q.question}`,
+                      context: {
+                        surface: 'test_review',
+                        entity: {
+                          type: 'mcq',
+                          id: q.sourceId,
+                          title: q.question.slice(0, 120),
+                          question: q.question,
+                          options: q.options,
+                          userSelected: picked !== undefined ? q.options[picked] : undefined,
+                          correctAnswer: result.correctAnswer,
+                          explanation: result.explanationBn,
+                          isRevealed: true,
+                        },
+                      },
+                    })
+                  }
+                  className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-2.5 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-50 cursor-pointer"
+                >
+                  Owl AI দিয়ে বিস্তারিত বুঝুন →
+                </button>
               </div>
             )}
           </article>

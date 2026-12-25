@@ -13,6 +13,7 @@ import {
 import { toast } from 'sonner';
 import { toBnDigits } from '@/lib/bn-digits';
 import { trackGa4Event } from '@/lib/analytics/ga4';
+import { askOwlAI, publishOwlContext } from '@/lib/ai/page-context';
 
 interface DueItem {
   mistakeId: string;
@@ -93,6 +94,32 @@ export default function MistakeReviewClient() {
   }, [status, loadDue]);
 
   const current = items[idx] || null;
+
+  useEffect(() => {
+    if (!current || finished) {
+      publishOwlContext(null);
+      return;
+    }
+    publishOwlContext({
+      route: '/mistakes/review',
+      surface: 'mistake_review',
+      topicLabelBn: current.topicLabelBn,
+      entity: {
+        type: 'mistake',
+        id: current.mistakeId,
+        title: current.question.slice(0, 120),
+        question: current.question,
+        options: current.options,
+        userSelected: selected || undefined,
+        correctAnswer: feedback?.correctAnswer,
+        explanation: feedback?.explanationBn,
+        isRevealed: Boolean(feedback),
+      },
+    });
+    return () => {
+      publishOwlContext(null);
+    };
+  }, [current, finished, selected, feedback]);
 
   const submitAnswer = async (payload: { selectedOption?: string; selfPassed?: boolean }) => {
     if (!current || submitting || feedback) return;
@@ -362,7 +389,7 @@ export default function MistakeReviewClient() {
               {feedback.explanationBn && (
                 <p className="text-xs text-muted m-0 leading-relaxed">{feedback.explanationBn}</p>
               )}
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={handleNext}
@@ -370,6 +397,32 @@ export default function MistakeReviewClient() {
                 >
                   {idx + 1 >= items.length ? 'ফলাফল দেখুন' : 'পরবর্তী প্রশ্ন'}
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    askOwlAI({
+                      prompt: `এই প্রশ্নে আমি বারবার ভুল করছি — এর পেছনের মূল নিয়ম, ট্র্যাপ এবং মনে রাখার কৌশল বুঝিয়ে দিন: "${current.question}"`,
+                      context: {
+                        surface: 'mistake_review',
+                        topicLabelBn: current.topicLabelBn,
+                        entity: {
+                          type: 'mistake',
+                          id: current.mistakeId,
+                          title: current.question.slice(0, 120),
+                          question: current.question,
+                          options: current.options,
+                          userSelected: selected || undefined,
+                          correctAnswer: feedback.correctAnswer,
+                          explanation: feedback.explanationBn,
+                          isRevealed: true,
+                        },
+                      },
+                    })
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-white px-4 py-2.5 text-xs font-black text-emerald-800 hover:bg-emerald-50 cursor-pointer"
+                >
+                  Owl AI ট্র্যাপ ও কৌশল →
                 </button>
               </div>
             </div>

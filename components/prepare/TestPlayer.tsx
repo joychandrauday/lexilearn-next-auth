@@ -10,6 +10,7 @@ import { trackGa4Event } from '../../lib/analytics/ga4';
 import ShareCardButton from '../ShareCardButton';
 import LeaderboardPanel from './LeaderboardPanel';
 import WeakTopicCards from '../Plan/WeakTopicCards';
+import { askOwlAI, publishOwlContext } from '../../lib/ai/page-context';
 
 interface PlayerQuestion {
   sourceId: string;
@@ -471,6 +472,35 @@ export default function TestPlayer({ setId }: { setId: string }) {
                 })}
               </div>
               {r.explanationBn && <p className="m-0 mt-3 text-[13px] leading-relaxed text-slate-700">{r.explanationBn}</p>}
+              <button
+                type="button"
+                onClick={() =>
+                  askOwlAI({
+                    prompt: `এই প্রশ্নে ${r.isCorrect === false ? 'আমার উত্তর কেন ভুল হয়েছে এবং ' : ''}সঠিক উত্তর মনে রাখার কৌশল কী?`,
+                    context: {
+                      surface: 'test_review',
+                      categorySlug: set.categorySlug,
+                      subjectKey: r.subjectKey,
+                      topicKey: r.topicKey || undefined,
+                      topicLabelBn: r.topicLabelBn,
+                      entity: {
+                        type: 'mcq',
+                        id: r.sourceId,
+                        title: r.question.slice(0, 120),
+                        question: r.question,
+                        options: r.options,
+                        userSelected: r.selectedIndex >= 0 ? r.options[r.selectedIndex] : undefined,
+                        correctAnswer: r.correctAnswer,
+                        explanation: r.explanationBn,
+                        isRevealed: true,
+                      },
+                    },
+                  })
+                }
+                className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50/60 px-2.5 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100 cursor-pointer"
+              >
+                Owl AI ব্যাখ্যা →
+              </button>
             </article>
           ))}
         </section>
@@ -566,6 +596,32 @@ export default function TestPlayer({ setId }: { setId: string }) {
   const picked = answers[currentQ.sourceId];
   const instantRes = instantResults[currentQ.sourceId];
 
+  useEffect(() => {
+    if (!started || result || !currentQ) return;
+    publishOwlContext({
+      route: `/tests/${set.slug}`,
+      surface: instantRes ? 'test_review' : 'test_active',
+      categorySlug: set.categorySlug,
+      subjectKey: currentQ.subjectKey || undefined,
+      topicKey: currentQ.topicKey || undefined,
+      topicLabelBn: currentQ.topicLabelBn,
+      entity: {
+        type: 'mcq',
+        id: currentQ.sourceId,
+        title: currentQ.question.slice(0, 120),
+        question: currentQ.question,
+        options: currentQ.options,
+        userSelected: picked !== undefined ? currentQ.options[picked] : undefined,
+        correctAnswer: instantRes ? currentQ.options[instantRes.correctIndex] : undefined,
+        explanation: instantRes?.explanationBn,
+        isRevealed: Boolean(instantRes),
+      },
+    });
+    return () => {
+      publishOwlContext(null);
+    };
+  }, [started, result, currentQ, instantRes, picked, set.slug, set.categorySlug]);
+
   return (
     <div className="max-w-6xl mx-auto px-4 py-5 sm:py-8">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -636,6 +692,35 @@ export default function TestPlayer({ setId }: { setId: string }) {
                 {instantRes.isCorrect ? 'সঠিক উত্তর!' : 'ভুল উত্তর — সঠিক উত্তরটি সবুজে দেখানো হয়েছে'}
               </p>
               {instantRes.explanationBn && <p className="m-0 mt-1.5 text-[13px] leading-relaxed text-slate-700">{instantRes.explanationBn}</p>}
+              <button
+                type="button"
+                onClick={() =>
+                  askOwlAI({
+                    prompt: `এই প্রশ্নটির কনসেপ্ট ও ট্র্যাপ সহজভাবে বুঝিয়ে দিন: "${currentQ.question}"`,
+                    context: {
+                      surface: 'test_review',
+                      categorySlug: set.categorySlug,
+                      subjectKey: currentQ.subjectKey || undefined,
+                      topicKey: currentQ.topicKey || undefined,
+                      topicLabelBn: currentQ.topicLabelBn,
+                      entity: {
+                        type: 'mcq',
+                        id: currentQ.sourceId,
+                        title: currentQ.question.slice(0, 120),
+                        question: currentQ.question,
+                        options: currentQ.options,
+                        userSelected: picked !== undefined ? currentQ.options[picked] : undefined,
+                        correctAnswer: currentQ.options[instantRes.correctIndex],
+                        explanation: instantRes.explanationBn,
+                        isRevealed: true,
+                      },
+                    },
+                  })
+                }
+                className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-2.5 py-1 text-[11px] font-bold text-emerald-800 hover:bg-emerald-50 cursor-pointer"
+              >
+                Owl AI দিয়ে বুঝুন →
+              </button>
             </div>
           )}
 

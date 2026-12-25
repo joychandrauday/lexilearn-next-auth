@@ -39,6 +39,7 @@ import {
 } from '@ant-design/icons';
 import { Button, Tag, Spin, Tooltip, Progress, Modal, Input } from 'antd';
 import { siteConfig, getStoredUserEmail } from '../../lib/config/site';
+import { askOwlAI as dispatchAskOwlAI, publishOwlContext } from '../../lib/ai/page-context';
 
 export default function DailyCapsulePage() {
   const { data: session } = useSession();
@@ -155,20 +156,25 @@ export default function DailyCapsulePage() {
     }
   };
 
+  useEffect(() => {
+    publishOwlContext({
+      route: '/daily-capsule',
+      surface: 'daily_capsule',
+      examFocus: 'দৈনিক ক্যাপসুল',
+    });
+    return () => publishOwlContext(null);
+  }, []);
+
   // Open Owl AI directly for a specific word/topic
   const askOwlAI = (prompt: string) => {
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(
-        new CustomEvent(siteConfig.bot.eventTrigger, {
-          detail: { prompt },
-        })
-      );
-      window.dispatchEvent(
-        new CustomEvent(siteConfig.bot.legacyEventTrigger, {
-          detail: { prompt },
-        })
-      );
-    }
+    dispatchAskOwlAI({
+      prompt,
+      context: {
+        route: '/daily-capsule',
+        surface: 'daily_capsule',
+        entity: { type: 'word', title: prompt.slice(0, 120) },
+      },
+    });
   };
 
   // 1-Click Save to Notebook

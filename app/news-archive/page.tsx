@@ -29,6 +29,7 @@ import {
 } from '@ant-design/icons';
 import { Button, Input, Select, Tooltip, Empty, Spin } from 'antd';
 import { siteConfig } from '../../lib/config/site';
+import { askOwlAI, publishOwlContext } from '../../lib/ai/page-context';
 
 interface EditorialVocabItem {
   word: string;
@@ -256,18 +257,36 @@ export default function NewsArchivePage() {
     setTimeout(() => setCopiedId(null), 2500);
   };
 
+  useEffect(() => {
+    publishOwlContext({
+      route: '/news-archive',
+      surface: 'news_archive',
+      examFocus: 'সাম্প্রতিক ও ফোকাস রাইটিং',
+    });
+    return () => publishOwlContext(null);
+  }, []);
+
   // Ask Owl AI Deep-dive
   const handleAskOwlAI = (item: NewsItem) => {
     const prompt = `এই সাম্প্রতিক সংবাদটি বিসিএস (প্রিলিমিনারি ও লিখিত) এবং ব্যাংক অফিসার নিয়োগ পরীক্ষার জন্য কীভাবে প্রশ্ন হতে পারে তা বিস্তারিত পয়েন্ট আকারে বিশ্লেষণ করে দাও:\n\nশিরোনাম: ${item.title}\nউৎস: ${item.source} (${item.date})\nমূল তথ্য: ${item.examTakeaway}\nফোকাস রাইটিং পয়েন্ট: ${item.focusWritingPoint || 'N/A'}\nসারসংক্ষেপ: ${item.summary}\nমূল লিংক: ${item.sourceUrl || 'N/A'}`;
 
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(
-        new CustomEvent(siteConfig.bot.eventTrigger, {
-          detail: { prompt },
-        })
-      );
-      toast.success('Owl AI ড্রয়ারে বিশ্লেষণ ওপেন হয়েছে!');
-    }
+    askOwlAI({
+      prompt,
+      context: {
+        route: '/news-archive',
+        surface: 'news_archive',
+        entity: {
+          type: 'news',
+          id: item._id,
+          title: item.title,
+          extra: {
+            source: `${item.source} (${item.date})`,
+            examTakeaway: item.examTakeaway,
+          },
+        },
+      },
+    });
+    toast.success('Owl AI ড্রয়ারে বিশ্লেষণ ওপেন হয়েছে!');
   };
 
   // Filtered by language on client-side

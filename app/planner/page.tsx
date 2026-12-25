@@ -26,6 +26,7 @@ import {
 } from '@ant-design/icons';
 import { Button, Tag, Modal, Form, Input, Select, Progress } from 'antd';
 import { dhakaDateLabelFromStr } from '../../lib/date-dhaka';
+import { publishOwlContext } from '../../lib/ai/page-context';
 
 const { Option } = Select;
 const { TextArea } = Input;
@@ -51,6 +52,15 @@ export default function StudyPlannerPage() {
   }, [session]);
 
   const activeEmail = session?.user?.email || storedEmail || '';
+
+  useEffect(() => {
+    publishOwlContext({
+      route: '/planner',
+      surface: 'planner',
+      examFocus: 'স্টাডি প্ল্যানার',
+    });
+    return () => publishOwlContext(null);
+  }, []);
 
   const [loading, setLoading] = useState(true);
   const [routine, setRoutine] = useState<any>(null);

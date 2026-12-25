@@ -19,6 +19,7 @@ import {
 import { toBnDigits } from '../../lib/bn-digits';
 import CircularFollowButton from '../../components/CircularFollowButton';
 import CircularViewTracker from '../../components/seo/CircularViewTracker';
+import OwlPageContextPublisher from '../../components/AIChat/OwlPageContextPublisher';
 import JsonLd from '../../components/seo/JsonLd';
 import { buildBreadcrumbSchema, buildFaqSchema } from '../../lib/seo/schema';
 import { buildCanonicalAlternates, buildOgMetadata } from '../../lib/seo/metadata';
@@ -209,6 +210,13 @@ export default async function CircularsPage({
 
   return (
     <div className="min-h-screen bg-[#FAF8F3] pb-20">
+      <OwlPageContextPublisher
+        context={{
+          route: '/circulars',
+          surface: 'circulars',
+          examFocus: 'চাকরির সার্কুলার',
+        }}
+      />
       <CircularViewTracker circularId="list" category={category} title="সার্কুলার ও শেষ তারিখ" />
       <JsonLd data={[breadcrumb, buildFaqSchema(faqs)]} />
 

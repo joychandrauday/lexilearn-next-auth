@@ -178,14 +178,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID || '';
 
   return (
-    <html lang="bn" className={hindSiliguri.variable}>
+    <html lang="bn" className={hindSiliguri.variable} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-white text-ink min-h-screen flex flex-col font-sans">
+      <body
+        className="bg-white text-ink min-h-screen flex flex-col font-sans"
+        suppressHydrationWarning
+      >
         <DeferredAnalyticsScripts
           gaMeasurementId={gaMeasurementId}
           metaPixelId={metaPixelId}

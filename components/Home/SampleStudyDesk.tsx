@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { siteConfig } from '../../lib/config/site';
 import { toBnDigits } from '../../lib/bn-digits';
+import { askOwlAI } from '../../lib/ai/page-context';
 
 const DEMO_TABS = [
   { id: 'reel', label: 'শব্দ ও বাগধারা', icon: BookOpen },
@@ -131,11 +132,16 @@ export default function SampleStudyDesk() {
       const res = await fetch('/api/ai/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: [{ role: 'user', content: query }] }),
+        body: JSON.stringify({
+          messages: [{ role: 'user', content: query }],
+          pageContext: { route: '/', surface: 'home_demo' },
+        }),
       });
       const data = await res.json();
       if (data?.success && data?.reply) {
         setAiResponse(data.reply);
+      } else if (data?.message) {
+        setAiResponse(data.message);
       }
     } catch {
       setAiResponse('দুঃখিত, সংযোগে সামান্য বিঘ্ন ঘটেছে। অনুগ্রহ করে আবার চেষ্টা করুন।');
@@ -145,13 +151,10 @@ export default function SampleStudyDesk() {
   };
 
   const triggerAIMentor = () => {
-    if (typeof window !== 'undefined') {
-      const detail = {
-        prompt: 'বিসিএস ও ব্যাংক প্রিলিমিনারি প্রস্তুতির জন্য একটি রিভিশন পরিকল্পনা দিন।',
-      };
-      window.dispatchEvent(new CustomEvent(siteConfig.bot.eventTrigger, { detail }));
-      window.dispatchEvent(new CustomEvent(siteConfig.bot.legacyEventTrigger, { detail }));
-    }
+    askOwlAI({
+      prompt: 'বিসিএস ও ব্যাংক প্রিলিমিনারি প্রস্তুতির জন্য একটি রিভিশন পরিকল্পনা দিন।',
+      context: { route: '/', surface: 'home_demo' },
+    });
   };
 
   const activeReel = REEL_DEMOS[reelIndex];

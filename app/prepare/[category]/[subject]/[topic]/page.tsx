@@ -22,6 +22,7 @@ import { auth } from '../../../../../lib/auth';
 import PyQuestionList, { type HubQuestion } from '../../../../../components/prepare/PyQuestionList';
 import SaveTopicButton from '../../../../../components/prepare/SaveTopicButton';
 import LectureSheet from '../../../../../components/prepare/LectureSheet';
+import OwlPageContextPublisher from '../../../../../components/AIChat/OwlPageContextPublisher';
 import JsonLd from '../../../../../components/seo/JsonLd';
 import { buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema } from '../../../../../lib/seo/schema';
 
@@ -141,6 +142,17 @@ export default async function TopicHubPage({
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8 sm:py-10">
+      <OwlPageContextPublisher
+        context={{
+          route: `/prepare/${category}/${subject}/${topicKey}`,
+          surface: 'topic_hub',
+          examFocus: cat.labelBn,
+          categorySlug: category,
+          subjectKey: topic.subjectKey,
+          topicKey,
+          topicLabelBn: topic.labelBn || topicLabel,
+        }}
+      />
       <nav className="text-xs font-bold text-slate-600" aria-label="ব্রেডক্রাম্ব">
         <Link href="/prepare" className="hover:text-[#0F766E]">প্রস্তুতি</Link>
         <span className="mx-1.5">›</span>

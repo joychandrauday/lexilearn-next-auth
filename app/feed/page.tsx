@@ -23,6 +23,7 @@ import CreatePostModal from '../../components/Feed/CreatePostModal';
 import InterestModal from '../../components/Feed/InterestModal';
 import LeaderboardModal from '../../components/Feed/LeaderboardModal';
 import { siteConfig, getStoredUserEmail, triggerAuthRequest } from '../../lib/config/site';
+import { askOwlAI } from '../../lib/ai/page-context';
 
 const CATEGORY_TABS: Array<{ id: 'for_you' | 'bcs' | 'bank' | 'grammar' | 'vocab'; label: string }> = [
   { id: 'for_you', label: 'সবগুলো' },
@@ -223,10 +224,14 @@ export default function FeedPage() {
       return;
     }
 
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent(siteConfig.bot.eventTrigger, { detail: { prompt } }));
-      window.dispatchEvent(new CustomEvent(siteConfig.bot.legacyEventTrigger, { detail: { prompt } }));
-    }
+    askOwlAI({
+      prompt,
+      context: {
+        route: '/feed',
+        surface: 'feed',
+        entity: { type: 'topic', title: prompt.slice(0, 120) },
+      },
+    });
   };
 
   return (
