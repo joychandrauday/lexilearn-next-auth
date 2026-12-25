@@ -71,6 +71,11 @@ export async function GET(req: NextRequest) {
         patch: { summary: 'Update live mock schedule/status' },
         delete: { summary: 'Cancel live mock (or hard=1 with admin scope)' },
       },
+      '/api/admin/editorial-quiz': {
+        get: { summary: 'Get 5Q editorial quiz by date or paginated list + FB Page post data' },
+        post: { summary: 'Publish 5Q editorial numbers quiz (unlocks next morning 06:00 +06)' },
+        patch: { summary: 'Update quiz status or unlockAt' },
+      },
       '/api/admin/question-bank': {
         get: { summary: 'Published counts by subject/track + optional paginated list' },
         post: { summary: 'Batch import validated questions (dedup by sourceId/hash)' },

@@ -136,6 +136,7 @@ export const MENU_GROUPS: MenuGroup[] = [
         title: 'নিউজ ও টুলস',
         links: [
           { key: 'news-archive', label: 'নিউজ আর্কাইভ', href: '/news-archive', description: 'তারিখ অনুযায়ী সাম্প্রতিক', icon: 'newspaper' },
+          { key: 'editorial-quiz', label: 'সম্পাদকীয় কুইজ', href: '/editorial-quiz', description: 'দৈনিক ৫টি সংখ্যাভিত্তিক প্রশ্ন', icon: 'newspaper' },
           { key: 'feed', label: 'প্রস্তুতি ফিড', href: '/feed', description: 'কমিউনিটি পোস্ট ও নোট', icon: 'rss' },
           { key: 'daily-capsule', label: 'দৈনিক ক্যাপসুল', href: '/daily-capsule', description: '৫ মিনিটের ডেইলি ডাইজেস্ট', icon: 'pill' },
           { key: 'translation', label: 'অনুবাদ স্টুডিও', href: '/translation', description: 'ব্যাংক প্যাসেজ ট্রান্সলেশন', icon: 'arrow-lr' },

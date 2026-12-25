@@ -52,6 +52,7 @@ const COLUMNS: Array<{ title: string; links: Array<{ href: string; label: string
     links: [
       { href: '/circulars', label: 'সার্কুলার' },
       { href: '/news-archive', label: 'সংবাদের আর্কাইভ' },
+      { href: '/editorial-quiz', label: 'সম্পাদকীয় কুইজ' },
       { href: '/methodology', label: 'প্রস্তুতি পদ্ধতি' },
       { href: '/source-policy', label: 'সূত্র নীতিমালা' },
       { href: '/correction-policy', label: 'সংশোধন নীতিমালা' },

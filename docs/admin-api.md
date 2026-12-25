@@ -81,6 +81,11 @@ Checks DB ping latency, last write timestamps per collection, and news cron stat
 - `PATCH` update schedule, title, or status (`draft` | `published` | `cancelled`).
 - `DELETE ?id=|slug=[&hard=1]` cancels (`hard=1` requires `admin`).
 
+### 6c. Editorial Quiz — `/api/admin/editorial-quiz` (`read` / `daily-write`)
+- `GET ?date=YYYY-MM-DD` or paginated list with FB Page post link data.
+- `POST` upsert 5-question quiz from editorial numbers (`date`, `questions.length === 5`, `unlockAt` defaults to next morning `06:00 Asia/Dhaka`). Syncs Page post data to `post-log`.
+- `PATCH` `{ date, status?, unlockAt? }`.
+
 ### 7. Question Bank — `/api/admin/question-bank` (`read` / `content-write`)
 - `GET` returns single-source-of-truth counts (`totalPublished`, `bySubject`, `byTrack`). Add `?list=1&page=1&limit=25` for paginated items.
 - `POST` batch import (`items[]`, max 200). Deduplicated by `sourceId` or sha256 content hash. PY items (`isPractice: false`) require `exam`, `year`, `sourceName`, `sourceUrl`.
