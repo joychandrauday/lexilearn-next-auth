@@ -7,7 +7,7 @@ import LiveMock from '@/lib/models/LiveMock';
 import LiveMockAttempt from '@/lib/models/LiveMockAttempt';
 import { resolveTrackLabelBn } from '@/lib/live-mock';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'আজকের পরীক্ষা — লাইভ মক টেস্ট | OwlPrep',

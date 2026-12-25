@@ -5,7 +5,7 @@ import { buildCanonicalAlternates } from '@/lib/seo/metadata';
 import { connectDb } from '@/lib/db';
 import WeeklyWrittenPrompt from '@/lib/models/WeeklyWrittenPrompt';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: 'সাপ্তাহিক লিখিত অনুশীলন — ফোকাস রাইটিং | OwlPrep',

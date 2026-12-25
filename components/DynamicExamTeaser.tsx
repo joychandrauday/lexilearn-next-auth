@@ -4,7 +4,6 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
-import { toast } from 'sonner';
 import {
   ArrowRight,
   Bookmark,
@@ -26,14 +25,18 @@ import {
   pickDiverseSliderConcepts,
   validatePublicTrick,
 } from '../lib/exam-tricks/helpers';
-import { AUDITED_EXAM_TRICKS, TOP_6_FALLBACK_TRICKS } from '../lib/exam-tricks/seed-data';
 
 const INITIAL_DATE = getDhakaDateStr();
-const INITIAL_FEATURED_ID =
-  AUDITED_EXAM_TRICKS[getDailyFeaturedIndex(AUDITED_EXAM_TRICKS.length, INITIAL_DATE)]?.id ||
-  AUDITED_EXAM_TRICKS[0].id;
-
 const MAX_SLIDER_CONCEPTS = 5;
+
+async function notify(type: 'success' | 'error', msg: string) {
+  try {
+    const { toast } = await import('sonner');
+    toast[type](msg);
+  } catch {
+    /* ignore */
+  }
+}
 
 function getExamSourceLabel(concept: ExamTrickDTO): string {
   if (!concept.practice && concept.examTags && concept.examTags.length > 0) {
@@ -61,19 +64,15 @@ export default function DynamicExamTeaser({
 
   const hasInitial = Boolean(initialData?.concepts && initialData.concepts.length > 0);
   const [concepts, setConcepts] = useState<ExamTrickDTO[]>(
-    hasInitial ? (initialData!.concepts as ExamTrickDTO[]) : AUDITED_EXAM_TRICKS
+    hasInitial ? (initialData!.concepts as ExamTrickDTO[]) : []
   );
-  const [featuredId, setFeaturedId] = useState<string>(
-    initialData?.featuredId || INITIAL_FEATURED_ID
-  );
+  const [featuredId, setFeaturedId] = useState<string>(initialData?.featuredId || '');
   const [todayDate, setTodayDate] = useState<string>(initialData?.date || INITIAL_DATE);
-  const [totalCount, setTotalCount] = useState<number>(
-    initialData?.totalCount ?? AUDITED_EXAM_TRICKS.length
-  );
+  const [totalCount, setTotalCount] = useState<number>(initialData?.totalCount ?? 0);
   const [activeSubjectCount, setActiveSubjectCount] = useState<number>(
     initialData?.activeSubjectCount ?? 5
   );
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(!hasInitial);
 
   const [slideIndex, setSlideIndex] = useState<number>(0);
   const [answersById, setAnswersById] = useState<Record<string, number>>({});
@@ -120,11 +119,7 @@ export default function DynamicExamTeaser({
           }
         }
       })
-      .catch(() => {
-        if (isMounted) {
-          setConcepts((prev) => (prev.length > 0 ? prev : TOP_6_FALLBACK_TRICKS));
-        }
-      })
+      .catch(() => {})
       .finally(() => {
         if (isMounted) setIsLoading(false);
       });
@@ -225,9 +220,9 @@ export default function DynamicExamTeaser({
       } catch {
         /* ignore */
       }
-      toast.success('কনসেপ্টটি আপনার স্টাডি নোটবুকে সেভ হয়েছে');
+      void notify('success', 'কনসেপ্টটি আপনার স্টাডি নোটবুকে সেভ হয়েছে');
     } catch {
-      toast.error('সেভ করা যায়নি, অনুগ্রহ করে আবার চেষ্টা করুন');
+      void notify('error', 'সেভ করা যায়নি, অনুগ্রহ করে আবার চেষ্টা করুন');
     } finally {
       setSavingId(null);
     }

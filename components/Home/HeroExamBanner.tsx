@@ -9,9 +9,9 @@ import {
   Brain,
   Compass,
   History,
+  PlayCircle,
   ShieldCheck,
 } from 'lucide-react';
-import { PlayCircleFilled } from '@ant-design/icons';
 import { toBnDigits } from '../../lib/bn-digits';
 import { todayDhaka } from '../../lib/date-dhaka';
 import {
@@ -96,7 +96,7 @@ export default function HeroExamBanner() {
               href="/daily-10"
               className="w-full sm:w-auto min-h-[48px] px-7 py-3 rounded-2xl bg-[#FFF9EE] hover:bg-white text-[#052E2B] font-black text-sm sm:text-base inline-flex items-center justify-center gap-2 no-underline transition-colors shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <PlayCircleFilled className="text-[#0B5A54] text-lg" aria-hidden="true" />
+              <PlayCircle className="w-4 h-4 text-[#0B5A54]" aria-hidden="true" />
               <span>{resumeInfo ? 'আজকের Daily-10 চালিয়ে যান' : 'আজকের Daily-10 শুরু করুন'}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>

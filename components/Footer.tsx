@@ -147,6 +147,7 @@ export default function Footer() {
                   <li key={l.href}>
                     <Link
                       href={l.href}
+                      prefetch={false}
                       className="text-sm font-bold text-gray-600 hover:text-emerald-700 hover:translate-x-0.5 inline-block transition-all"
                     >
                       {l.label}

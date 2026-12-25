@@ -1,19 +1,15 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Search, PlayCircle, RotateCcw } from 'lucide-react';
+import { ChevronLeft, ChevronRight, PlayCircle, RotateCcw, Search } from 'lucide-react';
 import { toBnDigits } from '../../lib/bn-digits';
 import { formatPaperTitleBn } from '../../lib/prepare/paper-slug';
+import type { PaperCatalogItem, PapersQueryResult } from '../../lib/prepare/papers';
 
-export interface PaperCatalogItem {
-  slug: string;
-  exam: string;
-  year: number | null;
-  category: string | null;
-  count: number;
-  preview?: string;
-}
+export type { PaperCatalogItem };
+
+const PAGE_LIMIT = 24;
 
 const EXAM_CHIPS: Array<{ id: string; label: string }> = [
   { id: 'all', label: 'সব পরীক্ষা' },
@@ -24,19 +20,6 @@ const EXAM_CHIPS: Array<{ id: string; label: string }> = [
   { id: 'govt', label: 'সরকারি চাকরি' },
 ];
 
-function inferExamBucket(p: PaperCatalogItem): string {
-  const cat = (p.category || '').toLowerCase();
-  if (cat === 'bcs' || cat === 'bank' || cat === 'ntrca' || cat === 'primary' || cat === 'govt') {
-    return cat;
-  }
-  const text = `${p.exam} ${p.slug}`.toLowerCase();
-  if (/bcs|বিসিএস/.test(text)) return 'bcs';
-  if (/bank|bb|ব্যাংক|সমন্বিত/.test(text)) return 'bank';
-  if (/ntrca|নিবন্ধন|এনটিআরসিএ/.test(text)) return 'ntrca';
-  if (/primary|প্রাথমিক|প্রাইমারি/.test(text)) return 'primary';
-  return 'govt';
-}
-
 function cleanPreview(raw?: string): string {
   if (!raw) return '';
   const plain = raw.replace(/\s+/g, ' ').trim();
@@ -44,44 +27,86 @@ function cleanPreview(raw?: string): string {
   return `${plain.slice(0, 115).trim()}…`;
 }
 
-export default function PapersCatalogClient({ papers }: { papers: PaperCatalogItem[] }) {
+export default function PapersCatalogClient({
+  initialData,
+}: {
+  initialData: PapersQueryResult;
+}) {
   const [selectedExam, setSelectedExam] = useState<string>('all');
   const [selectedYear, setSelectedYear] = useState<string>('all');
   const [query, setQuery] = useState<string>('');
+  const [debouncedQuery, setDebouncedQuery] = useState<string>('');
+  const [page, setPage] = useState<number>(initialData.page || 1);
 
-  const years = useMemo(() => {
-    const set = new Set<number>();
-    for (const p of papers) {
-      if (typeof p.year === 'number' && p.year > 1900) {
-        set.add(p.year);
-      }
+  const [papers, setPapers] = useState<PaperCatalogItem[]>(initialData.papers);
+  const [total, setTotal] = useState<number>(initialData.total);
+  const [totalPages, setTotalPages] = useState<number>(initialData.totalPages);
+  const [years] = useState<number[]>(initialData.years || []);
+  const [loading, setLoading] = useState<boolean>(false);
+
+  const isFirstRender = useRef(true);
+  const abortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setDebouncedQuery(query.trim());
+    }, 250);
+    return () => clearTimeout(t);
+  }, [query]);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
     }
-    return Array.from(set).sort((a, b) => b - a);
-  }, [papers]);
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return papers
-      .filter((p) => {
-        if (selectedExam !== 'all' && inferExamBucket(p) !== selectedExam) return false;
-        if (selectedYear !== 'all' && String(p.year || '') !== selectedYear) return false;
-        if (!q) return true;
-        const title = formatPaperTitleBn(p.exam, p.year).toLowerCase();
-        const prev = (p.preview || '').toLowerCase();
-        return (
-          title.includes(q) ||
-          p.exam.toLowerCase().includes(q) ||
-          prev.includes(q) ||
-          String(p.year || '').includes(q)
-        );
+    if (
+      selectedExam === 'all' &&
+      selectedYear === 'all' &&
+      debouncedQuery === '' &&
+      page === 1
+    ) {
+      setPapers(initialData.papers);
+      setTotal(initialData.total);
+      setTotalPages(initialData.totalPages);
+      setLoading(false);
+      return;
+    }
+
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    setLoading(true);
+
+    const params = new URLSearchParams({
+      exam: selectedExam,
+      year: selectedYear,
+      q: debouncedQuery,
+      page: String(page),
+      limit: String(PAGE_LIMIT),
+    });
+
+    fetch(`/api/papers?${params.toString()}`, { signal: controller.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        if (!json?.success) return;
+        setPapers(json.papers || []);
+        setTotal(Number(json.total) || 0);
+        setTotalPages(Number(json.totalPages) || 1);
       })
-      .sort((a, b) => {
-        const ya = a.year ?? 0;
-        const yb = b.year ?? 0;
-        if (yb !== ya) return yb - ya;
-        return b.count - a.count;
+      .catch((err) => {
+        if (err?.name !== 'AbortError') {
+          /* keep previous results on transient network error */
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       });
-  }, [papers, selectedExam, selectedYear, query]);
+
+    return () => controller.abort();
+  }, [selectedExam, selectedYear, debouncedQuery, page, initialData]);
 
   const hasFilters = selectedExam !== 'all' || selectedYear !== 'all' || query.trim() !== '';
 
@@ -89,6 +114,23 @@ export default function PapersCatalogClient({ papers }: { papers: PaperCatalogIt
     setSelectedExam('all');
     setSelectedYear('all');
     setQuery('');
+    setDebouncedQuery('');
+    setPage(1);
+  };
+
+  const handleExamChange = (examId: string) => {
+    setSelectedExam(examId);
+    setPage(1);
+  };
+
+  const handleYearChange = (yearVal: string) => {
+    setSelectedYear(yearVal);
+    setPage(1);
+  };
+
+  const handleQueryChange = (val: string) => {
+    setQuery(val);
+    setPage(1);
   };
 
   return (
@@ -111,7 +153,7 @@ export default function PapersCatalogClient({ papers }: { papers: PaperCatalogIt
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setSelectedExam(chip.id)}
+                onClick={() => handleExamChange(chip.id)}
                 className={`min-h-[36px] px-3 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5A54] ${
                   active
                     ? 'bg-[#0B5A54] text-[#FFF9EE] border-[#0B5A54]'
@@ -133,7 +175,7 @@ export default function PapersCatalogClient({ papers }: { papers: PaperCatalogIt
             <input
               type="search"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => handleQueryChange(e.target.value)}
               placeholder="পরীক্ষার নাম, সাল বা প্রশ্নের বিষয় লিখুন…"
               aria-label="প্রশ্নপত্র খুঁজুন"
               className="w-full min-h-[42px] pl-9 pr-3 py-2 rounded-xl border border-[#C5A880]/60 bg-[#FAF8F3] text-sm text-[#1A2E2A] placeholder:text-[#1A2E2A]/45 focus:outline-none focus:border-[#0B5A54] focus:bg-white"
@@ -143,7 +185,7 @@ export default function PapersCatalogClient({ papers }: { papers: PaperCatalogIt
           <div className="sm:w-44 shrink-0">
             <select
               value={selectedYear}
-              onChange={(e) => setSelectedYear(e.target.value)}
+              onChange={(e) => handleYearChange(e.target.value)}
               aria-label="বছর অনুযায়ী ফিল্টার"
               className="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#C5A880]/60 bg-[#FAF8F3] text-sm font-bold text-[#1A2E2A] focus:outline-none focus:border-[#0B5A54] focus:bg-white"
             >
@@ -158,7 +200,10 @@ export default function PapersCatalogClient({ papers }: { papers: PaperCatalogIt
         </div>
 
         <div className="flex items-center justify-between text-xs text-[#1A2E2A]/70 font-semibold">
-          <span>মোট {toBnDigits(filtered.length)}টি প্রশ্নপত্র পাওয়া গেছে</span>
+          <span>
+            মোট {toBnDigits(total)}টি প্রশ্নপত্র পাওয়া গেছে
+            {totalPages > 1 ? ` · পাতা ${toBnDigits(page)}/${toBnDigits(totalPages)}` : ''}
+          </span>
           {hasFilters && (
             <button
               type="button"
@@ -173,7 +218,7 @@ export default function PapersCatalogClient({ papers }: { papers: PaperCatalogIt
       </section>
 
       {/* Papers Grid or Honest Empty State */}
-      {filtered.length === 0 ? (
+      {papers.length === 0 && !loading ? (
         <section className="rounded-2xl border border-[#C5A880]/60 bg-[#FFF9EE] p-8 text-center space-y-3">
           <p className="m-0 text-base font-black text-[#1A2E2A]">
             আপনার বাছাইকৃত ফিল্টারে কোনো প্রশ্নপত্র পাওয়া যায়নি।
@@ -192,8 +237,11 @@ export default function PapersCatalogClient({ papers }: { papers: PaperCatalogIt
           )}
         </section>
       ) : (
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filtered.map((p) => {
+        <section
+          aria-busy={loading}
+          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 transition-opacity ${loading ? 'opacity-60' : 'opacity-100'}`}
+        >
+          {papers.map((p) => {
             const snippet = cleanPreview(p.preview);
             const href = `/papers/${encodeURIComponent(p.slug)}`;
             return (
@@ -231,6 +279,41 @@ export default function PapersCatalogClient({ papers }: { papers: PaperCatalogIt
             );
           })}
         </section>
+      )}
+
+      {/* Pagination */}
+      {totalPages > 1 && (
+        <nav aria-label="প্রশ্নপত্র পাতা" className="flex items-center justify-center gap-2 pt-2">
+          <button
+            type="button"
+            disabled={page <= 1 || loading}
+            onClick={() => {
+              setPage((p) => Math.max(1, p - 1));
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="min-h-[40px] px-3.5 py-2 rounded-xl border border-[#C5A880]/60 bg-white text-xs font-bold text-[#1A2E2A] inline-flex items-center gap-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed hover:border-[#0B5A54]"
+          >
+            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+            আগের পাতা
+          </button>
+
+          <span className="px-3 text-xs font-black text-[#0B5A54]">
+            পাতা {toBnDigits(page)} / {toBnDigits(totalPages)}
+          </span>
+
+          <button
+            type="button"
+            disabled={page >= totalPages || loading}
+            onClick={() => {
+              setPage((p) => Math.min(totalPages, p + 1));
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="min-h-[40px] px-3.5 py-2 rounded-xl border border-[#C5A880]/60 bg-white text-xs font-bold text-[#1A2E2A] inline-flex items-center gap-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed hover:border-[#0B5A54]"
+          >
+            পরের পাতা
+            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </nav>
       )}
     </div>
   );

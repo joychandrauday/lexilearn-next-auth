@@ -11,14 +11,17 @@ import { useSession } from 'next-auth/react';
 // colors). This keeps antd's Button/rc code out of the initial bundle;
 // dropdown/drawer chunks stay interaction-loaded as before.
 import {
-  MenuOutlined,
-  FireOutlined,
-  ThunderboltOutlined,
-  UserOutlined,
-  CalendarOutlined,
-  FileTextOutlined,
-} from '@ant-design/icons';
-import { BookOpen, ChevronDown, Compass, Trophy } from 'lucide-react';
+  BookOpen,
+  Calendar,
+  ChevronDown,
+  Compass,
+  FileText,
+  Flame,
+  Menu,
+  Trophy,
+  User,
+  Zap,
+} from 'lucide-react';
 import { siteConfig } from '../lib/config/site';
 import NavbarTicker from './NavbarTicker';
 import { isGroupActive, isHrefActive, MENU_GROUPS } from '../lib/nav/menu';
@@ -221,7 +224,7 @@ export default function Navbar() {
                 isTransparent ? 'text-white hover:bg-white/10' : 'text-gray-700 hover:bg-black/[0.06]'
               }`}
             >
-              <MenuOutlined className="text-lg transition-colors" />
+              <Menu className="w-5 h-5 transition-colors" aria-hidden="true" />
             </button>
 
             <Link href="/" className="flex items-center gap-2.5 group">
@@ -232,7 +235,6 @@ export default function Navbar() {
                   width={36}
                   height={36}
                   className="object-contain w-full h-full"
-                  priority
                 />
               </div>
               <div className="flex flex-col">
@@ -288,25 +290,25 @@ export default function Navbar() {
               </button>
             )}
 
-            <Link href="/today" className={navLinkClass(isTodayActive)}>
-              <CalendarOutlined />
+            <Link href="/today" prefetch={false} className={navLinkClass(isTodayActive)}>
+              <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
               <span>আজকের পড়া</span>
             </Link>
 
-            <Link href="/circulars" className={navLinkClass(isCircularsActive)}>
-              <FileTextOutlined />
+            <Link href="/circulars" prefetch={false} className={navLinkClass(isCircularsActive)}>
+              <FileText className="w-3.5 h-3.5" aria-hidden="true" />
               <span>সার্কুলার</span>
             </Link>
           </div>
 
           {/* Right: CTA + streak + profile */}
           <div className="flex items-center gap-2">
-            <Link href="/daily-10" className="hidden lg:inline-flex">
+            <Link href="/daily-10" prefetch={false} className="hidden lg:inline-flex">
               <button
                 type="button"
                 className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#0B5A54] px-4 text-xs font-black text-[#FFF9EE] shadow-xs transition-colors hover:bg-[#0F766E]"
               >
-                <ThunderboltOutlined />
+                <Zap className="w-3.5 h-3.5" aria-hidden="true" />
                 Daily 10 শুরু করুন
               </button>
             </Link>
@@ -323,7 +325,7 @@ export default function Navbar() {
                     : 'bg-amber-50 text-amber-700 border-amber-200'
                 }`}
               >
-                <FireOutlined className="text-amber-400 text-xs animate-pulse" />
+                <Flame className="w-3.5 h-3.5 text-amber-500 animate-pulse" aria-hidden="true" />
                 <span>{streak} দিন</span>
               </div>
             )}
@@ -343,13 +345,13 @@ export default function Navbar() {
                     />
                   ) : (
                     <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-600 text-white text-sm">
-                      <UserOutlined />
+                      <User className="w-4 h-4" aria-hidden="true" />
                     </span>
                   )}
                 </div>
               )
             ) : (
-              <Link href="/login">
+              <Link href="/login" prefetch={false}>
                 <button
                   type="button"
                   className={`inline-flex items-center justify-center gap-2 px-[15px] py-1 h-9 border border-solid text-sm leading-[1.5714] cursor-pointer select-none transition-all duration-200 rounded-xl font-bold text-xs ${
@@ -358,7 +360,7 @@ export default function Navbar() {
                       : 'bg-white border-gray-300 hover:!border-emerald-500 hover:!text-emerald-600 hover:bg-black/[0.02] text-gray-700'
                   }`}
                 >
-                  <UserOutlined />
+                  <User className="w-3.5 h-3.5" aria-hidden="true" />
                   লগইন / রেজিস্ট্রেশন
                 </button>
               </Link>

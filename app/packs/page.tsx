@@ -8,7 +8,7 @@ import { toBnDigits } from '../../lib/bn-digits';
 import JsonLd from '../../components/seo/JsonLd';
 import { buildBreadcrumbSchema } from '../../lib/seo/schema';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: 'রিপিট রাডার প্যাক — বারবার আসা প্রশ্নের সেট',

@@ -8,11 +8,10 @@ import DeferredSmartAuthPrompt from '../components/DeferredSmartAuthPrompt';
 import DeferredIslands from '../components/DeferredIslands';
 import Ga4PageViewTracker from '../components/analytics/Ga4PageViewTracker';
 import AuthAnalyticsTracker from '../components/analytics/AuthAnalyticsTracker';
+import DeferredAnalyticsScripts from '../components/analytics/DeferredAnalyticsScripts';
 import { Hind_Siliguri } from 'next/font/google';
 import DeferredToaster from '../components/DeferredToaster';
 import type { Metadata } from 'next';
-import Script from 'next/script';
-import { Analytics } from '@vercel/analytics/next';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://growwithowl.com'),
@@ -167,8 +166,9 @@ export const viewport = {
 
 export const hindSiliguri = Hind_Siliguri({
   subsets: ['bengali', 'latin'],
-  // '300' dropped: no font-light usage in app/components (Lighthouse byte/TBT saving).
-  weight: ['400', '500', '600', '700'],
+  // Only 400 + 700 preloaded: cuts font preload requests in half (4 files vs 8)
+  // so fonts do not starve critical CSS/JS on 4G mobile.
+  weight: ['400', '700'],
   variable: '--font-hind-siliguri',
   display: 'swap',
 });
@@ -186,33 +186,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body className="bg-white text-ink min-h-screen flex flex-col font-sans">
-        {gaMeasurementId ? (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
-              strategy="afterInteractive"
-            />
-            <Script id="ga4-init" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', '${gaMeasurementId}', { send_page_view: false });`}
-            </Script>
-          </>
-        ) : null}
-        {metaPixelId ? (
-          <>
-            <Script id="meta-pixel" strategy="afterInteractive">
-              {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaPixelId}');fbq('track','PageView');`}
-            </Script>
-            <noscript>
-              <img
-                height="1"
-                width="1"
-                style={{ display: 'none' }}
-                src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`}
-                alt=""
-              />
-            </noscript>
-          </>
-        ) : null}
+        <DeferredAnalyticsScripts
+          gaMeasurementId={gaMeasurementId}
+          metaPixelId={metaPixelId}
+        />
         <Providers>
           <Suspense fallback={null}>
             <Ga4PageViewTracker />
@@ -225,7 +202,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <DeferredIslands />
           <BottomNav />
           <DeferredToaster />
-          <Analytics />
         </Providers>
       </body>
     </html>

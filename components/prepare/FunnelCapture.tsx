@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { useSession } from 'next-auth/react';
-import { track } from '@vercel/analytics';
+import { trackGa4Event } from '../../lib/analytics/ga4';
 
 const TOUCH_KEY = 'owlprep-first-touch';
 const POSTED_KEY = 'owlprep-funnel-posted';
@@ -35,7 +35,7 @@ export default function FunnelCapture() {
     if (viewedRef.current === pathname) return;
     viewedRef.current = pathname;
     try {
-      track('prepare_view', { path: pathname });
+      trackGa4Event('concept_view', { source: 'prepare_funnel', path: pathname });
     } catch {
       /* analytics must never break the page */
     }

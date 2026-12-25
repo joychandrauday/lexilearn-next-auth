@@ -24,7 +24,7 @@ import { buildBreadcrumbSchema, buildFaqSchema } from '../../lib/seo/schema';
 import { buildCanonicalAlternates, buildOgMetadata } from '../../lib/seo/metadata';
 import Footer from '../../components/Footer';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: 'সার্কুলার ও শেষ তারিখ',

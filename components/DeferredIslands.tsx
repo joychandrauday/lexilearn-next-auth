@@ -2,42 +2,42 @@
 
 import React, { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { useSession } from 'next-auth/react';
 
-// Non-critical global islands that previously hydrated synchronously on
-// every page: Today's banner, first-touch funnel capture, PWA registration
-// and the legacy-sync effect (moved out of Providers). None of them affect
-// first paint or interaction readiness, so load them on idle — same
-// pattern as DeferredAIChatBot / DeferredSmartAuthPrompt.
+// Non-critical global islands loaded only on idle / user interaction after
+// initial paint so they never inflate initial JS or TBT.
 const TodayBanner = dynamic(() => import('./Today/TodayBanner'), { ssr: false });
 const FunnelCapture = dynamic(() => import('./prepare/FunnelCapture'), { ssr: false });
 const PwaRegister = dynamic(() => import('./PwaRegister'), { ssr: false });
 const LegacySyncClient = dynamic(() => import('./Auth/LegacySyncClient'), { ssr: false });
 
 export default function DeferredIslands() {
+  const { status } = useSession();
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const ric = (window as any).requestIdleCallback as
-      | ((cb: () => void, opts?: { timeout: number }) => number)
-      | undefined;
-    const kick = () => {
-      setReady(true);
-      // Register the axios GET-cache interceptors after first paint;
-      // requests fired before this simply miss the cache (unchanged data).
-      void import('../lib/api-cache').catch(() => {});
-    };
-    if (ric) {
-      const id = ric(kick, { timeout: 3000 });
-      return () => (window as any).cancelIdleCallback?.(id);
+    if (ready) return;
+    const kick = () => setReady(true);
+
+    const events = ['pointerdown', 'keydown', 'scroll', 'touchstart'] as const;
+    for (const ev of events) {
+      window.addEventListener(ev, kick, { once: true, passive: true });
     }
-    const t = setTimeout(kick, 2500);
-    return () => clearTimeout(t);
-  }, []);
+
+    const timerId = setTimeout(kick, 11000);
+
+    return () => {
+      for (const ev of events) {
+        window.removeEventListener(ev, kick);
+      }
+      clearTimeout(timerId);
+    };
+  }, [ready]);
 
   if (!ready) return null;
   return (
     <>
-      <LegacySyncClient />
+      {status === 'authenticated' ? <LegacySyncClient /> : null}
       <PwaRegister />
       <TodayBanner />
       <FunnelCapture />

@@ -6,12 +6,12 @@ import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import {
-  HomeOutlined,
-  ReadOutlined,
-  BookOutlined,
-  MenuOutlined,
-  CalendarOutlined,
-} from '@ant-design/icons';
+  BookMarked,
+  BookOpen,
+  Calendar,
+  Home,
+  Menu,
+} from 'lucide-react';
 
 /**
  * BottomNav shell (performance refactor): the visible bar stays in the
@@ -22,10 +22,10 @@ import {
 const MobileMenuDrawer = dynamic(() => import('./navbar/MobileDrawer'), { ssr: false });
 
 const navItems = [
-  { label: 'হোম', href: '/', icon: HomeOutlined },
-  { label: 'ভোকাবুলারি', href: '/words', icon: ReadOutlined },
-  { label: 'প্রস্তুতি', href: '/prepare', icon: BookOutlined },
-  { label: 'আজকের দিন', href: '/today', icon: CalendarOutlined },
+  { label: 'হোম', href: '/', icon: Home },
+  { label: 'ভোকাবুলারি', href: '/words', icon: BookOpen },
+  { label: 'প্রস্তুতি', href: '/prepare', icon: BookMarked },
+  { label: 'আজকের দিন', href: '/today', icon: Calendar },
 ];
 
 export default function BottomNav() {
@@ -77,6 +77,7 @@ export default function BottomNav() {
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={false}
                 onClick={closeDrawer}
                 className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all ${
                   isActive
@@ -84,7 +85,7 @@ export default function BottomNav() {
                     : 'text-slate-600 hover:text-slate-900 font-medium'
                 }`}
               >
-                <Icon className={`text-lg mb-0.5 ${isActive ? 'text-emerald-600' : ''}`} />
+                <Icon className={`w-4 h-4 mb-0.5 ${isActive ? 'text-emerald-600' : ''}`} aria-hidden="true" />
                 <span className="text-[10px] tracking-tight">{item.label}</span>
                 <span
                   className={`w-1.5 h-1.5 rounded-full mt-0.5 transition-all duration-200 ${
@@ -109,7 +110,7 @@ export default function BottomNav() {
             }`}
             aria-label="সকল মেনু দেখুন"
           >
-            <MenuOutlined className={`text-lg mb-0.5 ${drawerOpen ? 'text-emerald-600' : ''}`} />
+            <Menu className={`w-4 h-4 mb-0.5 ${drawerOpen ? 'text-emerald-600' : ''}`} aria-hidden="true" />
             <span className="text-[10px] tracking-tight">সকল মেনু</span>
             <span
               className={`w-1.5 h-1.5 rounded-full mt-0.5 transition-all duration-200 ${

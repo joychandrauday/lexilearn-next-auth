@@ -7,6 +7,7 @@ import { EconomicStat, IEconomicStat } from '../lib/models/EconomicStat';
 import UserProfile from '../lib/models/UserProfile';
 import { evaluateFocusWritingWithAI, FocusEvaluatorResult } from '../lib/ai-focus-evaluator';
 import { auth } from '../lib/auth';
+import { getCachedFocusTopics } from '../lib/focus-writing-cache';
 import mongoose from 'mongoose';
 
 export interface FocusTopicFilterParams {
@@ -18,19 +19,23 @@ export interface FocusTopicFilterParams {
 
 export async function getFocusTopics(filters: FocusTopicFilterParams = {}) {
   try {
-    const session = await auth();
+    const [session, allTopics] = await Promise.all([
+      auth(),
+      getCachedFocusTopics(),
+    ]);
     await connectDb();
     const userId = session?.user?.email?.toLowerCase().trim();
 
-    const query: any = {};
-    if (filters.language && filters.language !== 'ALL') query.language = filters.language;
-    if (filters.category && filters.category !== 'ALL') query.category = filters.category;
-    if (filters.search && filters.search.trim()) {
-      const regex = new RegExp(filters.search.trim(), 'i');
-      query.$or = [{ title: regex }, { titleBn: regex }];
-    }
-
-    const topics = await FocusTopic.find(query).sort({ topicNumber: 1 }).lean();
+    const searchLower = filters.search?.trim().toLowerCase() || '';
+    const topics = allTopics.filter((t: any) => {
+      if (filters.language && filters.language !== 'ALL' && t.language !== filters.language) return false;
+      if (filters.category && filters.category !== 'ALL' && t.category !== filters.category) return false;
+      if (searchLower) {
+        const hay = `${t.title || ''} ${t.titleBn || ''}`.toLowerCase();
+        if (!hay.includes(searchLower)) return false;
+      }
+      return true;
+    });
 
     // Map user attempts if logged in
     const attemptMap = new Map<string, any>();

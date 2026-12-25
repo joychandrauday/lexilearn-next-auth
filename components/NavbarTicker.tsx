@@ -3,11 +3,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import {
-  LeftOutlined,
-  RightOutlined,
-  ArrowRightOutlined,
-  ThunderboltFilled,
-} from '@ant-design/icons';
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Zap,
+} from 'lucide-react';
 import { TickerItem, FALLBACK_TICKER_ITEMS } from '../lib/types/ticker';
 import { toBnDigits } from '../lib/bn-digits';
 
@@ -219,7 +219,7 @@ export default function NavbarTicker({ isTransparent = false }: NavbarTickerProp
               isTransparent ? 'text-emerald-300' : 'text-emerald-700'
             }`}
           >
-            <ThunderboltFilled className="text-[10px]" />
+            <Zap className="w-3 h-3" aria-hidden="true" />
             <span title="দৈনিক পত্রিকা, ভোকাবুলারি, সংবিধান ও অর্থনীতির বাছাইকৃত বুলেটিন">এক্সাম বুলেটিন</span>
           </span>
         </div>
@@ -277,7 +277,7 @@ export default function NavbarTicker({ isTransparent = false }: NavbarTickerProp
               isTransparent ? 'text-emerald-300' : 'text-emerald-600'
             }`}
           >
-            <ArrowRightOutlined />
+            <ArrowRight className="w-3 h-3" aria-hidden="true" />
           </span>
         </button>
 
@@ -301,7 +301,7 @@ export default function NavbarTicker({ isTransparent = false }: NavbarTickerProp
                 : 'text-slate-400 hover:text-slate-800'
             }`}
           >
-            <LeftOutlined className="text-[9px]" />
+            <ChevronLeft className="w-3 h-3" aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -313,7 +313,7 @@ export default function NavbarTicker({ isTransparent = false }: NavbarTickerProp
                 : 'text-slate-400 hover:text-slate-800'
             }`}
           >
-            <RightOutlined className="text-[9px]" />
+            <ChevronRight className="w-3 h-3" aria-hidden="true" />
           </button>
         </div>
       </div>

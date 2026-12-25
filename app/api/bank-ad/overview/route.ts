@@ -9,6 +9,10 @@ import BankAdTopicProgress from '@/lib/models/BankAdTopicProgress';
 import BankAdMockTest from '@/lib/models/BankAdMockTest';
 import BankAdErrorLog from '@/lib/models/BankAdErrorLog';
 import { computeBankAdSchedule, getDhakaDateStr } from '@/lib/bank-ad/schedule';
+import {
+  getCachedBankAdBlocks,
+  getCachedBankAdSyllabusTopics,
+} from '@/lib/bank-ad/cache';
 
 export const dynamic = 'force-dynamic';
 
@@ -73,16 +77,17 @@ export async function GET() {
   const hoursLogged = +(totalActualMinutes / 60).toFixed(1);
   const routineProgressPercent = Math.round((completedBlocks / totalBlocks) * 100);
 
-  // 3. Today's blocks
-  const todayRawBlocks = await BankAdPlanBlock.find({ dayNumber: currentDay }).sort({ blockIndex: 1 }).lean();
+  // 3. Today's blocks (from cached curriculum blocks)
+  const allBlocks = await getCachedBankAdBlocks();
+  const todayRawBlocks = allBlocks.filter((b: any) => b.dayNumber === currentDay);
   const blockProgMap = new Map(blockProgressList.map((p: any) => [p.blockId, p]));
   const todayBlocks = todayRawBlocks.map((b: any) => ({
     ...b,
     progress: blockProgMap.get(String(b._id)) || null,
   }));
 
-  // 4. Syllabus stats
-  const allTopics = await BankAdSyllabusTopic.find().lean();
+  // 4. Syllabus stats (from cached syllabus topics)
+  const allTopics = await getCachedBankAdSyllabusTopics();
   const topicProgList = email
     ? await BankAdTopicProgress.find({ userEmail: email }).lean()
     : [];

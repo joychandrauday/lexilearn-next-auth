@@ -5,7 +5,7 @@ import { buildCanonicalAlternates } from '@/lib/seo/metadata';
 import { connectDb } from '@/lib/db';
 import EditorialQuiz from '@/lib/models/EditorialQuiz';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: 'সম্পাদকীয় সংখ্যা কুইজ — দৈনিক ৫ প্রশ্ন | OwlPrep',

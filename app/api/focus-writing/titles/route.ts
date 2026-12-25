@@ -1,23 +1,23 @@
 import { NextResponse } from 'next/server';
-import { connectDb } from '../../../../lib/db';
-import FocusTopic from '../../../../lib/models/FocusTopic';
+import { getCachedFocusTopics } from '../../../../lib/focus-writing-cache';
 
-export const dynamic = 'force-dynamic';
-
-/** Lightweight topic-title catalog (homepage daily-topic preview). */
+/** Lightweight cached topic-title catalog (homepage daily-topic preview). */
 export async function GET() {
   try {
-    await connectDb();
-    const docs = await FocusTopic.find({})
-      .select('topicNumber title titleBn')
-      .sort({ topicNumber: 1 })
-      .lean();
-    const topics = (docs as any[]).map((t) => ({
+    const docs = await getCachedFocusTopics();
+    const topics = docs.map((t: any) => ({
       topicNumber: t.topicNumber,
       title: t.title,
       titleBn: t.titleBn || '',
     }));
-    return NextResponse.json({ success: true, topics });
+    return NextResponse.json(
+      { success: true, topics },
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
+        },
+      }
+    );
   } catch (err: any) {
     return NextResponse.json(
       { success: false, error: err?.message || 'Server error', topics: [] },

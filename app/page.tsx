@@ -2,23 +2,47 @@ import React from 'react';
 import Link from 'next/link';
 import { CheckCircle2, MessageSquare } from 'lucide-react';
 import CircularsStrip from '../components/CircularsStrip';
-import FeedbackRequestForm from '../components/Feedback/FeedbackRequestForm';
 import Footer from '../components/Footer';
 import HeroExamBanner from '../components/Home/HeroExamBanner';
 import LandingResourceHub from '../components/Home/LandingResourceHub';
 import DynamicExamTeaser from '../components/DynamicExamTeaser';
-import RetentionStrip from '../components/Home/RetentionStrip';
-import SampleStudyDesk from '../components/Home/SampleStudyDesk';
+import {
+  LazyFeedbackRequestForm,
+  LazyRetentionStrip,
+  LazySampleStudyDesk,
+} from '../components/Home/BelowFoldLazy';
 import { getPublicCirculars } from '../lib/circulars';
+import { pickDiverseSliderConcepts } from '../lib/exam-tricks/helpers';
 import { getPublicExamTricks } from '../lib/exam-tricks/queries';
 
 export const revalidate = 300;
 
 export default async function LandingPage() {
-  const [circulars, examTricks] = await Promise.all([
+  const [rawCirculars, rawExamTricks] = await Promise.all([
     getPublicCirculars({ limit: 3 }).catch(() => []),
     getPublicExamTricks().catch(() => undefined),
   ]);
+
+  const circulars = rawCirculars.map((c: any) => ({
+    _id: String(c._id),
+    organisation: c.organisation,
+    titleBn: c.titleBn,
+    daysLeft: c.daysLeft,
+  }));
+
+  const examTricks = rawExamTricks
+    ? {
+        date: rawExamTricks.date,
+        featuredId: rawExamTricks.featuredId,
+        totalCount: rawExamTricks.totalCount,
+        activeSubjectCount: rawExamTricks.activeSubjectCount,
+        concepts: pickDiverseSliderConcepts(
+          rawExamTricks.concepts,
+          rawExamTricks.featuredId,
+          5
+        ),
+      }
+    : undefined;
 
   return (
     <div className="min-h-screen bg-[#FAF8F3] font-sans text-[#1A2E2A] selection:bg-[#0B5A54] selection:text-[#FFF9EE] relative">
@@ -40,11 +64,11 @@ export default async function LandingPage() {
         <LandingResourceHub />
       </div>
 
-      {/* Authenticated daily retention loop: streak, checklist, 1/3/7d mistake queue */}
-      <RetentionStrip />
+      {/* Authenticated daily retention loop: only loaded when logged in */}
+      <LazyRetentionStrip />
 
-      {/* 5. SAMPLE STUDY DESK */}
-      <SampleStudyDesk />
+      {/* 5. SAMPLE STUDY DESK (lazy-loaded near viewport) */}
+      <LazySampleStudyDesk />
 
       {/* 6. FEEDBACK REQUEST */}
       <section className="border-b border-[#C5A880]/40 bg-[#FAF8F3] py-12 md:py-16">
@@ -80,7 +104,7 @@ export default async function LandingPage() {
               গেস্ট হিসেবে লিখে রাখতে পারেন — পাঠানোর সময় শুধু লগইন লাগবে, লেখা হারাবে না।
             </p>
           </div>
-          <FeedbackRequestForm />
+          <LazyFeedbackRequestForm />
         </div>
       </section>
 

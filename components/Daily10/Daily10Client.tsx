@@ -1,36 +1,33 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
-import axios from 'axios';
+import dynamic from 'next/dynamic';
 import { useSession } from 'next-auth/react';
-import { Button, Input, Spin } from 'antd';
-import { toast } from 'sonner';
 import {
-  ArrowLeftOutlined,
-  ArrowRightOutlined,
-  CheckCircleFilled,
-  ClockCircleOutlined,
-  CloseCircleFilled,
-  FireOutlined,
-  ShareAltOutlined,
-  TrophyOutlined,
-} from '@ant-design/icons';
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Flame,
+  Trophy,
+  XCircle,
+} from 'lucide-react';
 import { dhakaDateLabelFromStr, todayDhaka } from '../../lib/date-dhaka';
 import { toBnDigits } from '../../lib/bn-digits';
 import { trackGa4Event } from '../../lib/analytics/ga4';
-import { getStoredDesiredExamId } from '../../lib/config/exams';
-import WeakTopicCards from '../Plan/WeakTopicCards';
+import type { CheckFeedback } from './Daily10Explanation';
+
+const Daily10Explanation = dynamic(() => import('./Daily10Explanation'), { ssr: false });
+const Daily10ResultView = dynamic(() => import('./Daily10ResultView'), { ssr: false });
 
 const LOCAL_KEY = (date: string) => `owl-daily10-${date}`;
 const PROGRESS_KEY = (date: string) => `owl-daily10-progress-${date}`;
 const OPTION_LETTERS = ['ক', 'খ', 'গ', 'ঘ', 'ঙ', 'চ'];
 
-interface CheckFeedback {
-  isCorrect: boolean;
-  correctIndex: number;
-  correctAnswer: string;
-  explanation: string;
+export interface Daily10InitialData {
+  date: string;
+  theme: string;
+  questions: any[];
 }
 
 function mmss(seconds: number): string {
@@ -39,10 +36,24 @@ function mmss(seconds: number): string {
   return toBnDigits(`${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`);
 }
 
-export default function Daily10Client() {
-  const { data: session } = useSession();
-  const [loading, setLoading] = useState(true);
-  const [data, setData] = useState<any>(null);
+async function notify(type: 'success' | 'error', msg: string) {
+  try {
+    const { toast } = await import('sonner');
+    toast[type](msg);
+  } catch {
+    /* ignore */
+  }
+}
+
+export default function Daily10Client({
+  initialData,
+}: {
+  initialData?: Daily10InitialData;
+}) {
+  const { data: session, status: sessionStatus } = useSession();
+  const hasInitial = Boolean(initialData?.questions && initialData.questions.length > 0);
+  const [loading, setLoading] = useState(!hasInitial);
+  const [data, setData] = useState<any>(hasInitial ? initialData : null);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [checkResults, setCheckResults] = useState<Record<string, CheckFeedback>>({});
   const [checkingId, setCheckingId] = useState<string | null>(null);
@@ -50,141 +61,175 @@ export default function Daily10Client() {
   const [elapsed, setElapsed] = useState(0);
   const [result, setResult] = useState<any>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [leaderboard, setLeaderboard] = useState<any[]>([]);
   const [displayName, setDisplayName] = useState('');
-  const [savingName, setSavingName] = useState(false);
   const [stalled, setStalled] = useState(false);
   const [resumedBanner, setResumedBanner] = useState(false);
   const [reminderSaved, setReminderSaved] = useState(false);
-  const [reminderTime, setReminderTime] = useState('20:00');
-  const [reminderChannel, setReminderChannel] = useState<'email' | 'inApp'>('email');
-  const [savingReminder, setSavingReminder] = useState(false);
   const [challengeToken, setChallengeToken] = useState('');
   const [incomingChallenge, setIncomingChallenge] = useState<any>(null);
   const [challengeComparison, setChallengeComparison] = useState<any>(null);
-  const [shareChallengeUrl, setShareChallengeUrl] = useState('');
-  const [creatingChallenge, setCreatingChallenge] = useState(false);
   const mergedRef = useRef(false);
+  const hydratedServerStateRef = useRef(false);
 
-  const load = useCallback(async () => {
-    setLoading(true);
+  const restoreLocalProgress = useCallback((challengeData: any) => {
+    if (!challengeData?.questions?.length || !challengeData?.date) return;
+    let restoredAnswers: Record<string, number> | null = null;
+    let restoredCurrent = 0;
+    let restoredElapsed = 0;
+    let restoredChecks: Record<string, CheckFeedback> = {};
+
     try {
-      let urlToken = '';
-      if (typeof window !== 'undefined') {
-        urlToken = new URLSearchParams(window.location.search).get('challenge') || '';
-      }
-      let targetDate = '';
-      let loadedChallenge: any = null;
-      if (urlToken) {
-        setChallengeToken(urlToken);
-        const chRes = await axios
-          .get(`/api/daily-10/challenge?token=${encodeURIComponent(urlToken)}`)
-          .catch(() => null);
-        if (chRes?.data?.success && chRes.data.challenge) {
-          loadedChallenge = chRes.data.challenge;
-          setIncomingChallenge(loadedChallenge);
-          targetDate = loadedChallenge.date || '';
-        }
-      }
-
-      const res = await axios.get(
-        targetDate ? `/api/daily-10?date=${encodeURIComponent(targetDate)}` : '/api/daily-10'
-      );
-      setData(res.data);
-      setReminderSaved(Boolean(res.data.reminderEnabled));
-      if (res.data.hasAttempt) {
-        setResult({
-          ...res.data.attempt,
-          review: res.data.review,
-          streak: res.data.streak,
-          alreadyAttempted: true,
-          saved: true,
-        });
-        setDisplayName(res.data.attempt?.displayName || '');
-        if (urlToken && loadedChallenge) {
-          axios
-            .patch('/api/daily-10/challenge', { token: urlToken })
-            .then((cRes) => {
-              if (cRes.data?.success && cRes.data.comparison) {
-                setChallengeComparison(cRes.data.comparison);
-              }
-            })
-            .catch(() => {});
-        }
-        try {
-          localStorage.removeItem(PROGRESS_KEY(res.data.date));
-        } catch {
-          /* ignore */
-        }
-      } else if (res.data?.questions?.length > 0) {
-        // Restore saved progress (DB draft for logged-in, localStorage for guest/both)
-        let restoredAnswers: Record<string, number> | null = null;
-        let restoredCurrent = 0;
-        let restoredElapsed = 0;
-        let restoredChecks: Record<string, CheckFeedback> = {};
-
-        try {
-          const raw = localStorage.getItem(PROGRESS_KEY(res.data.date));
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && !parsed.completed && parsed.answers && typeof parsed.answers === 'object') {
-              restoredAnswers = parsed.answers;
-              restoredCurrent = Number(parsed.current) || 0;
-              restoredElapsed = Number(parsed.timeSeconds) || 0;
-              if (parsed.checkResults && typeof parsed.checkResults === 'object') {
-                restoredChecks = parsed.checkResults;
-              }
-            }
+      const raw = localStorage.getItem(PROGRESS_KEY(challengeData.date));
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && !parsed.completed && parsed.answers && typeof parsed.answers === 'object') {
+          restoredAnswers = parsed.answers;
+          restoredCurrent = Number(parsed.current) || 0;
+          restoredElapsed = Number(parsed.timeSeconds) || 0;
+          if (parsed.checkResults && typeof parsed.checkResults === 'object') {
+            restoredChecks = parsed.checkResults;
           }
-        } catch {
-          /* ignore */
-        }
-
-        const dbDraft = res.data.draftProgress;
-        if (dbDraft && dbDraft.answers && typeof dbDraft.answers === 'object') {
-          const dbCount = Object.keys(dbDraft.answers).length;
-          const localCount = restoredAnswers ? Object.keys(restoredAnswers).length : 0;
-          if (dbCount >= localCount && dbCount > 0) {
-            restoredAnswers = dbDraft.answers;
-            restoredCurrent = Number(dbDraft.current) || 0;
-            restoredElapsed = Number(dbDraft.timeSeconds) || 0;
-          }
-        }
-
-        if (restoredAnswers && Object.keys(restoredAnswers).length > 0) {
-          setAnswers(restoredAnswers);
-          setCurrent(Math.min(res.data.questions.length - 1, Math.max(0, restoredCurrent)));
-          setElapsed(restoredElapsed);
-          if (Object.keys(restoredChecks).length > 0) {
-            setCheckResults(restoredChecks);
-          }
-          setResumedBanner(true);
-        }
-
-        const startKey = `owl_d10_start_${res.data.date}`;
-        let started = false;
-        try {
-          started = Boolean(sessionStorage.getItem(startKey));
-          sessionStorage.setItem(startKey, '1');
-        } catch {
-          /* ignore */
-        }
-        if (!started) {
-          trackGa4Event('daily10_start', { date: res.data.date, total: res.data.questions.length });
         }
       }
     } catch {
-      toast.error('আজকের সেট লোড করা যায়নি');
-    } finally {
-      setLoading(false);
+      /* ignore */
+    }
+
+    const dbDraft = challengeData.draftProgress;
+    if (dbDraft && dbDraft.answers && typeof dbDraft.answers === 'object') {
+      const dbCount = Object.keys(dbDraft.answers).length;
+      const localCount = restoredAnswers ? Object.keys(restoredAnswers).length : 0;
+      if (dbCount >= localCount && dbCount > 0) {
+        restoredAnswers = dbDraft.answers;
+        restoredCurrent = Number(dbDraft.current) || 0;
+        restoredElapsed = Number(dbDraft.timeSeconds) || 0;
+      }
+    }
+
+    if (restoredAnswers && Object.keys(restoredAnswers).length > 0) {
+      setAnswers(restoredAnswers);
+      setCurrent(Math.min(challengeData.questions.length - 1, Math.max(0, restoredCurrent)));
+      setElapsed(restoredElapsed);
+      if (Object.keys(restoredChecks).length > 0) {
+        setCheckResults(restoredChecks);
+      }
+      setResumedBanner(true);
+    }
+
+    const startKey = `owl_d10_start_${challengeData.date}`;
+    let started = false;
+    try {
+      started = Boolean(sessionStorage.getItem(startKey));
+      sessionStorage.setItem(startKey, '1');
+    } catch {
+      /* ignore */
+    }
+    if (!started) {
+      trackGa4Event('daily10_start', {
+        date: challengeData.date,
+        total: challengeData.questions.length,
+      });
     }
   }, []);
 
-  useEffect(() => {
-    load();
-  }, [load]);
+  const load = useCallback(
+    async (silent = false) => {
+      if (!silent) setLoading(true);
+      try {
+        let urlToken = '';
+        if (typeof window !== 'undefined') {
+          urlToken = new URLSearchParams(window.location.search).get('challenge') || '';
+        }
+        let targetDate = '';
+        let loadedChallenge: any = null;
+        if (urlToken) {
+          setChallengeToken(urlToken);
+          const chRes = await fetch(
+            `/api/daily-10/challenge?token=${encodeURIComponent(urlToken)}`
+          ).catch(() => null);
+          const chJson = chRes?.ok ? await chRes.json().catch(() => null) : null;
+          if (chJson?.success && chJson.challenge) {
+            loadedChallenge = chJson.challenge;
+            setIncomingChallenge(loadedChallenge);
+            targetDate = loadedChallenge.date || '';
+          }
+        }
 
-  // If loading stalls, offer a retry instead of an endless spinner.
+        const res = await fetch(
+          targetDate ? `/api/daily-10?date=${encodeURIComponent(targetDate)}` : '/api/daily-10'
+        );
+        if (!res.ok) throw new Error('Failed');
+        const payload = await res.json();
+        setData(payload);
+        setReminderSaved(Boolean(payload.reminderEnabled));
+        if (payload.hasAttempt) {
+          setResult({
+            ...payload.attempt,
+            review: payload.review,
+            streak: payload.streak,
+            alreadyAttempted: true,
+            saved: true,
+          });
+          setDisplayName(payload.attempt?.displayName || '');
+          if (urlToken && loadedChallenge) {
+            fetch('/api/daily-10/challenge', {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ token: urlToken }),
+            })
+              .then((r) => (r.ok ? r.json() : null))
+              .then((cJson) => {
+                if (cJson?.success && cJson.comparison) {
+                  setChallengeComparison(cJson.comparison);
+                }
+              })
+              .catch(() => {});
+          }
+          try {
+            localStorage.removeItem(PROGRESS_KEY(payload.date));
+          } catch {
+            /* ignore */
+          }
+        } else {
+          restoreLocalProgress(payload);
+        }
+      } catch {
+        if (!silent) {
+          void notify('error', 'আজকের সেট লোড করা যায়নি');
+        }
+      } finally {
+        if (!silent) setLoading(false);
+      }
+    },
+    [restoreLocalProgress]
+  );
+
+  // First-paint path: when SSR initialData exists, hydrate localStorage immediately
+  // without a blocking network waterfall. Only call /api/daily-10 when needed
+  // (midnight date rollover, incoming ?challenge= token, or authenticated user state).
+  useEffect(() => {
+    if (!hasInitial || !initialData) {
+      void load(false);
+      return;
+    }
+
+    restoreLocalProgress(initialData);
+
+    const urlToken =
+      typeof window !== 'undefined'
+        ? new URLSearchParams(window.location.search).get('challenge') || ''
+        : '';
+    const dateRolledOver = initialData.date !== todayDhaka();
+    const needsServerSync =
+      Boolean(urlToken) || dateRolledOver || sessionStatus === 'authenticated';
+
+    if (needsServerSync && !hydratedServerStateRef.current) {
+      hydratedServerStateRef.current = true;
+      void load(true);
+    }
+  }, [hasInitial, initialData, sessionStatus, load, restoreLocalProgress]);
+
+  // If loading stalls (only when SSR initialData was missing), offer a retry.
   useEffect(() => {
     if (!loading) {
       setStalled(false);
@@ -214,17 +259,21 @@ export default function Daily10Client() {
     mergedRef.current = true;
     try {
       const local = JSON.parse(raw);
-      axios
-        .post('/api/daily-10/attempt', {
+      fetch('/api/daily-10/attempt', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
           date: data.date,
           answers: local.answers || [],
           timeSeconds: local.timeSeconds || 0,
-        })
-        .then((res) => {
-          if (res.data?.success) {
-            setResult(res.data);
+        }),
+      })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((resJson) => {
+          if (resJson?.success) {
+            setResult(resJson);
             localStorage.removeItem(LOCAL_KEY(data.date));
-            toast.success('গেস্ট হিসেবে দেওয়া উত্তর তোমার অ্যাকাউন্টে সেভ হয়েছে');
+            void notify('success', 'গেস্ট হিসেবে দেওয়া উত্তর তোমার অ্যাকাউন্টে সেভ হয়েছে');
           }
         })
         .catch(() => {
@@ -234,19 +283,6 @@ export default function Daily10Client() {
       mergedRef.current = false;
     }
   }, [session, data, result]);
-
-  const loadLeaderboard = useCallback(async (date: string) => {
-    try {
-      const res = await axios.get(`/api/daily-10/leaderboard?date=${date}`);
-      setLeaderboard(res.data.entries || []);
-    } catch {
-      // leaderboard is non-critical
-    }
-  }, []);
-
-  useEffect(() => {
-    if (result && data?.date) loadLeaderboard(data.date);
-  }, [result, data, loadLeaderboard]);
 
   const questions: any[] = data?.questions || [];
   const total = questions.length;
@@ -279,15 +315,17 @@ export default function Daily10Client() {
         /* ignore */
       }
       if (session?.user) {
-        void axios
-          .post('/api/daily-10/attempt', {
+        void fetch('/api/daily-10/attempt', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
             action: 'save_progress',
             date: data.date,
             answers: nextAnswers,
             current: nextCurrent,
             timeSeconds: elapsed,
-          })
-          .catch(() => {});
+          }),
+        }).catch(() => {});
       }
     },
     [data?.date, elapsed, checkResults, total, session?.user]
@@ -312,17 +350,22 @@ export default function Daily10Client() {
 
     setCheckingId(sourceId);
     try {
-      const res = await axios.post('/api/daily-10/check', {
-        date: data.date,
-        sourceId,
-        selectedIndex: optionIdx,
+      const res = await fetch('/api/daily-10/check', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          date: data.date,
+          sourceId,
+          selectedIndex: optionIdx,
+        }),
       });
-      if (res.data?.success) {
+      const json = res.ok ? await res.json() : null;
+      if (json?.success) {
         const fb: CheckFeedback = {
-          isCorrect: Boolean(res.data.isCorrect),
-          correctIndex: Number(res.data.correctIndex),
-          correctAnswer: String(res.data.correctAnswer || ''),
-          explanation: String(res.data.explanation || ''),
+          isCorrect: Boolean(json.isCorrect),
+          correctIndex: Number(json.correctIndex),
+          correctAnswer: String(json.correctAnswer || ''),
+          explanation: String(json.explanation || ''),
         };
         const nextChecks = { ...checkResults, [sourceId]: fb };
         setCheckResults(nextChecks);
@@ -355,8 +398,14 @@ export default function Daily10Client() {
         })),
         timeSeconds: elapsed,
       };
-      const res = await axios.post('/api/daily-10/attempt', payload);
-      setResult(res.data);
+      const res = await fetch('/api/daily-10/attempt', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) throw new Error('Submit failed');
+      const resData = await res.json();
+      setResult(resData);
       try {
         localStorage.removeItem(PROGRESS_KEY(data.date));
       } catch {
@@ -371,22 +420,28 @@ export default function Daily10Client() {
         /* ignore */
       }
       if (!alreadyTrackedDone) {
+        const { getStoredDesiredExamId } = await import('../../lib/config/exams');
         const desiredExam = getStoredDesiredExamId();
         trackGa4Event('daily10_complete', {
           date: data.date,
-          score: res.data?.score ?? 0,
-          total: res.data?.total ?? total,
+          score: resData?.score ?? 0,
+          total: resData?.total ?? total,
           ...(desiredExam ? { exam: desiredExam } : {}),
           time_seconds: elapsed,
         });
-        if (res.data?.saved && !res.data?.alreadyAttempted && typeof res.data?.streak === 'number' && res.data.streak > 0) {
+        if (
+          resData?.saved &&
+          !resData?.alreadyAttempted &&
+          typeof resData?.streak === 'number' &&
+          resData.streak > 0
+        ) {
           trackGa4Event('streak_extend', {
-            streak: res.data.streak,
+            streak: resData.streak,
             source: 'daily10',
           });
         }
       }
-      if (!res.data.saved) {
+      if (!resData.saved) {
         try {
           localStorage.setItem(
             LOCAL_KEY(data.date),
@@ -398,19 +453,24 @@ export default function Daily10Client() {
       }
       if (challengeToken && incomingChallenge) {
         try {
-          const chPatch = await axios.patch('/api/daily-10/challenge', {
-            token: challengeToken,
-            score: res.data?.score ?? 0,
-            total: res.data?.total ?? total,
-            timeSeconds: elapsed,
-            name: displayName.trim() || session?.user?.name || 'আপনি',
+          const chPatch = await fetch('/api/daily-10/challenge', {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              token: challengeToken,
+              score: resData?.score ?? 0,
+              total: resData?.total ?? total,
+              timeSeconds: elapsed,
+              name: displayName.trim() || session?.user?.name || 'আপনি',
+            }),
           });
-          if (chPatch.data?.success && chPatch.data.comparison) {
-            setChallengeComparison(chPatch.data.comparison);
+          const chJson = chPatch.ok ? await chPatch.json() : null;
+          if (chJson?.success && chJson.comparison) {
+            setChallengeComparison(chJson.comparison);
             trackGa4Event('challenge_accept', {
               token: challengeToken,
               date: data.date,
-              score: res.data?.score ?? 0,
+              score: resData?.score ?? 0,
             });
           }
         } catch {
@@ -418,105 +478,14 @@ export default function Daily10Client() {
         }
       }
     } catch {
-      toast.error('সাবমিট করা যায়নি, আবার চেষ্টা করো');
+      void notify('error', 'সাবমিট করা যায়নি, আবার চেষ্টা করো');
     } finally {
       setSubmitting(false);
     }
   };
 
-  const createChallengeLink = async () => {
-    if (!data?.date || !result || creatingChallenge) return;
-    setCreatingChallenge(true);
-    try {
-      const res = await axios.post('/api/daily-10/challenge', {
-        date: data.date,
-        score: result.score,
-        total: result.total,
-        timeSeconds: result.timeSeconds || elapsed,
-        displayName: displayName.trim() || session?.user?.name || '',
-      });
-      if (res.data?.success && res.data.shareUrl) {
-        setShareChallengeUrl(res.data.shareUrl);
-        trackGa4Event('challenge_create', { date: data.date, score: result.score });
-        if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(res.data.shareUrl).catch(() => {});
-          toast.success('চ্যালেঞ্জ লিংক কপি হয়েছে! বন্ধুকে পাঠিয়ে দিন।');
-        } else {
-          toast.success('চ্যালেঞ্জ লিংক তৈরি হয়েছে!');
-        }
-      }
-    } catch {
-      toast.error('চ্যালেঞ্জ লিংক তৈরি করা যায়নি');
-    } finally {
-      setCreatingChallenge(false);
-    }
-  };
-
-  const saveName = async () => {
-    setSavingName(true);
-    try {
-      await axios.post('/api/daily-10/attempt', {
-        action: 'opt-in',
-        date: data.date,
-        displayName,
-      });
-      toast.success(displayName.trim() ? 'নাম লিডারবোর্ডে দেখানো হবে' : 'লিডারবোর্ড থেকে নাম সরানো হয়েছে');
-      loadLeaderboard(data.date);
-    } catch {
-      toast.error('নাম সেভ করা যায়নি');
-    } finally {
-      setSavingName(false);
-    }
-  };
-
-  const share = () => {
-    const label = data?.date ? dhakaDateLabelFromStr(data.date) : '';
-    const text = `আজকের ১০ · ${label}
-━━━━━━━━━━━━━━
-স্কোর: ${toBnDigits(result?.score ?? 0)}/${toBnDigits(result?.total ?? 10)}
-সময়: ${mmss(result?.timeSeconds ?? 0)}
-━━━━━━━━━━━━━━
-আপনিও আজকের ১০ দিন:
-https://growwithowl.com/daily-10
-#OwlPrep #BCS #ব্যাংক_জব`;
-    navigator.clipboard.writeText(text);
-    toast.success('কপি হয়েছে! ফেসবুকে পেস্ট করুন');
-  };
-
-  const saveReminderOptIn = async () => {
-    if (savingReminder) return;
-    setSavingReminder(true);
-    try {
-      const res = await axios.post('/api/onboarding', {
-        action: 'save_reminders',
-        enabled: true,
-        timeDhaka: reminderTime,
-        channels: {
-          email: reminderChannel === 'email',
-          inApp: reminderChannel === 'inApp',
-          telegram: false,
-        },
-      });
-      if (res.data?.success) {
-        setReminderSaved(true);
-        trackGa4Event('reminder_optin', {
-          source: 'daily10_complete',
-          time_dhaka: reminderTime,
-        });
-        toast.success('দৈনিক রিমাইন্ডার চালু হয়েছে!');
-      }
-    } catch {
-      toast.error('রিমাইন্ডার সেভ করা যায়নি');
-    } finally {
-      setSavingReminder(false);
-    }
-  };
-
-  // ---------------------------------------------------------------- loading
+  // ---------------------------------------------------------------- loading fallback (only if SSR failed)
   if (loading) {
-    // The header shell mirrors the loaded header's exact geometry (including
-    // stopwatch + progress bar) so the H1 paints immediately during SSR with
-    // zero layout shift when the question payload arrives.
     return (
       <div className="min-h-screen bg-[#FAF8F3] pb-20">
         <section className="bg-[#FFF9EE] border-b border-[#C5A880]/50 text-[#1A2E2A] pt-8 pb-14 px-4">
@@ -525,21 +494,19 @@ https://growwithowl.com/daily-10
               <div>
                 <p className="text-[11px] font-bold text-[#0B5A54] m-0">{dhakaDateLabelFromStr(todayDhaka())}</p>
                 <h1 className="text-2xl sm:text-3xl font-black text-[#1A2E2A] m-0">আজকের ১০</h1>
-                <h2 className="sr-only">প্রতিদিনের ১০টি যাচাই করা প্রশ্ন</h2>
                 <p className="text-[#1A2E2A]/75 text-xs m-0">
                   সবার জন্য একই ১০টা প্রশ্ন · প্রস্তুতি লোড হচ্ছে…
                 </p>
               </div>
               <div className="text-right" aria-hidden="true">
                 <span className="text-2xl font-black text-[#0B5A54] flex items-center gap-1.5">
-                  <ClockCircleOutlined className="text-base" /> ০০:০০
+                  <Clock className="w-4 h-4" /> ০০:০০
                 </span>
                 <span className="text-[10px] text-[#1A2E2A]/70 block">
                   স্টপওয়াচ — সময়সীমা নেই, শেষ হলেও টেস্ট থামে না
                 </span>
               </div>
             </div>
-
             <div className="flex items-center gap-2" aria-hidden="true">
               <div className="flex-1 h-2 bg-[#C5A880]/30 rounded-full overflow-hidden" />
               <span className="text-[10px] font-black text-[#0B5A54]">০/১০</span>
@@ -549,19 +516,21 @@ https://growwithowl.com/daily-10
 
         <div className="max-w-2xl mx-auto px-4 -mt-8">
           <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm flex flex-col items-center justify-center gap-3">
-            <Spin size="large" tip="আজকের ১০ তৈরি হচ্ছে..." />
+            <div className="w-8 h-8 rounded-full border-3 border-[#0B5A54] border-t-transparent animate-spin" />
+            <p className="text-xs font-bold text-gray-600 m-0">আজকের ১০ তৈরি হচ্ছে...</p>
             {stalled ? (
               <>
                 <p className="text-xs text-gray-500 m-0">লোড হতে সময় লাগছে…</p>
-                <Button
+                <button
+                  type="button"
                   onClick={() => {
                     setStalled(false);
-                    load();
+                    void load(false);
                   }}
-                  className="rounded-xl font-bold"
+                  className="px-4 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold text-gray-800 cursor-pointer"
                 >
                   আবার চেষ্টা করো
-                </Button>
+                </button>
               </>
             ) : null}
           </div>
@@ -575,350 +544,31 @@ https://growwithowl.com/daily-10
       <div className="max-w-2xl mx-auto px-4 py-16 text-center">
         <p className="text-sm font-black text-gray-800 m-0">আজকের সেট এখন পাওয়া যাচ্ছে না</p>
         <p className="text-xs text-gray-500 mt-1 mb-4">একটু পরে আবার চেষ্টা করো।</p>
-        <Button onClick={load} className="rounded-xl font-bold">
+        <button
+          type="button"
+          onClick={() => void load(false)}
+          className="px-4 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold text-gray-800 cursor-pointer"
+        >
           আবার চেষ্টা
-        </Button>
+        </button>
       </div>
     );
   }
 
-  const dateLabel = dhakaDateLabelFromStr(data.date);
-  const isToday = data.date === todayDhaka();
-
-  // ---------------------------------------------------------------- result
   if (result) {
-    const review: any[] = result.review || [];
     return (
-      <div className="min-h-screen bg-[#FAF8F3] pb-20">
-        <section className="bg-[#FFF9EE] border-b border-[#C5A880]/50 text-[#1A2E2A] pt-8 pb-16 px-4">
-          <div className="max-w-2xl mx-auto space-y-2">
-            <p className="text-[11px] font-bold text-[#0B5A54] m-0">{dateLabel}</p>
-            <h1 className="text-2xl sm:text-3xl font-black text-[#1A2E2A] m-0">আজকের ১০ — ফলাফল</h1>
-            <p className="text-[#1A2E2A]/75 text-xs m-0">{data.theme}</p>
-          </div>
-        </section>
-
-        <div className="max-w-2xl mx-auto px-4 -mt-10 space-y-4">
-          {/* score card */}
-          <div className="bg-white rounded-3xl border border-emerald-200 shadow-xl p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-700 flex items-center gap-1">
-                  <TrophyOutlined /> আজকের স্কোর
-                </span>
-                <p className="text-4xl font-black text-gray-900 m-0 mt-1">
-                  {toBnDigits(result.score)}
-                  <span className="text-lg text-gray-400">/{toBnDigits(result.total)}</span>
-                </p>
-                <p className="text-[11px] text-gray-500 m-0 mt-1 flex items-center gap-2">
-                  <span className="flex items-center gap-1">
-                    <ClockCircleOutlined /> {mmss(result.timeSeconds || 0)}
-                  </span>
-                  {result.streak !== null && result.streak !== undefined ? (
-                    <span className="flex items-center gap-1 text-amber-700 font-bold">
-                      <FireOutlined /> স্ট্রিক: {toBnDigits(result.streak)} দিন
-                    </span>
-                  ) : null}
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <Button
-                  icon={<ShareAltOutlined />}
-                  onClick={share}
-                  className="rounded-xl font-bold border-none bg-amber-400 hover:bg-amber-300 text-slate-900"
-                >
-                  স্কোর শেয়ার
-                </Button>
-                <Button
-                  loading={creatingChallenge}
-                  onClick={createChallengeLink}
-                  className="rounded-xl font-bold bg-[#0B5A54] text-white border-none hover:!bg-[#0F766E]"
-                >
-                  বন্ধুকে চ্যালেঞ্জ পাঠান
-                </Button>
-              </div>
-            </div>
-
-            {shareChallengeUrl && (
-              <div className="mt-3 rounded-xl border border-teal-200 bg-teal-50/70 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-bold text-[#0B5A54] break-all">{shareChallengeUrl}</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    navigator.clipboard?.writeText(shareChallengeUrl);
-                    toast.success('লিংক কপি হয়েছে!');
-                  }}
-                  className="rounded-lg bg-[#0B5A54] px-3 py-1 text-[11px] font-black text-white border-none cursor-pointer"
-                >
-                  কপি করুন
-                </button>
-              </div>
-            )}
-
-            {challengeComparison && (
-              <div className="mt-4 rounded-2xl border border-amber-200 bg-[#FFF9EE] p-4 space-y-2">
-                <p className="text-xs font-black text-[#1A2E2A] m-0">
-                  বন্ধুর সাথে স্কোর তুলনা ({toBnDigits(challengeComparison.creator.total)} প্রশ্নের একই সেট)
-                </p>
-                <div className="grid grid-cols-2 gap-3 text-xs">
-                  <div className="rounded-xl bg-white border border-[#C5A880]/50 p-3">
-                    <span className="text-[11px] font-bold text-slate-500 block">
-                      {challengeComparison.creator.name}
-                    </span>
-                    <span className="text-lg font-black text-[#1A2E2A]">
-                      {toBnDigits(challengeComparison.creator.score)}/{toBnDigits(challengeComparison.creator.total)}
-                    </span>
-                    <span className="text-[11px] text-slate-500 block">
-                      সময়: {mmss(challengeComparison.creator.timeSeconds || 0)}
-                      {challengeComparison.creator.streak > 0
-                        ? ` · স্ট্রিক ${toBnDigits(challengeComparison.creator.streak)} দিন`
-                        : ''}
-                    </span>
-                  </div>
-                  <div className="rounded-xl bg-white border border-[#0B5A54]/40 p-3">
-                    <span className="text-[11px] font-bold text-[#0B5A54] block">
-                      {challengeComparison.challenger.name}
-                    </span>
-                    <span className="text-lg font-black text-[#0B5A54]">
-                      {toBnDigits(challengeComparison.challenger.score)}/{toBnDigits(challengeComparison.challenger.total)}
-                    </span>
-                    <span className="text-[11px] text-slate-500 block">
-                      সময়: {mmss(challengeComparison.challenger.timeSeconds || 0)}
-                      {challengeComparison.challenger.streak > 0
-                        ? ` · স্ট্রিক ${toBnDigits(challengeComparison.challenger.streak)} দিন`
-                        : ''}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {result.alreadyAttempted ? (
-              <p className="text-[11px] text-[#1A2E2A] bg-[#FFF9EE] border border-[#C5A880]/60 rounded-xl px-3 py-2 mt-3 mb-0">
-                আজকের উত্তর আপনি একবারই দিতে পেরেছেন — এটি সেই ফলাফলের রিভিউ।
-              </p>
-            ) : null}
-
-            {!result.saved ? (
-              <p className="text-[11px] text-amber-900 bg-amber-50 border border-amber-100 rounded-xl px-3 py-2 mt-3 mb-0">
-                গেস্ট হিসেবে দিচ্ছেন — লগইন করলে আপনার স্কোর আর স্ট্রিক সেভ থাকবে।{' '}
-                <Link href="/login" className="font-black text-emerald-800 underline">
-                  রেজিস্ট্রেশন করুন
-                </Link>
-              </p>
-            ) : null}
-          </div>
-
-          {/* Weak-topic next step after test */}
-          {(() => {
-            const wrongItems = review.filter((r) => !r.isCorrect);
-            if (wrongItems.length === 0) return null;
-            const topicCounts = new Map<string, number>();
-            for (const w of wrongItems) {
-              const t = String(w.topic || w.subject || 'সাধারণ প্রস্তুতি');
-              topicCounts.set(t, (topicCounts.get(t) || 0) + 1);
-            }
-            const weakest = Array.from(topicCounts.entries()).sort((a, b) => b[1] - a[1])[0];
-            if (!weakest) return null;
-            return (
-              <div className="bg-amber-50/70 rounded-2xl border border-amber-200 p-4 flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <p className="text-xs font-black text-amber-950 m-0">
-                    পরবর্তী করণীয়: {weakest[0]}
-                  </p>
-                  <p className="text-[11px] text-amber-900 m-0 mt-0.5">
-                    এই সেটে ভুল হওয়া {toBnDigits(wrongItems.length)}টি প্রশ্ন আপনার ভুলের খাতায় যুক্ত হয়েছে।
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <Link
-                    href="/prepare"
-                    className="rounded-xl bg-[#0B5A54] px-3 py-1.5 text-xs font-bold text-white no-underline hover:bg-[#0F766E]"
-                  >
-                    সংক্ষিপ্ত নোট পড়ুন →
-                  </Link>
-                  <Link
-                    href="/mock-test"
-                    className="rounded-xl border border-[#0B5A54] bg-white px-3 py-1.5 text-xs font-bold text-[#0B5A54] no-underline"
-                  >
-                    মক টেস্ট দিন
-                  </Link>
-                  <Link
-                    href="/mistakes"
-                    className="rounded-xl border border-amber-300 bg-white px-3 py-1.5 text-xs font-bold text-amber-900 no-underline"
-                  >
-                    ভুলের খাতা
-                  </Link>
-                </div>
-              </div>
-            );
-          })()}
-
-          <WeakTopicCards
-            sessionItems={review.map((r: any) => ({
-              topicCanonical: r.topicCanonical || r.topicLabelBn || '',
-              subjectCanonical: r.subjectCanonical || '',
-              isCorrect: Boolean(r.isCorrect),
-            }))}
-            exam={getStoredDesiredExamId() || 'bcs'}
-            titleBn="আজকের ১০ থেকে আপনার দুর্বল টপিকের পরিকল্পনা"
-          />
-
-          {/* Inline reminder opt-in if not set */}
-          {result.saved && !reminderSaved ? (
-            <div className="bg-white rounded-2xl border border-[#C5A880]/60 p-4 space-y-2.5">
-              <p className="text-xs font-black text-gray-900 m-0">
-                প্রতিদিন একই সময়ে Daily-10 রিমাইন্ডার চান?
-              </p>
-              <div className="flex flex-wrap items-center gap-2">
-                <select
-                  value={reminderTime}
-                  onChange={(e) => setReminderTime(e.target.value)}
-                  aria-label="রিমাইন্ডার সময়"
-                  className="min-h-[36px] rounded-lg border border-gray-200 px-2.5 text-xs font-bold text-gray-800 bg-gray-50"
-                >
-                  <option value="08:00">সকাল ৮:০০</option>
-                  <option value="18:00">সন্ধ্যা ৬:০০</option>
-                  <option value="20:00">রাত ৮:০০</option>
-                  <option value="22:00">রাত ১০:০০</option>
-                </select>
-                <select
-                  value={reminderChannel}
-                  onChange={(e) => setReminderChannel(e.target.value as 'email' | 'inApp')}
-                  aria-label="রিমাইন্ডার মাধ্যম"
-                  className="min-h-[36px] rounded-lg border border-gray-200 px-2.5 text-xs font-bold text-gray-800 bg-gray-50"
-                >
-                  <option value="email">ইমেইল</option>
-                  <option value="inApp">ইন-অ্যাপ</option>
-                </select>
-                <Button
-                  size="small"
-                  type="primary"
-                  loading={savingReminder}
-                  onClick={saveReminderOptIn}
-                  className="bg-[#0B5A54] hover:!bg-[#0F766E] rounded-lg font-bold border-none"
-                >
-                  রিমাইন্ডার চালু করুন
-                </Button>
-              </div>
-            </div>
-          ) : null}
-
-          {/* leaderboard opt-in */}
-          {result.saved ? (
-            <div className="bg-white rounded-2xl border border-gray-200 p-4 space-y-2">
-              <p className="text-xs font-black text-gray-900 m-0 flex items-center gap-1.5">
-                <TrophyOutlined className="text-amber-500" /> লিডারবোর্ডে নাম দেখাতে চাও?
-              </p>
-              <p className="text-[10px] text-gray-500 m-0">
-                নাম না দিলে তোমার ইমেইল মাস্ক করা থাকবে (j***@gmail.com)। ফাঁকা রাখলে নাম সরবে।
-              </p>
-              <div className="flex gap-2">
-                <Input
-                  size="small"
-                  value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
-                  maxLength={40}
-                  placeholder="তোমার নাম (ঐচ্ছিক)"
-                  className="rounded-lg"
-                />
-                <Button size="small" loading={savingName} onClick={saveName} className="rounded-lg font-bold">
-                  সেভ
-                </Button>
-              </div>
-            </div>
-          ) : null}
-
-          {/* review */}
-          <section className="space-y-3">
-            <h2 className="text-sm font-black text-gray-900 m-0">উত্তর মিলিয়ে দেখো</h2>
-            {review.map((r) => (
-              <article key={r.sourceId} className="bg-white rounded-2xl border border-gray-200 p-4 space-y-2">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="w-6 h-6 rounded-lg bg-[#0B5A54] text-[#FFF9EE] flex items-center justify-center font-bold text-[11px]">
-                    {toBnDigits(r.index + 1)}
-                  </span>
-                  {r.isCorrect ? (
-                    <span className="text-[10px] font-black text-emerald-700 bg-emerald-50 rounded-full px-2 py-0.5 flex items-center gap-1">
-                      <CheckCircleFilled /> ঠিক
-                    </span>
-                  ) : (
-                    <span className="text-[10px] font-black text-rose-700 bg-rose-50 rounded-full px-2 py-0.5 flex items-center gap-1">
-                      <CloseCircleFilled /> ভুল
-                    </span>
-                  )}
-                  {r.topicLabelBn ? (
-                    <span className="text-[10px] text-slate-500 font-bold">{r.topicLabelBn}</span>
-                  ) : null}
-                </div>
-                <p className="text-xs sm:text-sm font-bold text-gray-900 m-0 leading-relaxed">{r.question}</p>
-                <ul className="list-none p-0 m-0 space-y-1">
-                  {(r.options || []).map((opt: string, i: number) => {
-                    const isCorrect = i === r.correctIndex;
-                    const isMine = i === r.selectedIndex;
-                    const style = isCorrect
-                      ? 'border-emerald-400 bg-emerald-50 text-emerald-950 font-bold'
-                      : isMine
-                        ? 'border-rose-300 bg-rose-50 text-rose-950'
-                        : 'border-gray-100 bg-gray-50 text-gray-500';
-                    return (
-                      <li key={i} className={`text-[11px] border rounded-lg px-2.5 py-1.5 flex items-center justify-between gap-2 ${style}`}>
-                        <span>
-                          <b>{OPTION_LETTERS[i] || toBnDigits(i + 1)}.</b> {opt}
-                        </span>
-                        {isCorrect ? <CheckCircleFilled className="text-emerald-600" /> : null}
-                        {isMine && !isCorrect ? <CloseCircleFilled className="text-rose-600" /> : null}
-                      </li>
-                    );
-                  })}
-                </ul>
-                {r.examTags?.length ? (
-                  <p className="text-[9px] text-gray-400 m-0">এসেছিল: {r.examTags.join(' · ')}</p>
-                ) : null}
-              </article>
-            ))}
-          </section>
-
-          {/* leaderboard */}
-          <section className="bg-white rounded-2xl border border-gray-200 p-4">
-            <h2 className="text-sm font-black text-gray-900 m-0 mb-2 flex items-center gap-1.5">
-              <TrophyOutlined className="text-amber-500" /> আজকের লিডারবোর্ড (টপ ২০)
-            </h2>
-            {leaderboard.length === 0 ? (
-              <p className="text-[11px] text-gray-500 m-0">এখনো কেউ আজকের ১০ শেষ করেনি — প্রথম হও!</p>
-            ) : (
-              <ol className="list-none p-0 m-0 space-y-1">
-                {leaderboard.map((e) => (
-                  <li key={e.rank} className="flex items-center justify-between text-[11px] bg-gray-50 rounded-lg px-2.5 py-1.5">
-                    <span className="flex items-center gap-2 min-w-0">
-                      <span className={`w-5 h-5 rounded-full flex items-center justify-center font-black text-[10px] ${e.rank === 1 ? 'bg-amber-400 text-slate-900' : 'bg-white border border-gray-200 text-gray-600'}`}>
-                        {toBnDigits(e.rank)}
-                      </span>
-                      <span className="font-bold text-gray-800 truncate">{e.name}</span>
-                    </span>
-                    <span className="font-black text-emerald-800 shrink-0">
-                      {toBnDigits(e.score)}/{toBnDigits(e.total)} · {mmss(e.timeSeconds)}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </section>
-
-          <div className="flex items-center justify-between gap-3 pb-4">
-            <Link href="/today" className="text-xs font-bold text-emerald-800 hover:underline">
-              আজকের দিন দেখো
-            </Link>
-            <Link href="/daily-10" className="text-xs font-bold text-gray-500 hover:underline">
-              পেজ রিফ্রেশ
-            </Link>
-          </div>
-        </div>
-      </div>
+      <Daily10ResultView
+        data={data}
+        result={result}
+        elapsed={elapsed}
+        sessionUserName={session?.user?.name}
+        initialDisplayName={displayName}
+        initialReminderSaved={reminderSaved}
+        challengeComparison={challengeComparison}
+      />
     );
   }
 
-  // ---------------------------------------------------------------- quiz
   if (!question) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-16 text-center">
@@ -927,6 +577,9 @@ https://growwithowl.com/daily-10
       </div>
     );
   }
+
+  const dateLabel = dhakaDateLabelFromStr(data.date);
+  const isToday = data.date === todayDhaka();
 
   return (
     <div className="min-h-screen bg-[#FAF8F3] pb-20">
@@ -939,8 +592,8 @@ https://growwithowl.com/daily-10
               <p className="text-[#1A2E2A]/75 text-xs m-0">{data.theme} · সবাই একই ১০টি প্রশ্ন পান</p>
             </div>
             <div className="text-right">
-              <span className="text-2xl font-black text-[#0B5A54] flex items-center gap-1.5">
-                <ClockCircleOutlined className="text-base" /> {mmss(elapsed)}
+              <span className="text-2xl font-black text-[#0B5A54] flex items-center justify-end gap-1.5">
+                <Clock className="w-4 h-4" aria-hidden="true" /> {mmss(elapsed)}
               </span>
               <span className="text-[10px] text-[#1A2E2A]/70 block">স্টপওয়াচ — সময়সীমা নেই, শেষ হলেও টেস্ট থামে না</span>
             </div>
@@ -962,7 +615,7 @@ https://growwithowl.com/daily-10
 
           {incomingChallenge && (
             <p className="text-xs font-bold text-[#1A2E2A] bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 m-0">
-              🏆 {incomingChallenge.creatorName} আপনাকে এই সেটে চ্যালেঞ্জ করেছেন (তাঁর স্কোর:{' '}
+              {incomingChallenge.creatorName} আপনাকে এই সেটে চ্যালেঞ্জ করেছেন (তাঁর স্কোর:{' '}
               {toBnDigits(incomingChallenge.creatorScore)}/{toBnDigits(incomingChallenge.creatorTotal)})!
             </p>
           )}
@@ -988,7 +641,7 @@ https://growwithowl.com/daily-10
             ) : null}
             {question.repeatCount > 1 ? (
               <span className="text-[10px] font-black text-amber-800 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5 flex items-center gap-1">
-                <FireOutlined /> রিপিট: {toBnDigits(question.repeatCount)} বার
+                <Flame className="w-3 h-3" aria-hidden="true" /> রিপিট: {toBnDigits(question.repeatCount)} বার
               </span>
             ) : null}
           </div>
@@ -1025,67 +678,51 @@ https://growwithowl.com/daily-10
                     {OPTION_LETTERS[i] || toBnDigits(i + 1)}
                   </span>
                   <span className="flex-1">{opt}</span>
-                  {isCorrectOpt && <CheckCircleFilled className="text-emerald-600 shrink-0" />}
-                  {isWrongMine && <CloseCircleFilled className="text-rose-600 shrink-0" />}
+                  {isCorrectOpt && <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" />}
+                  {isWrongMine && <XCircle className="w-4 h-4 text-rose-600 shrink-0" aria-hidden="true" />}
                 </button>
               );
             })}
           </div>
 
-          {/* Instant explanation feedback */}
+          {/* Instant explanation feedback (lazy loaded on first check) */}
           {checkingId === question.sourceId && (
             <p className="text-xs text-slate-500 m-0 pt-1">উত্তর ও ব্যাখ্যা লোড হচ্ছে…</p>
           )}
           {checkResults[question.sourceId] && (
-            <div
-              className={`rounded-xl border p-3 text-xs space-y-1 ${
-                checkResults[question.sourceId].isCorrect
-                  ? 'bg-emerald-50/70 border-emerald-200 text-emerald-950'
-                  : 'bg-rose-50/70 border-rose-200 text-rose-950'
-              }`}
-            >
-              <p className="font-black m-0">
-                {checkResults[question.sourceId].isCorrect ? 'সঠিক উত্তর!' : 'ভুল উত্তর'} — সঠিক:{' '}
-                {checkResults[question.sourceId].correctAnswer}
-              </p>
-              {checkResults[question.sourceId].explanation ? (
-                <p className="m-0 text-slate-700 leading-relaxed">
-                  <span className="font-bold">ব্যাখ্যা: </span>
-                  {checkResults[question.sourceId].explanation}
-                </p>
-              ) : null}
-            </div>
+            <Daily10Explanation feedback={checkResults[question.sourceId]} />
           )}
         </article>
 
         <div className="flex items-center justify-between gap-3">
-          <Button
+          <button
+            type="button"
             disabled={current === 0}
-            icon={<ArrowLeftOutlined />}
             onClick={() => goToQuestion(current - 1)}
-            className="rounded-xl font-bold"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-gray-200 bg-white text-xs font-bold text-gray-800 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed hover:border-gray-300"
           >
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             আগের
-          </Button>
+          </button>
 
           {current === total - 1 ? (
-            <Button
-              type="primary"
-              loading={submitting}
+            <button
+              type="button"
+              disabled={submitting}
               onClick={submit}
-              icon={<TrophyOutlined />}
-              className="bg-emerald-700 hover:!bg-emerald-600 rounded-xl font-black border-none"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-black border-none cursor-pointer disabled:opacity-60"
             >
-              ফলাফল দেখুন
-            </Button>
+              <Trophy className="w-3.5 h-3.5" aria-hidden="true" />
+              {submitting ? 'জমা হচ্ছে…' : 'ফলাফল দেখুন'}
+            </button>
           ) : (
-            <Button
-              type="primary"
+            <button
+              type="button"
               onClick={() => goToQuestion(current + 1)}
-              className="bg-emerald-700 hover:!bg-emerald-600 rounded-xl font-black border-none"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-black border-none cursor-pointer"
             >
-              পরের প্রশ্ন <ArrowRightOutlined />
-            </Button>
+              পরের প্রশ্ন <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
           )}
         </div>
 
@@ -1096,9 +733,10 @@ https://growwithowl.com/daily-10
             return (
               <button
                 key={q.sourceId}
+                type="button"
                 onClick={() => goToQuestion(i)}
                 aria-label={`প্রশ্ন ${i + 1}`}
-                className={`w-7 h-7 rounded-lg text-[10px] font-black border transition-all ${
+                className={`w-7 h-7 rounded-lg text-[10px] font-black border transition-all cursor-pointer ${
                   i === current
                     ? 'bg-[#0B5A54] text-[#FFF9EE] border-[#0B5A54]'
                     : answered

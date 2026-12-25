@@ -1,15 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { unstable_cache } from 'next/cache';
-import { connectDb } from '../../lib/db';
-import QuestionBankItem from '../../lib/models/QuestionBank';
-import { publishableFilter } from '../../lib/prepare/queries';
-import { buildPaperSlug, formatPaperTitleBn } from '../../lib/prepare/paper-slug';
-import { toBnDigits } from '../../lib/bn-digits';
+import { formatPaperTitleBn } from '../../lib/prepare/paper-slug';
+import { queryPapersCatalog } from '../../lib/prepare/papers';
 import JsonLd from '../../components/seo/JsonLd';
 import { buildBreadcrumbSchema, buildItemListSchema } from '../../lib/seo/schema';
 import { buildCanonicalAlternates, buildOgMetadata } from '../../lib/seo/metadata';
-import PapersCatalogClient, { PaperCatalogItem } from '../../components/papers/PapersCatalogClient';
+import PapersCatalogClient from '../../components/papers/PapersCatalogClient';
 import Footer from '../../components/Footer';
 
 export const revalidate = 3600;
@@ -28,65 +24,16 @@ export const metadata: Metadata = {
   }),
 };
 
-const getPapersList = unstable_cache(
-  async () => {
-    await connectDb();
-    const rows = await QuestionBankItem.aggregate([
-      {
-        $match: publishableFilter({
-          isPractice: { $ne: true },
-          exam: { $exists: true, $ne: '' },
-        }),
-      },
-      {
-        $sort: { year: -1, _id: 1 },
-      },
-      {
-        $group: {
-          _id: { exam: '$exam', year: '$year', category: '$category' },
-          count: { $sum: 1 },
-          preview: { $first: '$question' },
-        },
-      },
-      { $match: { count: { $gte: 1 } } },
-      { $sort: { '_id.year': -1, count: -1 } },
-    ]);
-
-    const dedup = new Map<string, PaperCatalogItem>();
-    for (const r of rows as any[]) {
-      const exam = String(r._id?.exam || '').trim();
-      const year = typeof r._id?.year === 'number' ? r._id.year : null;
-      const category = r._id?.category || null;
-      if (!exam) continue;
-      const slug = buildPaperSlug(exam, year);
-      const existing = dedup.get(slug);
-      if (existing) {
-        existing.count += r.count;
-        if (!existing.preview && r.preview) existing.preview = String(r.preview);
-      } else {
-        dedup.set(slug, {
-          slug,
-          exam,
-          year,
-          category,
-          count: r.count,
-          preview: r.preview ? String(r.preview) : undefined,
-        });
-      }
-    }
-    return Array.from(dedup.values()).sort((a, b) => {
-      const ya = a.year ?? 0;
-      const yb = b.year ?? 0;
-      if (yb !== ya) return yb - ya;
-      return b.count - a.count;
-    });
-  },
-  ['papers-index-v2'],
-  { revalidate: 3600 }
-);
-
 export default async function PapersIndexPage() {
-  const papers = await getPapersList().catch(() => []);
+  const initialData = await queryPapersCatalog({ page: 1, limit: 24 }).catch(() => ({
+    papers: [],
+    total: 0,
+    page: 1,
+    limit: 24,
+    totalPages: 1,
+    years: [],
+  }));
+
   const breadcrumb = buildBreadcrumbSchema([
     { name: 'হোম', url: '/' },
     { name: 'প্রস্তুতি', url: '/prepare' },
@@ -95,7 +42,7 @@ export default async function PapersIndexPage() {
   const itemList = buildItemListSchema({
     name: 'বিগত বছরের প্রশ্নপত্র তালিকা',
     url: '/papers',
-    items: papers.slice(0, 50).map((p) => ({
+    items: initialData.papers.map((p) => ({
       name: formatPaperTitleBn(p.exam, p.year),
       url: `/papers/${encodeURIComponent(p.slug)}`,
     })),
@@ -122,7 +69,7 @@ export default async function PapersIndexPage() {
           </p>
         </header>
 
-        <PapersCatalogClient papers={papers} />
+        <PapersCatalogClient initialData={initialData} />
 
         <div className="pt-4 border-t border-[#C5A880]/40 flex flex-wrap gap-3 text-xs font-bold">
           <Link href="/question-bank" className="text-[#0B5A54] hover:underline">বিষয়ভিত্তিক প্রশ্নব্যাংক →</Link>

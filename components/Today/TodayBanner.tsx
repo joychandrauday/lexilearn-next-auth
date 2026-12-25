@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { CloseOutlined, CalendarOutlined, ArrowRightOutlined } from '@ant-design/icons';
+import { ArrowRight, Calendar, X } from 'lucide-react';
 import { todayDhaka } from '../../lib/date-dhaka';
 import { toBnDigits } from '../../lib/bn-digits';
 
@@ -101,7 +101,7 @@ export default function TodayBanner() {
       <div className="bg-white rounded-3xl border border-emerald-200 shadow-2xl px-4 pt-3 pb-4 space-y-2">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-emerald-800 font-black text-sm">
-            <CalendarOutlined />
+            <Calendar className="w-4 h-4" aria-hidden="true" />
             আজকের দিন
           </div>
           <div className="flex items-center gap-1">
@@ -119,7 +119,7 @@ export default function TodayBanner() {
               title="বন্ধ করুন"
               className="w-8 h-8 rounded-full hover:bg-gray-100 text-slate-600 flex items-center justify-center"
             >
-              <CloseOutlined className="text-xs" />
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -147,7 +147,7 @@ export default function TodayBanner() {
             onClick={dismiss}
             className="text-[11px] font-black text-white bg-emerald-700 hover:bg-emerald-600 rounded-full px-3 py-2 flex items-center gap-1 min-h-[36px]"
           >
-            সব দেখুন <ArrowRightOutlined className="text-[9px]" />
+            সব দেখুন <ArrowRight className="w-3 h-3" aria-hidden="true" />
           </Link>
         </div>
       </div>
