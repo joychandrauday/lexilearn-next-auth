@@ -38,21 +38,37 @@ function formatCountdown(targetIso: string, nowMs: number): string {
   return toBnDigits(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`);
 }
 
-export default function EditorialQuizClient() {
+export default function EditorialQuizClient({
+  initialData,
+}: {
+  initialData?: {
+    serverNow: string;
+    quiz: QuizData | null;
+    dates: Array<{ date: string; title: string }>;
+  };
+}) {
   const searchParams = useSearchParams();
   const dateParam = searchParams.get('date') || '';
 
-  const [loading, setLoading] = useState(true);
-  const [quiz, setQuiz] = useState<QuizData | null>(null);
-  const [dates, setDates] = useState<Array<{ date: string; title: string }>>([]);
+  const [loading, setLoading] = useState(!initialData);
+  const [quiz, setQuiz] = useState<QuizData | null>(initialData?.quiz || null);
+  const [dates, setDates] = useState<Array<{ date: string; title: string }>>(
+    initialData?.dates || []
+  );
   const [answers, setAnswers] = useState<number[]>([-1, -1, -1, -1, -1]);
   const [submittedAttempt, setSubmittedAttempt] = useState<any>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [serverOffsetMs, setServerOffsetMs] = useState(0);
-  const [nowMs, setNowMs] = useState(() => Date.now());
+  const [serverOffsetMs, setServerOffsetMs] = useState(() =>
+    initialData?.serverNow ? Date.parse(initialData.serverNow) - Date.now() : 0
+  );
+  const [nowMs, setNowMs] = useState(() =>
+    initialData?.serverNow ? Date.parse(initialData.serverNow) : Date.now()
+  );
 
   const loadQuiz = useCallback(async (targetDate?: string) => {
-    setLoading(true);
+    if (!initialData || targetDate || dateParam) {
+      setLoading(true);
+    }
     try {
       const d = targetDate ?? dateParam;
       const url = d ? `/api/editorial-quiz?date=${encodeURIComponent(d)}` : '/api/editorial-quiz';

@@ -98,17 +98,25 @@ function formatTimer(totalSec: number): string {
   return toBnDigits(`${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`);
 }
 
-export default function LiveMockClient() {
+export default function LiveMockClient({
+  initialData,
+}: {
+  initialData?: { serverNow: string; featured: LiveMockMeta | null };
+}) {
   const { data: session, status: sessionStatus } = useSession();
   const searchParams = useSearchParams();
   const slugParam = searchParams.get('mock') || '';
 
-  const [loading, setLoading] = useState(true);
-  const [featured, setFeatured] = useState<LiveMockMeta | null>(null);
+  const [loading, setLoading] = useState(!initialData);
+  const [featured, setFeatured] = useState<LiveMockMeta | null>(initialData?.featured || null);
   const [upcoming, setUpcoming] = useState<LiveMockMeta[]>([]);
   const [recent, setRecent] = useState<LiveMockMeta[]>([]);
-  const [serverOffsetMs, setServerOffsetMs] = useState(0);
-  const [nowMs, setNowMs] = useState(() => Date.now());
+  const [serverOffsetMs, setServerOffsetMs] = useState(() =>
+    initialData?.serverNow ? Date.parse(initialData.serverNow) - Date.now() : 0
+  );
+  const [nowMs, setNowMs] = useState(() =>
+    initialData?.serverNow ? Date.parse(initialData.serverNow) : Date.now()
+  );
 
   const [joined, setJoined] = useState(false);
   const [reminded, setReminded] = useState(false);
@@ -144,7 +152,9 @@ export default function LiveMockClient() {
   const submitAnswersRef = useRef<(auto?: boolean) => Promise<void>>(async () => {});
 
   const loadState = useCallback(async (slugOverride?: string) => {
-    setLoading(true);
+    if (!initialData || slugOverride || slugParam) {
+      setLoading(true);
+    }
     try {
       const targetSlug = slugOverride ?? slugParam;
       const url = targetSlug ? `/api/live?slug=${encodeURIComponent(targetSlug)}` : '/api/live';

@@ -42,11 +42,15 @@ function fmtClock(sec: number): string {
   return toBnDigits(`${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`);
 }
 
-export default function WeeklyWrittenClient() {
+export default function WeeklyWrittenClient({
+  initialData,
+}: {
+  initialData?: { prompt: WeeklyPrompt | null };
+}) {
   const { status } = useSession();
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!initialData);
   const [guest, setGuest] = useState(false);
-  const [prompt, setPrompt] = useState<WeeklyPrompt | null>(null);
+  const [prompt, setPrompt] = useState<WeeklyPrompt | null>(initialData?.prompt || null);
   const [history, setHistory] = useState<HistoryRow[]>([]);
 
   const [started, setStarted] = useState(false);
@@ -60,7 +64,7 @@ export default function WeeklyWrittenClient() {
   const expiredRef = useRef(false);
 
   const loadWeekly = useCallback(async () => {
-    setLoading(true);
+    if (!initialData) setLoading(true);
     try {
       const res = await fetch('/api/focus-writing/weekly', { cache: 'no-store' });
       const data = await res.json();
