@@ -59,12 +59,37 @@ export default function Daily10Client() {
   const [reminderTime, setReminderTime] = useState('20:00');
   const [reminderChannel, setReminderChannel] = useState<'email' | 'inApp'>('email');
   const [savingReminder, setSavingReminder] = useState(false);
+  const [challengeToken, setChallengeToken] = useState('');
+  const [incomingChallenge, setIncomingChallenge] = useState<any>(null);
+  const [challengeComparison, setChallengeComparison] = useState<any>(null);
+  const [shareChallengeUrl, setShareChallengeUrl] = useState('');
+  const [creatingChallenge, setCreatingChallenge] = useState(false);
   const mergedRef = useRef(false);
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await axios.get('/api/daily-10');
+      let urlToken = '';
+      if (typeof window !== 'undefined') {
+        urlToken = new URLSearchParams(window.location.search).get('challenge') || '';
+      }
+      let targetDate = '';
+      let loadedChallenge: any = null;
+      if (urlToken) {
+        setChallengeToken(urlToken);
+        const chRes = await axios
+          .get(`/api/daily-10/challenge?token=${encodeURIComponent(urlToken)}`)
+          .catch(() => null);
+        if (chRes?.data?.success && chRes.data.challenge) {
+          loadedChallenge = chRes.data.challenge;
+          setIncomingChallenge(loadedChallenge);
+          targetDate = loadedChallenge.date || '';
+        }
+      }
+
+      const res = await axios.get(
+        targetDate ? `/api/daily-10?date=${encodeURIComponent(targetDate)}` : '/api/daily-10'
+      );
       setData(res.data);
       setReminderSaved(Boolean(res.data.reminderEnabled));
       if (res.data.hasAttempt) {
@@ -76,6 +101,16 @@ export default function Daily10Client() {
           saved: true,
         });
         setDisplayName(res.data.attempt?.displayName || '');
+        if (urlToken && loadedChallenge) {
+          axios
+            .patch('/api/daily-10/challenge', { token: urlToken })
+            .then((cRes) => {
+              if (cRes.data?.success && cRes.data.comparison) {
+                setChallengeComparison(cRes.data.comparison);
+              }
+            })
+            .catch(() => {});
+        }
         try {
           localStorage.removeItem(PROGRESS_KEY(res.data.date));
         } catch {
@@ -361,10 +396,59 @@ export default function Daily10Client() {
           /* ignore */
         }
       }
+      if (challengeToken && incomingChallenge) {
+        try {
+          const chPatch = await axios.patch('/api/daily-10/challenge', {
+            token: challengeToken,
+            score: res.data?.score ?? 0,
+            total: res.data?.total ?? total,
+            timeSeconds: elapsed,
+            name: displayName.trim() || session?.user?.name || 'আপনি',
+          });
+          if (chPatch.data?.success && chPatch.data.comparison) {
+            setChallengeComparison(chPatch.data.comparison);
+            trackGa4Event('challenge_accept', {
+              token: challengeToken,
+              date: data.date,
+              score: res.data?.score ?? 0,
+            });
+          }
+        } catch {
+          /* challenge comparison non-blocking */
+        }
+      }
     } catch {
       toast.error('সাবমিট করা যায়নি, আবার চেষ্টা করো');
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const createChallengeLink = async () => {
+    if (!data?.date || !result || creatingChallenge) return;
+    setCreatingChallenge(true);
+    try {
+      const res = await axios.post('/api/daily-10/challenge', {
+        date: data.date,
+        score: result.score,
+        total: result.total,
+        timeSeconds: result.timeSeconds || elapsed,
+        displayName: displayName.trim() || session?.user?.name || '',
+      });
+      if (res.data?.success && res.data.shareUrl) {
+        setShareChallengeUrl(res.data.shareUrl);
+        trackGa4Event('challenge_create', { date: data.date, score: result.score });
+        if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(res.data.shareUrl).catch(() => {});
+          toast.success('চ্যালেঞ্জ লিংক কপি হয়েছে! বন্ধুকে পাঠিয়ে দিন।');
+        } else {
+          toast.success('চ্যালেঞ্জ লিংক তৈরি হয়েছে!');
+        }
+      }
+    } catch {
+      toast.error('চ্যালেঞ্জ লিংক তৈরি করা যায়নি');
+    } finally {
+      setCreatingChallenge(false);
     }
   };
 
@@ -537,14 +621,77 @@ https://growwithowl.com/daily-10
                   ) : null}
                 </p>
               </div>
-              <Button
-                icon={<ShareAltOutlined />}
-                onClick={share}
-                className="rounded-xl font-bold border-none bg-amber-400 hover:bg-amber-300 text-slate-900"
-              >
-                স্কোর শেয়ার
-              </Button>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  icon={<ShareAltOutlined />}
+                  onClick={share}
+                  className="rounded-xl font-bold border-none bg-amber-400 hover:bg-amber-300 text-slate-900"
+                >
+                  স্কোর শেয়ার
+                </Button>
+                <Button
+                  loading={creatingChallenge}
+                  onClick={createChallengeLink}
+                  className="rounded-xl font-bold bg-[#0B5A54] text-white border-none hover:!bg-[#0F766E]"
+                >
+                  বন্ধুকে চ্যালেঞ্জ পাঠান
+                </Button>
+              </div>
             </div>
+
+            {shareChallengeUrl && (
+              <div className="mt-3 rounded-xl border border-teal-200 bg-teal-50/70 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="font-bold text-[#0B5A54] break-all">{shareChallengeUrl}</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard?.writeText(shareChallengeUrl);
+                    toast.success('লিংক কপি হয়েছে!');
+                  }}
+                  className="rounded-lg bg-[#0B5A54] px-3 py-1 text-[11px] font-black text-white border-none cursor-pointer"
+                >
+                  কপি করুন
+                </button>
+              </div>
+            )}
+
+            {challengeComparison && (
+              <div className="mt-4 rounded-2xl border border-amber-200 bg-[#FFF9EE] p-4 space-y-2">
+                <p className="text-xs font-black text-[#1A2E2A] m-0">
+                  বন্ধুর সাথে স্কোর তুলনা ({toBnDigits(challengeComparison.creator.total)} প্রশ্নের একই সেট)
+                </p>
+                <div className="grid grid-cols-2 gap-3 text-xs">
+                  <div className="rounded-xl bg-white border border-[#C5A880]/50 p-3">
+                    <span className="text-[11px] font-bold text-slate-500 block">
+                      {challengeComparison.creator.name}
+                    </span>
+                    <span className="text-lg font-black text-[#1A2E2A]">
+                      {toBnDigits(challengeComparison.creator.score)}/{toBnDigits(challengeComparison.creator.total)}
+                    </span>
+                    <span className="text-[11px] text-slate-500 block">
+                      সময়: {mmss(challengeComparison.creator.timeSeconds || 0)}
+                      {challengeComparison.creator.streak > 0
+                        ? ` · স্ট্রিক ${toBnDigits(challengeComparison.creator.streak)} দিন`
+                        : ''}
+                    </span>
+                  </div>
+                  <div className="rounded-xl bg-white border border-[#0B5A54]/40 p-3">
+                    <span className="text-[11px] font-bold text-[#0B5A54] block">
+                      {challengeComparison.challenger.name}
+                    </span>
+                    <span className="text-lg font-black text-[#0B5A54]">
+                      {toBnDigits(challengeComparison.challenger.score)}/{toBnDigits(challengeComparison.challenger.total)}
+                    </span>
+                    <span className="text-[11px] text-slate-500 block">
+                      সময়: {mmss(challengeComparison.challenger.timeSeconds || 0)}
+                      {challengeComparison.challenger.streak > 0
+                        ? ` · স্ট্রিক ${toBnDigits(challengeComparison.challenger.streak)} দিন`
+                        : ''}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            )}
 
             {result.alreadyAttempted ? (
               <p className="text-[11px] text-[#1A2E2A] bg-[#FFF9EE] border border-[#C5A880]/60 rounded-xl px-3 py-2 mt-3 mb-0">
@@ -812,6 +959,13 @@ https://growwithowl.com/daily-10
               />
             </div>
           </div>
+
+          {incomingChallenge && (
+            <p className="text-xs font-bold text-[#1A2E2A] bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 m-0">
+              🏆 {incomingChallenge.creatorName} আপনাকে এই সেটে চ্যালেঞ্জ করেছেন (তাঁর স্কোর:{' '}
+              {toBnDigits(incomingChallenge.creatorScore)}/{toBnDigits(incomingChallenge.creatorTotal)})!
+            </p>
+          )}
 
           {resumedBanner && (
             <p className="text-[11px] font-bold text-[#0B5A54] bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5 m-0">

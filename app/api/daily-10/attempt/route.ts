@@ -5,9 +5,10 @@ import UserProfile from '../../../../lib/models/UserProfile';
 import QuestionBankItem from '../../../../lib/models/QuestionBank';
 import { buildReview, getOrCreateDailyChallenge } from '../../../../lib/daily-10';
 import { getRequestUserEmail } from '../../../../lib/request-user';
-import { addDays, isValidDateStr, todayDhaka } from '../../../../lib/date-dhaka';
+import { addDays, dhakaWeekKey, isValidDateStr, todayDhaka } from '../../../../lib/date-dhaka';
 import { recordAttempts } from '../../../../lib/attempts';
 import { addMistakeToVault } from '../../../../lib/mistakes';
+import { recordUserActivityStreakAndXp } from '../../../../lib/userStreakXp';
 
 /**
  * POST /api/daily-10/attempt
@@ -154,16 +155,34 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Streak: increments only once per day, breaks when a day is skipped.
+    // Streak: respects existing 1/week streak freeze rule across Daily-10 + UserProgress.
     const profile = await UserProfile.findOne({ email }).lean();
     const last = (profile as any)?.lastDaily10Date || '';
     const current = (profile as any)?.daily10Streak || 0;
-    const nextStreak = last === addDays(date, -1) ? current + 1 : last === date ? current : 1;
+    const currentWeek = dhakaWeekKey(new Date(`${date}T12:00:00+06:00`));
+    const canUseFreeze =
+      last === addDays(date, -2) &&
+      current >= 1 &&
+      (profile as any)?.streakFreezeWeek !== currentWeek;
+
+    const nextStreak =
+      last === addDays(date, -1) || canUseFreeze
+        ? current + 1
+        : last === date
+          ? current
+          : 1;
+
     await UserProfile.findOneAndUpdate(
       { email },
       { $set: { daily10Streak: nextStreak, lastDaily10Date: date, daily10Draft: null } },
       { upsert: true }
     );
+
+    const xpResult = await recordUserActivityStreakAndXp({
+      userEmail: email,
+      xpEarned: 20 + score * 2,
+      dateStr: date,
+    }).catch(() => null);
 
     return NextResponse.json({
       success: true,
@@ -173,7 +192,8 @@ export async function POST(req: NextRequest) {
       total,
       timeSeconds,
       review,
-      streak: nextStreak,
+      streak: Math.max(nextStreak, xpResult?.streak || 0),
+      freezeUsed: Boolean(canUseFreeze || xpResult?.freezeUsed),
     });
   } catch (error: any) {
     console.error('POST /api/daily-10/attempt error:', error);
