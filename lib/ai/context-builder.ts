@@ -151,7 +151,9 @@ const STOP_WORDS = new Set([
   'কি',
   'কে',
   'কোন',
+  'কোনটি',
   'কেন',
+  'কত',
   'কিভাবে',
   'কীভাবে',
   'বলুন',
@@ -160,6 +162,29 @@ const STOP_WORDS = new Set([
   'দাও',
   'দিন',
   'করুন',
+  'করব',
+  'করার',
+  'পারি',
+  'সহজ',
+  'সহজে',
+  'মনে',
+  'রাখব',
+  'রাখার',
+  'নিয়ম',
+  'নিয়ম',
+  'কৌশল',
+  'উপায়',
+  'উপায়',
+  'সম্পর্কে',
+  'বিষয়ে',
+  'বিষয়ে',
+  'উদাহরণ',
+  'পার্থক্য',
+  'প্রকার',
+  'হবে',
+  'আছে',
+  'এবং',
+  'আর',
   'the',
   'what',
   'is',
@@ -174,6 +199,17 @@ const STOP_WORDS = new Set([
   'bcs',
   'bank',
 ]);
+
+function formatExamBadge(exam?: string | null, year?: number | string | null): string {
+  const cleanExam = String(exam || '').replace(/\s+/g, ' ').trim();
+  const yrStr = year ? String(year).trim() : '';
+  if (!cleanExam) return yrStr ? `প্রশ্নব্যাংক (${yrStr})` : 'প্রশ্নব্যাংক';
+  const short = cleanExam.length > 26 ? `${cleanExam.slice(0, 26).trim()}…` : cleanExam;
+  if (yrStr && !short.includes(yrStr)) {
+    return `${short} (${yrStr})`;
+  }
+  return short;
+}
 
 function extractSearchTerms(query: string, pageContext?: OwlPageContext | null): string[] {
   const combined = [
@@ -352,14 +388,15 @@ export async function retrieveGroundedFacts(
 
         for (const q of pyqs as any[]) {
           const cat = prepareSlugForBankCategory(q.category) || 'bcs';
+          const cleanQuestion = String(q.question || '').replace(/<[^>]+>/g, ' ');
           facts.push({
             citation: {
               type: 'question_bank',
-              title: truncate(q.question, 75),
+              title: truncate(cleanQuestion, 75),
               href: `/prepare/${cat}`,
-              badge: q.exam ? `${q.exam}${q.year ? ` (${q.year})` : ''}` : 'প্রশ্নব্যাংক',
+              badge: formatExamBadge(q.exam, q.year),
             },
-            promptBlock: `[Verified Past Question${q.exam ? ` — ${q.exam}${q.year ? ` ${q.year}` : ''}` : ''}]\nQ: ${truncate(q.question, 220)}\nAnswer: ${q.correctAnswer}\nExplanation: ${truncate(q.explanationBn, 260)}`,
+            promptBlock: `[Verified Past Question${q.exam ? ` — ${q.exam}${q.year ? ` ${q.year}` : ''}` : ''}]\nQ: ${truncate(cleanQuestion, 220)}\nAnswer: ${q.correctAnswer}\nExplanation: ${truncate(q.explanationBn, 260)}`,
           });
         }
       })()

@@ -1327,10 +1327,14 @@ export default function AIChatBot({
                                   key={`${msg.id}-cit-${ci}`}
                                   href={cit.href}
                                   onClick={() => setIsOpen(false)}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-800 hover:bg-emerald-100 no-underline max-w-full"
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-[10px] text-emerald-900 hover:bg-emerald-100 no-underline max-w-full min-w-0"
                                 >
-                                  <span className="shrink-0">{cit.badge}:</span>
-                                  <span className="truncate max-w-[140px]">{cit.title}</span>
+                                  <span className="shrink-0 max-w-[115px] truncate rounded-md bg-emerald-100/90 px-1.5 py-0.5 font-bold text-emerald-800">
+                                    {cit.badge}
+                                  </span>
+                                  <span className="min-w-0 truncate font-medium text-slate-700">
+                                    {cit.title}
+                                  </span>
                                 </Link>
                               ))}
                             </div>

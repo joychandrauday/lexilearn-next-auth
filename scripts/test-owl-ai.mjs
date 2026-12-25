@@ -123,11 +123,71 @@ async function testGuestRateLimit() {
   assert.ok(got429, 'Expected guest rate limiter to return 429 after exceeding 8 requests');
 }
 
+async function testBanglaGrammarLiveProviderAndCitations() {
+  const res = await fetch(`${base}/api/ai/chat`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      messages: [{ role: 'user', content: 'কারক আর বিভক্তি সহজে মনে রাখব কীভাবে?' }],
+      stream: true,
+      examFocus: 'বিসিএস প্রিলি',
+      pageContext: {
+        route: '/prepare/bcs',
+        surface: 'general',
+      },
+    }),
+  });
+  assert.equal(res.status, 200, `Expected 200 for Bangla grammar stream, got ${res.status}`);
+  const raw = await res.text();
+  assert.ok(raw.includes('event: token'), 'Bangla grammar stream should emit tokens');
+  assert.ok(raw.includes('event: done'), 'Bangla grammar stream should emit done');
+
+  // Reconstruct streamed tokens and parse done metadata
+  let fullText = '';
+  let donePayload = null;
+  for (const block of raw.split('\n\n')) {
+    const ev = block.match(/^event:\s*(.+)$/m)?.[1]?.trim();
+    const dataLine = block.match(/^data:\s*(.+)$/m)?.[1]?.trim();
+    if (!dataLine) continue;
+    try {
+      const payload = JSON.parse(dataLine);
+      if (ev === 'token' && payload.delta) fullText += payload.delta;
+      if (ev === 'done') donePayload = payload;
+    } catch {
+      // ignore partial SSE line
+    }
+  }
+
+  assert.ok(donePayload, 'Done payload must parse as JSON');
+  assert.notEqual(
+    donePayload.provider,
+    'fallback',
+    `Expected live LLM provider instead of fallback (model=${donePayload.model})`
+  );
+  assert.ok(
+    !fullText.includes('আপনার কাঙ্ক্ষিত প্রশ্ন বা টপিকটি নিচে লিখুন'),
+    'Reply must not fall back to generic intro prompt'
+  );
+  assert.ok(
+    fullText.includes('কারক') && fullText.includes('বিভক্তি'),
+    'Reply must substantively explain কারক ও বিভক্তি'
+  );
+
+  for (const cit of donePayload.citations || []) {
+    assert.ok(cit.title && cit.title.trim().length > 0, 'Citation title must be non-empty');
+    assert.ok(
+      cit.badge && cit.badge.length <= 42,
+      `Citation badge should be compact (<= 42 chars), got ${cit.badge?.length}: ${cit.badge}`
+    );
+  }
+}
+
 await testInvalidPayload();
 await testAuthGuards();
 await testJsonChatWithContext();
 await testStreamingChatAndAntiSpoiler();
 await testQuizMode();
+await testBanglaGrammarLiveProviderAndCitations();
 await testGuestRateLimit();
 
-console.log('PASS Owl AI integration checks (validation, auth guards, context JSON, SSE stream, quiz mode, rate-limit)');
+console.log('PASS Owl AI integration checks (validation, auth guards, context JSON, SSE stream, live provider Bangla grammar & citations, quiz mode, rate-limit)');

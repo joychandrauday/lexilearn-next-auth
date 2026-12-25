@@ -323,7 +323,7 @@ export async function POST(req: NextRequest) {
               {
                 messages: llmMessages,
                 temperature: 0.3,
-                maxTokens: 950,
+                maxTokens: 1500,
                 timeoutMs: 22000,
               },
               {
@@ -340,7 +340,11 @@ export async function POST(req: NextRequest) {
             const modelName = result?.model || 'local-smart-fallback';
 
             if (!finalText) {
-              finalText = buildLocalSmartFallback(lastUserMessage, ctx.citations);
+              finalText = buildLocalSmartFallback(
+                lastUserMessage,
+                ctx.citations,
+                ctx.groundedFacts
+              );
               send('token', { delta: finalText });
             }
 
@@ -363,7 +367,11 @@ export async function POST(req: NextRequest) {
             });
           } catch (err: any) {
             if (!abortController.signal.aborted) {
-              const fallback = buildLocalSmartFallback(lastUserMessage, ctx.citations);
+              const fallback = buildLocalSmartFallback(
+                lastUserMessage,
+                ctx.citations,
+                ctx.groundedFacts
+              );
               send('token', { delta: fallback });
               send('done', {
                 sessionId: sessionId || null,
@@ -395,11 +403,13 @@ export async function POST(req: NextRequest) {
     const completion = await generateMentorCompletion({
       messages: llmMessages,
       temperature: 0.3,
-      maxTokens: 950,
+      maxTokens: 1500,
       timeoutMs: 14000,
     });
 
-    const reply = completion?.text || buildLocalSmartFallback(lastUserMessage, ctx.citations);
+    const reply =
+      completion?.text ||
+      buildLocalSmartFallback(lastUserMessage, ctx.citations, ctx.groundedFacts);
     const persistedSessionId = await persistSessionTurn({
       authEmail,
       sessionId,

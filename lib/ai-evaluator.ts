@@ -63,13 +63,13 @@ Evaluate thoroughly and provide JSON response.`;
           Authorization: `Bearer ${groqKey}`,
         },
         body: JSON.stringify({
-          model: 'qwen/qwen-2.5-72b-instruct',
+          model: 'openai/gpt-oss-120b',
           messages: [
             { role: 'system', content: systemPrompt },
             { role: 'user', content: userPrompt },
           ],
           temperature: 0.2,
-          max_tokens: 1000,
+          max_tokens: 1400,
           response_format: { type: 'json_object' },
         }),
       });
@@ -87,7 +87,7 @@ Evaluate thoroughly and provide JSON response.`;
     // Secondary fallback: Gemini
     const geminiKey = process.env.GEMINI_API_KEY;
     if (geminiKey) {
-      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiKey}`;
+      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${geminiKey}`;
       const geminiRes = await fetch(geminiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

@@ -68,7 +68,7 @@ function getGroqModels(): string[] {
       .map((s) => s.trim())
       .filter(Boolean);
   }
-  return ['llama-3.3-70b-versatile', 'qwen/qwen3-32b', 'llama-3.1-8b-instant'];
+  return ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b', 'openai/gpt-oss-20b'];
 }
 
 function getGeminiModels(): string[] {
@@ -79,7 +79,13 @@ function getGeminiModels(): string[] {
       .map((s) => s.trim())
       .filter(Boolean);
   }
-  return ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+  return ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.8-flash'];
+}
+
+function resolveGroqMaxTokens(opts: CompletionOptions): number {
+  const requested = opts.maxTokens ?? 1400;
+  // Reasoning-capable Groq models consume reasoning tokens before emitting visible content.
+  return opts.jsonMode ? Math.max(requested, 1000) : Math.max(requested, 1400);
 }
 
 function combineSignals(timeoutMs: number, externalSignal?: AbortSignal) {
@@ -148,7 +154,7 @@ async function callGroqOnce(model: string, opts: CompletionOptions): Promise<str
         model,
         messages: opts.messages,
         temperature: opts.temperature ?? 0.3,
-        max_tokens: opts.maxTokens ?? 1100,
+        max_tokens: resolveGroqMaxTokens(opts),
         response_format: opts.jsonMode ? { type: 'json_object' } : undefined,
       }),
       signal,
@@ -327,7 +333,7 @@ async function streamGroqOnce(
         model,
         messages: opts.messages,
         temperature: opts.temperature ?? 0.3,
-        max_tokens: opts.maxTokens ?? 1100,
+        max_tokens: resolveGroqMaxTokens(opts),
         stream: true,
       }),
       signal,

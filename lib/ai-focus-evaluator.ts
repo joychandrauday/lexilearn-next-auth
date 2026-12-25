@@ -159,7 +159,7 @@ Evaluate strictly and return JSON output.`;
   // 2. Secondary: Fallback to Gemini
   const geminiKey = process.env.GEMINI_API_KEY;
   if (geminiKey) {
-    const geminiModels = ['gemini-2.0-flash', 'gemini-1.5-flash'];
+    const geminiModels = ['gemini-3.5-flash-lite', 'gemini-3.5-flash'];
     for (const model of geminiModels) {
       try {
         const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${geminiKey}`;

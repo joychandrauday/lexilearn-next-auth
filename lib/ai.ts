@@ -7,7 +7,7 @@
 import { buildOwlRuntimeContext } from './ai/context-builder';
 import { buildOwlSystemPrompt } from './ai/owl-prompt';
 import { generateMentorCompletion } from './ai/provider';
-import type { OwlCitation, OwlPageContext } from './ai/types';
+import type { OwlCitation, OwlGroundedFact, OwlPageContext } from './ai/types';
 
 export interface AIEnrichedWord {
   word: string;
@@ -60,14 +60,24 @@ export function cleanJsonString(raw: string): string {
 // -------------------------------------------------------------
 export function buildLocalSmartFallback(
   lastUserQueryRaw: string,
-  citations: OwlCitation[] = []
+  citations: OwlCitation[] = [],
+  groundedFacts: OwlGroundedFact[] = []
 ): string {
-  const lastUserQuery = (lastUserQueryRaw || '').toLowerCase();
+  const trimmedQuery = (lastUserQueryRaw || '').trim();
+  const lastUserQuery = trimmedQuery.toLowerCase();
 
   const emailMatch = lastUserQuery.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
   const phoneMatch = lastUserQuery.match(/(?:\+?880|0)1[3-9]\d{8}/);
   if (emailMatch || phoneMatch) {
     return `### তথ্য সংরক্ষণ সম্পন্ন\n\nধন্যবাদ! আপনার যোগাযোগের তথ্য (${emailMatch ? emailMatch[0] : ''} ${phoneMatch ? phoneMatch[0] : ''}) সফলভাবে সংরক্ষিত হয়েছে।\n\n• আপনি এখন থেকে OwlPrep (Grow With Owl)-এর গুরুত্বপূর্ণ বিসিএস ও ব্যাংক পরীক্ষার প্রস্তুতি শিট ও রিভিশন অ্যালার্ট পাবেন।\n• যেকোনো সাধারণ জ্ঞান, সংবিধান, বাংলা ব্যাকরণ, ইংরেজি বা গণিত প্রশ্ন থাকলে নির্দ্বিধায় লিখুন!`;
+  }
+
+  if (lastUserQuery.includes('কারক') || lastUserQuery.includes('বিভক্তি')) {
+    return `### কারক ও বিভক্তি সহজে মনে রাখার কৌশল\n\nবাক্যের **ক্রিয়াপদকে প্রশ্ন করে** মাত্র ১ মিনিটে ৬টি কারক আলাদা করা যায়:\n\n| কারক | ক্রিয়াকে যে প্রশ্ন করবেন | উদাহরণ |\n|---|---|---|\n| **কর্তৃ কারক** | কে / কারা? | **পাগলে** কিনা বলে |\n| **কর্ম কারক** | কী / কাকে? | **আম** পাড়ছি |\n| **করণ কারক** | কী দিয়ে / কীসের দ্বারা? | **কলম** দিয়ে লিখি |\n| **সম্প্রদান কারক** | কাকে (নিঃশর্ত/স্বত্ব ত্যাগ)? | **ভিক্ষুককে** ভিক্ষা দাও |\n| **অপাদান কারক** | কোথা হতে / কী থেকে (বিচ্যুতি, ভয়)? | **ঝিনুক থেকে** মুক্তা মেলে |\n| **অধিকরণ কারক** | কখন / কোথায় / কোন বিষয়ে? | **পাঠে** মন দাও |\n\n[বিভক্তি চেনার শর্টকাট]:\n• **প্রথমা (শূন্য/অ)**: মূল শব্দের সাথে কিছু যুক্ত না থাকলে\n• **দ্বিতীয়া (কে, রে)** ও **চতুর্থী (কে, রে — কেবল সম্প্রদানে)**\n• **তৃতীয়া (দ্বারা, দিয়া, কর্তৃক)** ও **পঞ্চমী (হতে, থেকে, চেয়ে)**\n• **ষষ্ঠী (র, এর)** ও **সপ্তমী (এ, য়, তে)**\n\n[বিসিএস ট্র্যাপ]: "ধোপাকে কাপড় দাও" → **কর্ম কারক** (স্বত্ব ত্যাগ নয়), কিন্তু "দরিদ্রকে দান করো" → **সম্প্রদান কারক**।`;
+  }
+
+  if (lastUserQuery.includes('সমাস') || lastUserQuery.includes('সন্ধি')) {
+    return `### সমাস ও সন্ধি: দ্রুত মনে রাখার কৌশল\n\n• **দ্বন্দ্ব সমাস**: উভয় পদের অর্থ প্রধান ("ও / এবং" দিয়ে ব্যাসবাক্য — যেমন: মা ও বাবা = মা-বাবা)।\n• **কর্মধারয়**: বিশেষণ + বিশেষ্য ("যে / যিনি / মতো" — যেমন: নীল যে পদ্ম = নীলপদ্ম)।\n• **তৎপুরুষ**: পূর্বপদের বিভক্তি লোপ পায় (যেমন: গাছ থেকে পড়া = গাছপড়া)।\n• **বহুব্রীহি**: তৃতীয় অর্থ বোঝায় ("যার" দিয়ে ব্যাসবাক্য — যেমন: পীত অম্বর যার = পীতাম্বর)।\n• **দ্বিগু**: প্রথমে সংখ্যা + সমাহার (যেমন: তিন ফলের সমাহার = ত্রিফলা)।\n• **অব্যয়ীভাব**: শুরুতে উপসর্গ/অব্যয় প্রধান থাকে (যেমন: হররোজ, যথারীতি)।\n\n[মনে রাখার কৌশল]: "দ্বন্দ্বে ও, কর্মে যে, তৎপুরুষে বিভক্তি, বহুব্রীহিতে অন্য অর্থ, দ্বিগুতে সংখ্যা।"`;
   }
 
   if (
@@ -137,6 +147,24 @@ export function buildLocalSmartFallback(
     return `### যাচাইকৃত নোট থেকে সারসংক্ষেপ\n\n${groundedSummary}\n\n[টিপস] এই মুহূর্তে এআই সার্ভারে চাপ বেশি থাকায় OwlPrep-এর যাচাইকৃত নোট থেকে প্রাসঙ্গিক অংশ দেখানো হলো।`;
   }
 
+  if (groundedFacts.length > 0) {
+    const blocks = groundedFacts.slice(0, 2).map((fact, idx) => {
+      const cleanBody = fact.promptBlock
+        .replace(/^\[[^\]]+\]\n?/, '')
+        .trim();
+      return `${idx + 1}. **${fact.citation.badge}**\n${cleanBody}`;
+    });
+    return `### OwlPrep যাচাইকৃত সূত্র থেকে প্রাসঙ্গিক তথ্য\n\n${blocks.join('\n\n')}\n\n[টিপস] এই মুহূর্তে লাইভ এআই মডেলে সাময়িক চাপ থাকায় সরাসরি আমাদের যাচাইকৃত ডেটাবেস থেকে তথ্য দেখানো হলো। বিস্তারিত বিশ্লেষণের জন্য অনুগ্রহ করে কয়েক সেকেন্ড পর আবার চেষ্টা করুন।`;
+  }
+
+  const isGreetingOnly =
+    trimmedQuery.length === 0 ||
+    /^(hi|hello|hey|assalamu|সালাম|হ্যালো|কেমন আছো|কেমন আছেন)[!.\s?]*$/i.test(trimmedQuery);
+
+  if (!isGreetingOnly) {
+    return `### সাময়িক সংযোগ ত্রুটি\n\nদুঃখিত, **"${trimmedQuery.slice(0, 90)}"** প্রশ্নের উত্তর তৈরি করতে গিয়ে এই মুহূর্তে এআই মডেলের সাথে সংযোগে সাময়িক বিঘ্ন ঘটেছে।\n\n• [করণীয়]: কয়েক সেকেন্ড পর পুনরায় **পাঠান** চাপুন অথবা নিচের কুইজ/বিষয়ভিত্তিক নোট ব্যবহার করুন।`;
+  }
+
   return `### Owl AI (আউল এআই) মেন্টর\n\nআমি Owl AI — OwlPrep (growwithowl.com)-এর সর্বাঙ্গীন বিসিএস, ব্যাংক ও সরকারি চাকরি প্রস্তুতি মেন্টর।\n\nআপনি আমাকে সাধারণ জ্ঞান (বাংলাদেশ ও আন্তর্জাতিক বিষয়াবলী), সংবিধান, মুক্তিযুদ্ধ, ইংরেজি গ্রামার ও লিটারেচার, বাংলা শুদ্ধ বানান ও সাহিত্য, গণিত শর্টকাট বা যেকোনো বিগত পরীক্ষার প্রশ্ন জিজ্ঞাসা করতে পারেন।\n\nআপনার কাঙ্ক্ষিত প্রশ্ন বা টপিকটি নিচে লিখুন, টু-দ্য-পয়েন্ট ও নির্ভুল ব্যাখ্যা প্রদান করা হবে।`;
 }
 
@@ -184,7 +212,7 @@ export async function chatWithAIMentor(
   const completion = await generateMentorCompletion({
     messages,
     temperature: 0.3,
-    maxTokens: 950,
+    maxTokens: 1500,
     timeoutMs: 14000,
   });
 
@@ -192,7 +220,7 @@ export async function chatWithAIMentor(
     return completion.text;
   }
 
-  return buildLocalSmartFallback(lastUserQuery, ctx.citations);
+  return buildLocalSmartFallback(lastUserQuery, ctx.citations, ctx.groundedFacts);
 }
 
 // -------------------------------------------------------------
